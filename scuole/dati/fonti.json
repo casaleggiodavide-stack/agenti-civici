@@ -1,0 +1,167 @@
+{
+ "verificato_il": "2026-12-05",
+ "avvertenza": "Dal 1/1/2027 la legge di bilancio 2027 e il decreto milleproroghe possono cambiare le scadenze antincendio delle scuole: ricontrollare. I nuovi testi unici fiscali non toccano questa materia.",
+ "fonti": [
+  {
+   "id": "edilizia",
+   "titolo": "Ministero dell'Istruzione e del Merito, Portale unico dei dati della scuola: open data «Edilizia scolastica» (Anagrafe dell'edilizia scolastica), licenza IODL 2.0",
+   "url": "https://dati.istruzione.it/opendata/opendata/catalogo/elements1/?area=Edilizia%20Scolastica",
+   "verificato_il": "2026-12-05",
+   "note": "Dodici file dell'anno scolastico 2024/25, dati al 6/8/2025 (gli ultimi pubblicati al 5/12/2026). Licenza IODL 2.0 indicata su ogni scheda del catalogo. robots.txt di dati.istruzione.it: assente (404), nessun divieto. Il collaudo statico c'è solo fino al 2018/19 (EDICONSICUREZZASTA20181920190530.csv). Vulnerabilità e adeguamento sismico non sono pubblicati."
+  },
+  {
+   "id": "scuole",
+   "titolo": "Ministero dell'Istruzione e del Merito, open data «Scuole»: anagrafe delle scuole statali, licenza IODL 2.0",
+   "url": "https://dati.istruzione.it/opendata/opendata/catalogo/elements1/?area=Scuole",
+   "verificato_il": "2026-12-05",
+   "note": "Anagrafe delle scuole statali 2024/25, 2025/26 e 2026/27 (dati al 1/9/2026) e scuole della Valle d'Aosta (SCUANAAUTSTAT). Nessun nome di persona."
+  },
+  {
+   "id": "studenti",
+   "titolo": "Ministero dell'Istruzione e del Merito, open data «Studenti»: classi e alunni per scuola, licenza IODL 2.0",
+   "url": "https://dati.istruzione.it/opendata/opendata/catalogo/elements1/?area=Studenti",
+   "verificato_il": "2026-12-05",
+   "note": "ALUCORSOINDCLASTA e INFANZIACLASTA 2024/25 (dati al 31/8/2025), gli ultimi pubblicati."
+  },
+  {
+   "id": "licenza",
+   "titolo": "Italian Open Data License 2.0",
+   "url": "https://www.dati.gov.it/iodl/2.0/",
+   "verificato_il": "2026-12-05",
+   "note": "Italian Open Data License 2.0: riuso libero con attribuzione."
+  },
+  {
+   "id": "scuolaInChiaro",
+   "titolo": "Scuola in Chiaro, la scheda della scuola del Ministero",
+   "url": "https://unica.istruzione.gov.it/cercalatuascuola/",
+   "verificato_il": "2026-12-05",
+   "note": "cercalatuascuola.istruzione.it rimanda (301) a unica.istruzione.gov.it, che risponde 403 «Access Denied» ai programmi (anche al robots.txt): non letto. Il link per scuola è /cercalatuascuola/istituti/<CODICE>/ (dal redirect ufficiale), da provare a mano nel browser."
+  },
+  {
+   "id": "indicepa",
+   "titolo": "IndicePA, l'indice dei domicili digitali delle pubbliche amministrazioni (CC BY 4.0)",
+   "url": "https://www.indicepa.gov.it/",
+   "verificato_il": "2026-12-05",
+   "note": "PEC di Comuni, Province, Città metropolitane, Liberi consorzi, EDR del FVG e Regione Valle d'Aosta dal file chiedo-gli-atti/src/dati/enti.js (IndicePA, 11/10/2026); per i Comuni prima raccolta/src/dati/raccolta.js."
+  },
+  {
+   "id": "competenze",
+   "titolo": "Legge 11 gennaio 1996, n. 23, art. 3, comma 1 (i Comuni per le scuole dell'infanzia, elementari e medie; le Province per le superiori, i convitti e le istituzioni educative statali)",
+   "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:1996-01-11;23~art3",
+   "verificato_il": "2026-12-05",
+   "note": "Testo vigente letto su Normattiva il 5/12/2026: comma 1, lettere a) e b)."
+  },
+  {
+   "id": "anagrafe",
+   "titolo": "Legge 11 gennaio 1996, n. 23, art. 7 (Anagrafe nazionale dell'edilizia scolastica, aggiornata dal Ministero con gli enti locali)",
+   "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:1996-01-11;23~art7",
+   "verificato_il": "2026-12-05",
+   "note": "Testo vigente letto su Normattiva il 5/12/2026."
+  },
+  {
+   "id": "edr",
+   "titolo": "Friuli Venezia Giulia: gli Enti di decentramento regionale esercitano le funzioni delle ex Province, compresa l'edilizia degli istituti superiori (legge regionale 29 novembre 2019, n. 21, artt. 30-33)",
+   "url": "https://www.regione.fvg.it/enti-controllati/dettaglio?id=2159",
+   "verificato_il": "2026-12-05",
+   "note": "Scheda dell'EDR di Pordenone sul sito della Regione FVG: «compiti e funzioni in materia di edilizia scolastica relativa agli Istituti scolastici superiori»; l.r. 21/2019, artt. 30-33."
+  },
+  {
+   "id": "agibilita",
+   "titolo": "D.P.R. 6 giugno 2001, n. 380 (Testo unico dell'edilizia), art. 24: agibilità attestata con segnalazione certificata; comma 5, lettera b): serve il certificato di collaudo statico",
+   "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.del.presidente.della.repubblica:2001-06-06;380~art24",
+   "verificato_il": "2026-12-05",
+   "note": "Testo vigente letto su Normattiva il 5/12/2026: commi 1, 2 e 5 lettera b)."
+  },
+  {
+   "id": "collaudo",
+   "titolo": "D.P.R. 6 giugno 2001, n. 380, art. 67: collaudo statico delle costruzioni la cui sicurezza interessa la pubblica incolumità",
+   "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.del.presidente.della.repubblica:2001-06-06;380~art67",
+   "verificato_il": "2026-12-05",
+   "note": "Testo vigente letto su Normattiva il 5/12/2026: commi 1, 2, 7 e 8-bis."
+  },
+  {
+   "id": "attivita67",
+   "titolo": "D.P.R. 1° agosto 2011, n. 151, Allegato I, attività 67: scuole di ogni ordine, grado e tipo con oltre 100 persone presenti (categoria A fino a 150, B fino a 300, C oltre 300)",
+   "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.del.presidente.della.repubblica:2011-08-01;151",
+   "verificato_il": "2026-12-05",
+   "note": "Soglie dell'Allegato I verificate sul testo pubblicato dalla Prefettura (prefettura.interno.gov.it, d.P.R. 151/2011 in PDF), perché Normattiva non mostra l'allegato in HTML."
+  },
+  {
+   "id": "scia",
+   "titolo": "D.P.R. 1° agosto 2011, n. 151, art. 4: SCIA al Comando dei Vigili del fuoco prima dell'esercizio dell'attività",
+   "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.del.presidente.della.repubblica:2011-08-01;151~art4",
+   "verificato_il": "2026-12-05",
+   "note": "Testo vigente letto su Normattiva il 5/12/2026."
+  },
+  {
+   "id": "rinnovo",
+   "titolo": "D.P.R. 1° agosto 2011, n. 151, art. 5: attestazione di rinnovo periodico della conformità antincendio ogni cinque anni",
+   "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.del.presidente.della.repubblica:2011-08-01;151~art5",
+   "verificato_il": "2026-12-05",
+   "note": "Testo vigente letto su Normattiva il 5/12/2026: «ogni cinque anni»."
+  },
+  {
+   "id": "termineAntincendio",
+   "titolo": "Decreto-legge 30 dicembre 2016, n. 244, art. 4, comma 2: adeguamento antincendio degli edifici scolastici entro il 31 dicembre 2027 (termine fissato dalla legge 21 febbraio 2025, n. 15, di conversione del decreto-legge 202/2024)",
+   "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legge:2016-12-30;244~art4",
+   "verificato_il": "2026-12-05",
+   "note": "Testo vigente dal 25/2/2025 letto su Normattiva il 5/12/2026: «al 31 dicembre 2027» (commi 2, 2-bis asili nido, 2-ter università). Il termine è stato prorogato molte volte: ricontrollare dopo il milleproroghe di fine 2026 e la legge di bilancio 2027."
+  },
+  {
+   "id": "dm2026",
+   "titolo": "Decreto del Ministro dell'interno 31 marzo 2026 (Gazzetta Ufficiale n. 81 dell'8 aprile 2026), artt. 1 e 2: SCIA parziale entro nove mesi dalla pubblicazione, completo adeguamento entro il 31 dicembre 2027, misure gestionali fino ad allora",
+   "url": "https://www.gazzettaufficiale.it/eli/gu/2026/04/08/81/sg/pdf",
+   "verificato_il": "2026-12-05",
+   "note": "Testo letto sulla Gazzetta Ufficiale n. 81 dell'8/4/2026, pp. 30-32: art. 1 comma 1 lettera a) SCIA entro nove mesi dalla pubblicazione (8/1/2027) per i punti 7.0, 7.1, 8, 9.2, 10 e 12 del DM 26/8/1992; lettera b) completo adeguamento entro il 31/12/2027; art. 2 misure gestionali, tra cui almeno due esercitazioni antincendio all'anno in aggiunta alle prove di evacuazione. Attua il d.l. 202/2024, art. 5, comma 4-quater."
+  },
+  {
+   "id": "sismica",
+   "titolo": "Ordinanza del Presidente del Consiglio dei ministri 20 marzo 2003, n. 3274, art. 2, comma 3: verifica sismica a cura dei proprietari degli edifici rilevanti per le conseguenze di un collasso",
+   "url": "https://www.protezionecivile.gov.it/static/a4b877358f71ec28ec125592377423c1/opcm-n-3274-del-20-marzo-2003.pdf",
+   "verificato_il": "2026-12-05",
+   "note": "PDF ufficiale sul sito del Dipartimento della protezione civile (robots.txt: Allow /): art. 2, comma 3. Il termine originario di cinque anni non si cita: è stato più volte spostato."
+  },
+  {
+   "id": "sismicaScuole",
+   "titolo": "Decreto-legge 9 febbraio 2017, n. 8, art. 20-bis, commi 1 e 3: i documenti delle verifiche di vulnerabilità sismica si pubblicano sulla home page del sito della scuola; gli interventi necessari entrano nella programmazione triennale",
+   "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legge:2017-02-09;8~art20bis",
+   "verificato_il": "2026-12-05",
+   "note": "Testo vigente letto su Normattiva il 5/12/2026: comma 1 ultimo periodo (pubblicazione sulla home page del sito della scuola) e comma 3."
+  },
+  {
+   "id": "barriere",
+   "titolo": "D.P.R. 24 luglio 1996, n. 503, art. 23: gli edifici scolastici devono poter essere usati anche da studenti con difficoltà di deambulazione; senza ascensore, la classe va al piano terra",
+   "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.del.presidente.della.repubblica:1996-07-24;503~art23",
+   "verificato_il": "2026-12-05",
+   "note": "Testo vigente letto su Normattiva il 5/12/2026: commi 1 e 4."
+  },
+  {
+   "id": "dvr",
+   "titolo": "D.lgs. 9 aprile 2008, n. 81, art. 17, comma 1, lettera a): la valutazione dei rischi e il documento (DVR) sono obblighi del datore di lavoro",
+   "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2008-04-09;81~art17",
+   "verificato_il": "2026-12-05",
+   "note": "Testo vigente letto su Normattiva il 5/12/2026."
+  },
+  {
+   "id": "emergenza",
+   "titolo": "D.lgs. 9 aprile 2008, n. 81, art. 43: gestione delle emergenze e piano di evacuazione",
+   "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2008-04-09;81~art43",
+   "verificato_il": "2026-12-05",
+   "note": "Testo vigente letto su Normattiva il 5/12/2026."
+  },
+  {
+   "id": "interventi",
+   "titolo": "D.lgs. 9 aprile 2008, n. 81, art. 18, commi 3 e 3.1: gli interventi strutturali e di manutenzione sugli edifici delle scuole restano a carico dell'ente proprietario; la scuola li chiede",
+   "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2008-04-09;81~art18",
+   "verificato_il": "2026-12-05",
+   "note": "Testo vigente letto su Normattiva il 5/12/2026: commi 3 e 3.1."
+  },
+  {
+   "id": "accesso",
+   "titolo": "D.lgs. 14 marzo 2013, n. 33, art. 5, commi 2, 3 e 6: accesso civico generalizzato, senza motivazione, risposta entro 30 giorni",
+   "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2013-03-14;33~art5",
+   "verificato_il": "2026-12-05",
+   "note": "Testo vigente letto su Normattiva il 5/12/2026: commi 2, 3 e 6 (trenta giorni)."
+  }
+ ]
+}

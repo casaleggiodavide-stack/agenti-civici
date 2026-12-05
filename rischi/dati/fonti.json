@@ -1,0 +1,120 @@
+{
+ "verificato_il": "2026-12-05",
+ "nota": "Norme e pagine lette sulle fonti ufficiali il 5/12/2026 (Normattiva, rischi.protezionecivile.gov.it, isprambiente.gov.it, it-alert.it, iononrischio.protezionecivile.it). robots.txt controllato: normattiva.it (vietati solo /ricerca/ e /mfr/ricerca/), rischi.protezionecivile.gov.it e protezionecivile.gov.it (Allow /), isprambiente.gov.it (vietati solo i feed di ricerca), it-alert.it e iononrischio (Allow /), sinacloud.isprambiente.it (nessun robots.txt), istat.it (nessun divieto). NON usati: idrogeo.isprambiente.it/opendata e /api (vietati dal robots.txt); agenziaentrate.gov.it respinge i programmi automatici.",
+ "regole": [
+  {
+   "id": "pcArt12",
+   "titolo": "Codice della protezione civile (d.lgs. 1/2018), art. 12, commi 4 e 5: il Comune approva il piano di protezione civile con delibera del consiglio, che stabilisce anche come farlo conoscere ai cittadini; il sindaco informa la popolazione sugli scenari di rischio e sul piano",
+   "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2018-01-02;1~art12",
+   "note": "Testo vigente dal 27/02/2020 (Normattiva, letto il 5/12/2026): comma 4 approvazione con deliberazione consiliare, revisione periodica e modalità di diffusione ai cittadini; comma 5, lett. b) il sindaco cura l'informazione alla popolazione."
+  },
+  {
+   "id": "pcArt18",
+   "titolo": "Codice della protezione civile (d.lgs. 1/2018), art. 18, commi 1 e 2: cosa contiene il piano (anche l'informazione alla popolazione) e la partecipazione dei cittadini alla sua preparazione",
+   "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2018-01-02;1~art18",
+   "note": "Testo vigente dal 27/02/2020: comma 1, lett. d) informazione alla popolazione; comma 2 partecipazione dei cittadini. Il codice non fissa un termine di aggiornamento: rinvia alla direttiva del 30/4/2021 (GU n. 160 del 6/7/2021)."
+  },
+  {
+   "id": "accesso",
+   "titolo": "D.lgs. 33/2013, art. 5, comma 2: chiunque può chiedere documenti e dati delle pubbliche amministrazioni (accesso civico generalizzato)",
+   "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2013-03-14;33~art5",
+   "note": "Accesso civico generalizzato: lo prepara lo strumento chiedo-gli-atti."
+  },
+  {
+   "id": "alluvioni",
+   "titolo": "D.lgs. 49/2010, art. 6, comma 2: i tre scenari delle mappe di pericolosità da alluvione (frequenti, tempo di ritorno 20-50 anni; poco frequenti, 100-200 anni; scarsa probabilità o eventi estremi)",
+   "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2010-02-23;49~art6",
+   "note": "Art. 6, comma 2, lettere a), b), c): scenari di scarsa probabilità, poco frequenti (TR 100-200 anni), frequenti (TR 20-50 anni)."
+  },
+  {
+   "id": "classificazione",
+   "titolo": "Dipartimento della Protezione Civile, classificazione sismica: zone, accelerazioni (OPCM 3519/2006) e atti regionali aggiornati a maggio 2025",
+   "url": "https://rischi.protezionecivile.gov.it/it/sismico/attivita/classificazione-sismica/",
+   "note": "Pagina e CSV della classificazione aggiornata a maggio 2025 (atti regionali al 31/05/2025). Licenza CC BY 4.0 (note legali protezionecivile.gov.it). Accelerazioni per zona: 0,25<ag≤0,35g; 0,15<ag≤0,25g; 0,05<ag≤0,15g; ag≤0,05g. Dal 1/7/2009 la progettazione usa la pericolosità per punto; la zona resta per pianificazione e controllo del territorio."
+  },
+  {
+   "id": "opcm3519",
+   "titolo": "Ordinanza del Presidente del Consiglio dei Ministri n. 3519 del 28 aprile 2006: criteri per le zone sismiche",
+   "url": "https://rischi.protezionecivile.gov.it/static/9b53084678011aa60f249f05e7e4d9ed/ordinanza-3519.pdf",
+   "note": "Allegato della pagina della classificazione."
+  },
+  {
+   "id": "ispraIndicatori",
+   "titolo": "ISPRA, indicatori di rischio frane e alluvioni",
+   "url": "https://www.isprambiente.gov.it/it/attivita/suolo-e-territorio/dissesto-idrogeologico/indicatori-di-rischio",
+   "note": "Popolazione a rischio = residenti in aree P3+P4 (frane) e nello scenario P2 (alluvioni). Licenza CC BY 4.0 (note legali isprambiente.gov.it)."
+  },
+  {
+   "id": "ispraRapporto",
+   "titolo": "ISPRA, Dissesto idrogeologico in Italia: pericolosità e indicatori di rischio, edizione 2024 (Rapporto 415/2025)",
+   "url": "https://www.isprambiente.gov.it/it/pubblicazioni/rapporti/dissesto-idrogeologico-in-italia-pericolosita-e-indicatori-di-rischio-edizione-2024",
+   "note": "Executive summary: 1,28 milioni di abitanti in P3-P4 (elaborazione 2024, Censimento 2021); 6,8 milioni nello scenario P2 (elaborazione 2020, Rapporti 353/2021 e 356/2021); aggiornamento delle mappe alluvioni previsto per il 2026."
+  },
+  {
+   "id": "allerteRegioni",
+   "titolo": "Dipartimento della Protezione Civile, l'allerta meteo-idro sui siti delle strutture regionali",
+   "url": "https://rischi.protezionecivile.gov.it/it/meteo-idro/allertamento/allertamento-meteo-idro-sui-siti-delle-strutture-regionali/",
+   "note": "Elenco ufficiale dei siti regionali di allertamento."
+  },
+  {
+   "id": "allerteColori",
+   "titolo": "Dipartimento della Protezione Civile, i colori delle allerte meteo-idro",
+   "url": "https://rischi.protezionecivile.gov.it/it/meteo-idro/allertamento/infografica-allerta-meteo-idro/",
+   "note": "Infografica dei colori delle allerte."
+  },
+  {
+   "id": "itAlert",
+   "titolo": "IT-alert, il sistema di allarme pubblico: quando si usa",
+   "url": "https://www.it-alert.it/it/quando-si-usa/",
+   "note": "Dal 13/2/2024 attivo per: incidenti nucleari o emergenze radiologiche, incidenti rilevanti in stabilimenti industriali, collasso di una grande diga, attività vulcanica a Campi Flegrei, Vesuvio, Vulcano."
+  },
+  {
+   "id": "itAlertCome",
+   "titolo": "IT-alert: come funziona",
+   "url": "https://www.it-alert.it/it/come-funziona/",
+   "note": "Cell broadcast, nessuna app né registrazione."
+  },
+  {
+   "id": "itAlertNorme",
+   "titolo": "IT-alert: la normativa (dalla direttiva del 23 ottobre 2020 alla direttiva del 12 febbraio 2026)",
+   "url": "https://www.it-alert.it/it/normativa/",
+   "note": "Direttiva del Ministro del 12/2/2026: sperimentazione di maremoto e Stromboli prorogata al 31/12/2026; per le precipitazioni intense un'applicazione dedicata entro dodici mesi."
+  },
+  {
+   "id": "inrTerremoto",
+   "titolo": "Io non rischio, terremoto: cosa fare",
+   "url": "https://iononrischio.protezionecivile.it/it/preparati/terremoto/cosa-fare/",
+   "note": "Campagna «Io non rischio», contenuti CC BY 4.0 (note legali iononrischio.gov.it): sintesi con parole nostre e link."
+  },
+  {
+   "id": "inrAlluvione",
+   "titolo": "Io non rischio, alluvione: cosa fare",
+   "url": "https://iononrischio.protezionecivile.it/it/preparati/alluvione/cosa-fare/",
+   "note": "Come sopra."
+  },
+  {
+   "id": "inrVulcani",
+   "titolo": "Io non rischio, vulcani",
+   "url": "https://iononrischio.protezionecivile.it/it/preparati/vulcani/",
+   "note": "Come sopra."
+  },
+  {
+   "id": "vulnerabilita",
+   "titolo": "Dipartimento della Protezione Civile, la vulnerabilità sismica degli edifici",
+   "url": "https://rischi.protezionecivile.gov.it/it/sismico/attivita/vulnerabilita-sismica/",
+   "note": "Pagina del Dipartimento della Protezione Civile sulla vulnerabilità sismica."
+  },
+  {
+   "id": "sismabonus",
+   "titolo": "D.l. 63/2013, art. 16, commi 1-bis e seguenti: detrazione per gli interventi antisismici (sismabonus)",
+   "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legge:2013-06-04;63~art16",
+   "note": "Solo rimando, niente calcoli. Avvertenza: legge di bilancio 2027 in approvazione e nuovi testi unici fiscali dal 1/1/2027."
+  },
+  {
+   "id": "guideEntrate",
+   "titolo": "Agenzia delle Entrate, guide alle agevolazioni",
+   "url": "https://www.agenziaentrate.gov.it/portale/web/guest/agevolazioni",
+   "note": "Il sito dell'Agenzia delle Entrate respinge i programmi automatici (Access Denied): URL già usato in altri strumenti del sito, da controllare a mano."
+  }
+ ]
+}

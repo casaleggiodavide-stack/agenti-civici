@@ -6,10 +6,10 @@
 import { data } from './date.js';
 
 /** Dati personali: non passano mai dalla conversazione, si completano a mano. */
-export const PERSONALI = new Set(['nome', 'nascita', 'residenza', 'codice_fiscale', 'recapito', 'telefono', 'comune_firma', 'luogo', 'indirizzo', 'iban', 'riferimento', 'codice_fornitura', 'numero_linea']);
+export const PERSONALI = new Set(['nome', 'nascita', 'residenza', 'codice_fiscale', 'recapito', 'telefono', 'comune_firma', 'luogo', 'indirizzo', 'iban', 'riferimento', 'codice_fornitura', 'numero_linea', 'defunto', 'defunto_cf']);
 
 /** Dalla foto di un documento si possono leggere i riferimenti (numero del verbale, targa, codice POD), mai i dati della persona. */
-export const PERSONALI_FOTO = new Set(['nome', 'nascita', 'residenza', 'codice_fiscale', 'recapito', 'telefono', 'comune_firma', 'luogo', 'indirizzo', 'iban']);
+export const PERSONALI_FOTO = new Set(['nome', 'nascita', 'residenza', 'codice_fiscale', 'recapito', 'telefono', 'comune_firma', 'luogo', 'indirizzo', 'iban', 'defunto', 'defunto_cf']);
 
 /**
  * @param {Array} domande le domande dello strumento

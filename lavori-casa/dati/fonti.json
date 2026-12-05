@@ -1,0 +1,187 @@
+{
+ "verificato_il": "2026-12-05",
+ "nota": "Norme lette sui testi vigenti al 5/12/2026 (parametro !vig=2026-12-05) su Normattiva e Gazzetta Ufficiale, con User-Agent «PolpoCivico/1.0 (strumenti civici)», una richiesta per volta e almeno un secondo di pausa. I testi normativi non sono coperti da diritto d'autore (legge 633/1941, art. 5). Generato da scripts/lavori-casa-dati.mjs.",
+ "robots": {
+  "www.normattiva.it": "consentito tranne /ricerca/ e /mfr/ricerca/: lette solo pagine uri-res ed esporta",
+  "www.gazzettaufficiale.it": "nessun robots.txt (risponde 404): lette solo le pagine dell'atto",
+  "www.efficienzaenergetica.enea.it": "consentito tranne indirizzi con «?» e cartelle di amministrazione: letta una pagina",
+  "www.agenziaentrate.gov.it": "bloccato ai programmi («Access Denied» anche su robots.txt): non letto, blocco rispettato"
+ },
+ "fonti": [
+  {
+   "id": "dl63_16",
+   "titolo": "D.l. 63/2013, art. 16, comma 1 (testo dato dalla legge 207/2024, art. 1, comma 55, e dalla legge 199/2025, art. 1, comma 22): 50% nel 2025 e 2026 e 36% nel 2027 per l'abitazione principale del proprietario, altrimenti 36% e 30%; tetto di 96.000 euro per unità; escluse le caldaie uniche a combustibili fossili",
+   "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legge:2013-06-04;63~art16!vig=2026-12-05",
+   "letto_il": "2026-12-05",
+   "controllato": "Testo vigente al 5/12/2026, comma 1: 36% (2025-2026) e 30% (2027), elevati al 50% (2025-2026) e 36% (2027) per i titolari di proprietà o diritto reale sull'abitazione principale; 96.000 euro per unità; escluse le caldaie uniche a combustibili fossili. Nella versione dal 1/1/2027 il comma 1 risulta abrogato dal d.lgs. 117/2026 (la disciplina passa nel nuovo testo unico)."
+  },
+  {
+   "id": "dl63_16_sisma",
+   "titolo": "D.l. 63/2013, art. 16, commi 1-bis e 1-septies.1: sismabonus con le stesse aliquote fisse 2025-2027, tetto di 96.000 euro per unità e per anno",
+   "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legge:2013-06-04;63~art16!vig=2026-12-05",
+   "letto_il": "2026-12-05",
+   "controllato": "Commi 1-bis (96.000 euro per unità per ciascun anno) e 1-septies.1 (aliquote fisse 2025-2027 come il comma 1)."
+  },
+  {
+   "id": "dl63_16_mobili",
+   "titolo": "D.l. 63/2013, art. 16, comma 2: bonus mobili ed elettrodomestici al 50% su 5.000 euro per il 2024, 2025 e 2026, con lavori iniziati dal 1° gennaio dell'anno prima dell'acquisto",
+   "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legge:2013-06-04;63~art16!vig=2026-12-05",
+   "letto_il": "2026-12-05",
+   "controllato": "Comma 2: spese 2022-2026, 50%, 5.000 euro per il 2024, 2025 e 2026; lavori iniziati dal 1° gennaio dell'anno precedente; tetto al netto delle spese dell'anno prima se i lavori proseguono; classi A forni, E lavatrici, lavasciugatrici e lavastoviglie, F frigoriferi e congelatori; dieci quote."
+  },
+  {
+   "id": "dl63_16_enea",
+   "titolo": "D.l. 63/2013, art. 16, comma 2-bis: comunicazione all'ENEA dei lavori che fanno risparmiare energia",
+   "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legge:2013-06-04;63~art16!vig=2026-12-05",
+   "letto_il": "2026-12-05",
+   "controllato": "Comma 2-bis: trasmissione telematica all'ENEA delle informazioni sugli interventi alla loro conclusione (nessun termine in giorni nel testo)."
+  },
+  {
+   "id": "dl63_14",
+   "titolo": "D.l. 63/2013, art. 14, commi 2 e 3-quinquies: ecobonus 2025-2027 con le stesse aliquote (50%/36% nel 2025 e 2026, 36%/30% nel 2027), escluse le caldaie uniche a combustibili fossili; schermature solari fino a 60.000 euro di detrazione",
+   "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legge:2013-06-04;63~art14!vig=2026-12-05",
+   "letto_il": "2026-12-05",
+   "controllato": "Comma 3-quinquies: spese 2025-2027, escluse le caldaie uniche a combustibili fossili, 36% (2025-2026) e 30% (2027), elevati al 50% e 36% per l'abitazione principale del titolare. Comma 2, lett. b: schermature solari fino a 60.000 euro di detrazione."
+  },
+  {
+   "id": "l296_344",
+   "titolo": "Legge 296/2006, art. 1, commi 344-347: detrazione massima dell'ecobonus (100.000 euro riqualificazione globale; 60.000 involucro, finestre e infissi; 60.000 solare termico; 30.000 riscaldamento)",
+   "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:2006-12-27;296~art1-com345!vig=2026-12-05",
+   "letto_il": "2026-12-05",
+   "controllato": "Commi 344-347 (atto esportato da Normattiva): detrazione massima 100.000 euro (riqualificazione globale), 60.000 (strutture opache e finestre comprensive di infissi), 60.000 (pannelli solari), 30.000 (climatizzazione invernale)."
+  },
+  {
+   "id": "tuir_16bis",
+   "titolo": "TUIR (DPR 917/1986), art. 16-bis: lavori ammessi (comma 1, lettere a-l), progettazione (comma 2), prosecuzione dei lavori (comma 4), dieci quote annuali (comma 7)",
+   "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.presidente.repubblica:1986-12-22;917~art16bis!vig=2026-12-05",
+   "letto_il": "2026-12-05",
+   "controllato": "Testo vigente: comma 1, lettere a)-l); comma 3-ter: 30% dal 1/1/2025 al 31/12/2033 (per il 2025-2027 vale il d.l. 63/2013, art. 16, c. 1); comma 4 prosecuzione dei lavori; comma 7 dieci quote."
+  },
+  {
+   "id": "tuir_16ter",
+   "titolo": "TUIR, art. 16-ter (legge 207/2024, art. 1, comma 10): sopra 75.000 euro di reddito le spese detraibili dell'anno, contando la rata di spesa dei lavori dal 2025, stanno entro 14.000 o 8.000 euro per un coefficiente legato ai figli",
+   "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.presidente.repubblica:1986-12-22;917~art16ter!vig=2026-12-05",
+   "letto_il": "2026-12-05",
+   "controllato": "Testo vigente, commi 1-6 e 5-bis (440 euro sopra 200.000 euro: solo oneri al 19%, partiti, polizze contro le calamità). Comma 5: contano le rate di spesa dell'anno, escluse quelle di spese fino al 31/12/2024. Comma 6: reddito senza l'abitazione principale."
+  },
+  {
+   "id": "l207",
+   "titolo": "Legge 30 dicembre 2024, n. 207 (bilancio 2025), art. 1: comma 10 (art. 16-ter TUIR), comma 54 (30% di base dal 2025 al 2033), comma 55 (aliquote 2025-2027 del d.l. 63/2013), comma 56 (superbonus 2025)",
+   "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:2024-12-30;207~art1-com55!vig=2026-12-05",
+   "letto_il": "2026-12-05",
+   "controllato": "Comma 10 (introduce l'art. 16-ter), comma 54 (art. 16-bis, c. 3-ter), comma 55 (d.l. 63/2013, artt. 14 e 16), comma 56 (superbonus, c. 8-bis.2). La pagina per comma di Normattiva è troncata per i programmi: i commi 54-56 sono stati riscontrati sul testo vigente degli articoli modificati."
+  },
+  {
+   "id": "l199",
+   "titolo": "Legge 30 dicembre 2025, n. 199 (bilancio 2026), art. 1, comma 22: il 50% e il 36% valgono anche per il 2026, bonus mobili prorogato al 2026",
+   "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:2025-12-30;199~art1-com22!vig=2026-12-05",
+   "letto_il": "2026-12-05",
+   "controllato": "Art. 1, comma 22, testo letto: modifica il d.l. 63/2013, art. 14, c. 3-quinquies, art. 16, c. 1 e 1-septies.1 (il 2026 come il 2025) e c. 2 (mobili 2026). Comma 4: art. 16-ter, c. 5-bis."
+  },
+  {
+   "id": "dl34_119ter",
+   "titolo": "D.l. 34/2020, art. 119-ter: barriere architettoniche al 75% per le spese fino al 31 dicembre 2025, solo scale, rampe, ascensori, servoscala e piattaforme elevatrici; tetti 50.000, 40.000 o 30.000 euro per unità; asseverazione",
+   "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legge:2020-05-19;34~art119ter!vig=2026-12-05",
+   "letto_il": "2026-12-05",
+   "controllato": "Testo vigente: spese fino al 31/12/2025; solo scale, rampe, ascensori, servoscala e piattaforme elevatrici; 75%; 50.000 euro, 40.000 per unità (2-8 unità), 30.000 per unità (oltre 8); asseverazione sul DM 236/1989."
+  },
+  {
+   "id": "dl39_4bis",
+   "titolo": "D.l. 39/2024, art. 4-bis, comma 4: dal 2024 sismabonus, barriere al 75% e superbonus si dividono in dieci quote annuali",
+   "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legge:2024-03-29;39~art4bis!vig=2026-12-05",
+   "letto_il": "2026-12-05",
+   "controllato": "Comma 4: dieci quote per gli artt. 119 e 119-ter del d.l. 34/2020 e per l'art. 16, commi da 1-bis a 1-septies, del d.l. 63/2013."
+  },
+  {
+   "id": "dl34_119",
+   "titolo": "D.l. 34/2020, art. 119, commi 8-bis, 8-bis.2 e 8-ter.1: superbonus al 65% nel 2025 solo per i lavori già avviati al 15 ottobre 2024; nel 2026 solo nei crateri sismici di Abruzzo, Lazio, Marche e Umbria",
+   "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legge:2020-05-19;34~art119!vig=2026-12-05",
+   "letto_il": "2026-12-05",
+   "controllato": "Commi 8-bis (65% nel 2025), 8-bis.2 (adempimenti al 15/10/2024), 8-ter.1 (110% nel 2026 nei crateri 2009 e 2016 di Abruzzo, Lazio, Marche e Umbria, con opzione dell'art. 121)."
+  },
+  {
+   "id": "dl11_2",
+   "titolo": "D.l. 11/2023, art. 2, commi 1 e 1-bis: dal 17 febbraio 2023 niente cessione del credito né sconto in fattura, salvo casi residui (barriere architettoniche per condomini e per redditi fino a 15.000 euro)",
+   "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legge:2023-02-16;11~art2!vig=2026-12-05",
+   "letto_il": "2026-12-05",
+   "controllato": "Commi 1 e 1-bis: niente opzioni dal 17/2/2023; eccezioni per l'art. 119-ter (condomini; persone fisiche sull'abitazione principale con reddito di riferimento fino a 15.000 euro o con un familiare disabile)."
+  },
+  {
+   "id": "l205_verde",
+   "titolo": "Legge 205/2017, art. 1, commi 12-15: bonus verde al 36% fino al 2024, non prorogato",
+   "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:2017-12-27;205~art1-com12!vig=2026-12-05",
+   "letto_il": "2026-12-05",
+   "controllato": "Comma 12: anni 2021-2024, 36%, 5.000 euro per unità; nessuna proroga nel testo vigente."
+  },
+  {
+   "id": "dm41",
+   "titolo": "DM 18 febbraio 1998, n. 41, art. 1, comma 3: pagamento con bonifico che indica la causale, il codice fiscale di chi detrae e la partita IVA di chi riceve",
+   "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:ministero.finanze:decreto:1998-02-18;41~art1!vig=2026-12-05",
+   "letto_il": "2026-12-05",
+   "controllato": "Art. 1, comma 3: bonifico con causale, codice fiscale del beneficiario, partita IVA o codice fiscale di chi riceve."
+  },
+  {
+   "id": "dm_requisiti",
+   "titolo": "DM 6 agosto 2020 (requisiti ecobonus), art. 6: bonifico, fatture, consenso del proprietario se i lavori li fa chi detiene la casa, delibera del condominio, invio all'ENEA entro 90 giorni dalla fine dei lavori (Gazzetta Ufficiale n. 246 del 5/10/2020)",
+   "url": "https://www.gazzettaufficiale.it/eli/id/2020/10/05/20A05394/sg",
+   "letto_il": "2026-12-05",
+   "controllato": "Art. 6 letto sulla Gazzetta Ufficiale: lett. e) bonifico; f) fatture, consenso del proprietario, delibera e millesimi; g) invio all'ENEA entro novanta giorni dalla fine dei lavori. Art. 3: limiti nell'allegato B e massimali di costo."
+  },
+  {
+   "id": "dm37",
+   "titolo": "DM 22 gennaio 2008, n. 37, art. 7: dichiarazione di conformità dell'impianto rilasciata dall'installatore",
+   "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:ministero.sviluppo.economico:decreto:2008-01-22;37~art7!vig=2026-12-05",
+   "letto_il": "2026-12-05",
+   "controllato": "Art. 7, comma 1: dichiarazione di conformità rilasciata dall'impresa installatrice al termine dei lavori."
+  },
+  {
+   "id": "dichiarazione",
+   "titolo": "D.lgs. 5 agosto 2026, n. 141 (testo unico adempimenti e accertamento), allegato, art. 68, comma 3: la dichiarazione precompilata si manda entro il 30 settembre (fino al 2026: d.lgs. 175/2014, art. 4)",
+   "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2026-08-05;141:1~art68",
+   "letto_il": "2026-12-05",
+   "controllato": "Allegato, art. 68, comma 3: invio della precompilata entro il 30 settembre di ciascun anno."
+  },
+  {
+   "id": "testo_unico",
+   "titolo": "D.lgs. 19 giugno 2026, n. 117: nuovo testo unico delle imposte sui redditi dal 1° gennaio 2027 (art. 17 = ex art. 16-bis, art. 18 = ex art. 16-ter)",
+   "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2026-06-19;117",
+   "letto_il": "2026-12-05",
+   "controllato": "Atto esportato da Normattiva (export parziale, fino all'art. 238): art. 17 = ex art. 16-bis, art. 18 = ex art. 16-ter. Si applica dal 1/1/2027. Secondo la stampa specializzata ecobonus e aliquote temporanee stanno negli artt. 372 e 373: da controllare sul testo ufficiale."
+  },
+  {
+   "id": "enea",
+   "titolo": "ENEA, detrazioni fiscali: Bonus Casa e portale per la comunicazione dei lavori",
+   "url": "https://www.efficienzaenergetica.enea.it/detrazioni-fiscali/bonus-casa.html",
+   "letto_il": "2026-12-05",
+   "controllato": "Pagina letta il 5/12/2026 (aggiornata il 30/6/2026): comunicazione per via telematica dei lavori terminati dal 2018; nessun termine in giorni nella pagina."
+  },
+  {
+   "id": "agenzia",
+   "titolo": "Agenzia delle Entrate, guide «Ristrutturazioni edilizie» e «Bonus mobili ed elettrodomestici» (prassi su familiari conviventi, inquilini e pagamento dei mobili; sito non leggibile da programmi)",
+   "url": "https://www.agenziaentrate.gov.it/",
+   "letto_il": "2026-12-05",
+   "controllato": "Non letto: il sito risponde «Access Denied» ai programmi (anche su robots.txt) e il blocco è stato rispettato. Citato solo per la prassi su inquilini, familiari conviventi, pagamento dei mobili e dichiarazione sostitutiva di inizio lavori: da ricontrollare a mano."
+  }
+ ],
+ "legge_bilancio_2027": {
+  "stato": "Disegno di legge in discussione in Parlamento al 5/12/2026: nel calcolo nessuna regola nuova, solo l'avvertenza.",
+  "cosa_propone": "Secondo la stampa specializzata: 50% per l'abitazione principale e 36% per gli altri immobili anche nel 2027; bonus mobili 2027 al 50% su 5.000 euro; nuovi tetti di spesa per l'ecobonus e per le parti comuni.",
+  "notizie": [
+   {
+    "titolo": "Ingenio, «Bonus edilizi: la manovra conferma il 50% per la prima casa anche nel 2027»",
+    "url": "https://www.ingenio-web.it/articoli/bonus-edilizi-la-manovra-conferma-il-50-per-la-prima-casa-anche-nel-2027/"
+   },
+   {
+    "titolo": "Fiscal Focus, «Bonus casa 2027: detrazioni al 50% e al 36%, limiti di spesa e regole per mobili ed elettrodomestici»",
+    "url": "https://www.fiscal-focus.it/informa/informa-piu/caf/bonus-casa-2027-detrazioni-al-50-e-al-36-limiti-di-spesa-e-regole-per-mobili-ed-elettrodomestici,3,189662"
+   }
+  ]
+ },
+ "da_verificare_a_mano": [
+  "Prassi dell'Agenzia delle Entrate (sito bloccato ai programmi): familiare convivente (convivenza all'inizio dei lavori), inquilini e comodatari, pagamento dei mobili con carta, dichiarazione sostitutiva di inizio lavori.",
+  "Sismabonus: se il tetto di 96.000 euro per unità e per anno si somma a quello della ristrutturazione (lo strumento li tiene separati, come nel testo dei commi 1 e 1-bis).",
+  "Ecobonus sulle parti comuni: i tetti di detrazione valgono per l'edificio; lo strumento li applica alla quota indicata e lo dice.",
+  "Numerazione degli articoli del d.lgs. 117/2026 per ecobonus e aliquote temporanee (artt. 372-373 secondo la stampa).",
+  "Testo finale della legge di bilancio 2027, appena pubblicata in Gazzetta."
+ ]
+}
