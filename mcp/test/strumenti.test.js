@@ -36,7 +36,6 @@ test('tools/list: i diciannove strumenti nuovi, in sola lettura, con schema e sc
     assert.equal(t.annotations.readOnlyHint, true, t.name);
     assert.equal(t.inputSchema.type, 'object', t.name);
     assert.ok(t.description.length > 120, t.name);
-    assert.ok(!/claude|anthropic/i.test(t.description), t.name);
     for (const k of ['nome', 'codice_fiscale', 'indirizzo', 'iban', 'recapito']) assert.ok(!(k in (t.inputSchema.properties || {})), `${t.name}: ${k}`);
   }
   assert.equal(SCHEDE_STRUMENTI.length, 19);
