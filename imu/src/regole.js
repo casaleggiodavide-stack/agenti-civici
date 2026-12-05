@@ -632,3 +632,36 @@ export function testo(esito) {
   out.push(`Regole verificate il ${giornoLungo(e.verificato)}: ${e.fonti.map((f) => f.titolo).join('; ')}.`);
   return out.join('\n');
 }
+
+// ---------------- «Per te» ----------------
+
+const pct = (x) => `${new Intl.NumberFormat('it-IT', { maximumFractionDigits: 2 }).format(x)}%`;
+
+/**
+ * Il riquadro per «Per te» (gruppo «Come va il tuo Comune»): le aliquote IMU dell'anno più recente.
+ * comune = { istat, nome, sigla, anni } come nei file dati/p; anniDisponibili da dati/indice.json.
+ */
+export function riquadroPerTe(comune, anno, anniDisponibili = [2025, 2026]) {
+  if (!comune) return null;
+  const azioni = [{ strumento: 'imu', ancora: '', testo: 'Calcola la tua IMU' }];
+  if (SENZA_IMU[comune.sigla]) {
+    return { id: 'imu', gruppo: 'comune', etichetta: 'Imposta sulla casa', titolo: `Qui non c'è l'IMU ma la ${SENZA_IMU[comune.sigla].split(' (')[0]}`, testo: `${SENZA_IMU[comune.sigla]}: le aliquote sono sul sito del Comune.`, azioni: [], fonte: 'Legge 160/2019, art. 1, comma 739' };
+  }
+  const p = prospettoDellAnno(comune, anno, { anniDisponibili });
+  if (!['prospetto', 'anno_prima', 'base_legge'].includes(p.stato)) return null;
+  const b = p.voce.base;
+  const righe = [
+    'Sull\'abitazione principale non di lusso l\'IMU non si paga.',
+    `Seconde case e altri fabbricati: ${pct(b.altri)} (per legge da 0 a ${pct(FORCHETTA.altri[1])}, di base ${pct(ALIQUOTE_BASE.altri)}).`,
+    `Abitazione principale di lusso: ${pct(b.abitazione_lusso)}, con 200 euro di detrazione.`,
+  ];
+  if (p.voce.diff?.length) righe.push(`Il Comune ha anche ${p.voce.diff.length === 1 ? 'un\'aliquota diversa' : `${p.voce.diff.length} aliquote diverse`} per casi particolari (per esempio case affittate a canone concordato).`);
+  if (b.assimilazione_anziani) righe.push('La casa di chi vive in una casa di riposo conta come abitazione principale.');
+  const quando = p.stato === 'prospetto' ? `delibera ${p.voce.delibera || ''}`.trim() : p.stato === 'anno_prima' ? `nessuna delibera nuova per il ${anno}: valgono le aliquote del ${p.anno}` : 'nessuna delibera: valgono le aliquote di base della legge';
+  return {
+    id: 'imu', gruppo: 'comune', etichetta: `IMU ${anno}`,
+    titolo: `Seconde case: ${pct(b.altri)}`,
+    testo: righe.join(' '), tono: null, azioni,
+    fonte: `Dipartimento delle Finanze, prospetti delle aliquote (${quando})`,
+  };
+}

@@ -322,3 +322,37 @@ export function preparaComune(stato, riga, scheda) {
   const bil = scheda?.bil || null;
   return { istat, nome, sigla, regione, regionale: stato.regioni?.[regione] || null, add: scheda?.add || null, bil, simili: bil?.fascia ? stato.bilancio_comuni?.fasce?.[bil.fascia] || null : null };
 }
+
+// ---------- «Per te» ----------
+
+const pctIt = (x) => `${new Intl.NumberFormat('it-IT', { maximumFractionDigits: 2 }).format(x)}%`;
+const forbice = (scaglioni) => {
+  const v = scaglioni.map((s) => s[1]);
+  const lo = Math.min(...v), hi = Math.max(...v);
+  return lo === hi ? pctIt(lo) : `da ${pctIt(lo)} a ${pctIt(hi)}`;
+};
+
+/**
+ * Il riquadro per «Per te» (gruppo «Come va il tuo Comune»): le addizionali IRPEF del Comune e della Regione,
+ * con l'esempio di un lavoratore dipendente con 30.000 euro di reddito. comune = preparaComune(...).
+ */
+export function riquadroPerTe(comune, reddito = 30000) {
+  if (!comune) return null;
+  const add = comune.add, reg = comune.regionale;
+  if (!add && !reg) return null;
+  const netta = stimaIrpef('dipendente', reddito).netta;
+  const com = addizionaleComunale(add, reddito, netta);
+  const rg = addizionaleRegionale(reg, reddito, netta);
+  const righe = [];
+  if (add?.nessuna) righe.push('Il Comune non applica l\'addizionale IRPEF.');
+  else if (add && !add.da_verificare) righe.push(`Addizionale del Comune ${forbice(add.scaglioni)}${add.esenzione ? `, esente fino a ${it(add.esenzione)} euro di reddito` : ''}${add.prorogata ? ` (aliquote del ${add.anno}, nessuna delibera nuova)` : ''}.`);
+  if (reg?.scaglioni?.length) righe.push(`Della Regione ${forbice(reg.scaglioni)}${reg.esenzione ? `, esente fino a ${it(reg.esenzione)} euro` : ''}.`);
+  const esempio = [com.stato === 'ok' || com.stato === 'zero' ? `${it(com.euro)} euro al Comune` : '', rg.stato === 'ok' || rg.stato === 'zero' ? `${it(rg.euro)} alla Regione` : ''].filter(Boolean);
+  return {
+    id: 'tasse', gruppo: 'comune', etichetta: `Addizionali IRPEF ${ANNO_IMPOSTA}`,
+    titolo: esempio.length ? `Con ${it(reddito)} euro di stipendio: ${esempio.join(' e ')} in un anno` : 'Le addizionali IRPEF del Comune e della Regione',
+    testo: righe.join(' '), tono: null,
+    azioni: [{ strumento: 'tasse', ancora: `istat=${comune.istat}`, testo: 'Dove vanno le tue tasse' }],
+    fonte: 'Dipartimento delle Finanze, addizionali comunali e regionali',
+  };
+}

@@ -606,8 +606,8 @@ function testoEdificio(e) {
   return righe.join('\n');
 }
 
-/** L'esito in testo semplice. */
-export function testo(esito) {
+/** L'esito in testo semplice. Per un Comune elenca al massimo `edifici` edifici (gli altri si chiedono per codice della scuola). */
+export function testo(esito, { edifici: quanti = 30 } = {}) {
   if (!esito?.trovato) return `Non trovato${esito?.istat ? ` (codice ISTAT ${esito.istat})` : esito?.codice ? ` (codice ${esito.codice})` : ''}. ${esito?.motivo || ''}`.trim();
   const c = esito.comune;
   const d = esito.dati || {};
@@ -634,8 +634,8 @@ export function testo(esito) {
     righe.push(`Scadenze antincendio per gli edifici non adeguati: prima SCIA entro l'${dataIt(SCADENZE.sciaParziale.data)}, completo adeguamento entro il ${dataIt(SCADENZE.completo.data)} (DM 31/3/2026; d.l. 244/2016, art. 4).`);
     righe.push(`Enti: ${esito.enti.map((x) => `${x.nome} (${x.per})${x.pec ? `, PEC ${x.pec}` : ''}`).join('; ')}.`);
     righe.push('Edifici:');
-    for (const e of esito.edifici.slice(0, 30)) righe.push(testoEdificio(e));
-    if (esito.edifici.length > 30) righe.push(`… e altri ${numeroIt(esito.edifici.length - 30)} edifici.`);
+    for (const e of esito.edifici.slice(0, quanti)) righe.push(testoEdificio(e));
+    if (esito.edifici.length > quanti) righe.push(`… e altri ${numeroIt(esito.edifici.length - quanti)} edifici: per il dettaglio di una scuola cercala con il suo codice meccanografico.`);
   }
   righe.push(AVVERTENZA_DATI);
   righe.push(AVVERTENZA_NORME);

@@ -637,7 +637,7 @@ export function testo(esito) {
   if (esito.prima) righe.push(`Prima uscita possibile: ${esito.prima.nome}, dal ${scrittoData(esito.prima.decorrenza)}.`);
   else if (c) righe.push(`Prima uscita possibile, se confermi i dati che mancano: ${c.nome}, dal ${scrittoData(c.decorrenza)}.`);
   if (esito.prima && esito.primaForse && esito.primaForse.decorrenza < esito.prima.decorrenza) righe.push(`Forse prima: ${esito.primaForse.nome}, dal ${scrittoData(esito.primaForse.decorrenza)}, se confermi i requisiti segnati «serve un dato».`);
-  else righe.push('Con i dati indicati non trovo una data di pensione.');
+  if (!c) righe.push('Con i dati indicati non trovo una data di pensione.');
   righe.push(`Regole verificate il ${scrittoData(esito.verificato)}.`);
   for (const u of esito.uscite) {
     righe.push('');

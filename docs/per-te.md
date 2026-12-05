@@ -105,6 +105,20 @@ Il motore di Mi spetta gira due volte, agli estremi delle fasce (età, età dei 
 - **Possibile**: manca anche un dato da confermare (redditi, risparmi, ISEE se non lo sai), al massimo tre; oppure spetta a un estremo della fascia e all'altro no.
 - Fuori: tutto il resto, comprese le misure che dipendono da lavoro e casa, che Per te non chiede ancora.
 
+## Secondo rilascio: i riquadri degli altri strumenti (5/12/2026)
+
+Dal Comune, senza domande nuove:
+
+- **Come va il tuo Comune**: addizionali IRPEF (con l'esempio di 30.000 euro di stipendio), aliquote IMU, progetti del PNRR per abitante con la mediana dei Comuni simili, edifici scolastici con agibilità e antincendio accanto alla mediana della provincia, zona sismica, frane, alluvioni e vulcani, sindaco e scadenza del consiglio (mai liste o partiti).
+- **Diritti e contatti utili**: l'Ispettorato del lavoro della provincia (non oltre i 70 anni).
+- **Scadenze vicine**: le elezioni comunali, se il turno ordinario cade nei prossimi 200 giorni.
+
+Dalle risposte già date: la pensione di vecchiaia e anticipata dell'anno (fascia 60-69 anni, gruppo «Soldi»), la procedura per il riconoscimento della disabilità nella provincia (se in casa c'è una persona con disabilità).
+
+I riquadri legati al Comune li calcolano gli strumenti stessi con le loro funzioni `riquadroPerTe` (o `riquadro` per i rischi): `node scripts/per-te-riquadri.mjs` li scrive in `per-te/dati/r/<sigla>.json`, un file per provincia, perché la pagina non debba scaricare i dati interi di sei strumenti. Va rilanciato quando cambiano i dati di IMU, addizionali, PNRR, scuole, rischi o amministratori. Gli altri si calcolano nella pagina (`per-te/src/regole.js`).
+
+Restano fuori, perché servirebbero domande che Per te non fa: bollette (consumi), affitto, condominio, eredità, cartelle, banca, lavori in casa, sanità.
+
 ## Dati da ricontrollare
 
 L'indicatore di tempestività dei pagamenti dei rendiconti ha valori impossibili in 791 Comuni su 7.342 (da −23 milioni a +3,7 milioni di giorni): fuori dall'intervallo da −60 a +730 giorni né Per te né Il bilancio del mio Comune lo mostrano come dato.

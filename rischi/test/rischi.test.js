@@ -206,7 +206,8 @@ test('riquadro per «Per te»: gruppo «comune», link con #istat=, nessun giudi
   assert.equal(r.gruppo, 'comune');
   assert.equal(r.azioni[0].strumento, 'rischi');
   assert.equal(r.azioni[0].ancora, `istat=${e.comune.istat}`);
-  assert.match(r.titolo, /^Zona sismica 2: in questa zona forti terremoti sono possibili/);
+  assert.equal(r.titolo, 'Zona sismica 2');
+  assert.match(r.testo, /^In questa zona forti terremoti sono possibili/);
   assert.match(r.testo, /Zona rossa dei Campi Flegrei/);
   assert.equal(riquadro({ errore: 'x' }), null);
 });

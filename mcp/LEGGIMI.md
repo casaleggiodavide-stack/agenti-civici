@@ -16,6 +16,30 @@ Strumenti (tutti in sola lettura, nessun dato salvato):
 | `raccolte_firme` | Raccolte firme in corso: firme online, obiettivo, scadenza, probabilità e link per firmare |
 | `bilancio_comune` | Il bilancio del mio Comune: spesa, entrate e conti dal rendiconto ufficiale, con il confronto con i Comuni simili |
 | `appalti_ente` | Red flag sugli appalti: segnali di rischio negli appalti di un ente pubblico, dai dati aperti ANAC |
+| `garanzia_recesso` | Si è rotto o ci ho ripensato: garanzia legale, recesso di 14 giorni, lettera al venditore |
+| `visita_nei_tempi` | La visita nei tempi: tempi massimi per classe di priorità e richiesta all'ASL |
+| `e_una_truffa` | È una truffa?: segnali in SMS, email e chat, cosa fare subito e scadenze |
+| `raccolta_rifiuti` | Chi raccoglie i rifiuti?: gestore, calendario, PEC del Comune e diritti di chi paga la TARI |
+| `quando_pensione` | Quando vado in pensione: date di vecchiaia, anticipata e uscite per categorie |
+| `calcola_imu` | Quanto pago di IMU: aliquote del Comune, esenzioni, acconto, saldo e righe dell'F24 |
+| `confronta_bollette` | Bollette: le offerte di luce e gas del Portale Offerte più convenienti per il tuo consumo |
+| `disdetta_contratto` | Disdire un contratto: preavvisi, costi di uscita, rinnovi taciti e lettera |
+| `affitto_casa` | Affitto di casa: durata, disdetta e recesso, deposito, aggiornamento ISTAT e lettere |
+| `condominio` | Il condominio: maggioranze, impugnazione in 30 giorni, documenti, amministratore |
+| `progetti_pnrr_comune` | I progetti del PNRR nel mio Comune: valore, temi, stato e confronto con i Comuni simili |
+| `dove_vanno_le_tasse` | Dove vanno le mie tasse: IRPEF e addizionali 2026 divise per funzioni della spesa |
+| `chi_mi_rappresenta` | Chi mi rappresenta: Comune, Regione, Parlamento e Parlamento europeo, con PEC; senza liste né partiti |
+| `detrazioni_lavori_casa` | Lavori in casa: detrazioni 2025-2027, tetti, rate e documenti |
+| `disabilita_diritti` | Disabilità: riforma per provincia, prestazioni INPS 2026, permessi 104, auto |
+| `cartella_esattoriale` | Una cartella o un avviso da pagare: termini, prescrizione, rate, lettere |
+| `diritti_sanita` | Sanità: cartella clinica, Fascicolo sanitario, medico, reclami, DAT, cure nell'UE |
+| `eredita` | Un'eredità: scadenze, quote, rinuncia, imposte e lettere |
+| `come_si_vota` | Come si vota: tessera, fuori sede, estero, a domicilio, con accompagnatore |
+| `diritti_lavoro` | Lavoro: licenziamento, dimissioni, contratti a termine, TFR, stipendi, Ispettorato |
+| `problemi_banca` | Problemi con la banca: Arbitro Bancario Finanziario, conto di base, mutuo, Centrale dei rischi |
+| `rischi_territorio` | I rischi del mio territorio: zona sismica, frane, alluvioni e vulcani del Comune |
+| `scuole_comune` | Le scuole del mio Comune: agibilità, antincendio e collaudo degli edifici scolastici |
+| `scheda_comune` | Per te: la scheda di un Comune con il dato che conta da ogni strumento e, con le risposte a fasce, gli aiuti probabili |
 | `search`, `fetch` | Cerca e leggi le schede (prestazioni e strumenti), anche per le funzioni di ricerca approfondita |
 
 ## App desktop con estensioni MCP

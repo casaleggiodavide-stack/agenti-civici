@@ -335,3 +335,27 @@ export function testo(esito) {
   for (const c of esito.comeFare) r.push(`- ${c.titolo}: ${c.testo}${c.fonti.length ? ` (${c.fonti.map((f) => f.titolo).join('; ')})` : ''}`);
   return r.join('\n');
 }
+
+// ---------- «Per te» ----------
+
+/** Il riquadro per «Per te» (gruppo «Come va il tuo Comune»): chi guida il Comune e quando si vota. Mai liste o partiti. */
+export function riquadroPerTe(esito) {
+  if (!esito || esito.errore) return null;
+  const c = esito.livelli.find((l) => l.id === 'comune');
+  if (!c) return null;
+  const azioni = [{ strumento: 'eletti', ancora: `istat=${esito.comune.istat}`, testo: 'Chi ti rappresenta' }];
+  const fonte = `Ministero dell'Interno, Anagrafe degli amministratori locali al ${dataLunga(esito.aggiornato)}`;
+  if (c.stato === 'commissariato') {
+    return { id: 'eletti', gruppo: 'comune', etichetta: 'Chi guida il Comune', titolo: 'Il Comune è gestito da un commissario', testo: c.voto?.testo || '', tono: null, azioni, fonte };
+  }
+  const sindaco = c.gruppi.find((g) => g.id === 'vertice')?.persone?.[0];
+  if (!sindaco) return null;
+  const consiglieri = c.gruppi.filter((g) => g.id === 'consiglio' || g.id === 'giunta').reduce((n, g) => n + g.persone.length, 0);
+  return {
+    id: 'eletti', gruppo: 'comune', etichetta: 'Chi guida il Comune',
+    titolo: `Sindaco: ${sindaco.nome}`,
+    testo: [sindaco.elezione ? `In carica dall'elezione del ${dataLunga(sindaco.elezione)}.` : '', consiglieri ? `Giunta e consiglio: ${consiglieri} ${consiglieri === 1 ? 'persona' : 'persone'}.` : '', c.voto?.testo || ''].filter(Boolean).join(' '),
+    tono: null, azioni, fonte,
+    turno: c.voto?.certo ? c.voto.turno : null,
+  };
+}

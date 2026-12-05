@@ -330,8 +330,8 @@ export function riquadro(e) {
   if (e.vulcani.length) righe.push(`${e.vulcani.map((v) => v.titolo).join(' e ')}.`);
   return {
     id: 'rischi', gruppo: 'comune', etichetta: 'Rischi naturali',
-    titolo: e.sismica.stato === 'ok' ? `${e.sismica.titolo}: ${e.sismica.righe[e.sismica.divisa ? 1 : 0].charAt(0).toLowerCase()}${e.sismica.righe[e.sismica.divisa ? 1 : 0].slice(1)}` : 'I rischi del tuo territorio',
-    testo: righe.join(' '),
+    titolo: e.sismica.stato === 'ok' ? e.sismica.titolo : 'I rischi del tuo territorio',
+    testo: [e.sismica.stato === 'ok' ? e.sismica.righe[e.sismica.divisa ? 1 : 0] : '', ...righe].filter(Boolean).join(' '),
     azioni: [{ strumento: 'rischi', ancora: `istat=${e.comune.istat}`, testo: 'Rischi e cosa fare' }],
     fonte: 'Dipartimento della Protezione Civile; ISPRA',
   };

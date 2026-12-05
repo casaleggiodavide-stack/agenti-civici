@@ -27,6 +27,11 @@ async function sintesi(sigla, istat) {
   if (!province.has(sigla)) province.set(sigla, fetch(`dati/p/${encodeURIComponent(sigla)}.json`).then((r) => (r.ok ? r.json() : {})).catch(() => ({})));
   return (await province.get(sigla))[istat] || {};
 }
+const extraProvince = new Map();
+async function riquadriStrumenti(sigla, istat) {
+  if (!extraProvince.has(sigla)) extraProvince.set(sigla, fetch(`dati/r/${encodeURIComponent(sigla)}.json`).then((r) => (r.ok ? r.json() : {})).catch(() => ({})));
+  return (await extraProvince.get(sigla))[istat] || [];
+}
 const altroStrumento = (nome) => $(`.famiglia a[data-strumento="${nome}"]`)?.getAttribute('href') || `../${nome}/`;
 
 // ---------- le domande ----------
@@ -190,13 +195,13 @@ async function mostraScheda(scorri = false) {
   const p = attuale();
   const esito = $('#esito');
   if (!p.istat) {
-    esito.innerHTML = `<section class="pannello scheda-vuota"><p class="occhiello">La tua scheda</p><p class="titolo-vuota">Comincia dal Comune dove abiti</p><p>Ti mostro subito chi raccoglie i rifiuti, dove mandare un ricorso contro una multa, a chi rivolgerti se un ufficio non risponde e come vanno i conti e gli appalti del tuo Comune. Poi, se vuoi, gli aiuti per la tua famiglia.</p></section>`;
+    esito.innerHTML = `<section class="pannello scheda-vuota"><p class="occhiello">La tua scheda</p><p class="titolo-vuota">Comincia dal Comune dove abiti</p><p>Ti mostro subito chi raccoglie i rifiuti, dove mandare un ricorso contro una multa, a chi rivolgerti se un ufficio non risponde, come vanno i conti, gli appalti e i progetti del tuo Comune, le tasse locali, le scuole e i rischi del territorio. Poi, se vuoi, gli aiuti per la tua famiglia.</p></section>`;
     return;
   }
-  const x = await sintesi(p.sigla, p.istat);
+  const [x, extra] = await Promise.all([sintesi(p.sigla, p.istat), riquadriStrumenti(p.sigla, p.istat)]);
   const reg = regioneId(p.regione, p.sigla);
   const ai = p.famiglia && p.famiglia !== 'saltata' ? aiuti(valuta, p) : null;
-  const t = { comune: { istat: p.istat, nome: p.nome, sigla: p.sigla, regione: p.regione }, x, prefetture: PREFETTURE, difensori: fontiReclami.difensori || {}, conteggio: conta(PRESTAZIONI, reg) };
+  const t = { comune: { istat: p.istat, nome: p.nome, sigla: p.sigla, regione: p.regione }, x, prefetture: PREFETTURE, difensori: fontiReclami.difensori || {}, conteggio: conta(PRESTAZIONI, reg), extra };
   const elenco = riquadri(t, p, ai);
 
   // nuovo o cambiato rispetto all'ultima volta che hai visto la scheda (solo per il tuo profilo, non per gli esempi)

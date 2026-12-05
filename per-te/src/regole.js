@@ -3,6 +3,9 @@
 // Funzioni pure: i dati arrivano dall'interfaccia (per-te/dati, prefetture, difensori civici, motore di Mi spetta).
 
 import { livello } from '../../appalti/src/indicatori.js';
+import { ispettorato } from '../../lavoro/src/regole.js';
+import { procedura } from '../../disabilita/src/regole.js';
+import { adeguamenti } from '../../pensione/src/regole.js';
 
 export const VERIFICATO = '2026-11-05';
 
@@ -304,6 +307,71 @@ function riquadriAiuti(c, p, ai, conteggio) {
   return out;
 }
 
+
+// ---------- i riquadri degli altri strumenti ----------
+// Quelli che dipendono dal Comune (fondi europei, scuole, rischi, IMU, addizionali, chi guida il Comune)
+// li calcolano gli strumenti stessi: scripts/per-te-riquadri.mjs li scrive in per-te/dati/r/<sigla>.json.
+// Qui solo quelli che dipendono dalle risposte (età, disabilità) e dalla data di oggi.
+
+const ETA_MIN = Object.fromEntries(FASCE_ETA.map(([v, , da]) => [v, da]));
+
+function lavoro(c, p) {
+  const f = typeof p.famiglia === 'object' && p.famiglia ? p.famiglia : null;
+  if (f?.eta && ETA_MIN[f.eta] >= 70) return null;
+  const itl = ispettorato(PREFETTURA_SARDA[c.sigla] || c.sigla);
+  if (!itl || itl.fuori || !itl.nome) return null;
+  return {
+    id: 'lavoro', gruppo: 'diritti', etichetta: 'Lavoro', titolo: `L'Ispettorato del lavoro: ${itl.nome}`,
+    testo: `Gratis, per stipendi non pagati, contratti irregolari, sicurezza, dimissioni o licenziamenti contestati.${itl.pec ? ` PEC: ${itl.pec}.` : ''}${itl.telefono ? ` Telefono ${itl.telefono}.` : ''} Contro un licenziamento hai 60 giorni per contestarlo per iscritto.`,
+    azioni: [strumento('lavoro', '', 'I tuoi diritti al lavoro'), itl.url ? esterno(itl.url, 'La sede') : null].filter(Boolean),
+    fonte: 'Ispettorato nazionale del lavoro, sedi territoriali; legge 604/1966, art. 6',
+  };
+}
+
+function pensione(p, oggi) {
+  const f = typeof p.famiglia === 'object' && p.famiglia ? p.famiglia : null;
+  if (!f?.eta || !['60-64', '65-69'].includes(f.eta)) return null;
+  const anno = oggi.getFullYear() + (oggi.getMonth() >= 9 ? 1 : 0);
+  const a = adeguamenti().find((x) => x.anno === anno) || adeguamenti().at(-1);
+  return {
+    id: 'pensione', gruppo: 'soldi', etichetta: 'Pensione',
+    titolo: `Pensione di vecchiaia nel ${a.anno}: a ${a.vecchiaia}`,
+    testo: `Con almeno 20 anni di contributi. A qualunque età con ${a.anticipata_uomini} di contributi (donne ${a.anticipata_donne}).${a.previsione ? ' Per questo anno è una previsione.' : ''} Quando tocca a te dipende dai contributi che hai: lo calcola Quando vado in pensione.`,
+    azioni: [strumento('pensione', '', 'Calcola quando')],
+    fonte: 'INPS; d.l. 201/2011, art. 24; requisiti adeguati alla speranza di vita',
+  };
+}
+
+function disabilita(c, p, oggi) {
+  const f = typeof p.famiglia === 'object' && p.famiglia ? p.famiglia : null;
+  if (f?.disabile !== true) return null;
+  const pr = procedura(PREFETTURA_SARDA[c.sigla] || c.sigla, null, oggi);
+  return {
+    id: 'disabilita', gruppo: 'diritti', etichetta: 'Disabilità',
+    titolo: pr.tipo === 'nuova' ? 'Una sola visita all\'INPS per il riconoscimento' : 'Per il riconoscimento vale ancora la procedura di prima',
+    testo: `${pr.motivo} Permessi della legge 104, agevolazioni per l'auto, contrassegno e prestazioni dell'INPS: Disabilità ti dice quali ti spettano.`,
+    azioni: [strumento('disabilita', '', 'Permessi e agevolazioni')],
+    fonte: 'D.lgs. 62/2024; INPS',
+  };
+}
+
+/** Le elezioni comunali nei prossimi mesi (turno ordinario tra il 15 aprile e il 15 giugno), dal riquadro di Chi ti rappresenta. */
+function votoComunale(c, extra, oggi) {
+  const e = extra.find((r) => r.id === 'eletti');
+  if (!e?.turno) return null;
+  const fine = new Date(e.turno, 5, 15), inizio = new Date(e.turno, 3, 15);
+  if (fine < oggi || (inizio - oggi) / 864e5 > 200) return null;
+  return {
+    id: 'voto-comunale', gruppo: 'scadenze', etichetta: 'Si vota', titolo: `Elezioni del Comune nella primavera ${e.turno}`,
+    testo: `A ${c.nome} il consiglio comunale scade nel ${e.turno}: si vota in una domenica tra il 15 aprile e il 15 giugno, la data la fissa il Ministero dell'Interno. Controlla di avere la tessera elettorale con spazi liberi.`,
+    tono: 'forse',
+    azioni: [strumento('voto', '', 'Come si vota')],
+    fonte: 'Testo unico degli enti locali, art. 51; legge 182/1991',
+  };
+}
+
+const ORDINE_EXTRA = ['tasse', 'imu', 'fondi-ue', 'scuole', 'rischi', 'eletti'];
+
 const MASCHILI = new Set(['Veneto', 'Lazio', 'Piemonte', 'Molise', 'Friuli Venezia Giulia', 'Trentino-Alto Adige']);
 /** «del Veneto», «della Lombardia», «dell'Umbria», «delle Marche», «della Provincia autonoma di Trento». */
 export const articoloRegione = (r) => (/^[AEIOU]/.test(r) ? `dell'${r}` : r === 'Marche' ? `delle ${r}` : MASCHILI.has(r) ? `del ${r}` : `della ${r}`);
@@ -312,17 +380,26 @@ export const articoloRegione = (r) => (/^[AEIOU]/.test(r) ? `dell'${r}` : r === 
  * Tutti i riquadri della scheda, nell'ordine in cui si mostrano.
  * t: { comune: {istat, nome, sigla, regione}, x: la sintesi del Comune, prefetture, difensori, conteggio: {nazionali, regionali} }
  * ai: il risultato di aiuti(), o null se la domanda sulla famiglia non ha risposta.
+ * t.extra: i riquadri degli altri strumenti per questo Comune (per-te/dati/r); t.oggi per i riquadri legati alla data.
  */
 export function riquadri(t, p, ai) {
   const c = t.comune, x = t.x || {};
+  const oggi = t.oggi || new Date();
+  const extra = (t.extra || []).filter((r) => r && r.gruppo && r.titolo)
+    .sort((a, b) => ORDINE_EXTRA.indexOf(a.id) - ORDINE_EXTRA.indexOf(b.id));
   const tutti = [
+    votoComunale(c, extra, oggi),
+    p.famiglia === 'saltata' ? null : pensione(p, oggi),
     ...(p.famiglia === 'saltata' ? [] : riquadriAiuti(c, p, p.famiglia === undefined ? null : ai, t.conteggio)),
     rifiuti(c, x),
     multe(c, prefettura(t.prefetture, c.sigla)),
     difensoreCivico(c, t.difensori),
     atti(c, x),
+    lavoro(c, p),
+    disabilita(c, p, oggi),
     x.b ? bilancio(c, x.b) : null,
     x.a ? appalti(x.a) : null,
+    ...extra.map(({ turno, ...r }) => r),
   ].filter(Boolean);
   const ordine = GRUPPI.map(([g]) => g);
   return tutti.map((r, i) => ({ ...r, i })).sort((a, b) => ordine.indexOf(a.gruppo) - ordine.indexOf(b.gruppo) || a.i - b.i).map(({ i, ...r }) => r);
@@ -349,7 +426,7 @@ export function testo(c, elenco) {
     const qui = elenco.filter((r) => r.gruppo === g);
     if (!qui.length) continue;
     righe.push(`\n${nome}:`);
-    for (const r of qui) righe.push(`- ${r.etichetta}: ${r.titolo}. ${r.testo}${r.fonte ? ` (Fonte: ${r.fonte})` : ''}`);
+    for (const r of qui) righe.push(`- ${r.etichetta}: ${r.titolo.replace(/\.$/, '')}. ${r.testo}${r.fonte ? ` (Fonte: ${r.fonte})` : ''}`);
   }
   return righe.join('\n');
 }

@@ -1,6 +1,6 @@
 {
   "name": "agenti-civici",
-  "version": "0.8.0",
+  "version": "0.10.0",
   "description": "Il Polpo civico al servizio del cittadino: Il Polpo civico, Mi spetta, Faccio ricorso?, Chiedo gli atti, Mi rimborsano?, Il bilancio del mio Comune, Red flag sugli appalti, Navigatore dei servizi, Segnalazioni urbane, Reclami alla PA, Raccolte firme in corso e un server MCP per usarli dentro gli assistenti AI.",
   "type": "module",
   "private": true,

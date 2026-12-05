@@ -135,3 +135,60 @@ test('un indicatore dei pagamenti impossibile non diventa un titolo', () => {
   const b = riquadri(territorio(x), base, null).find((r) => r.id === 'bilancio');
   assert.equal(b.titolo, 'Il rendiconto 2025 del Comune');
 });
+
+// ---------- i riquadri degli altri strumenti ----------
+
+const extraTreviso = () => (existsSync(new URL('../dati/r/TV.json', import.meta.url)) ? JSON.parse(readFileSync(new URL('../dati/r/TV.json', import.meta.url), 'utf8'))['026086'] : []);
+
+test('i riquadri degli strumenti con dati per Comune entrano nel gruppo del Comune, in ordine', { skip: !existsSync(new URL('../dati/r/TV.json', import.meta.url)) }, () => {
+  const r = riquadri({ ...territorio(), extra: extraTreviso(), oggi }, base, null);
+  const ids = r.map((x) => x.id);
+  for (const id of ['tasse', 'imu', 'fondi-ue', 'scuole', 'rischi', 'eletti']) assert.ok(ids.includes(id), id);
+  assert.deepEqual(ids.filter((id) => ['tasse', 'imu', 'fondi-ue', 'scuole', 'rischi', 'eletti'].includes(id)), ['tasse', 'imu', 'fondi-ue', 'scuole', 'rischi', 'eletti']);
+  assert.ok(r.every((x) => !('turno' in x)), 'il turno elettorale serve solo dentro');
+  const per = Object.fromEntries(r.map((x) => [x.id, x]));
+  assert.match(per.tasse.titolo, /^Con 30\.000 euro di stipendio: \d+ euro al Comune e \d+ alla Regione/);
+  assert.match(per.imu.testo, /abitazione principale non di lusso l'IMU non si paga/);
+  assert.match(per.eletti.titolo, /^Sindaco: /);
+  assert.deepEqual(per.scuole.azioni[0], { strumento: 'scuole', ancora: 'istat=026086', testo: 'Vedi gli edifici' });
+  assert.match(testo(base, r), /Fondi europei: /);
+});
+
+test('lavoro, pensione e disabilità dipendono dalle risposte; le elezioni comunali vicine vanno nelle scadenze', () => {
+  const p = { ...base, famiglia: { ...famiglia, eta: '60-64', disabile: true } };
+  const extra = [{ id: 'eletti', gruppo: 'comune', etichetta: 'Chi guida il Comune', titolo: 'Sindaco: X', testo: '', azioni: [], turno: 2027 }];
+  const r = riquadri({ ...territorio(), extra, oggi: new Date('2026-12-05T12:00:00') }, p, null);
+  const per = Object.fromEntries(r.map((x) => [x.id, x]));
+  assert.match(per.lavoro.titolo, /Ispettorato del lavoro: ITL Treviso/i);
+  assert.match(per.pensione.titolo, /^Pensione di vecchiaia nel 2027: a 67 anni e 1 mese$/);
+  assert.equal(per.pensione.gruppo, 'soldi');
+  assert.match(per.disabilita.testo, /legge 104/);
+  assert.equal(per['voto-comunale'].gruppo, 'scadenze');
+  assert.equal(r[0].id, 'voto-comunale');
+  // a 75 anni niente Ispettorato e niente pensione; senza disabilità niente riquadro
+  const vecchio = riquadri({ ...territorio(), extra, oggi: new Date('2026-12-05T12:00:00') }, { ...base, famiglia: { ...famiglia, eta: '70-79' } }, null).map((x) => x.id);
+  assert.ok(!vecchio.includes('lavoro') && !vecchio.includes('pensione') && !vecchio.includes('disabilita'));
+  // elezioni lontane: niente scadenza
+  const lontano = riquadri({ ...territorio(), extra: [{ ...extra[0], turno: 2028 }], oggi: new Date('2026-12-05T12:00:00') }, base, null).map((x) => x.id);
+  assert.ok(!lontano.includes('voto-comunale'));
+});
+
+test('i riquadri preparati: tutte le province, nessuna lista né partito, azioni verso strumenti veri', { skip: !existsSync(new URL('../dati/r/info.json', import.meta.url)) }, () => {
+  const info = JSON.parse(readFileSync(new URL('../dati/r/info.json', import.meta.url), 'utf8'));
+  for (const id of ['fondi-ue', 'scuole', 'rischi', 'imu', 'tasse', 'eletti']) assert.ok(info.riquadri[id] > 7000, id);
+  const { comuni } = JSON.parse(readFileSync(new URL('../dati/comuni.json', import.meta.url), 'utf8'));
+  const sigle = new Set(comuni.map((c) => c[2]));
+  let n = 0;
+  for (const sigla of sigle) {
+    const d = JSON.parse(readFileSync(new URL(`../dati/r/${sigla}.json`, import.meta.url), 'utf8'));
+    for (const lista of Object.values(d)) {
+      for (const r of lista) {
+        n++;
+        assert.ok(r.id && r.gruppo && r.titolo && Array.isArray(r.azioni), JSON.stringify(r));
+        assert.ok(!/\b(lista|partito|gruppo consiliare)\b/i.test(`${r.id === 'eletti' ? '' : r.titolo} ${r.testo}`), r.titolo); // nel titolo di eletti c'è il nome (c'è un sindaco di cognome Lista)
+        for (const a of r.azioni) if (a.strumento) assert.ok(existsSync(new URL(`../../${a.strumento}/index.html`, import.meta.url)), a.strumento);
+      }
+    }
+  }
+  assert.ok(n > 45000);
+});

@@ -16,7 +16,7 @@ function sessione(messaggi) {
   });
 }
 
-test('server MCP: tredici strumenti, risposte con fonti e documenti', async () => {
+test('server MCP: tutti gli strumenti, risposte con fonti e documenti', async () => {
   const [init, lista, multa, ente, atti] = await sessione([
     { id: 1, method: 'initialize', params: { protocolVersion: '2025-06-18', capabilities: {}, clientInfo: { name: 'test', version: '1' } } },
     { method: 'notifications/initialized' },
@@ -26,7 +26,7 @@ test('server MCP: tredici strumenti, risposte con fonti e documenti', async () =
     { id: 5, method: 'tools/call', params: { name: 'prepara_accesso_atti', arguments: { cosa: 'Elenco delle consulenze affidate nel 2025 con importo e affidatario', ente_nome: 'Comune di Lecce', oggi: '2026-10-11' } } },
   ]);
   assert.equal(init.result.serverInfo.name, 'agenti-civici');
-  assert.deepEqual(lista.result.tools.map((t) => t.name), ['valuta_reclamo', 'valuta_prestazioni', 'valuta_multa', 'cerca_ente', 'prepara_accesso_atti', 'search', 'fetch', 'bilancio_comune', 'appalti_ente', 'prepara_segnalazione', 'reclamo_pa', 'raccolte_firme', 'trova_pratica', 'garanzia_recesso', 'visita_nei_tempi', 'e_una_truffa', 'raccolta_rifiuti']);
+  assert.deepEqual(lista.result.tools.map((t) => t.name), ['valuta_reclamo', 'valuta_prestazioni', 'valuta_multa', 'cerca_ente', 'prepara_accesso_atti', 'search', 'fetch', 'bilancio_comune', 'appalti_ente', 'prepara_segnalazione', 'reclamo_pa', 'raccolte_firme', 'trova_pratica', 'garanzia_recesso', 'visita_nei_tempi', 'e_una_truffa', 'raccolta_rifiuti', 'quando_pensione', 'calcola_imu', 'confronta_bollette', 'disdetta_contratto', 'affitto_casa', 'condominio', 'progetti_pnrr_comune', 'dove_vanno_le_tasse', 'chi_mi_rappresenta', 'detrazioni_lavori_casa', 'disabilita_diritti', 'cartella_esattoriale', 'diritti_sanita', 'eredita', 'come_si_vota', 'diritti_lavoro', 'problemi_banca', 'rischi_territorio', 'scuole_comune', 'scheda_comune']);
   const tm = multa.result.content[0].text;
   assert.match(tm, /Verbale spedito dopo 99 giorni/);
   assert.match(tm, /protocollo\.prefna@pec\.interno\.it/);
