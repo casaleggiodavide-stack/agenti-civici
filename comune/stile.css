@@ -459,3 +459,25 @@ input[type="text"], input[type="number"], input[type="date"], input[type="email"
 @media (max-width: 720px), (hover: none) {
   .bp-braccio span { width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); }
 }
+
+/* Il menu: poche voci fisse e «Tutti gli strumenti» che apre le otto braccia (scripts/menu.py) */
+.famiglia { position: relative; }
+.menu-strumenti summary { cursor: pointer; list-style: none; color: var(--inchiostro-3); padding: 2px 0; border-bottom: 2px solid transparent; white-space: nowrap; }
+.menu-strumenti summary::-webkit-details-marker { display: none; }
+.menu-strumenti summary::after { content: ' ▾'; }
+.menu-strumenti[open] summary { color: var(--inchiostro); border-bottom-color: var(--accento); }
+.menu-strumenti[open] summary::after { content: ' ▴'; }
+.menu-strumenti summary:hover, .menu-strumenti summary:focus-visible { color: var(--inchiostro); }
+.menu-pannello { position: absolute; left: 0; right: 0; top: 100%; z-index: 60; margin-top: 1px; background: var(--carta); border: 1px solid var(--riga); border-radius: 8px; padding: 18px 22px 20px; display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 16px 26px; box-shadow: 0 18px 40px rgb(0 0 0 / .45); text-transform: none; letter-spacing: 0; font-family: var(--testo); font-size: 15px; }
+.menu-pannello section { display: grid; align-content: start; gap: 2px; }
+.famiglia .menu-pannello a { display: block; padding: 3px 0; color: var(--inchiostro-2); text-transform: none; letter-spacing: 0; border-bottom: 0; }
+.famiglia .menu-pannello a:hover, .famiglia .menu-pannello a:focus-visible { color: var(--inchiostro); text-decoration: underline; text-decoration-color: var(--accento); }
+.famiglia .menu-pannello a[aria-current="page"] { color: var(--inchiostro); font-weight: 600; }
+.menu-braccio { font-family: var(--cifre); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--accento); margin: 0 0 4px; }
+@media (max-width: 720px) {
+  .menu-strumenti { flex: none; }
+  .famiglia-voci:has(.menu-strumenti[open]) { -webkit-mask-image: none; mask-image: none; }
+  .menu-strumenti summary { padding: 13px 0 11px; }
+  .menu-pannello { position: fixed; left: 8px; right: 8px; top: auto; margin-top: 4px; max-height: 70vh; overflow-y: auto; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); padding: 14px 16px; gap: 12px 16px; font-size: 14.5px; }
+}
+@media (max-width: 420px) { .menu-pannello { grid-template-columns: minmax(0, 1fr); } }
