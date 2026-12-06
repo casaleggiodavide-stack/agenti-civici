@@ -78,6 +78,10 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .domanda > label, .domanda > .etichetta { font-weight: 600; font-size: var(--s0); }
 .aiuto { font-size: var(--s-1); color: var(--inchiostro-3); margin: 0; max-width: 62ch; }
 .domanda.evidenzia { animation: lampo 1.6s ease-out; }
+/* Risposte scritte dallo sportello della home: alone intero, sparisce quando le tocchi. */
+.domanda[data-dal-polpo] { margin-inline: -10px; padding-inline: 10px; border-radius: 10px; background: var(--accento-tenue); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accento) 45%, transparent); }
+.dal-polpo { margin: 0 0 14px; padding: 12px 14px; border-radius: 12px; border: 1px solid color-mix(in srgb, var(--accento) 45%, transparent); background: var(--accento-tenue); font-size: var(--s0); line-height: 1.45; }
+.dal-polpo b { font-weight: 600; }
 @keyframes lampo { 0% { background: var(--accento-tenue); } 100% { background: transparent; } }
 @media (prefers-reduced-motion: reduce) { .domanda.evidenzia { animation: none; outline: 2px solid var(--accento); } }
 

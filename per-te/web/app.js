@@ -2,6 +2,7 @@
 // Agli altri strumenti passa solo il Comune, nell'ancora dell'indirizzo (#istat=…), che non va al server.
 import { $, $$, esc, archivio } from '../src/comune/interfaccia.js';
 import { pulsantiCalendario, incorporata } from '../src/comune/calendario.js';
+import { prendiPassaggio } from '../src/comune/passaggio.js';
 import { cerca } from '../../raccolta/src/regole.js';
 import { valuta, PRESTAZIONI } from '../../mi-spetta/src/motore.js';
 import { PREFETTURE } from '../../faccio-ricorso/src/dati/prefetture.js';
@@ -11,6 +12,15 @@ import { DOMANDE, FASCE_ETA, FASCE_ISEE, GRUPPI, indicizza, prossima, aiuti, riq
 const CHIAVE = 'polpo-profilo-v1';
 const memoria = archivio(CHIAVE);
 let profilo = pulito(memoria.leggi({}));
+// Dallo sportello della home: il Comune, l'età e l'ISEE capiti dalla frase, solo se mancano.
+let etaDalPolpo = null;
+const dalPolpo = prendiPassaggio(CHIAVE);
+if (dalPolpo) {
+  if (!profilo.istat && dalPolpo.istat) Object.assign(profilo, { istat: dalPolpo.istat, nome: dalPolpo.nome, sigla: dalPolpo.sigla, regione: dalPolpo.regione });
+  if (profilo.isee === undefined && dalPolpo.isee) profilo.isee = dalPolpo.isee;
+  if (profilo.famiglia === undefined && dalPolpo.eta) etaDalPolpo = dalPolpo.eta;
+  memoria.scrivi(profilo);
+}
 let esempio = null; // un profilo d'esempio: si mostra ma non si salva
 let indice = null;
 const province = new Map();
@@ -56,7 +66,7 @@ const numeroCampo = (id, etichetta, valore) => `<label class="contatore"><span>$
 
 function domandaFamiglia() {
   const d = DOMANDE[1];
-  const f = typeof attuale().famiglia === 'object' && attuale().famiglia ? attuale().famiglia : { figli: {} };
+  const f = typeof attuale().famiglia === 'object' && attuale().famiglia ? attuale().famiglia : { figli: {}, eta: esempio ? undefined : etaDalPolpo };
   return `<section class="sezione domanda-per-te" id="d-famiglia">
     <h2>${esc(d.titolo)}</h2>
     <fieldset class="domanda"><legend>Quanti anni hai?</legend>${radio('eta', FASCE_ETA.map(([v, t]) => [v, t]), f.eta)}</fieldset>

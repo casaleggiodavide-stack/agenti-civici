@@ -87,6 +87,10 @@ button, input, select { font: inherit; color: inherit; }
 .domanda.evidenzia { animation: lampo 1.6s ease-out; }
 @keyframes lampo { 0% { background: var(--accento-tenue); } 100% { background: transparent; } }
 @media (prefers-reduced-motion: reduce) { .domanda.evidenzia { animation: none; outline: 2px solid var(--accento); } }
+/* Le risposte arrivate dallo sportello della home («Raccontalo al Polpo»), come in comune/stile.css */
+.domanda[data-dal-polpo] { margin-inline: -10px; padding-inline: 10px; border-radius: 10px; background: var(--accento-tenue); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accento) 45%, transparent); }
+.dal-polpo { margin: 0 0 14px; padding: 12px 14px; border-radius: 12px; border: 1px solid color-mix(in srgb, var(--accento) 45%, transparent); background: var(--accento-tenue); font-size: var(--s0); line-height: 1.45; }
+.dal-polpo b { font-weight: 600; }
 
 input[type="text"], input[type="number"], input[type="month"], select {
   width: 100%; max-width: 340px; background: var(--fondo); border: 1px solid var(--riga); border-radius: 6px; padding: 9px 12px; font-size: var(--s1);

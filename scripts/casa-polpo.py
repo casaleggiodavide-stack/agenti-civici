@@ -4,6 +4,7 @@ di collegamenti. Sostituisce tutto quello che sta tra l'inizio di <div class="ma
 e <section class="principi">, e scrive le regole CSS tra /*casa*/ e /*/casa*/.
 Uso: python3 -I scripts/casa-polpo.py
 """
+import html
 import json
 import math
 import os
@@ -109,8 +110,6 @@ PAROLE = [
     ('legge/antitrust/', ['black friday', 'antitrust', 'pratica scorretta', 'pratiche scorrette', 'finto sconto', 'sconto falso', 'abbonamento', 'disdetta', 'disdire', 'costi nascosti', 'recensioni false', 'greenwashing']),
     ('legge/accessi/', ['registro degli accessi', 'foia negato', 'accesso negato', 'mi hanno negato', 'hanno rifiutato']),
 ]
-ESEMPI_BREVI = [('Mi è arrivata una multa dopo quattro mesi', 'multa'), ('Il volo è arrivato con cinque ore di ritardo', 'volo in ritardo'), ('Ho 70 anni e la pensione minima: che aiuti ci sono?', 'aiuti per la pensione'), ('Davanti a casa c\'è una buca da mesi', 'buca in strada'), ('Mi è arrivato un SMS strano dalla banca', 'SMS strano')]
-ESEMPI = ['Mi è arrivata una multa dopo quattro mesi', 'Il volo è arrivato con cinque ore di ritardo', 'Ho 70 anni e la pensione minima: che aiuti ci sono?', 'Davanti a casa c\'è una buca da mesi', 'Mi è arrivato un SMS strano dalla banca']
 
 
 def link(nome, href, classe=''):
@@ -210,60 +209,48 @@ def letture():
   </section>'''
 
 
+ESEMPI_SPORTELLO = [
+    ('multa', 'Mi è arrivata ieri una multa per autovelox a Bari del 2 agosto, 175 euro'),
+    ('volo', 'Il volo da Roma a Parigi del 28 novembre è arrivato con 4 ore di ritardo'),
+    ('licenziato', 'Mi hanno licenziato, la lettera è del 20 novembre'),
+    ('lutto', 'È morto mio padre il 10 ottobre, aveva una casa'),
+    ('buca', "C'è una buca pericolosa in via Garibaldi a Lecce"),
+    ('bonus', 'Ho due figli e abito a Treviso: che aiuti ci sono?'),
+]
+SEGNAPOSTO = ['mi è arrivata una multa dopo quattro mesi…', 'il volo era in ritardo di cinque ore…', 'non mi pagano lo stipendio da due mesi…', "davanti a casa c'è una buca…", 'mi è arrivato un SMS strano dalla banca…', "abito a Matera, cosa c'è per me?"]
+
+
+def sportello_dati():
+    """Per lo sportello: il braccio di ogni strumento (per girare il Polpo) e le letture da proporre se nessuno strumento c'entra."""
+    braccia = {}
+    for k, b in enumerate(BRACCIA):
+        for _, h in b[4]:
+            if not h.startswith('http'):
+                braccia.setdefault(h.strip('/'), [k, b[1]])
+    letture = [[t, h, ps] for h, ps in PAROLE for (hh, t, _, _b) in LETTURE + GIOCHI_CASA if hh == h]
+    return json.dumps({'braccia': braccia, 'letture': letture, 'segnaposto': SEGNAPOSTO}, ensure_ascii=False).replace('</', '<\\/')
+
+
 def chiedi():
-    esempi = ''.join(f'<button type="button" class="chiedi-esempio" data-testo="{e}">{breve}</button>' for e, breve in ESEMPI_BREVI)
-    return f'''<section class="chiedi" aria-labelledby="t-chiedi">
-      <p class="chiedi-spiega" id="chiedi-spiega"><b>Hai un problema con la burocrazia o vuoi capire qualcosa del tuo Comune?</b> Scrivilo con parole tue, come lo diresti a un amico: «mi è arrivata una multa», «il volo era in ritardo», «che bonus mi spettano». Il Polpo ti porta allo strumento giusto.</p>
-      <form class="chiedi-form" novalidate>
-        <label id="t-chiedi" for="chiedi-testo">Chiedi al Polpo</label>
-        <input id="chiedi-testo" type="text" autocomplete="off" placeholder="Scrivi cosa ti serve…" aria-describedby="chiedi-spiega">
-        <button type="submit" class="btn btn-primario">Chiedi</button>
+    esempi = ''.join(f'<button type="button" data-sportello-esempio="{html.escape(t, quote=True)}">{breve}</button>' for breve, t in ESEMPI_SPORTELLO)
+    occhi = ('<svg class="sp-occhi" viewBox="0 0 26 14" aria-hidden="true"><circle cx="6" cy="7" r="5.2" fill="none" stroke="currentColor" stroke-width="1.6"/>'
+             '<circle cx="20" cy="7" r="5.2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M11.2 7h3.6" stroke="currentColor" stroke-width="1.6"/>'
+             '<circle class="p" cx="6" cy="7" r="2" fill="currentColor"/><circle class="p" cx="20" cy="7" r="2" fill="currentColor"/></svg>')
+    return f'''<section class="sportello" aria-labelledby="t-sportello">
+      <link rel="stylesheet" href="sportello/web/sportello.css">
+      <form class="sp-form" id="sportello-form" action="navigatore/" novalidate>
+        <label id="t-sportello" for="sportello-testo">{occhi}Raccontalo al Polpo</label>
+        <textarea id="sportello-testo" name="q" rows="2" placeholder="Scrivi con parole tue, come lo diresti a un amico" aria-describedby="sportello-spiega" enterkeyhint="send" autocomplete="off"></textarea>
+        <div class="sp-capito" id="sportello-capito"></div>
+        <div class="sp-barra-form">
+          <span class="sp-privato" id="sportello-spiega"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Lo leggo qui, sul tuo dispositivo: non parte niente</span>
+          <button class="sp-invia" id="sportello-invia" type="submit" data-vuoto>Vai →</button>
+        </div>
       </form>
-      <p class="chiedi-esempi"><span>Prova:</span>{esempi}<span class="chiedi-nota">Resta sul tuo dispositivo.</span></p>
-      <div class="chiedi-risposta" aria-live="polite" hidden></div>
-    </section>
-    <script>
-    /* Chiedi al Polpo: sceglie lo strumento dalle parole, nel browser. Gira la giostra sul braccio giusto.
-       Il testo passa alla chat solo se lo chiedi, tramite la memoria della scheda (mai nell'indirizzo). */
-    (() => {{
-      const PAROLE = {json.dumps(PAROLE, ensure_ascii=False)};
-      const BRACCIA = {json.dumps([{'mestiere': b[1], 'strumenti': b[4]} for b in BRACCIA], ensure_ascii=False)};
-      const LETTURE = {json.dumps([[t, h, b] for h, t, _, b in LETTURE + GIOCHI_CASA], ensure_ascii=False)};
-      const f = document.querySelector('.chiedi-form');
-      const t = document.getElementById('chiedi-testo');
-      const r = document.querySelector('.chiedi-risposta');
-      const pulisci = (x) => ' ' + x.toLowerCase().normalize('NFD').replace(/[\\u0300-\\u036f]/g, '').replace(/[’`]/g, "'").replace(/\\s+/g, ' ') + ' ';
-      const esc = (x) => String(x).replace(/[&<>"]/g, (c) => ({{'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}}[c]));
-      const braccioDi = (h) => {{ const i = BRACCIA.findIndex((b) => b.strumenti.some(([, x]) => x === h)); if (i >= 0) return i; const l = LETTURE.find(([, x]) => x === h); return l ? l[2] : 0; }};
-      const nomeDi = (h) => (BRACCIA.flatMap((b) => b.strumenti).find(([, x]) => x === h) || LETTURE.find(([, x]) => x === h))[0];
-      const a = (h, cl) => h.startsWith('http') ? `<a class="${{cl}}" href="${{h}}" target="_blank" rel="noopener">${{esc(nomeDi(h))}}</a>` : `<a class="${{cl}}" href="${{h}}" data-strumento="${{h.replace(/\\//g, '')}}">${{esc(nomeDi(h))}} →</a>`;
-      function rispondi(testo) {{
-        const x = pulisci(testo);
-        if (!x.trim()) {{ t.focus(); return; }}
-        const punti = PAROLE.map(([h, ps]) => [h, ps.reduce((n, p) => n + (x.includes(p) ? 1 : 0), 0)]).filter(([, n]) => n > 0).sort((p, q) => q[1] - p[1]);
-        r.hidden = false;
-        const chat = '<a class="chiedi-chat" href="assistente/" data-strumento="assistente">Raccontalo al Polpo in chat</a>';
-        if (!punti.length) {{
-          r.innerHTML = `<p class="chiedi-titolo">Con queste parole non trovo il braccio giusto.</p><p>Prova a dirlo in un altro modo, guarda le otto braccia qui sotto oppure cerca la pratica nel ${{a('navigatore/', 'chiedi-link')}}</p><p>${{chat}}</p>`;
-          return;
-        }}
-        const primo = punti[0][0], k = braccioDi(primo);
-        const altri = punti.slice(1, 3).map(([h]) => a(h, 'btn')).join('');
-        r.innerHTML = `<p class="chiedi-n">Braccio ${{String(k + 1).padStart(2, '0')}} · ${{esc(BRACCIA[k].mestiere)}}</p>`
-          + `<p class="chiedi-titolo">Ci metto il braccio giusto: ${{a(primo, 'btn btn-primario')}}</p>`
-          + (altri ? `<p class="chiedi-altri"><span>Potrebbe servirti anche</span>${{altri}}</p>` : '')
-          + `<p>${{chat}}</p>`;
-        if (window.polpoMostra) window.polpoMostra(k);
-      }}
-      f.addEventListener('submit', (e) => {{ e.preventDefault(); rispondi(t.value); }});
-      t.addEventListener('keydown', (e) => {{ if (e.key === 'Enter' && !e.shiftKey) {{ e.preventDefault(); rispondi(t.value); }} }});
-      document.querySelectorAll('.chiedi-esempio').forEach((b) => b.addEventListener('click', () => {{ t.value = b.dataset.testo; rispondi(t.value); }}));
-      r.addEventListener('click', (e) => {{
-        if (!e.target.closest('.chiedi-chat')) return;
-        try {{ sessionStorage.setItem('polpo-domanda', t.value.slice(0, 2000)); }} catch {{ /* niente */ }}
-      }});
-    }})();
-    </script>'''
+      <p class="sp-esempi"><span>Prova</span>{esempi}<button type="button" class="sp-nonso" id="sportello-guida">Non so da dove partire</button></p>
+      <script type="application/json" id="sportello-dati">{sportello_dati()}</script>
+      <script type="module" src="sportello/web/sportello.js"></script>
+    </section>'''
 
 
 def blocco():
@@ -294,6 +281,8 @@ def blocco():
       </div>
     </section>
   </header>
+
+  <section class="sportello-filo" id="sportello-filo" aria-live="polite" aria-label="Conversazione con il Polpo" hidden></section>
 
   <section class="per-te-casa" aria-labelledby="t-per-te">
     <div class="pt-testo">
@@ -411,28 +400,6 @@ CSS = '''/*casa*/
   .casa-testa h1 { font-size: clamp(42px, 6.4vw, 84px); line-height: .88; letter-spacing: -0.06em; margin: 2px 0 4px; }
   .casa-motto { font-family: var(--titoli); font-weight: 600; font-size: clamp(20px, 2.4vw, 30px); letter-spacing: -0.03em; line-height: 1.15; margin: 0; max-width: 30ch; }
   .casa-motto span { color: var(--accento); }
-  .chiedi { display: grid; gap: 8px; padding-bottom: 16px; border-bottom: 1px solid var(--riga); }
-  .chiedi-spiega { margin: 0 0 2px; font-size: 15px; line-height: 1.45; color: var(--inchiostro-2); max-width: 60ch; }
-  .chiedi-spiega b { color: var(--inchiostro); font-weight: 600; }
-  .chiedi-form { display: flex; align-items: center; gap: 0; border: 1px solid color-mix(in srgb, var(--accento) 55%, var(--riga)); border-radius: 999px; background: var(--carta); padding: 4px 4px 4px 16px; }
-  .chiedi-form:focus-within { border-color: var(--accento); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accento) 22%, transparent); }
-  .chiedi-form label { font-family: var(--cifre); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--accento); white-space: nowrap; margin-right: 10px; }
-  .chiedi-form input { flex: 1; min-width: 0; border: 0; background: none; padding: 9px 6px; font: inherit; font-size: var(--s0); color: var(--inchiostro); max-width: none; box-shadow: none !important; }
-  .chiedi-form input:focus { outline: none; }
-  .chiedi-form .btn { border-radius: 999px; padding: 9px 18px; }
-  .chiedi-esempi { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 0; font-size: 13px; }
-  .chiedi-esempi span { font-family: var(--cifre); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--inchiostro-3); }
-  .chiedi-esempi .chiedi-nota { margin-left: auto; text-transform: none; letter-spacing: 0; font-family: inherit; font-size: 12px; }
-  .chiedi-esempio { font: inherit; font-size: 13px; color: var(--inchiostro-2); background: none; border: 1px solid var(--riga); border-radius: 999px; padding: 3px 10px; cursor: pointer; }
-  .chiedi-esempio:hover, .chiedi-esempio:focus-visible { border-color: var(--accento); color: var(--inchiostro); outline: none; }
-  .chiedi-risposta { display: grid; gap: 8px; padding: 10px 0 0; }
-  .chiedi-risposta p { margin: 0; color: var(--inchiostro-2); font-size: 14.5px; }
-  .chiedi-n { font-family: var(--cifre); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--accento) !important; }
-  .chiedi-titolo { font-family: var(--titoli); font-size: 19px; letter-spacing: -0.02em; color: var(--inchiostro) !important; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
-  .chiedi-altri { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-  .chiedi-altri span { font-size: 13px; color: var(--inchiostro-3); }
-  .chiedi-chat { font-family: var(--cifre); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; }
-  @media (max-width: 520px) { .chiedi-form label { display: none; } .chiedi-esempi .chiedi-nota { margin-left: 0; } }
   .giostra { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: clamp(8px, 3vw, 40px); align-items: center; margin-top: clamp(8px, 2vw, 18px); }
   .giostra-scena { aspect-ratio: 1; max-height: min(560px, 68vh); justify-self: center; width: 100%; }
   .polpo { width: 100%; height: 100%; overflow: visible; }

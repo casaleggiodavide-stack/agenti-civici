@@ -5,6 +5,7 @@ import { valuta, valoreAnnuo } from '../src/motore.js';
 import { SEZIONI, DOMANDE, CONDIZIONI_18_21, etaDa } from '../src/situazione.js';
 import { pulsantiCalendario, scaricaIcs, incorporata } from '../src/comune/calendario.js';
 import { montaFoto } from '../src/comune/foto.js';
+import { prendiPassaggio } from '../src/comune/passaggio.js';
 
 const CHIAVE = 'mi-spetta-risposte-v1';
 const euro = new Intl.NumberFormat('it-IT', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0, useGrouping: 'always' });
@@ -37,6 +38,24 @@ const ESEMPI = {
 
 let risposte = carica();
 let inEsempio = false;
+
+// Dallo sportello della home («Raccontalo al Polpo»): le risposte capite dalla frase compilano solo le domande vuote.
+// La chiave è la stessa di src/sportello.js.
+const dalPolpo = [];
+const passate = prendiPassaggio(CHIAVE);
+if (passate) {
+  for (const d of DOMANDE) {
+    const v = passate[d.id];
+    if (v === undefined || v === null || v === '' || risposte[d.id] !== undefined) continue;
+    if ((d.tipo === 'scelta' || d.tipo === 'elenco') && !d.opzioni.some(([o]) => o === v)) continue;
+    if (d.tipo === 'figli' && !Array.isArray(v)) continue;
+    if ((d.tipo === 'numero' || d.tipo === 'euro') && !Number.isFinite(v)) continue;
+    if (d.tipo === 'si_no' && typeof v !== 'boolean') continue;
+    risposte[d.id] = d.tipo === 'figli' ? v.map((f) => ({ nascita: typeof f?.nascita === 'string' ? f.nascita : '' })) : v;
+    dalPolpo.push(d.id);
+  }
+  if (dalPolpo.length) { try { localStorage.setItem(CHIAVE, JSON.stringify(risposte)); } catch { /* archivio non disponibile */ } }
+}
 
 const $ = (sel, el = document) => el.querySelector(sel);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -330,6 +349,22 @@ $('#cancella').addEventListener('click', () => {
 costruisciQuestionario();
 riempiForm();
 ricalcola();
+segnaDalPolpo();
+
+/** Evidenzia le risposte arrivate dallo sportello della home e lo dice, come comune/modulo.js. */
+function segnaDalPolpo() {
+  const segnate = dalPolpo.filter((id) => { const el = $('#d-' + id); return el && !el.hidden; });
+  for (const id of segnate) {
+    const el = $('#d-' + id);
+    el.dataset.dalPolpo = '';
+    const via = () => { delete el.dataset.dalPolpo; };
+    el.addEventListener('change', via, { once: true });
+    el.addEventListener('input', via, { once: true });
+    el.addEventListener('click', (e) => { if (e.target.closest('button')) via(); }, { once: true });
+  }
+  const n = segnate.length;
+  if (n) $('#questionario').insertAdjacentHTML('afterbegin', `<p class="dal-polpo" role="status"><b>${n === 1 ? 'Ho già scritto una risposta' : `Ho già scritto ${n} risposte`}</b> da quello che mi hai raccontato: ${n === 1 ? 'è evidenziata' : 'sono evidenziate'}. Controllale, poi completa il resto.</p>`);
+}
 
 montaFoto({
   contenitore: $('#foto'), strumento: 'Mi spetta', domande: DOMANDE, oggi: new Date().toISOString().slice(0, 10), condizioniFigli: CONDIZIONI_18_21,

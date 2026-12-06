@@ -1,0 +1,543 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sportello del Polpo · prototipo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800&family=JetBrains+Mono:wght@400;500&family=Atkinson+Hyperlegible+Next:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --fondo: #0B0B0A; --carta: #141413; --carta-2: #1B1B1A; --inchiostro: #F2EFE8; --inchiostro-2: #C9C5BC; --inchiostro-3: #8F8B83;
+  --riga: #2B2A28; --accento: #FF4A36; --accento-tenue: rgba(255, 74, 54, .14); --sul-accento: #0B0B0A;
+  --si: #62D29C; --si-tenue: rgba(98, 210, 156, .12); --forse: #F0C252; --forse-tenue: rgba(240, 194, 82, .12);
+  --titoli: "Inter Tight", system-ui, sans-serif; --cifre: "JetBrains Mono", ui-monospace, monospace;
+  --testo: "Atkinson Hyperlegible Next", system-ui, sans-serif;
+  --molla: cubic-bezier(.2, .9, .25, 1.15); --uscita: cubic-bezier(.2, .8, .2, 1);
+}
+* { box-sizing: border-box; }
+html { background: var(--fondo); }
+body { margin: 0; color: var(--inchiostro); font: 17px/1.5 var(--testo); padding: 32px clamp(16px, 4vw, 48px) 120px; }
+.nota-proto { font: 12px/1.4 var(--cifre); color: var(--inchiostro-3); letter-spacing: .04em; margin: 0 0 28px; text-transform: uppercase; }
+.nota-proto b { color: var(--accento); font-weight: 500; }
+h1 { font: 800 clamp(40px, 6vw, 64px)/0.95 var(--titoli); letter-spacing: -.03em; margin: 0 0 10px; }
+.motto { font: 600 clamp(19px, 2.4vw, 24px)/1.2 var(--titoli); margin: 0 0 36px; max-width: 30ch; }
+.motto em { color: var(--accento); font-style: normal; }
+.sportello { max-width: 720px; }
+
+/* il compositore */
+.compositore { position: relative; border: 1px solid var(--riga); background: var(--carta); border-radius: 22px; padding: 18px 18px 12px; transition: border-color .2s, box-shadow .2s; }
+.compositore:focus-within { border-color: color-mix(in srgb, var(--accento) 70%, var(--riga)); box-shadow: 0 0 0 4px var(--accento-tenue); }
+.compositore label { display: flex; align-items: center; gap: 10px; font: 500 11px/1 var(--cifre); letter-spacing: .1em; text-transform: uppercase; color: var(--accento); margin-bottom: 10px; }
+.compositore label .occhi { width: 26px; height: 14px; }
+textarea { width: 100%; resize: none; border: 0; outline: 0; background: transparent; color: var(--inchiostro); font: 500 21px/1.35 var(--titoli); letter-spacing: -.01em; min-height: 58px; max-height: 220px; padding: 0; }
+textarea::placeholder { color: var(--inchiostro-3); }
+.barra { display: flex; align-items: center; gap: 10px; margin-top: 8px; min-height: 40px; }
+.privato { font: 11px/1.3 var(--cifre); color: var(--inchiostro-3); display: flex; gap: 6px; align-items: center; margin-right: auto; }
+.privato svg { width: 13px; height: 13px; }
+.invia { appearance: none; border: 0; border-radius: 999px; background: var(--accento); color: var(--sul-accento); font: 600 15px/1 var(--titoli); padding: 12px 18px; cursor: pointer; display: inline-flex; gap: 8px; align-items: center; transition: transform .15s var(--molla), opacity .2s; }
+.invia:active { transform: scale(.96); }
+.invia[data-vuoto] { opacity: .35; }
+
+/* quello che il Polpo sta capendo, mentre scrivi */
+.capito { display: flex; flex-wrap: wrap; gap: 6px; min-height: 0; padding-top: 0; transition: padding .2s; }
+.capito:not(:empty) { padding-top: 12px; border-top: 1px dashed var(--riga); margin-top: 10px; }
+.gettone { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--riga); background: var(--carta-2); border-radius: 999px; padding: 5px 6px 5px 11px; font: 13px/1.2 var(--testo); color: var(--inchiostro-2); animation: entra .35s var(--molla) both; }
+.gettone b { font-weight: 600; color: var(--inchiostro); }
+.gettone small { font: 10px/1 var(--cifre); letter-spacing: .06em; text-transform: uppercase; color: var(--inchiostro-3); }
+.gettone.strumento { border-color: var(--accento); background: var(--accento-tenue); }
+.gettone.strumento b { color: var(--accento); }
+.gettone button { appearance: none; border: 0; background: transparent; color: var(--inchiostro-3); width: 20px; height: 20px; border-radius: 50%; cursor: pointer; font-size: 14px; line-height: 1; }
+.gettone button:hover { background: var(--riga); color: var(--inchiostro); }
+@keyframes entra { from { opacity: 0; transform: translateY(6px) scale(.92); } }
+
+.esempi { display: flex; flex-wrap: wrap; gap: 6px; margin: 14px 2px 0; align-items: center; }
+.esempi span { font: 11px/1 var(--cifre); color: var(--inchiostro-3); text-transform: uppercase; letter-spacing: .08em; margin-right: 4px; }
+.esempi button, .nonso { appearance: none; border: 1px solid var(--riga); background: transparent; color: var(--inchiostro-2); border-radius: 999px; padding: 7px 12px; font: 13px/1 var(--testo); cursor: pointer; transition: border-color .15s, color .15s; }
+.esempi button:hover, .nonso:hover { border-color: var(--inchiostro-3); color: var(--inchiostro); }
+.nonso { border-style: dashed; color: var(--inchiostro); }
+
+/* la conversazione */
+.filo { display: grid; gap: 14px; margin-top: 22px; }
+.mio { justify-self: end; max-width: 82%; background: var(--carta-2); border: 1px solid var(--riga); border-radius: 18px 18px 4px 18px; padding: 10px 14px; font: 500 16px/1.4 var(--titoli); animation: entra .3s var(--uscita) both; }
+.polpo { display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 12px; animation: entra .4s var(--uscita) both; }
+.polpo .faccia { width: 34px; height: 34px; border-radius: 50%; background: var(--inchiostro); display: grid; place-items: center; }
+.polpo .faccia svg { width: 24px; }
+.nuvola { background: var(--carta); border: 1px solid var(--riga); border-radius: 4px 18px 18px 18px; padding: 14px 16px; }
+.nuvola p { margin: 0 0 8px; }
+.nuvola p:last-child { margin-bottom: 0; }
+.occhiello { font: 500 11px/1 var(--cifre); letter-spacing: .1em; text-transform: uppercase; color: var(--accento); margin-bottom: 8px !important; }
+.riassunto { font: 600 19px/1.3 var(--titoli); letter-spacing: -.01em; }
+.scritte { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 2px; }
+.scritte .gettone { animation-delay: calc(var(--i) * 70ms); }
+
+.risposte { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.risposte button, .risposte .data { appearance: none; border: 1px solid var(--accento); background: transparent; color: var(--inchiostro); border-radius: 999px; padding: 9px 14px; font: 600 14px/1 var(--titoli); cursor: pointer; transition: background .15s, transform .15s var(--molla); }
+.risposte button:hover { background: var(--accento-tenue); }
+.risposte button:active { transform: scale(.96); }
+.risposte .data { display: inline-flex; gap: 8px; align-items: center; padding: 4px 6px 4px 14px; }
+.risposte input[type=date] { background: var(--carta-2); color: var(--inchiostro); border: 1px solid var(--riga); border-radius: 999px; padding: 5px 10px; font: 13px var(--cifre); color-scheme: dark; }
+
+.scoperta { border-radius: 14px; padding: 12px 14px; margin-top: 12px; display: grid; grid-template-columns: 22px 1fr; gap: 10px; font-size: 15px; line-height: 1.45; animation: entra .4s var(--molla) both; }
+.scoperta[data-tono=si] { background: var(--si-tenue); border: 1px solid color-mix(in srgb, var(--si) 40%, transparent); }
+.scoperta[data-tono=si] svg { color: var(--si); }
+.scoperta[data-tono=forse] { background: var(--forse-tenue); border: 1px solid color-mix(in srgb, var(--forse) 40%, transparent); }
+.scoperta[data-tono=forse] svg { color: var(--forse); }
+.scoperta[data-tono=info] { background: var(--carta-2); border: 1px solid var(--riga); }
+.scoperta svg { width: 20px; height: 20px; margin-top: 1px; }
+.scoperta b { font-weight: 600; }
+.scoperta .quando { display: block; font: 12px/1.3 var(--cifre); color: var(--inchiostro-3); margin-top: 4px; }
+
+.porta { margin-top: 14px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.apri { appearance: none; border: 0; border-radius: 14px; background: var(--accento); color: var(--sul-accento); padding: 14px 18px; font: 700 16px/1.15 var(--titoli); cursor: pointer; text-align: left; display: grid; gap: 3px; transition: transform .15s var(--molla); }
+.apri small { font: 500 11px/1 var(--cifre); letter-spacing: .06em; text-transform: uppercase; opacity: .8; }
+.apri:active { transform: scale(.97); }
+.link { appearance: none; border: 0; background: transparent; color: var(--inchiostro-2); font: 14px var(--testo); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; padding: 6px 2px; }
+.link:hover { color: var(--inchiostro); }
+.conto { font: 11px/1 var(--cifre); color: var(--inchiostro-3); letter-spacing: .06em; }
+.barretta { height: 3px; border-radius: 3px; background: var(--riga); overflow: hidden; margin-top: 10px; }
+.barretta i { display: block; height: 100%; background: var(--accento); transition: width .5s var(--uscita); }
+
+.carte { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 8px; margin-top: 10px; }
+.carta { appearance: none; text-align: left; border: 1px solid var(--riga); background: var(--carta-2); color: var(--inchiostro); border-radius: 14px; padding: 12px 14px; cursor: pointer; display: grid; gap: 4px; transition: border-color .15s, transform .15s var(--molla); }
+.carta:hover { border-color: var(--accento); }
+.carta:active { transform: scale(.98); }
+.carta b { font: 600 15px/1.2 var(--titoli); }
+.carta span { font-size: 13px; color: var(--inchiostro-3); line-height: 1.35; }
+.toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); background: var(--inchiostro); color: var(--fondo); padding: 12px 16px; border-radius: 12px; font: 14px/1.35 var(--testo); max-width: min(560px, calc(100vw - 32px)); box-shadow: 0 10px 30px rgba(0,0,0,.4); animation: entra .3s var(--molla); }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+@media (max-width: 560px) { textarea { font-size: 19px; } .mio { max-width: 92%; } .polpo { grid-template-columns: 28px minmax(0, 1fr); gap: 8px; } .polpo .faccia { width: 28px; height: 28px; } }
+</style>
+</head>
+<body>
+<p class="nota-proto"><b>Prototipo</b> · lo sportello della home · regole scritte, niente intelligenza artificiale, niente server</p>
+<h1>Il Polpo civico</h1>
+<p class="motto">La burocrazia ha mille tentacoli. <em>Il Polpo ne ha otto, tutti dalla tua parte.</em></p>
+
+<main class="sportello">
+  <form class="compositore" id="compositore" novalidate>
+    <label for="testo"><svg class="occhi" viewBox="0 0 26 14" aria-hidden="true"><circle cx="6" cy="7" r="5.2" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="20" cy="7" r="5.2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M11.2 7h3.6" stroke="currentColor" stroke-width="1.6"/><circle id="pupilla1" cx="7" cy="7" r="2" fill="currentColor"/><circle id="pupilla2" cx="21" cy="7" r="2" fill="currentColor"/></svg>Raccontalo al Polpo</label>
+    <textarea id="testo" rows="2" placeholder="" aria-describedby="capito-desc" enterkeyhint="send"></textarea>
+    <div class="capito" id="capito" aria-live="polite"></div>
+    <p id="capito-desc" hidden>Mentre scrivi, il Polpo mostra quello che ha capito.</p>
+    <div class="barra">
+      <span class="privato"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Lo leggo qui, sul tuo telefono: non parte niente</span>
+      <button class="invia" type="submit" data-vuoto>Vai <span aria-hidden="true">→</span></button>
+    </div>
+  </form>
+  <div class="esempi" id="esempi"><span>Prova</span></div>
+  <div class="filo" id="filo" aria-live="polite"></div>
+</main>
+
+<script>
+(() => {
+const $ = (s, r = document) => r.querySelector(s);
+const esc = (x) => String(x).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const OGGI = (() => { const d = new Date(); d.setHours(12, 0, 0, 0); return d; })();
+const MESI = ['gennaio', 'febbraio', 'marzo', 'aprile', 'maggio', 'giugno', 'luglio', 'agosto', 'settembre', 'ottobre', 'novembre', 'dicembre'];
+const lungo = (d) => `${d.getDate()} ${MESI[d.getMonth()]} ${d.getFullYear()}`;
+const breve = (d) => `${d.getDate()} ${MESI[d.getMonth()].slice(0, 3)}`;
+const piuGiorni = (d, n) => { const x = new Date(d); x.setDate(x.getDate() + n); return x; };
+const piuMesi = (d, n) => { const x = new Date(d); const g = x.getDate(); x.setDate(1); x.setMonth(x.getMonth() + n); x.setDate(Math.min(g, new Date(x.getFullYear(), x.getMonth() + 1, 0).getDate())); return x; };
+const giorniTra = (a, b) => Math.round((b - a) / 864e5);
+const eu = (n) => new Intl.NumberFormat('it-IT', { minimumFractionDigits: Number.isInteger(n) ? 0 : 2, maximumFractionDigits: 2 }).format(n) + ' €';
+const norm = (t) => ' ' + t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[’`]/g, "'").replace(/[,;:!?()«»"]/g, ' ').replace(/\.(?=\s|$)/g, ' ').replace(/\s+/g, ' ') + ' ';
+const NUMERI = { un: 1, uno: 1, una: 1, "un'": 1, due: 2, tre: 3, quattro: 4, cinque: 5, sei: 6, sette: 7, otto: 8, nove: 9, dieci: 10, undici: 11, dodici: 12 };
+const num = (x) => (NUMERI[x] ?? Number(String(x).replace(',', '.')));
+
+// ---------- i lettori: date, soldi, ore, luoghi ----------
+
+function date(x) {
+  const out = [];
+  const anno = (d) => { if (d > OGGI) d.setFullYear(d.getFullYear() - 1); return d; };
+  for (const m of x.matchAll(/ (\d{1,2})(?:°)? (gennaio|febbraio|marzo|aprile|maggio|giugno|luglio|agosto|settembre|ottobre|novembre|dicembre)(?: (\d{4}))?/g)) {
+    const d = new Date(m[3] ? +m[3] : OGGI.getFullYear(), MESI.indexOf(m[2]), +m[1], 12);
+    out.push({ d: m[3] ? d : anno(d), i: m.index });
+  }
+  for (const m of x.matchAll(/ (\d{1,2})[\/.](\d{1,2})(?:[\/.](\d{2,4}))? /g)) {
+    const a = m[3] ? (m[3].length === 2 ? 2000 + +m[3] : +m[3]) : OGGI.getFullYear();
+    const d = new Date(a, +m[2] - 1, +m[1], 12);
+    if (!isNaN(d)) out.push({ d: m[3] ? d : anno(d), i: m.index });
+  }
+  for (const m of x.matchAll(/ (oggi|stamattina|ieri|l'altro ieri|altroieri) /g)) out.push({ d: piuGiorni(OGGI, { oggi: 0, stamattina: 0, ieri: -1 }[m[1]] ?? -2), i: m.index });
+  for (const m of x.matchAll(/ (\d+|un|una|due|tre|quattro|cinque|sei|sette|otto|nove|dieci|undici) (giorn[oi]|settiman[ae]|mes[ei]|ann[oi]) fa /g)) {
+    const n = num(m[1]); const u = m[2][0];
+    out.push({ d: u === 'g' ? piuGiorni(OGGI, -n) : u === 's' ? piuGiorni(OGGI, -7 * n) : piuMesi(OGGI, u === 'm' ? -n : -12 * n), i: m.index, circa: u !== 'g' });
+  }
+  return out.sort((a, b) => a.i - b.i);
+}
+const soldi = (x) => { const m = x.match(/ (?:€ ?)?(\d{1,6}(?:[.,]\d{1,2})?) ?(?:€|euro) /) || x.match(/ € ?(\d{1,6}(?:[.,]\d{1,2})?) /); return m ? Number(m[1].replace('.', '').replace(',', '.')) : null; };
+const ore = (x) => { const m = x.match(/ (\d+|un'|una|due|tre|quattro|cinque|sei|sette|otto|nove|dieci) or[ae] (?:e mezz[ao] )?di ritardo/) || x.match(/ ritardo di (\d+|un'|una|due|tre|quattro|cinque|sei|sette|otto|nove|dieci) or[ae]/); return m ? num(m[1]) : null; };
+const vicino = (x, i, parole) => parole.some((p) => x.slice(Math.max(0, i - 40), i + 8).includes(p));
+
+// pochi Comuni per il prototipo (la versione vera usa l'elenco completo di per-te/dati/comuni.json)
+const COMUNI = { roma: 'RM', milano: 'MI', napoli: 'NA', torino: 'TO', palermo: 'PA', genova: 'GE', bologna: 'BO', firenze: 'FI', bari: 'BA', catania: 'CT', venezia: 'VE', verona: 'VR', messina: 'ME', padova: 'PD', trieste: 'TS', brescia: 'BS', parma: 'PR', taranto: 'TA', prato: 'PO', modena: 'MO', 'reggio calabria': 'RC', perugia: 'PG', livorno: 'LI', cagliari: 'CA', foggia: 'FG', salerno: 'SA', rimini: 'RN', ferrara: 'FE', sassari: 'SS', latina: 'LT', monza: 'MB', pescara: 'PE', bergamo: 'BG', vicenza: 'VI', trento: 'TN', bolzano: 'BZ', treviso: 'TV', lecce: 'LE', ancona: 'AN', udine: 'UD', 'la spezia': 'SP', como: 'CO', pisa: 'PI', siena: 'SI', matera: 'MT', potenza: 'PZ', aosta: 'AO', campobasso: 'CB', 'l\'aquila': 'AQ', catanzaro: 'CZ', cosenza: 'CS', caserta: 'CE', varese: 'VA', lucca: 'LU', arezzo: 'AR', 'san giovanni in persiceto': 'BO', luogosanto: 'SS' };
+const nomeBello = (k) => k.replace(/(^|[ '])(\p{L})/gu, (m, a, b) => a + b.toUpperCase()).replace(/ In /, ' in ');
+function comune(x, escludi = []) {
+  let best = null;
+  for (const k of Object.keys(COMUNI)) {
+    const i = x.indexOf(` ${k} `);
+    if (i >= 0 && !escludi.includes(k) && (!best || k.length > best.k.length)) best = { k, i };
+  }
+  return best ? { nome: nomeBello(best.k), sigla: COMUNI[best.k], i: best.i } : null;
+}
+const CITTA = { roma: [41.80, 12.25], fiumicino: [41.80, 12.25], milano: [45.63, 8.72], malpensa: [45.63, 8.72], linate: [45.45, 9.28], napoli: [40.88, 14.29], bari: [41.14, 16.76], catania: [37.47, 15.07], palermo: [38.18, 13.10], torino: [45.20, 7.65], venezia: [45.50, 12.35], bologna: [44.53, 11.29], cagliari: [39.25, 9.06], parigi: [49.01, 2.55], londra: [51.47, -0.45], madrid: [40.47, -3.56], barcellona: [41.30, 2.08], berlino: [52.36, 13.50], amsterdam: [52.31, 4.76], lisbona: [38.77, -9.13], atene: [37.94, 23.94], bruxelles: [50.90, 4.48], 'new york': [40.64, -73.78], dubai: [25.25, 55.36], tirana: [41.41, 19.72] };
+function tratta(x) {
+  const m = x.match(/ da ([a-z' ]+?) (?:a|per) ([a-z' ]+?)[ ,.]/);
+  if (!m) return null;
+  const da = Object.keys(CITTA).find((c) => m[1].endsWith(c)), a = Object.keys(CITTA).find((c) => m[2].startsWith(c));
+  if (!da || !a) return null;
+  const [p1, l1] = CITTA[da].map((v) => v * Math.PI / 180), [p2, l2] = CITTA[a].map((v) => v * Math.PI / 180);
+  const km = 2 * 6371 * Math.asin(Math.sqrt(Math.sin((p2 - p1) / 2) ** 2 + Math.cos(p1) * Math.cos(p2) * Math.sin((l2 - l1) / 2) ** 2));
+  return { da: nomeBello(da), a: nomeBello(a), km: Math.round(km) };
+}
+
+// ---------- i casi: cosa capire, cosa chiedere, cosa scoprire subito ----------
+
+const CASI = [
+  {
+    id: 'multa', strumento: 'Faccio ricorso?', braccio: '04 · Ti difende',
+    parole: [' multa', ' multe', 'verbale', 'autovelox', 'contravvenzion', ' ztl', 'divieto di sosta', 'strisce blu', 'semaforo', 'tutor', 'eccesso di velocita'],
+    leggi(x) {
+      const s = {};
+      s.tipo = /autovelox|velocita|tutor|km\/h|all'ora/.test(x) ? 'Eccesso di velocità' : / ztl|zona a traffico/.test(x) ? 'ZTL' : /sosta|strisce blu|parchegg/.test(x) ? 'Sosta' : /semaforo|rosso/.test(x) ? 'Semaforo rosso' : null;
+      const c = comune(x); if (c) s.comune = c;
+      const ds = date(x);
+      for (const d of ds) {
+        if (vicino(x, d.i, ['arrivat', 'notificat', 'ricevut', 'consegnat', 'raccomandat', 'postino', 'casa'])) s.notifica = d.d; else if (!s.violazione) s.violazione = d.d; else s.notifica = d.d;
+      }
+      const e = soldi(x); if (e) s.importo = e;
+      const v = x.match(/ (\d{2,3}) ?(?:km\/h|all'ora|orari)/); if (v) s.velocita = +v[1];
+      if (/gia pagat|l'ho pagat|ho pagato/.test(x)) s.pagata = true;
+      return s;
+    },
+    gettoni: (s) => [s.tipo && ['Tipo', s.tipo], s.comune && ['Dove', s.comune.nome], s.violazione && ['Violazione', breve(s.violazione)], s.notifica && ['Arrivata', breve(s.notifica)], s.importo && ['Importo', eu(s.importo)], s.velocita && ['Velocità', s.velocita + ' km/h'], s.pagata !== undefined && ['Già pagata', s.pagata ? 'sì' : 'no']].filter(Boolean),
+    riassunto: (s) => `Una multa${s.tipo ? ` per ${s.tipo.toLowerCase()}` : ''}${s.comune ? ` a ${s.comune.nome}` : ''}${s.importo ? `, da ${eu(s.importo)}` : ''}.`,
+    domande: [
+      { id: 'violazione', se: (s) => !s.violazione, testo: 'Quando è successo? È la data scritta sul verbale.', data: true },
+      { id: 'notifica', se: (s) => !s.notifica, testo: 'Quando ti è arrivato il verbale a casa?', scelte: [['Oggi', () => OGGI], ['Ieri', () => piuGiorni(OGGI, -1)]], data: true },
+      { id: 'pagata', se: (s) => s.pagata === undefined, testo: 'L\'hai già pagata?', scelte: [['No', () => false], ['Sì', () => true]] },
+    ],
+    scoperte(s) {
+      const out = [];
+      if (s.pagata) out.push({ tono: 'forse', testo: '<b>Se l\'hai già pagata, il ricorso di solito non si può più fare</b>: pagare chiude la questione. Lo strumento ti dice le eccezioni.' });
+      if (s.violazione && s.notifica) {
+        const g = giorniTra(s.violazione, s.notifica);
+        if (g > 90) out.push({ tono: 'si', testo: `<b>Ti è arrivata ${g} giorni dopo la violazione.</b> Se il verbale non ti è stato consegnato subito, chi ha fatto la multa ha 90 giorni per notificarlo: oltre, la multa si può annullare.`, fonte: 'Codice della strada, art. 201' });
+        else if (g >= 0) out.push({ tono: 'info', testo: `Notificata ${g} giorni dopo la violazione: entro i 90 giorni previsti.`, fonte: 'Codice della strada, art. 201' });
+      }
+      if (s.notifica && !s.pagata) {
+        const r = piuGiorni(s.notifica, 60), gdp = piuGiorni(s.notifica, 30), sc = piuGiorni(s.notifica, 5);
+        if (sc >= OGGI && s.importo) out.push({ tono: 'forse', testo: `<b>Se paghi entro il ${lungo(sc)}</b> di solito hai lo sconto del 30%: ${eu(Math.round(s.importo * 70) / 100)} invece di ${eu(s.importo)}. Ma pagando rinunci al ricorso.`, fonte: 'Codice della strada, art. 202' });
+        out.push({ tono: r >= OGGI ? 'info' : 'forse', testo: r >= OGGI ? `<b>Ricorso al Prefetto entro il ${lungo(r)}</b>, gratis. Al Giudice di Pace entro il ${lungo(gdp)}, con il contributo.` : `I 60 giorni per il ricorso al Prefetto sono passati il ${lungo(r)}.`, fonte: 'Codice della strada, artt. 203-204-bis' });
+      }
+      if (s.comune) out.push({ tono: 'info', testo: `Il ricorso va alla <b>Prefettura di ${s.comune.nome}</b>: la PEC la trovi già scritta.` });
+      return out;
+    },
+  },
+  {
+    id: 'volo', strumento: 'Mi rimborsano?', braccio: '04 · Ti difende',
+    parole: [' volo', 'aereo', 'cancellat', 'overbooking', 'imbarco negato'],
+    leggi(x) {
+      const s = {};
+      const h = ore(x); if (h !== null) s.ore = h;
+      if (/cancellat/.test(x)) s.cancellato = true;
+      const t = tratta(x); if (t) s.tratta = t;
+      const d = date(x)[0]; if (d) s.data = d.d;
+      const f = (' ' + testoGrezzo + ' ').match(/ ([A-Z]{2}|[A-Z]\d|\d[A-Z]) ?(\d{2,4}) /); if (f) s.volo = f[1] + f[2];
+      return s;
+    },
+    gettoni: (s) => [s.cancellato && ['Volo', 'cancellato'], s.ore != null && ['Ritardo', s.ore + ' ore'], s.tratta && ['Tratta', `${s.tratta.da} → ${s.tratta.a}`], s.tratta && ['Distanza', `${new Intl.NumberFormat('it-IT', { useGrouping: 'always' }).format(s.tratta.km)} km`], s.data && ['Giorno', breve(s.data)], s.volo && ['Volo', s.volo]].filter(Boolean),
+    riassunto: (s) => `Un volo ${s.cancellato ? 'cancellato' : 'in ritardo'}${s.tratta ? ` da ${s.tratta.da} a ${s.tratta.a}` : ''}.`,
+    domande: [
+      { id: 'ore', se: (s) => !s.cancellato && s.ore == null, testo: 'Con quanto ritardo sei arrivato a destinazione?', scelte: [['Meno di 2 ore', () => 1], ['Da 2 a 3 ore', () => 2.5], ['Da 3 a 4 ore', () => 3.5], ['Più di 4 ore', () => 5]] },
+      { id: 'tratta', se: (s) => !s.tratta, testo: 'Da dove a dove?', scelte: [['Roma → Parigi', () => tratta(' da roma a parigi ')], ['Milano → Napoli', () => tratta(' da milano a napoli ')], ['Roma → New York', () => tratta(' da roma a new york ')]] },
+    ],
+    scoperte(s) {
+      const out = [];
+      if (s.tratta && (s.cancellato || s.ore >= 3)) {
+        const c = s.tratta.km <= 1500 ? 250 : s.tratta.km <= 3500 ? 400 : 600;
+        out.push({ tono: 'si', testo: `<b>Possibile compensazione: ${c} € a passeggero</b>, oltre al rimborso o al volo alternativo. Non spetta se la causa è straordinaria (meteo, scioperi esterni): lo strumento lo controlla.`, fonte: 'Regolamento (CE) 261/2004, art. 7' });
+      } else if (s.ore != null && s.ore < 3 && s.ore >= 2) out.push({ tono: 'forse', testo: 'Sotto le 3 ore all\'arrivo la compensazione non spetta, ma hai diritto ad assistenza: pasti e bevande, e il rimborso di quello che hai speso.', fonte: 'Regolamento (CE) 261/2004, art. 9' });
+      else if (s.ore != null && s.ore < 2) out.push({ tono: 'info', testo: 'Con meno di 2 ore di ritardo il regolamento europeo non dà compensazioni.' });
+      out.push({ tono: 'info', testo: 'Prima si scrive alla compagnia aerea: la lettera la trovi pronta, da firmare.' });
+      return out;
+    },
+  },
+  {
+    id: 'lavoro', strumento: 'Lavoro: i tuoi diritti', braccio: '04 · Ti difende',
+    parole: ['licenziat', 'licenziament', 'mi hanno mandato via', 'stipendio non', 'non mi pagano', 'dimission', ' tfr'],
+    leggi(x) {
+      const s = {};
+      s.caso = /licenzi|mandato via/.test(x) ? 'Licenziamento' : /dimission/.test(x) ? 'Dimissioni' : /tfr/.test(x) ? 'TFR' : 'Stipendio non pagato';
+      const d = date(x)[0]; if (d) s.lettera = d.d;
+      const c = comune(x); if (c) s.comune = c;
+      return s;
+    },
+    gettoni: (s) => [['Caso', s.caso], s.lettera && ['Lettera del', breve(s.lettera)], s.comune && ['Dove', s.comune.nome]].filter(Boolean),
+    riassunto: (s) => s.caso === 'Licenziamento' ? 'Ti hanno licenziato.' : s.caso === 'Stipendio non pagato' ? 'Non ti pagano lo stipendio.' : `${s.caso}.`,
+    domande: [{ id: 'lettera', se: (s) => s.caso === 'Licenziamento' && !s.lettera, testo: 'Quando hai ricevuto la lettera di licenziamento?', scelte: [['Oggi', () => OGGI], ['Ieri', () => piuGiorni(OGGI, -1)]], data: true }],
+    scoperte(s) {
+      const out = [];
+      if (s.caso === 'Licenziamento' && s.lettera) {
+        const f = piuGiorni(s.lettera, 60), g = giorniTra(OGGI, f);
+        out.push({ tono: g >= 0 ? 'forse' : 'info', testo: g >= 0 ? `<b>Per contestarlo hai tempo fino al ${lungo(f)}</b> (${g} giorni): basta una lettera scritta al datore di lavoro, anche tramite il sindacato. Poi 180 giorni per andare dal giudice.` : `I 60 giorni per contestarlo sono passati il ${lungo(f)}: chiedi subito a un sindacato o a un avvocato.`, fonte: 'Legge 604/1966, art. 6' });
+      }
+      if (s.comune) out.push({ tono: 'info', testo: `L'<b>Ispettorato del lavoro</b> della provincia di ${s.comune.nome} è gratis: la PEC è già nella lettera.` });
+      return out;
+    },
+  },
+  {
+    id: 'eredita', strumento: 'Un\'eredità', braccio: '03 · Trova la strada',
+    parole: [' e morto', ' e morta', 'e mancato', 'e mancata', 'decesso', 'eredita', 'successione', ' lutto'],
+    leggi(x) {
+      const s = {};
+      const l = x.match(/ (mio padre|mia madre|mio marito|mia moglie|mio fratello|mia sorella|mio nonno|mia nonna|mio zio|mia zia|mio figlio|mia figlia|il mio compagno|la mia compagna)/); if (l) s.chi = l[1];
+      const d = date(x)[0]; if (d) s.data = d.d;
+      if (/debit/.test(x)) s.debiti = true;
+      if (/casa|appartamento|immobil/.test(x)) s.casa = true;
+      return s;
+    },
+    gettoni: (s) => [s.chi && ['Chi', s.chi], s.data && ['Il', breve(s.data)], s.casa && ['Beni', 'una casa'], s.debiti && ['Debiti', 'forse']].filter(Boolean),
+    riassunto: (s) => `Mi dispiace${s.chi ? ` per ${s.chi}` : ''}. Ti dico solo le cose con una scadenza, una alla volta.`,
+    domande: [{ id: 'data', se: (s) => !s.data, testo: 'In che giorno è mancato? Serve per le scadenze.', data: true }],
+    scoperte(s) {
+      const out = [];
+      if (s.data) {
+        out.push({ tono: 'info', testo: `<b>Dichiarazione di successione entro il ${lungo(piuMesi(s.data, 12))}</b>: 12 mesi dal giorno del decesso. Non serve se non ci sono case o terreni e il resto vale meno di 100.000 €, tra coniuge e figli.`, fonte: 'D.lgs. 346/1990, art. 31 (testo unico in vigore dal 2025)' });
+        if (s.debiti) out.push({ tono: 'forse', testo: `<b>Se temi i debiti, non usare i soldi e i beni prima di aver deciso.</b> Chi è già in possesso dei beni ha 3 mesi, fino al ${lungo(piuMesi(s.data, 3))}, per fare l'inventario.`, fonte: 'Codice civile, art. 485' });
+      }
+      return out;
+    },
+  },
+  {
+    id: 'buca', strumento: 'Segnalazioni urbane', braccio: '08 · Si prende cura dei luoghi',
+    parole: [' buca', ' buche', 'lampione', 'marciapiede', 'rifiuti abbandonat', 'albero caduto', 'perdita d\'acqua', 'tombino'],
+    leggi(x) {
+      const s = {};
+      s.cosa = / buc/.test(x) ? 'Una buca' : /lampion/.test(x) ? 'Un lampione' : /marciapied/.test(x) ? 'Un marciapiede' : /rifiuti/.test(x) ? 'Rifiuti abbandonati' : /albero/.test(x) ? 'Un albero' : /tombino/.test(x) ? 'Un tombino' : 'Una perdita d\'acqua';
+      const c = comune(x); if (c) s.comune = c;
+      const v = x.match(/ (via|viale|piazza|corso|largo) ([a-z' ]{3,30}?)(?: a | ad | in | ,|\.| $| e | che | davanti| vicino)/); if (v) s.via = nomeBello(`${v[1]} ${v[2]}`.trim());
+      if (/pericol|cadut|ferit|incident/.test(x)) s.pericolo = true;
+      return s;
+    },
+    gettoni: (s) => [['Cosa', s.cosa], s.via && ['Via', s.via], s.comune && ['Comune', s.comune.nome], s.pericolo && ['Pericolo', 'sì']].filter(Boolean),
+    riassunto: (s) => `${s.cosa}${s.via ? ` in ${s.via}` : ''}${s.comune ? ` a ${s.comune.nome}` : ''}.`,
+    domande: [{ id: 'comune', se: (s) => !s.comune, testo: 'In quale Comune?', comune: true }],
+    scoperte(s) {
+      const out = [];
+      if (s.pericolo) out.push({ tono: 'forse', testo: '<b>Se c\'è pericolo adesso, chiama il 112</b> o la Polizia locale. La segnalazione scritta viene dopo.' });
+      if (s.comune) out.push({ tono: 'info', testo: `Se la strada è comunale interviene il <b>Comune di ${s.comune.nome}</b>: la segnalazione formale va alla sua PEC, e dopo 30 giorni ti preparo il sollecito.` });
+      return out;
+    },
+  },
+  {
+    id: 'aiuti', strumento: 'Per te', braccio: 'Il Polpo intero',
+    parole: ['bonus', 'aiuti', 'aiuto', ' isee', 'mi spetta', 'assegno', 'agevolazion', 'sussidi'],
+    leggi(x) {
+      const s = {};
+      const c = comune(x); if (c) s.comune = c;
+      const e = x.match(/ (?:ho )?(\d{2}) anni/); if (e) s.eta = +e[1];
+      const f = x.match(/ (un|una|due|tre|quattro|\d) figl[ie]/); if (f) s.figli = num(f[1]);
+      const i = x.match(/ isee (?:di |da |a |sotto i |intorno ai )?(\d{1,3}(?:\.\d{3})?|\d+ ?mila)/); if (i) s.isee = /mila/.test(i[1]) ? parseInt(i[1], 10) * 1000 : Number(i[1].replace('.', ''));
+      if (/pensione minima|pensionat/.test(x)) s.pensione = true;
+      return s;
+    },
+    gettoni: (s) => [s.comune && ['Comune', s.comune.nome], s.eta && ['Età', s.eta + ' anni'], s.figli != null && ['Figli', String(s.figli)], s.isee && ['ISEE', eu(s.isee)], s.pensione && ['Pensione', 'sì']].filter(Boolean),
+    riassunto: () => 'Vediamo cosa ti spetta.',
+    domande: [
+      { id: 'comune', se: (s) => !s.comune, testo: 'Dove abiti? Così ci metto anche gli aiuti della tua Regione.', comune: true },
+      { id: 'figli', se: (s) => s.figli == null && !s.pensione, testo: 'Hai figli che vivono con te?', scelte: [['No', () => 0], ['Uno', () => 1], ['Due', () => 2], ['Tre o più', () => 3]] },
+    ],
+    scoperte(s) {
+      const out = [];
+      if (s.comune) out.push({ tono: 'si', testo: `<b>Ti preparo la scheda di ${s.comune.nome}</b>: gli aiuti nazionali e della Regione, chi raccoglie i rifiuti, la Prefettura per le multe, i conti del Comune. Le risposte che mi hai dato sono già lì.` });
+      if (s.figli > 0) out.push({ tono: 'info', testo: 'Con figli a carico c\'è sempre l\'<b>assegno unico</b>: anche senza ISEE, al minimo.', fonte: 'D.lgs. 230/2021' });
+      return out;
+    },
+  },
+];
+
+// ---------- «Non so da dove partire» ----------
+
+const GUIDA = [
+  ['Mi è arrivato qualcosa da pagare', 'Multa, cartella, bolletta, IMU', [['Una multa', 'multa'], ['Una cartella o un avviso', null, 'Una cartella o un avviso da pagare'], ['Una bolletta troppo alta', null, 'Mi rimborsano?'], ['L\'IMU', null, 'IMU: quanto pago']]],
+  ['Ho subito un torto', 'Volo, lavoro, banca, acquisti', [['Un volo o un treno', 'volo'], ['Al lavoro', 'lavoro'], ['La banca', null, 'Problemi con la banca'], ['Un acquisto che si è rotto', null, 'Si è rotto o ci ho ripensato']]],
+  ['Voglio sapere cosa mi spetta', 'Bonus, pensione, disabilità', [['Bonus e aiuti', 'aiuti'], ['La pensione', null, 'Quando vado in pensione'], ['Disabilità e legge 104', null, 'Disabilità: permessi e agevolazioni']]],
+  ['È successa una cosa e non so cosa fare', 'Un lutto, un trasloco, un documento', [['È mancata una persona cara', 'eredita'], ['Devo fare una pratica', null, 'Navigatore dei servizi']]],
+  ['Un ufficio non mi risponde', 'Pratiche ferme, documenti negati', [['Una pratica ferma', null, 'Reclami alla PA'], ['Voglio vedere un documento', null, 'Chiedo gli atti']]],
+  ['Qualcosa non va dove abito', 'Strade, rifiuti, il mio Comune', [['Una buca, un lampione', 'buca'], ['Come spende il mio Comune', 'aiuti']]],
+];
+
+// ---------- l'interfaccia ----------
+
+const form = $('#compositore'), t = $('#testo'), capito = $('#capito'), filo = $('#filo'), invia = $('.invia');
+let testoGrezzo = '', ultimo = null;
+
+function capisci(testo) {
+  testoGrezzo = testo;
+  const x = norm(testo);
+  const punti = CASI.map((c) => [c, c.parole.reduce((n, p) => n + (x.includes(p) ? 1 : 0), 0)]).filter(([, n]) => n > 0).sort((a, b) => b[1] - a[1]);
+  if (!punti.length) return null;
+  const caso = punti[0][0];
+  return { caso, s: caso.leggi(x), altri: punti.slice(1, 3).map(([c]) => c) };
+}
+
+const gettone = (k, v, i = 0, cl = '') => `<span class="gettone ${cl}" style="--i:${i}"><small>${esc(k)}</small><b>${esc(v)}</b></span>`;
+
+function mostraCapito() {
+  const c = capisci(t.value);
+  invia.toggleAttribute('data-vuoto', !t.value.trim());
+  const firma = c ? c.caso.id + JSON.stringify(c.caso.gettoni(c.s)) : '';
+  if (firma === ultimo) return;
+  ultimo = firma;
+  capito.innerHTML = c ? gettone('Strumento', c.caso.strumento, 0, 'strumento') + c.caso.gettoni(c.s).map(([k, v], i) => gettone(k, v, i + 1)).join('') : '';
+  guarda(!!c);
+}
+
+function guarda(contento) { // le pupille si spostano verso il testo quando il Polpo capisce
+  for (const id of ['pupilla1', 'pupilla2']) $('#' + id).setAttribute('cx', (id === 'pupilla1' ? 6 : 20) + (contento ? 1.6 : 0));
+}
+
+let attesa;
+t.addEventListener('input', () => {
+  t.style.height = 'auto'; t.style.height = Math.min(t.scrollHeight, 220) + 'px';
+  clearTimeout(attesa); attesa = setTimeout(mostraCapito, 90);
+});
+t.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); form.requestSubmit(); } });
+form.addEventListener('submit', (e) => { e.preventDefault(); if (t.value.trim()) avvia(t.value); else t.focus(); });
+
+const FACCIA = '<span class="faccia" aria-hidden="true"><svg viewBox="0 0 26 14"><circle cx="6" cy="7" r="5" fill="none" stroke="#0B0B0A" stroke-width="1.8"/><circle cx="20" cy="7" r="5" fill="none" stroke="#0B0B0A" stroke-width="1.8"/><path d="M11 7h4" stroke="#0B0B0A" stroke-width="1.8"/><circle cx="7.4" cy="7" r="2" fill="#0B0B0A"/><circle cx="21.4" cy="7" r="2" fill="#0B0B0A"/></svg></span>';
+const ICONE = { si: '<path d="M5 12l5 5L20 7"/>', forse: '<path d="M12 8v5M12 16.5v.5"/><circle cx="12" cy="12" r="9"/>', info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/>' };
+const icona = (tono) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">${ICONE[tono]}</svg>`;
+
+function mio(testo) { filo.insertAdjacentHTML('beforeend', `<div class="mio">${esc(testo)}</div>`); }
+function polpo(html) { const n = document.createElement('div'); n.className = 'polpo'; n.innerHTML = FACCIA + `<div class="nuvola">${html}</div>`; filo.append(n); n.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); return n.querySelector('.nuvola'); }
+
+let stato = null;
+function avvia(testo) {
+  filo.innerHTML = '';
+  mio(testo);
+  t.value = ''; t.style.height = ''; capito.innerHTML = ''; ultimo = null; invia.setAttribute('data-vuoto', '');
+  const c = capisci(testo);
+  if (!c) return nonCapito();
+  stato = { caso: c.caso, s: c.s, altri: c.altri, chieste: new Set() };
+  passo(true);
+}
+
+function passo(primo) {
+  const { caso, s } = stato;
+  const g = caso.gettoni(s);
+  const d = caso.domande.find((q) => q.se(s) && !stato.chieste.has(q.id));
+  const tot = g.length + caso.domande.filter((q) => q.se(s) && !stato.chieste.has(q.id)).length;
+  const html = [
+    primo ? `<p class="occhiello">${esc(caso.braccio)} · ${esc(caso.strumento)}</p><p class="riassunto">${esc(caso.riassunto(s))}</p>` : '',
+    primo && g.length ? `<p class="conto">HO GIÀ SCRITTO ${g.length} ${g.length === 1 ? 'RISPOSTA' : 'RISPOSTE'}</p><div class="scritte">${g.map(([k, v], i) => gettone(k, v, i)).join('')}</div>` : '',
+  ].join('');
+  if (d) {
+    const nuv = polpo(html + `<p>${esc(d.testo)}</p><div class="risposte"></div><div class="barretta"><i style="width:${Math.round(100 * g.length / Math.max(tot, 1))}%"></i></div>`);
+    const box = nuv.querySelector('.risposte');
+    for (const [et, val] of d.scelte || []) {
+      const b = document.createElement('button'); b.type = 'button'; b.textContent = et;
+      b.onclick = () => rispondi(d, et, val()); box.append(b);
+    }
+    if (d.data) {
+      const w = document.createElement('label'); w.className = 'data';
+      w.innerHTML = `${d.scelte ? 'Altro giorno' : 'Scegli il giorno'} <input type="date" max="${OGGI.toISOString().slice(0, 10)}">`;
+      w.querySelector('input').onchange = (e) => { const v = e.target.value; if (v) rispondi(d, lungo(new Date(v + 'T12:00')), new Date(v + 'T12:00')); };
+      box.append(w);
+    }
+    if (d.comune) {
+      for (const k of ['roma', 'milano', 'napoli', 'bari']) { const b = document.createElement('button'); b.type = 'button'; b.textContent = nomeBello(k); b.onclick = () => rispondi(d, nomeBello(k), { nome: nomeBello(k), sigla: COMUNI[k] }); box.append(b); }
+    }
+    const salta = document.createElement('button'); salta.type = 'button'; salta.className = 'link'; salta.textContent = 'Non lo so'; salta.style.border = '0';
+    salta.onclick = () => rispondi(d, 'Non lo so', undefined); box.append(salta);
+    return;
+  }
+  fine(html);
+}
+
+function rispondi(d, etichetta, valore) {
+  stato.chieste.add(d.id);
+  if (valore !== undefined) stato.s[d.id] = valore;
+  filo.querySelectorAll('.risposte').forEach((r) => r.remove());
+  mio(etichetta);
+  setTimeout(() => passo(false), 220);
+}
+
+function fine(html) {
+  const { caso, s, altri } = stato;
+  const sc = caso.scoperte(s);
+  const n = caso.gettoni(s).length;
+  const nuv = polpo(html + (sc.length ? '' : '<p>Ho quello che serve per cominciare.</p>')
+    + sc.map((x, i) => `<div class="scoperta" data-tono="${x.tono}" style="animation-delay:${i * 120}ms">${icona(x.tono)}<div>${x.testo}${x.fonte ? `<span class="quando">${esc(x.fonte)}</span>` : ''}</div></div>`).join('')
+    + `<div class="porta"><button type="button" class="apri"><small>${n} ${n === 1 ? 'risposta già scritta' : 'risposte già scritte'}</small>Apri ${esc(caso.strumento)} →</button>`
+    + `<button type="button" class="link" data-altro>Non è questo</button></div>`);
+  nuv.querySelector('.apri').onclick = () => avviso(`Nel sito vero qui si apre ${caso.strumento} con le ${n} risposte già scritte ed evidenziate, da controllare. Passano nella memoria del telefono, mai nell'indirizzo della pagina.`);
+  nuv.querySelector('[data-altro]').onclick = () => {
+    mio('Non è questo');
+    const voci = [...altri.map((c) => [c.strumento, 'Potrebbe essere questo', c.id]), ['Raccontalo in chat', 'L\'assistente AI del Polpo, con le stesse regole', 'chat'], ['Non so da dove partire', 'Ti faccio io qualche domanda', 'guida']];
+    carte(polpo('<p>Allora proviamo così:</p><div class="carte"></div>'), voci.map(([a, b, id]) => [a, b, () => (id === 'guida' ? guida() : id === 'chat' ? avviso('Nel sito vero il testo passa alla chat dell\'assistente AI, solo se lo chiedi.') : riparti(id))]));
+  };
+}
+
+function riparti(id) { const caso = CASI.find((c) => c.id === id); stato = { caso, s: caso.leggi(' '), altri: [], chieste: new Set() }; passo(true); }
+
+function carte(nuv, voci) {
+  const box = nuv.querySelector('.carte');
+  for (const [titolo, sotto, fare] of voci) {
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'carta';
+    b.innerHTML = `<b>${esc(titolo)}</b><span>${esc(sotto)}</span>`;
+    b.onclick = () => { box.querySelectorAll('.carta').forEach((x) => (x.disabled = true)); mio(titolo); setTimeout(fare, 200); };
+    box.append(b);
+  }
+}
+
+function nonCapito() {
+  carte(polpo('<p class="riassunto">Non sono sicuro di aver capito.</p><p>Dimmelo con altre parole, oppure scegli da qui:</p><div class="carte"></div>'),
+    GUIDA.map(([a, b, sotto]) => [a, b, () => secondo(sotto)]));
+}
+function guida() {
+  filo.innerHTML = '';
+  carte(polpo('<p class="occhiello">Da dove partire</p><p class="riassunto">Nessun problema: dimmi di cosa si tratta.</p><div class="carte"></div>'), GUIDA.map(([a, b, sotto]) => [a, b, () => secondo(sotto)]));
+}
+function secondo(sotto) {
+  carte(polpo('<p>Più precisamente?</p><div class="carte"></div>'), sotto.map(([a, id, nome]) => [a, id ? 'Ti faccio due domande' : nome, () => (id ? riparti(id) : avviso(`Nel sito vero qui si apre ${nome}.`))]));
+}
+
+function avviso(testo) { document.querySelector('.toast')?.remove(); const n = document.createElement('div'); n.className = 'toast'; n.textContent = testo; document.body.append(n); setTimeout(() => n.remove(), 5200); }
+
+// esempi e testo che si scrive da solo nel segnaposto
+const ESEMPI = [
+  ['multa', 'Mi è arrivata ieri una multa per autovelox a Bari del 2 agosto, 175 euro'],
+  ['volo', 'Il volo da Roma a Parigi del 28 novembre è arrivato con 4 ore di ritardo'],
+  ['licenziato', 'Mi hanno licenziato, la lettera è del 20 novembre'],
+  ['lutto', 'È morto mio padre il 10 ottobre, aveva una casa e forse dei debiti'],
+  ['buca', 'C\'è una buca pericolosa in via Garibaldi a Lecce'],
+  ['bonus', 'Ho due figli e abito a Treviso: che aiuti ci sono?'],
+];
+const es = $('#esempi');
+for (const [b, testo] of ESEMPI) { const x = document.createElement('button'); x.type = 'button'; x.textContent = b; x.onclick = () => scriviPiano(testo); es.append(x); }
+const ns = document.createElement('button'); ns.type = 'button'; ns.className = 'nonso'; ns.textContent = 'Non so da dove partire'; ns.onclick = guida; es.append(ns);
+
+let scrivendo = null;
+function scriviPiano(testo) { // l'esempio si scrive lettera per lettera, così si vede il Polpo capire
+  clearInterval(scrivendo); t.value = ''; t.focus(); let i = 0;
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { t.value = testo; t.dispatchEvent(new Event('input')); return; }
+  scrivendo = setInterval(() => { t.value = testo.slice(0, ++i); t.dispatchEvent(new Event('input')); if (i >= testo.length) clearInterval(scrivendo); }, 28);
+}
+const SEGNAPOSTO = ['mi è arrivata una multa dopo quattro mesi…', 'il volo era in ritardo di cinque ore…', 'non mi pagano lo stipendio da due mesi…', 'davanti a casa c\'è una buca…', 'che aiuti ci sono per i miei figli?'];
+let k = 0, j = 0, giu = false;
+setInterval(() => {
+  if (filo.children.length) { t.placeholder = 'Racconta un\'altra cosa'; return; }
+  if (document.activeElement === t || t.value) { t.placeholder = 'Scrivi con parole tue, come lo diresti a un amico'; return; }
+  const p = SEGNAPOSTO[k];
+  j += giu ? -2 : 1;
+  if (j > p.length + 24) giu = true;
+  if (j <= 0) { giu = false; j = 0; k = (k + 1) % SEGNAPOSTO.length; }
+  t.placeholder = p.slice(0, Math.min(j, p.length));
+}, 55);
+})();
+</script>
+</body>
+</html>

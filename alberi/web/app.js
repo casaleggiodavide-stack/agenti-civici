@@ -6,6 +6,7 @@ import { caricaEnti, cerca } from '../../chiedo-gli-atti/src/enti.js';
 import { EDIZIONI, FOTO, TOTALE, sommaAlberi, prossimaGiornata } from '../src/edizioni.js';
 import { PASSI, VIVAI, NAZIONALE, FONTI, REGIONI, faseDi } from '../src/guida.js';
 import { letteraComune, letteraVivaio, oggettoComune, oggettoVivaio } from '../src/lettere.js';
+import { prendiPassaggio } from '../src/comune/passaggio.js';
 
 const n = (x) => Math.round(x).toLocaleString('it-IT', { useGrouping: 'always' });
 const oggi = new Date().toISOString().slice(0, 10);
@@ -143,6 +144,34 @@ $('#regione')?.addEventListener('change', (e) => {
   dati.regione = e.target.value; salva();
   if (lettera === 'vivaio') { campi(); documento(); }
 });
+
+// Dallo sportello della home («Raccontalo al Polpo»): area, numero di alberi, data, Regione e quale lettera.
+// Compila solo i campi ancora vuoti (mai chi scrive né i suoi recapiti), come comune/modulo.js.
+const passate = prendiPassaggio('alberi-v1');
+const dalPolpo = [];
+if (passate) {
+  const validi = { area: /^[\p{L}\d' .-]{2,80}$/u, quanti: /^\d{1,6}$/, data: /^\d{4}-\d{2}-\d{2}$/ };
+  for (const k of ['area', 'quanti', 'data']) {
+    const v = typeof passate[k] === 'string' ? passate[k].trim() : '';
+    if (v && validi[k].test(v) && !dati[k]) { dati[k] = v; dalPolpo.push(k); }
+  }
+  if (REGIONI.includes(passate.regione) && !dati.regione) { dati.regione = passate.regione; dalPolpo.push('regione'); }
+  if (passate.lettera === 'vivaio') { lettera = 'vivaio'; dalPolpo.push('lettera'); }
+  if (dalPolpo.length) salva();
+}
+function segnaDalPolpo() {
+  if (!dalPolpo.length) return;
+  const via = (el, evento) => { if (!el) return; el.dataset.dalPolpo = ''; el.addEventListener(evento, () => { delete el.dataset.dalPolpo; }, { once: true }); };
+  for (const k of dalPolpo) {
+    if (k === 'lettera') via($('[data-lettera="vivaio"]'), 'click');
+    else if (k === 'regione') { via($('#regione'), 'change'); via($('[data-campo="regione"]')?.closest('label'), 'change'); }
+    else via($(`[data-campo="${k}"]`)?.closest('label'), 'input');
+  }
+  document.head.insertAdjacentHTML('beforeend', '<style>label[data-dal-polpo] { margin-inline: -8px; padding: 4px 8px; border-radius: 10px; background: var(--accento-tenue); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accento) 45%, transparent); } select[data-dal-polpo], button[data-dal-polpo] { box-shadow: 0 0 0 3px color-mix(in srgb, var(--accento) 45%, transparent); }</style>');
+  const n = dalPolpo.length;
+  $('#lettere .scegli-lettera')?.insertAdjacentHTML('beforebegin', `<p class="dal-polpo" role="status"><b>${n === 1 ? 'Ho già scritto una risposta' : `Ho già scritto ${n} risposte`}</b> da quello che mi hai raccontato: ${n === 1 ? 'è evidenziata' : 'sono evidenziate'}. Controllale, poi completa il resto.</p>`);
+}
+
 if (dati.regione && $('#regione')) { $('#regione').value = dati.regione; $('#vivaio-regione').innerHTML = vivaioHtml(dati.regione); }
 
 let indice = null;
@@ -181,5 +210,11 @@ $('#cancella').addEventListener('click', () => { dati = {}; try { localStorage.r
 $('#fonti').innerHTML = Object.values(FONTI).map((f) => `<li>${link(f)}</li>`).join('');
 
 enteHtml();
-campi();
-documento();
+if (lettera === 'vivaio') scegli('vivaio');
+else { campi(); documento(); }
+segnaDalPolpo();
+// il Comune nominato: si propone nella ricerca dell'ente, da scegliere a mano
+if (typeof passate?.comune === 'string' && passate.comune.trim() && !dati.ente) {
+  $('#cerca-ente').value = passate.comune.trim().slice(0, 80);
+  $('#cerca-ente').dispatchEvent(new Event('input'));
+}

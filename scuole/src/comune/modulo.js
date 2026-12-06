@@ -6,6 +6,7 @@
 // Ogni domanda: { id, sezione, tipo, etichetta, aiuto?, opzioni?, visibile?(r), segnaposto? }
 
 import { $, esc, numero, archivio } from './interfaccia.js';
+import { prendiPassaggio } from './passaggio.js';
 
 function campo(d) {
   const id = 'q-' + d.id;
@@ -49,6 +50,19 @@ function campo(d) {
 export function creaModulo({ form, sezioni, domande, chiave, alCambio }) {
   const memoria = archivio(chiave);
   const stato = { risposte: memoria.leggi({}), esempio: false };
+  // Dallo sportello della home («Raccontalo al Polpo»): compila solo le risposte vuote.
+  const passate = prendiPassaggio(chiave);
+  const dalPolpo = [];
+  if (passate) {
+    for (const d of domande) {
+      const v = passate[d.id];
+      if (v === undefined || v === null || v === '' || stato.risposte[d.id] !== undefined) continue;
+      if ((d.tipo === 'scelta' || d.tipo === 'elenco') && !d.opzioni.some(([o]) => o === v)) continue;
+      stato.risposte[d.id] = v;
+      dalPolpo.push(d.id);
+    }
+    if (dalPolpo.length) memoria.scrivi(stato.risposte);
+  }
 
   form.innerHTML = sezioni.map((s, i) => `
     <section class="sezione" id="s-${s.id}" aria-labelledby="t-${s.id}">
@@ -116,6 +130,22 @@ export function creaModulo({ form, sezioni, domande, chiave, alCambio }) {
   form.addEventListener('input', leggi);
   form.addEventListener('change', leggi);
   riempi();
+  if (dalPolpo.length) {
+    visibilita();
+    for (const id of dalPolpo) {
+      const el = $('#d-' + id, form);
+      if (!el) continue;
+      el.dataset.dalPolpo = '';
+      const via = () => { delete el.dataset.dalPolpo; };
+      el.addEventListener('change', via, { once: true });
+      el.addEventListener('input', via, { once: true });
+    }
+    const n = dalPolpo.length;
+    form.insertAdjacentHTML('afterbegin', `<p class="dal-polpo" role="status"><b>${n === 1 ? 'Ho già scritto una risposta' : `Ho già scritto ${n} risposte`}</b> da quello che mi hai raccontato: ${n === 1 ? 'è evidenziata' : 'sono evidenziate'}. Controllale, poi completa il resto.</p>`);
+    // chi arriva dallo sportello va dritto al questionario, non alla testata
+    const vai = () => setTimeout(() => form.scrollIntoView({ block: 'start' }), 60);
+    if (typeof document !== 'undefined' && document.readyState === 'complete') vai(); else globalThis.addEventListener?.('load', vai, { once: true });
+  }
 
   return {
     get risposte() { return stato.risposte; },

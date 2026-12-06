@@ -2,7 +2,8 @@
 // l'indice degli enti e le schede di una provincia si caricano solo quando servono.
 
 import { $, $$, esc, copia } from '../src/comune/interfaccia.js';
-import { caricaJSON, cercaIn, euroParole, percento, numeroIt, leggiAncora, scriviAncora } from '../src/comune/schede.js';
+import { caricaJSON, cercaIn, euroParole, percento, numeroIt, leggiAncora, scriviAncora, normalizza } from '../src/comune/schede.js';
+import { prendiPassaggio } from '../src/comune/passaggio.js';
 import { FONTI, INDICATORI, livello, PAROLE_LIVELLO, procedure, richiestaAtti, VERIFICATO } from '../src/indicatori.js';
 
 const DATI = new URL('../dati/', import.meta.url);
@@ -254,3 +255,28 @@ document.addEventListener('click', (e) => {
 
 const ancora = leggiAncora();
 if (ancora.cf) apri(ancora.cf);
+
+// Dallo sportello della home («Raccontalo al Polpo»): il Comune raccontato si apre da solo se è nell'elenco
+// degli enti, altrimenti il suo nome va nella ricerca. Arriva nella memoria della scheda, mai nell'indirizzo.
+const passate = prendiPassaggio('appalti-v1');
+async function dalPolpo(p) {
+  const nome = String(p.comune || '').trim();
+  if (!nome) return;
+  let trovato = null;
+  try {
+    const { enti } = await indice();
+    const n = normalizza(nome);
+    const comuni = enti.filter((e) => e[6] && normalizza(e[2]) === n);
+    trovato = comuni.find((e) => e[3] === p.sigla) || (comuni.length === 1 ? comuni[0] : null);
+  } catch { /* l'elenco non si carica: resta la ricerca */ }
+  const avviso = (html) => campo.closest('.cerca').insertAdjacentHTML('afterend', `<p class="dal-polpo" role="status">${html}</p>`);
+  if (trovato) {
+    avviso(`<b>Ho già aperto il Comune di ${esc(nome)}</b> da quello che mi hai raccontato. Se cercavi un altro ente, scrivilo qui sopra.`);
+    apri(trovato[1], trovato[4]);
+  } else {
+    campo.value = nome;
+    avviso(`<b>Ho già scritto «${esc(nome)}» nella ricerca</b> da quello che mi hai raccontato: scegli l'ente giusto dall'elenco.`);
+    campo.dispatchEvent(new Event('input'));
+  }
+}
+if (!ancora.cf && passate) dalPolpo(passate);

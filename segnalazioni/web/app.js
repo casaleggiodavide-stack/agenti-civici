@@ -6,7 +6,7 @@ import { creaModulo } from '../src/comune/modulo.js';
 import { data } from '../src/comune/date.js';
 import { pulsantiCalendario, scaricaIcs, incorporata } from '../src/comune/calendario.js';
 import { montaFoto } from '../src/comune/foto.js';
-import { caricaEnti, cerca } from '../../chiedo-gli-atti/src/enti.js';
+import { caricaEnti, cerca, normalizza } from '../../chiedo-gli-atti/src/enti.js';
 import { SEZIONI, DOMANDE } from '../src/domande.js';
 import { valuta, VERIFICATO } from '../src/regole.js';
 import { documento, oggetto } from '../src/documento.js';
@@ -171,6 +171,19 @@ $('#esci-esempio').addEventListener('click', () => modulo.ricarica());
 $('#cancella').addEventListener('click', () => modulo.azzera());
 // le ricerche di Provincia, ASL e agenzia per l'ambiente usano l'Indice PA: lo carichiamo subito
 enti().then(() => modulo.aggiorna()).catch(() => {});
+
+// Apertura dallo sportello della home o da un altro strumento: #istat=075035 sceglie il Comune,
+// se non ce n'è già uno (l'ancora non arriva al server).
+(async () => {
+  const istat = /(?:^|[#&])istat=(\d{6})/.exec(location.hash)?.[1];
+  if (!istat || modulo.risposte.ente) return;
+  const elenco = await fetch(new URL('../../per-te/dati/comuni.json', import.meta.url)).then((x) => x.json());
+  const riga = elenco.comuni.find(([i]) => i === istat);
+  if (!riga) return;
+  const [, nome, sigla] = riga;
+  const scelto = cerca(await enti(), `comune ${nome}`, 50).find((t) => t.cat === 'L6' && t.prov === sigla && /^comune di /i.test(t.nome) && normalizza(t.comune) === normalizza(nome));
+  if (scelto && !modulo.risposte.ente) { modulo.risposte.ente = scelto; modulo.aggiorna(); }
+})().catch(() => {});
 modulo.aggiorna();
 montaFoto({
   contenitore: $('#foto'), strumento: 'Segnalazioni urbane indipendenti', domande: DOMANDE, oggi: new Date().toISOString().slice(0, 10),

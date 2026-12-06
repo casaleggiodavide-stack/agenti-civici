@@ -7,6 +7,7 @@ import { pulsantiCalendario, scaricaIcs, incorporata } from '../src/comune/calen
 import { caricaJSON, normalizza } from '../src/comune/schede.js';
 import { calcolaImu, CODICI, RICERCA_MEF, VOCI_ALIQUOTA, fmtPerc, testo as testoEsito } from '../src/regole.js';
 import { CAMPI, ESEMPI } from '../src/domande.js';
+import { prendiPassaggio } from '../src/comune/passaggio.js';
 
 const memoria = archivio('imu-v1');
 const ANNI = [[2026, '2026'], [2025, '2025'], [2027, '2027 (aliquote 2027 non ancora pubblicate)']];
@@ -342,4 +343,44 @@ $('#cancella').addEventListener('click', () => { memoria.cancella(); stato = { a
 // Per chi usa l'assistente AI: il testo dell'esito
 window.imuTesto = () => (ultimo ? testoEsito(ultimo) : '');
 
-caricaIndice().then(() => ridisegna()).catch(() => ridisegna());
+// Dallo sportello della home («Raccontalo al Polpo»): quello che hai raccontato va nei campi vuoti del primo
+// immobile ancora vuoto (o di un immobile nuovo), senza toccare quelli già scritti. Il Comune arriva come
+// codice ISTAT e diventa il codice catastale con l'elenco dei Comuni.
+const passate = prendiPassaggio('imu-v1');
+function dalPolpo() {
+  if (!passate) return null;
+  const vuoto = (im) => !im.comune && !im.rendita && !im.categoria && !im.reddito_dominicale && !im.valore_venale && !im.uso;
+  let k = stato.immobili.findIndex(vuoto);
+  if (k < 0) { stato.immobili.push({ tipo: 'fabbricato', quota: 100 }); k = stato.immobili.length - 1; }
+  const im = stato.immobili[k];
+  const scritti = [];
+  for (const c of CAMPI) {
+    const v = passate[c.id];
+    if (c.id === 'nome' || v === undefined || v === null || v === '') continue;
+    // tipo e quota hanno un valore di partenza (fabbricato, 100%): in un immobile vuoto si possono scrivere
+    if (im[c.id] !== undefined && !(['tipo', 'quota'].includes(c.id) && im[c.id] !== v)) continue;
+    if (c.tipo === 'elenco' && !c.opzioni.some(([o]) => o === v)) continue;
+    im[c.id] = v;
+    scritti.push(c.id);
+  }
+  const riga = passate.istat && indice ? indice.righe.find((r) => r.istat === passate.istat) : null;
+  if (riga && !im.comune) { im.comune = riga.cat; scritti.push('comune'); }
+  if (ANNI.some(([a]) => a === passate.anno) && passate.anno !== stato.anno) { stato.anno = passate.anno; scritti.push('anno'); }
+  return scritti.length ? { k, scritti } : null;
+}
+function segnaDalPolpo({ k, scritti }) {
+  let n = 0;
+  for (const id of scritti) {
+    const el = id === 'anno' ? $('#s-anno .domanda') : id === 'comune' ? document.getElementById(`i${k}-cerca`)?.closest('.domanda') : document.getElementById(`d-i${k}-${id}`);
+    if (!el || el.hidden) continue;
+    el.dataset.dalPolpo = '';
+    const via = () => { delete el.dataset.dalPolpo; };
+    el.addEventListener('change', via, { once: true });
+    el.addEventListener('input', via, { once: true });
+    n += 1;
+  }
+  if (!n) return;
+  form.insertAdjacentHTML('afterbegin', `<p class="dal-polpo" role="status"><b>${n === 1 ? 'Ho già scritto una risposta' : `Ho già scritto ${n} risposte`}</b> da quello che mi hai raccontato: ${n === 1 ? 'è evidenziata' : 'sono evidenziate'}. Controllale, poi completa il resto.</p>`);
+}
+const avvio = () => { const p = dalPolpo(); ridisegna(); if (p) segnaDalPolpo(p); };
+caricaIndice().then(avvio).catch(avvio);

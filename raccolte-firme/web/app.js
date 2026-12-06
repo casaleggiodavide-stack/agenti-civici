@@ -3,6 +3,7 @@
 
 import { $, $$, esc } from '../src/comune/interfaccia.js';
 import { normalizza } from '../src/comune/schede.js';
+import { prendiPassaggio } from '../src/comune/passaggio.js';
 import RACCOLTE, { LETTO, SERIE } from '../dati/raccolte.js';
 import { stima, storico, LIVELLI, FONTI, dettaglio } from '../src/stima.js';
 
@@ -95,5 +96,46 @@ $('#metodo').innerHTML = `
   </ol>
   <ul class="fonti">${Object.values(FONTI).map((f) => `<li>${fonte(f)}</li>`).join('')}</ul>`;
 
+// Dallo sportello della home («Raccontalo al Polpo»): le parole da cercare, il tipo e se guardare le concluse.
+// Compila solo quello che è ancora vuoto, lo evidenzia e lo dice, come comune/modulo.js.
+function dalPolpo() {
+  const p = prendiPassaggio('raccolte-firme-v1');
+  if (!p) return;
+  const segnati = [];
+  const segna = (el, evento) => {
+    if (!el) return;
+    el.dataset.dalPolpo = '';
+    segnati.push(el);
+    el.addEventListener(evento, () => { delete el.dataset.dalPolpo; }, { once: true });
+  };
+  const premi = (attr, valore) => $$(`[${attr}]`).forEach((x) => x.setAttribute('aria-pressed', String(x.getAttribute(attr) === valore)));
+  if (['legge', 'referendum'].includes(p.tipo) && tipo === 'tutte') { tipo = p.tipo; premi('data-t', tipo); segna($(`[data-t="${tipo}"]`), 'click'); }
+  if (p.filtro === 'concluse' && filtro === 'attive') { filtro = 'concluse'; premi('data-f', filtro); segna($('[data-f="concluse"]'), 'click'); }
+  const campo = $('#cerca-raccolta');
+  if (typeof p.cerca === 'string' && p.cerca.trim() && !campo.value.trim()) {
+    // le parole come le hai scritte; se insieme non trovano niente, la parola più lunga, poi senza l'ultima lettera
+    const quante = (testo) => {
+      const ps = normalizza(testo).split(' ').filter(Boolean);
+      return righe.filter((r) => (filtro === 'attive' ? r.s.attiva : !r.s.attiva) && (tipo === 'tutte' || r.tipo === tipo) && ps.every((w) => r.testo.includes(w))).length;
+    };
+    const intera = normalizza(p.cerca);
+    const lunga = intera.split(' ').sort((a, b) => b.length - a.length)[0] || '';
+    const prove = [intera, lunga, lunga.length > 4 ? lunga.slice(0, -1) : ''].filter(Boolean);
+    let scelta = prove.find((t) => quante(t)) || '';
+    if (!scelta && filtro === 'attive') {
+      // niente tra quelle in corso: si guardano le concluse
+      filtro = 'concluse';
+      scelta = prove.find((t) => quante(t)) || '';
+      if (scelta) { premi('data-f', filtro); segna($('[data-f="concluse"]'), 'click'); } else filtro = 'attive';
+    }
+    if (scelta) { campo.value = scelta; q = scelta; segna(campo, 'input'); }
+  }
+  if (!segnati.length) return;
+  if (!$('#stile-dal-polpo')) document.head.insertAdjacentHTML('beforeend', '<style id="stile-dal-polpo">.filtri-raccolte [data-dal-polpo] { box-shadow: 0 0 0 3px color-mix(in srgb, var(--accento) 45%, transparent); }</style>');
+  const n = segnati.length;
+  $('.filtri-raccolte').insertAdjacentHTML('beforebegin', `<p class="dal-polpo" role="status"><b>${n === 1 ? 'Ho già scritto una risposta' : `Ho già scritto ${n} risposte`}</b> da quello che mi hai raccontato: ${n === 1 ? 'è evidenziata' : 'sono evidenziate'}. Controllale, poi completa il resto.</p>`);
+}
+
+dalPolpo();
 riepilogo();
 disegna();
