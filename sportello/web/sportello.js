@@ -124,7 +124,7 @@ function passo(testa = '') {
   }
   if (q.tipo === 'numero' || q.tipo === 'euro') {
     const w = document.createElement('form'); w.className = 'sp-campo'; w.noValidate = true;
-    w.innerHTML = `<input type="text" inputmode="decimal" aria-label="${esc(q.testo)}" placeholder="${q.tipo === 'euro' ? 'es. 175' : 'es. 3'}"> <button type="submit">Ok</button><span class="sp-errore" role="alert"></span>`;
+    w.innerHTML = `<input type="text" inputmode="decimal" aria-label="${esc(q.testo)}" ${q.segnaposto ? ` placeholder="${esc(q.segnaposto)}"` : ''}> <button type="submit">Ok</button><span class="sp-errore" role="alert"></span>`;
     w.onsubmit = (e) => { e.preventDefault(); const v = LETTORI.numero(w.querySelector('input').value); if (v === null) { w.querySelector('.sp-errore').textContent = 'Scrivi un numero.'; return; } rispondi(q, q.tipo === 'euro' ? LETTORI.euro(v) : String(v), v); };
     box.append(w);
   }

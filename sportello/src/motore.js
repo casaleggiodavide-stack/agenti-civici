@@ -60,7 +60,7 @@ export function prossima(caso, risposte, chieste, perId = {}) {
     const opzioni = q.scelte || d.opzioni || null;
     if (tipo === 'scelta' && !opzioni?.length) continue;
     if (!['si_no', 'scelta', 'data', 'numero', 'euro', 'comune'].includes(tipo)) continue;
-    return { id: q.id, testo: q.testo || d.etichetta || q.id, tipo, opzioni: tipo === 'scelta' ? opzioni.slice(0, 7) : null, aiuto: q.aiuto || '', imposta: q.imposta || null };
+    return { id: q.id, testo: q.testo || d.etichetta || q.id, tipo, opzioni: tipo === 'scelta' ? opzioni.slice(0, 7) : null, aiuto: q.aiuto || '', segnaposto: q.segnaposto || d.segnaposto || '', imposta: q.imposta || null };
   }
   return null;
 }

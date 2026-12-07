@@ -108,7 +108,7 @@ export default {
       id: 'categoria', tipo: 'scelta', testo: 'Che categoria catastale è? La trovi nella visura o nell\'atto.', quando: (r) => (r.tipo || 'fabbricato') === 'fabbricato',
       scelte: [['A/2', 'A/2 · abitazione civile'], ['A/3', 'A/3 · abitazione economica'], ['A/4', 'A/4 · abitazione popolare'], ['A/7', 'A/7 · villino'], ['A/8', 'A/8 · villa'], ['C/6', 'C/6 · box o posto auto'], ['C/2', 'C/2 · cantina o soffitta']],
     },
-    { id: 'rendita', tipo: 'euro', testo: 'Qual è la rendita catastale? È scritta nella visura.', quando: (r) => (r.tipo || 'fabbricato') === 'fabbricato' && !(r.uso === 'abitazione_principale' && !['A/1', 'A/8', 'A/9'].includes(r.categoria)) },
+    { id: 'rendita', tipo: 'euro', segnaposto: 'es. 520,46', testo: 'Qual è la rendita catastale? È scritta nella visura.', quando: (r) => (r.tipo || 'fabbricato') === 'fabbricato' && !(r.uso === 'abitazione_principale' && !['A/1', 'A/8', 'A/9'].includes(r.categoria)) },
     { id: 'istat', tipo: 'comune', testo: 'In quale Comune si trova?', imposta: (r, cm) => { r.istat = cm.istat; r.comune = cm.nome; r.sigla = cm.sigla; } },
   ],
 

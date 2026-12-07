@@ -23,7 +23,7 @@ export const DOMANDE = [
   { id: 'data_violazione', sezione: 'debito', tipo: 'data', etichetta: 'Data della violazione (facoltativa)', aiuto: 'È scritta sul verbale o nella cartella: rende più preciso il conto della prescrizione.', visibile: multe },
   { id: 'verbale_notificato', sezione: 'debito', tipo: 'si_no', etichetta: 'Ti era arrivato il verbale della multa?', visibile: multe },
   { id: 'dichiarazione', sezione: 'debito', tipo: 'si_no', etichetta: 'Avevi presentato la dichiarazione dei redditi per quell\'anno?', visibile: (r) => r.tipo_atto === 'accertamento' },
-  { id: 'importo', sezione: 'debito', tipo: 'euro', etichetta: 'Totale da pagare', aiuto: 'Il totale scritto sull\'atto. Serve per le rate.', visibile: (r) => Boolean(r.tipo_atto) },
+  { id: 'importo', sezione: 'debito', tipo: 'euro', segnaposto: 'es. 1.250,00', etichetta: 'Totale da pagare', aiuto: 'Il totale scritto sull\'atto. Serve per le rate.', visibile: (r) => Boolean(r.tipo_atto) },
   {
     id: 'pagato', sezione: 'debito', tipo: 'scelta', etichetta: 'Hai già pagato?', visibile: (r) => Boolean(r.tipo_atto),
     opzioni: [['no', 'No'], ['tutto_prima', 'Sì, avevo già pagato tutto prima di ricevere l\'atto'], ['parte', 'Ho pagato una parte'], ['rate', 'Sto pagando a rate']],

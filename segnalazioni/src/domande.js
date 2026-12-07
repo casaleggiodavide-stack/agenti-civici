@@ -26,7 +26,7 @@ export const DOMANDE = [
   },
   { id: 'pericolo', sezione: 'cosa', tipo: 'si_no', etichetta: 'C\'è un pericolo immediato per persone o veicoli?', aiuto: 'Per esempio una voragine al buio, cavi scoperti, un albero che sta per cadere, rifiuti che bruciano, un semaforo spento a un incrocio.' },
   { id: 'dal', sezione: 'cosa', tipo: 'data', etichetta: 'Da quando c\'è, più o meno?' },
-  { id: 'foto', sezione: 'cosa', tipo: 'numero', etichetta: 'Quante foto allegherai?', aiuto: 'Le foto sono la prova migliore: scattale da vicino e da lontano, con un riferimento (numero civico, cartello, palo).' },
+  { id: 'foto', sezione: 'cosa', tipo: 'numero', segnaposto: 'es. 2', etichetta: 'Quante foto allegherai?', aiuto: 'Le foto sono la prova migliore: scattale da vicino e da lontano, con un riferimento (numero civico, cartello, palo).' },
 
   { id: 'luogo', sezione: 'dove', tipo: 'testo', etichetta: 'Indirizzo o punto preciso', segnaposto: 'es. via Roma davanti al civico 12, lato mare' },
   { id: 'coordinate', sezione: 'dove', tipo: 'testo', etichetta: 'Coordinate, se le hai', aiuto: 'Puoi usare il pulsante «Usa la mia posizione» qui sopra: la posizione resta sul tuo dispositivo e va solo nel testo della segnalazione.', segnaposto: 'es. 40.3529, 18.1722' },

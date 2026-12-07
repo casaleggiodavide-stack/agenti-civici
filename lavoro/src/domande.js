@@ -50,7 +50,7 @@ export const DOMANDE = [
 
   { id: 'data_assunzione', sezione: 'lavoro', tipo: 'data', etichetta: 'Quando sei stato assunto a tempo indeterminato?', aiuto: 'Lo trovi nel contratto o in busta paga. Se il contratto a termine è stato trasformato, la data della trasformazione.', visibile: lic },
   { id: 'dipendenti', sezione: 'lavoro', tipo: 'scelta', etichetta: 'Quanti dipendenti ha il datore?', aiuto: 'Conta la sede o il Comune in cui lavori; oltre 60 in tutta Italia conta sempre.', opzioni: [['fino15', 'Fino a 15 (fino a 5 in agricoltura)'], ['oltre15', 'Più di 15 nella sede o nel Comune'], ['oltre60', 'Più di 60 in tutto']], visibile: lic },
-  { id: 'anni_servizio', sezione: 'lavoro', tipo: 'numero', etichetta: 'Da quanti anni lavori per questo datore?', visibile: (r) => (lic(r) && r.dipendenti === 'fino15' && r.data_assunzione && r.data_assunzione < '2015-03-07') || (r.caso === 'tfr' && r.domanda_tfr === 'anticipo') },
+  { id: 'anni_servizio', sezione: 'lavoro', tipo: 'numero', segnaposto: 'es. 6', etichetta: 'Da quanti anni lavori per questo datore?', visibile: (r) => (lic(r) && r.dipendenti === 'fino15' && r.data_assunzione && r.data_assunzione < '2015-03-07') || (r.caso === 'tfr' && r.domanda_tfr === 'anticipo') },
 
   { id: 'data_impugnazione', sezione: 'seguito', tipo: 'data', etichetta: 'Hai già spedito l\'impugnazione? Quando?', aiuto: 'La data di spedizione della PEC o della raccomandata. Lascia vuoto se non l\'hai ancora fatto.', visibile: caso('licenziamento', 'termine') },
   { id: 'conciliazione', sezione: 'seguito', tipo: 'scelta', etichetta: 'La conciliazione', opzioni: [['no', 'Non l\'ho chiesta'], ['chiesta', 'L\'ho chiesta, è in corso'], ['rifiutata', 'Rifiutata o senza accordo']], visibile: (r) => lic(r) && Boolean(r.data_impugnazione) },
@@ -67,11 +67,11 @@ export const DOMANDE = [
   { id: 'motivo_dimissioni', sezione: 'fatti', tipo: 'scelta', etichetta: 'Che cosa succede?', visibile: caso('dimissioni'), opzioni: [['volontarie', 'Voglio dimettermi'], ['giusta_causa', 'Voglio dimettermi per colpa del datore (giusta causa)'], ['assenza', 'Non vado al lavoro da giorni e il datore dice che mi sono dimesso']] },
   { id: 'domestico', sezione: 'lavoro', tipo: 'si_no', etichetta: 'Sei lavoratore domestico (colf, badante, baby sitter)?', visibile: (r) => r.caso === 'dimissioni' && r.motivo_dimissioni !== 'assenza' },
   { id: 'data_dimissioni', sezione: 'fatti', tipo: 'data', etichetta: 'Quando vuoi dare le dimissioni?', visibile: (r) => r.caso === 'dimissioni' && r.motivo_dimissioni === 'volontarie' && !r.data_trasmissione },
-  { id: 'preavviso_quantita', sezione: 'lavoro', tipo: 'numero', etichetta: 'Preavviso previsto dal tuo contratto collettivo', aiuto: 'Dipende da contratto, livello e anzianità. Lo trovi nel contratto collettivo o chiedendo al sindacato.', visibile: (r) => r.caso === 'dimissioni' && r.motivo_dimissioni === 'volontarie' },
+  { id: 'preavviso_quantita', sezione: 'lavoro', tipo: 'numero', segnaposto: 'es. 30', etichetta: 'Preavviso previsto dal tuo contratto collettivo', aiuto: 'Dipende da contratto, livello e anzianità. Lo trovi nel contratto collettivo o chiedendo al sindacato.', visibile: (r) => r.caso === 'dimissioni' && r.motivo_dimissioni === 'volontarie' },
   { id: 'preavviso_unita', sezione: 'lavoro', tipo: 'scelta', etichetta: 'Il preavviso è in…', opzioni: [['giorni', 'Giorni di calendario'], ['settimane', 'Settimane'], ['mesi', 'Mesi']], visibile: (r) => r.caso === 'dimissioni' && r.motivo_dimissioni === 'volontarie' },
   { id: 'preavviso_decorrenza', sezione: 'lavoro', tipo: 'scelta', etichetta: 'Da quando parte?', aiuto: 'Alcuni contratti collettivi (per esempio nel commercio) lo fanno partire dal 1° o dal 16 del mese.', opzioni: [['subito', 'Dal giorno dopo le dimissioni'], ['meta_mese', 'Dal 1° o dal 16 del mese']], visibile: (r) => r.caso === 'dimissioni' && r.motivo_dimissioni === 'volontarie' },
   { id: 'data_inizio_assenza', sezione: 'fatti', tipo: 'data', etichetta: 'Primo giorno di assenza', visibile: (r) => r.caso === 'dimissioni' && r.motivo_dimissioni === 'assenza' },
-  { id: 'giorni_ccnl', sezione: 'lavoro', tipo: 'numero', etichetta: 'Giorni di assenza previsti dal contratto collettivo (se lo dice)', aiuto: 'Se il contratto collettivo non fissa un termine, valgono 15 giorni. Lascia vuoto se non lo sai.', visibile: (r) => r.caso === 'dimissioni' && r.motivo_dimissioni === 'assenza' },
+  { id: 'giorni_ccnl', sezione: 'lavoro', tipo: 'numero', segnaposto: 'es. 3', etichetta: 'Giorni di assenza previsti dal contratto collettivo (se lo dice)', aiuto: 'Se il contratto collettivo non fissa un termine, valgono 15 giorni. Lascia vuoto se non lo sai.', visibile: (r) => r.caso === 'dimissioni' && r.motivo_dimissioni === 'assenza' },
   { id: 'data_trasmissione', sezione: 'seguito', tipo: 'data', etichetta: 'Hai già trasmesso le dimissioni online? Quando?', visibile: (r) => r.caso === 'dimissioni' && r.motivo_dimissioni !== 'assenza' },
 
   // 4. contratto a termine
@@ -80,9 +80,9 @@ export const DOMANDE = [
   { id: 'proroghe', sezione: 'fatti', tipo: 'numero', etichetta: 'Quante proroghe ci sono state?', segnaposto: '0', visibile: caso('termine') },
   { id: 'causale', sezione: 'fatti', tipo: 'scelta', etichetta: 'Il contratto indica un motivo (causale)?', opzioni: [['nessuna', 'No'], ['ccnl', 'Sì, un caso previsto dal contratto collettivo'], ['sostituzione', 'Sì, sostituisco un altro lavoratore'], ['esigenze', 'Sì, esigenze tecniche, organizzative o produttive']], visibile: caso('termine') },
   { id: 'scritto', sezione: 'fatti', tipo: 'si_no', etichetta: 'Hai un contratto scritto con la data di fine?', visibile: caso('termine') },
-  { id: 'mesi_precedenti', sezione: 'lavoro', tipo: 'numero', passo: '0.5', etichetta: 'Mesi di altri contratti a termine con lo stesso datore', aiuto: 'Stesso livello e categoria, anche in somministrazione. 0 se è il primo.', visibile: caso('termine') },
+  { id: 'mesi_precedenti', sezione: 'lavoro', tipo: 'numero', segnaposto: 'es. 6', passo: '0.5', etichetta: 'Mesi di altri contratti a termine con lo stesso datore', aiuto: 'Stesso livello e categoria, anche in somministrazione. 0 se è il primo.', visibile: caso('termine') },
   { id: 'stagionale', sezione: 'lavoro', tipo: 'si_no', etichetta: 'È un lavoro stagionale?', visibile: caso('termine') },
-  { id: 'giorni_oltre', sezione: 'seguito', tipo: 'numero', etichetta: 'Giorni lavorati dopo la scadenza (se ci sono)', visibile: caso('termine') },
+  { id: 'giorni_oltre', sezione: 'seguito', tipo: 'numero', segnaposto: 'es. 10', etichetta: 'Giorni lavorati dopo la scadenza (se ci sono)', visibile: caso('termine') },
   { id: 'data_riassunzione', sezione: 'seguito', tipo: 'data', etichetta: 'Se ti hanno riassunto a termine, quando è iniziato il nuovo contratto?', visibile: caso('termine') },
 
   // 5. TFR
@@ -90,22 +90,22 @@ export const DOMANDE = [
   { id: 'fondo_pensione', sezione: 'lavoro', tipo: 'si_no', etichetta: 'Il tuo TFR va a un fondo pensione?', visibile: (r) => r.caso === 'tfr' && r.domanda_tfr === 'anticipo' },
   { id: 'motivo_anticipo', sezione: 'fatti', tipo: 'scelta', etichetta: 'Per che cosa ti serve?', opzioni: [['sanitarie', 'Spese sanitarie straordinarie'], ['casa', 'Comprare la prima casa per me o un figlio'], ['congedi', 'Spese durante il congedo parentale o per formazione'], ['altro', 'Altro']], visibile: (r) => r.caso === 'tfr' && r.domanda_tfr === 'anticipo' && r.fondo_pensione !== true },
   { id: 'anticipo_gia', sezione: 'seguito', tipo: 'si_no', etichetta: 'Hai già avuto un anticipo da questo datore?', visibile: (r) => r.caso === 'tfr' && r.domanda_tfr === 'anticipo' && r.fondo_pensione !== true },
-  { id: 'tfr_maturato', sezione: 'lavoro', tipo: 'euro', etichetta: 'TFR maturato (facoltativo)', aiuto: 'Lo trovi in busta paga o nella Certificazione Unica.', visibile: (r) => r.caso === 'tfr' && r.domanda_tfr === 'anticipo' && r.fondo_pensione !== true },
+  { id: 'tfr_maturato', sezione: 'lavoro', tipo: 'euro', segnaposto: 'es. 8.000', etichetta: 'TFR maturato (facoltativo)', aiuto: 'Lo trovi in busta paga o nella Certificazione Unica.', visibile: (r) => r.caso === 'tfr' && r.domanda_tfr === 'anticipo' && r.fondo_pensione !== true },
   { id: 'data_cessazione', sezione: 'fatti', tipo: 'data', etichetta: 'Quando è finito il rapporto?', visibile: (r) => (r.caso === 'tfr' && r.domanda_tfr && r.domanda_tfr !== 'anticipo') || (r.caso === 'stipendio' && r.rapporto_finito === true) },
   { id: 'tfr_pagato', sezione: 'seguito', tipo: 'si_no', etichetta: 'Ti hanno pagato il TFR?', visibile: (r) => r.caso === 'tfr' && r.domanda_tfr === 'pagamento' },
 
   // 6. stipendio
   { id: 'data_prima_non_pagata', sezione: 'fatti', tipo: 'data', etichetta: 'Quando doveva arrivare il primo stipendio non pagato?', visibile: caso('stipendio') },
-  { id: 'mesi_non_pagati', sezione: 'fatti', tipo: 'numero', etichetta: 'Quante mensilità mancano?', visibile: caso('stipendio') },
-  { id: 'importo_dovuto', sezione: 'fatti', tipo: 'euro', etichetta: 'Quanto ti devono in tutto (netto in busta)?', visibile: caso('stipendio') },
+  { id: 'mesi_non_pagati', sezione: 'fatti', tipo: 'numero', segnaposto: 'es. 2', etichetta: 'Quante mensilità mancano?', visibile: caso('stipendio') },
+  { id: 'importo_dovuto', sezione: 'fatti', tipo: 'euro', segnaposto: 'es. 3.200,00', etichetta: 'Quanto ti devono in tutto (netto in busta)?', visibile: caso('stipendio') },
   { id: 'rapporto_finito', sezione: 'lavoro', tipo: 'si_no', etichetta: 'Il rapporto di lavoro è finito?', visibile: caso('stipendio', 'ferie') },
   { id: 'buste_paga', sezione: 'lavoro', tipo: 'si_no', etichetta: 'Ricevi le buste paga?', visibile: caso('stipendio', 'busta_paga') },
   { id: 'azienda_insolvente', sezione: 'lavoro', tipo: 'si_no', etichetta: 'L\'azienda è fallita, in liquidazione o chiusa?', visibile: caso('stipendio') },
 
   // 7. ferie
   { id: 'anno_ferie', sezione: 'fatti', tipo: 'numero', etichetta: 'Anno delle ferie', segnaposto: 'es. 2025', visibile: (r) => r.caso === 'ferie' && r.rapporto_finito !== true },
-  { id: 'settimane_godute', sezione: 'fatti', tipo: 'numero', passo: '0.5', etichetta: 'Settimane di ferie fatte in quell\'anno', visibile: (r) => r.caso === 'ferie' && r.rapporto_finito !== true },
-  { id: 'giorni_non_goduti', sezione: 'fatti', tipo: 'numero', passo: '0.5', etichetta: 'Giorni di ferie non godute alla fine del rapporto', visibile: (r) => r.caso === 'ferie' && r.rapporto_finito === true },
+  { id: 'settimane_godute', sezione: 'fatti', tipo: 'numero', segnaposto: 'es. 2', passo: '0.5', etichetta: 'Settimane di ferie fatte in quell\'anno', visibile: (r) => r.caso === 'ferie' && r.rapporto_finito !== true },
+  { id: 'giorni_non_goduti', sezione: 'fatti', tipo: 'numero', segnaposto: 'es. 12', passo: '0.5', etichetta: 'Giorni di ferie non godute alla fine del rapporto', visibile: (r) => r.caso === 'ferie' && r.rapporto_finito === true },
   { id: 'ferie_pagate', sezione: 'seguito', tipo: 'si_no', etichetta: 'Te le hanno pagate nell\'ultima busta paga?', visibile: (r) => r.caso === 'ferie' && r.rapporto_finito === true },
 
   // dati per la lettera

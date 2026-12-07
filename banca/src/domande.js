@@ -21,7 +21,7 @@ export const DOMANDE = [
   // 1. reclamo e ABF
   { id: 'servizio', sezione: 'fatti', tipo: 'scelta', etichetta: 'Su cosa è il problema?', visibile: caso('reclamo'), opzioni: [['pagamenti', 'Bonifici, carte, prelievi, addebiti diretti'], ['altro', 'Conto, mutuo, prestito, garanzie, segnalazioni, altri servizi bancari'], ['investimenti', 'Titoli, fondi, consulenza sugli investimenti']] },
   { id: 'data_fatti', sezione: 'fatti', tipo: 'data', etichetta: 'Quando è successo?', aiuto: 'La data dell\'operazione o del comportamento che contesti, anche approssimativa.', visibile: (r) => r.caso === 'reclamo' && r.servizio !== 'investimenti' },
-  { id: 'importo_richiesto', sezione: 'numeri', tipo: 'euro', etichetta: 'Quanto chiedi alla banca? (facoltativo)', aiuto: 'Lascia vuoto se chiedi solo un documento o una correzione.', visibile: caso('reclamo') },
+  { id: 'importo_richiesto', sezione: 'numeri', tipo: 'euro', segnaposto: 'es. 250,00', etichetta: 'Quanto chiedi alla banca? (facoltativo)', aiuto: 'Lascia vuoto se chiedi solo un documento o una correzione.', visibile: caso('reclamo') },
   { id: 'giudice', sezione: 'fatti', tipo: 'si_no', etichetta: 'Hai già portato la questione davanti a un giudice o a un conciliatore?', visibile: (r) => r.caso === 'reclamo' && r.servizio !== 'investimenti' },
   { id: 'descrizione', sezione: 'fatti', tipo: 'area', etichetta: 'Cosa è successo, in poche righe (per la lettera)', segnaposto: 'es. il 3 settembre la banca mi ha addebitato 45 euro di spese non previste dal contratto…', visibile: (r) => ['reclamo', 'modifiche'].includes(r.caso) },
   { id: 'data_reclamo', sezione: 'seguito', tipo: 'data', etichetta: 'Quando la banca ha ricevuto il tuo reclamo?', aiuto: 'Se non l\'hai ancora fatto lascia vuoto: la lettera è qui.', visibile: (r) => r.caso === 'reclamo' && r.servizio !== 'investimenti' },
@@ -31,9 +31,9 @@ export const DOMANDE = [
   { id: 'soggiorno_ue', sezione: 'fatti', tipo: 'si_no', etichetta: 'Vivi legalmente in Italia o in un altro Paese dell\'Unione europea?', aiuto: 'Valgono anche il permesso di soggiorno, la richiesta di asilo, l\'essere senza fissa dimora.', visibile: caso('conto_base') },
   { id: 'altro_conto', sezione: 'fatti', tipo: 'si_no', etichetta: 'Hai già in Italia un conto con carta e bonifici?', visibile: caso('conto_base') },
   { id: 'chiudo_vecchio', sezione: 'fatti', tipo: 'si_no', etichetta: 'Lo trasferisci sul conto di base, o la tua banca ti ha detto che lo chiude?', visibile: (r) => r.caso === 'conto_base' && r.altro_conto === true },
-  { id: 'isee', sezione: 'numeri', tipo: 'euro', etichetta: 'Il tuo ISEE (facoltativo)', aiuto: 'Il valore scritto sull\'attestazione ISEE in corso di validità.', visibile: caso('conto_base') },
+  { id: 'isee', sezione: 'numeri', tipo: 'euro', segnaposto: 'es. 12.000', etichetta: 'Il tuo ISEE (facoltativo)', aiuto: 'Il valore scritto sull\'attestazione ISEE in corso di validità.', visibile: caso('conto_base') },
   { id: 'pensionato', sezione: 'fatti', tipo: 'si_no', etichetta: 'Prendi una pensione?', visibile: caso('conto_base') },
-  { id: 'pensione_lorda', sezione: 'numeri', tipo: 'euro', etichetta: 'Pensione lorda annua (tutte le pensioni insieme)', aiuto: 'La trovi nella Certificazione Unica o nel cedolino di gennaio: l\'importo lordo, prima delle tasse.', visibile: (r) => r.caso === 'conto_base' && r.pensionato === true },
+  { id: 'pensione_lorda', sezione: 'numeri', tipo: 'euro', segnaposto: 'es. 14.000', etichetta: 'Pensione lorda annua (tutte le pensioni insieme)', aiuto: 'La trovi nella Certificazione Unica o nel cedolino di gennaio: l\'importo lordo, prima delle tasse.', visibile: (r) => r.caso === 'conto_base' && r.pensionato === true },
   { id: 'data_richiesta_conto', sezione: 'seguito', tipo: 'data', etichetta: 'Hai già chiesto il conto? Quando?', visibile: caso('conto_base') },
   { id: 'esito_richiesta', sezione: 'seguito', tipo: 'scelta', etichetta: 'Com\'è andata?', visibile: (r) => r.caso === 'conto_base' && Boolean(r.data_richiesta_conto), opzioni: [['nessuna_risposta', 'Nessuna risposta'], ['rifiutato', 'Rifiutato, con un motivo scritto'], ['rifiutato_senza_motivi', 'Rifiutato a voce o senza motivi'], ['aperto', 'Aperto']] },
 
@@ -41,7 +41,7 @@ export const DOMANDE = [
   { id: 'data_autorizzazione', sezione: 'fatti', tipo: 'data', etichetta: 'Quando hai firmato l\'autorizzazione al trasferimento alla nuova banca?', aiuto: 'Conta il giorno in cui la nuova banca l\'ha ricevuta completa. Se non l\'hai ancora fatto lascia vuoto.', visibile: caso('trasferimento') },
   { id: 'completato', sezione: 'seguito', tipo: 'si_no', etichetta: 'Il trasferimento è concluso?', visibile: (r) => r.caso === 'trasferimento' && Boolean(r.data_autorizzazione) },
   { id: 'data_completamento', sezione: 'seguito', tipo: 'data', etichetta: 'Quando si è concluso?', aiuto: 'Il giorno in cui saldo e servizi sono arrivati sul nuovo conto.', visibile: (r) => r.caso === 'trasferimento' && r.completato === true },
-  { id: 'saldo', sezione: 'numeri', tipo: 'euro', etichetta: 'Quanto c\'era sul vecchio conto quando hai chiesto il trasferimento?', visibile: (r) => r.caso === 'trasferimento' && Boolean(r.data_autorizzazione) },
+  { id: 'saldo', sezione: 'numeri', tipo: 'euro', segnaposto: 'es. 2.500,00', etichetta: 'Quanto c\'era sul vecchio conto quando hai chiesto il trasferimento?', visibile: (r) => r.caso === 'trasferimento' && Boolean(r.data_autorizzazione) },
   { id: 'banca_ritardo', sezione: 'seguito', tipo: 'scelta', etichetta: 'Chi ha causato il ritardo?', visibile: (r) => r.caso === 'trasferimento' && Boolean(r.data_autorizzazione), opzioni: [['vecchia', 'La vecchia banca'], ['nuova', 'La nuova banca'], ['non_so', 'Non lo so']] },
   { id: 'spese_trasferimento', sezione: 'seguito', tipo: 'si_no', etichetta: 'Ti hanno addebitato spese per il trasferimento?', visibile: caso('trasferimento') },
 
@@ -52,7 +52,7 @@ export const DOMANDE = [
   { id: 'data_richiesta_surroga', sezione: 'seguito', tipo: 'data', etichetta: 'Quando hai chiesto alla nuova banca di avviare la surroga?', visibile: mutuo('surroga') },
   { id: 'surroga_fatta', sezione: 'seguito', tipo: 'si_no', etichetta: 'La surroga è stata firmata?', visibile: (r) => mutuo('surroga')(r) && Boolean(r.data_richiesta_surroga) },
   { id: 'data_surroga', sezione: 'seguito', tipo: 'data', etichetta: 'Quando?', visibile: (r) => mutuo('surroga')(r) && r.surroga_fatta === true },
-  { id: 'valore_finanziamento', sezione: 'numeri', tipo: 'euro', etichetta: 'Valore del finanziamento da trasferire', aiuto: 'Il debito residuo indicato nella surroga.', visibile: (r) => mutuo('surroga')(r) && Boolean(r.data_richiesta_surroga) },
+  { id: 'valore_finanziamento', sezione: 'numeri', tipo: 'euro', segnaposto: 'es. 120.000', etichetta: 'Valore del finanziamento da trasferire', aiuto: 'Il debito residuo indicato nella surroga.', visibile: (r) => mutuo('surroga')(r) && Boolean(r.data_richiesta_surroga) },
   { id: 'colpa', sezione: 'seguito', tipo: 'scelta', etichetta: 'Chi ha causato il ritardo?', visibile: (r) => mutuo('surroga')(r) && Boolean(r.data_richiesta_surroga), opzioni: [['vecchia', 'La vecchia banca (per esempio non ha mandato il conteggio)'], ['nuova', 'La nuova banca'], ['non_so', 'Non lo so']] },
   { id: 'costi_surroga', sezione: 'seguito', tipo: 'si_no', etichetta: 'Ti hanno chiesto penali, commissioni o spese per la surroga?', visibile: mutuo('surroga') },
   // estinzione
@@ -65,10 +65,10 @@ export const DOMANDE = [
   { id: 'ammortamento_anno', sezione: 'fatti', tipo: 'si_no', etichetta: 'Paghi le rate da almeno un anno?', visibile: mutuo('sospensione') },
   { id: 'ritardo_90', sezione: 'fatti', tipo: 'si_no', etichetta: 'Hai rate non pagate da più di 90 giorni di fila?', visibile: mutuo('sospensione') },
   { id: 'evento', sezione: 'fatti', tipo: 'scelta', etichetta: 'Cosa ti è successo?', visibile: mutuo('sospensione'), opzioni: [['fine_lavoro', 'Ho perso il lavoro dipendente (a tempo indeterminato o determinato)'], ['fine_parasubordinato', 'È finito il mio contratto di collaborazione, agenzia o rappresentanza'], ['sospensione_lavoro', 'Sono sospeso dal lavoro (per esempio cassa integrazione)'], ['riduzione_orario', 'Mi hanno ridotto l\'orario di almeno il 20%'], ['salute', 'Morte di un intestatario, handicap grave o invalidità almeno all\'80%'], ['altro', 'Altro']] },
-  { id: 'giorni_evento', sezione: 'numeri', tipo: 'numero', etichetta: 'Per quanti giorni lavorativi consecutivi?', aiuto: 'Lo dice la dichiarazione del datore di lavoro o la domanda di cassa integrazione.', visibile: (r) => mutuo('sospensione')(r) && ['sospensione_lavoro', 'riduzione_orario'].includes(r.evento) },
-  { id: 'importo_mutuo', sezione: 'numeri', tipo: 'euro', etichetta: 'Importo del mutuo quando è stato concesso', visibile: mutuo('sospensione') },
-  { id: 'isee_mutuo', sezione: 'numeri', tipo: 'euro', etichetta: 'Il tuo ISEE', visibile: mutuo('sospensione') },
-  { id: 'mesi_gia_sospesi', sezione: 'numeri', tipo: 'numero', etichetta: 'Mesi di sospensione già ottenuti su questo mutuo (se ce ne sono)', visibile: mutuo('sospensione') },
+  { id: 'giorni_evento', sezione: 'numeri', tipo: 'numero', segnaposto: 'es. 3', etichetta: 'Per quanti giorni lavorativi consecutivi?', aiuto: 'Lo dice la dichiarazione del datore di lavoro o la domanda di cassa integrazione.', visibile: (r) => mutuo('sospensione')(r) && ['sospensione_lavoro', 'riduzione_orario'].includes(r.evento) },
+  { id: 'importo_mutuo', sezione: 'numeri', tipo: 'euro', segnaposto: 'es. 150.000', etichetta: 'Importo del mutuo quando è stato concesso', visibile: mutuo('sospensione') },
+  { id: 'isee_mutuo', sezione: 'numeri', tipo: 'euro', segnaposto: 'es. 25.000', etichetta: 'Il tuo ISEE', visibile: mutuo('sospensione') },
+  { id: 'mesi_gia_sospesi', sezione: 'numeri', tipo: 'numero', segnaposto: 'es. 6', etichetta: 'Mesi di sospensione già ottenuti su questo mutuo (se ce ne sono)', visibile: mutuo('sospensione') },
 
   // 5. modifiche unilaterali
   { id: 'contratto_tipo', sezione: 'fatti', tipo: 'scelta', etichetta: 'Che contratto è?', visibile: caso('modifiche'), opzioni: [['indeterminato', 'Conto corrente, carta, deposito (senza scadenza)'], ['durata', 'Mutuo o prestito (con una scadenza)']] },

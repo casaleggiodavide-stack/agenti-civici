@@ -89,7 +89,7 @@ export const DOMANDE = [
   { id: 'esito_aut', sezione: 'seguito', tipo: 'scelta', etichetta: 'Com\'è andata?', visibile: (r) => r.caso === 'estero' && Boolean(r.data_domanda_aut), opzioni: [['attesa', 'Aspetto la risposta'], ['concessa', 'Autorizzazione concessa'], ['negata', 'Autorizzazione negata']] },
   { id: 'data_diniego', sezione: 'seguito', tipo: 'data', etichetta: 'Quando hai ricevuto il diniego?', visibile: (r) => r.caso === 'estero' && r.esito_aut === 'negata' },
   { id: 'data_prestazione', sezione: 'seguito', tipo: 'data', etichetta: 'Quando hai ricevuto la cura all\'estero?', aiuto: 'Se non sei ancora partito, lascia vuoto.', visibile: (r) => r.caso === 'estero' && r.estero_cosa === 'programmata' },
-  { id: 'importo_estero', sezione: 'seguito', tipo: 'euro', etichetta: 'Quanto hai pagato?', visibile: (r) => r.caso === 'estero' && Boolean(r.data_prestazione) },
+  { id: 'importo_estero', sezione: 'seguito', tipo: 'euro', segnaposto: 'es. 120,00', etichetta: 'Quanto hai pagato?', visibile: (r) => r.caso === 'estero' && Boolean(r.data_prestazione) },
   { id: 'data_domanda_rimborso', sezione: 'seguito', tipo: 'data', etichetta: 'Quando hai chiesto il rimborso alla ASL?', visibile: (r) => r.caso === 'estero' && Boolean(r.data_prestazione) },
 
   // dati per la lettera

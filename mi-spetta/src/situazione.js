@@ -26,7 +26,7 @@ export const SEZIONI = [
  * `visibile(r)` decide se mostrare la domanda in base alle altre risposte.
  */
 export const DOMANDE = [
-  { id: 'eta', sezione: 'tu', tipo: 'numero', etichetta: 'Quanti anni hai?', min: 14, max: 110 },
+  { id: 'eta', sezione: 'tu', tipo: 'numero', segnaposto: 'es. 45', etichetta: 'Quanti anni hai?', min: 14, max: 110 },
   {
     id: 'cittadinanza', sezione: 'tu', tipo: 'scelta', etichetta: 'Cittadinanza',
     opzioni: [
@@ -42,50 +42,50 @@ export const DOMANDE = [
     opzioni: REGIONI,
   },
   {
-    id: 'anni_residenza_regione', sezione: 'tu', tipo: 'numero', etichetta: 'Da quanti anni risiedi in questa Regione?',
+    id: 'anni_residenza_regione', sezione: 'tu', tipo: 'numero', segnaposto: 'es. 5', etichetta: 'Da quanti anni risiedi in questa Regione?',
     visibile: (r) => Boolean(r.regione), min: 0, max: 110,
   },
   {
-    id: 'icef', sezione: 'soldi', tipo: 'numero', etichetta: 'Il tuo indicatore ICEF (Provincia di Trento)',
+    id: 'icef', sezione: 'soldi', tipo: 'numero', segnaposto: 'es. 0,20', etichetta: 'Il tuo indicatore ICEF (Provincia di Trento)',
     aiuto: 'Un numero tra 0 e 1, per esempio 0,25. Lo trovi nell\'attestazione ICEF del CAF o del patronato.',
     visibile: (r) => r.regione === 'trento', min: 0, max: 1, passo: 0.01,
   },
   {
-    id: 'anni_residenza', sezione: 'tu', tipo: 'numero', etichetta: 'Da quanti anni vivi in Italia senza interruzioni?',
+    id: 'anni_residenza', sezione: 'tu', tipo: 'numero', segnaposto: 'es. 10', etichetta: 'Da quanti anni vivi in Italia senza interruzioni?',
     aiuto: 'Conta gli anni di residenza anagrafica. Se ci sei sempre stato, scrivi la tua età.', min: 0, max: 110,
   },
 
   { id: 'coniuge', sezione: 'famiglia', tipo: 'si_no', etichetta: 'Vivi con un coniuge, un partner unito civilmente o un convivente nello stesso stato di famiglia?' },
-  { id: 'coniuge_eta', sezione: 'famiglia', tipo: 'numero', etichetta: 'Quanti anni ha?', visibile: (r) => r.coniuge === true, min: 14, max: 110 },
+  { id: 'coniuge_eta', sezione: 'famiglia', tipo: 'numero', segnaposto: 'es. 45', etichetta: 'Quanti anni ha?', visibile: (r) => r.coniuge === true, min: 14, max: 110 },
   { id: 'figli', sezione: 'famiglia', tipo: 'figli', etichetta: 'Figli nel tuo nucleo familiare', aiuto: 'Aggiungi un figlio per riga con mese e anno di nascita.' },
   {
     id: 'sei_madre', sezione: 'famiglia', tipo: 'si_no', etichetta: 'Sei la madre dei figli che hai indicato?',
     aiuto: 'Serve per le prestazioni riservate alle madri, come il bonus mamme lavoratrici.',
     visibile: (r) => Array.isArray(r.figli) && r.figli.length > 0,
   },
-  { id: 'altri_adulti', sezione: 'famiglia', tipo: 'numero', etichetta: 'Altre persone nel tuo stato di famiglia, oltre a te, partner e figli', min: 0, max: 15 },
+  { id: 'altri_adulti', sezione: 'famiglia', tipo: 'numero', segnaposto: 'es. 1', etichetta: 'Altre persone nel tuo stato di famiglia, oltre a te, partner e figli', min: 0, max: 15 },
   { id: 'disabile_nucleo', sezione: 'famiglia', tipo: 'si_no', etichetta: 'Nel nucleo c\'è una persona con disabilità riconosciuta (anche tu)?' },
   { id: 'over60_altri', sezione: 'famiglia', tipo: 'si_no', etichetta: 'Tra le altre persone del nucleo c\'è qualcuno con 60 anni o più?', visibile: (r) => (r.altri_adulti || 0) > 0 },
 
   {
-    id: 'isee', sezione: 'soldi', tipo: 'euro', etichetta: 'Il tuo ISEE in corso di validità',
+    id: 'isee', sezione: 'soldi', tipo: 'euro', segnaposto: 'es. 12.000', etichetta: 'Il tuo ISEE in corso di validità',
     aiuto: 'Lo trovi nell\'attestazione ISEE. Se non lo hai, lascia vuoto: ti diciamo dove serve e come ottenerlo gratis.',
   },
   {
-    id: 'reddito_personale', sezione: 'soldi', tipo: 'euro', etichetta: 'Il tuo reddito annuo lordo',
+    id: 'reddito_personale', sezione: 'soldi', tipo: 'euro', segnaposto: 'es. 20.000', etichetta: 'Il tuo reddito annuo lordo',
     aiuto: 'Il reddito complessivo dell\'ultima dichiarazione o della Certificazione Unica. Scrivi 0 se non hai redditi.',
   },
-  { id: 'reddito_coniuge', sezione: 'soldi', tipo: 'euro', etichetta: 'Il reddito annuo lordo del tuo partner', visibile: (r) => r.coniuge === true },
+  { id: 'reddito_coniuge', sezione: 'soldi', tipo: 'euro', segnaposto: 'es. 22.000', etichetta: 'Il reddito annuo lordo del tuo partner', visibile: (r) => r.coniuge === true },
   {
-    id: 'reddito_familiare', sezione: 'soldi', tipo: 'euro', etichetta: 'Il reddito annuo lordo di tutta la famiglia',
+    id: 'reddito_familiare', sezione: 'soldi', tipo: 'euro', segnaposto: 'es. 35.000', etichetta: 'Il reddito annuo lordo di tutta la famiglia',
     aiuto: 'La somma dei redditi di tutti i componenti. Serve per l\'esenzione dai ticket sanitari.',
   },
   {
-    id: 'patrimonio_mobiliare', sezione: 'soldi', tipo: 'euro', etichetta: 'Risparmi della famiglia: conti, libretti, titoli',
+    id: 'patrimonio_mobiliare', sezione: 'soldi', tipo: 'euro', segnaposto: 'es. 8.000', etichetta: 'Risparmi della famiglia: conti, libretti, titoli',
     aiuto: 'Il patrimonio mobiliare indicato nella DSU. Serve per l\'Assegno di inclusione.',
   },
   {
-    id: 'altri_immobili', sezione: 'soldi', tipo: 'euro', etichetta: 'Valore di case o terreni diversi dalla casa in cui vivi',
+    id: 'altri_immobili', sezione: 'soldi', tipo: 'euro', segnaposto: 'es. 60.000', etichetta: 'Valore di case o terreni diversi dalla casa in cui vivi',
     aiuto: 'Il valore ai fini IMU indicato nella DSU. Scrivi 0 se non ne hai.',
   },
 
@@ -110,7 +110,7 @@ export const DOMANDE = [
     id: 'contributi_13_settimane', sezione: 'lavoro', tipo: 'si_no', etichetta: 'Hai almeno 13 settimane di contributi negli ultimi 4 anni?',
     aiuto: 'Circa tre mesi di lavoro dipendente con contributi versati.', visibile: (r) => r.perso_lavoro === true,
   },
-  { id: 'anni_contributi', sezione: 'lavoro', tipo: 'numero', etichetta: 'Quanti anni di contributi hai?', visibile: (r) => r.lavoro === 'pensionato', min: 0, max: 60 },
+  { id: 'anni_contributi', sezione: 'lavoro', tipo: 'numero', segnaposto: 'es. 20', etichetta: 'Quanti anni di contributi hai?', visibile: (r) => r.lavoro === 'pensionato', min: 0, max: 60 },
   {
     id: 'pensione_tipo', sezione: 'lavoro', tipo: 'scelta', etichetta: 'Che pensione ricevi?', visibile: (r) => r.lavoro === 'pensionato',
     opzioni: [
@@ -124,7 +124,7 @@ export const DOMANDE = [
     id: 'casa', sezione: 'casa', tipo: 'scelta', etichetta: 'La casa in cui vivi è',
     opzioni: [['affitto', 'In affitto'], ['proprieta', 'Di proprietà'], ['altro', 'In comodato o altro']],
   },
-  { id: 'canone_annuo', sezione: 'casa', tipo: 'euro', etichetta: 'Quanto paghi di affitto in un anno?', visibile: (r) => r.casa === 'affitto' },
+  { id: 'canone_annuo', sezione: 'casa', tipo: 'euro', segnaposto: 'es. 7.200', etichetta: 'Quanto paghi di affitto in un anno?', visibile: (r) => r.casa === 'affitto' },
   { id: 'contratto_registrato', sezione: 'casa', tipo: 'si_no', etichetta: 'Il contratto d\'affitto è registrato?', visibile: (r) => r.casa === 'affitto' },
   {
     id: 'utenze_intestate', sezione: 'casa', tipo: 'si_no', etichetta: 'Le bollette di luce, gas o acqua sono intestate a qualcuno della famiglia?',

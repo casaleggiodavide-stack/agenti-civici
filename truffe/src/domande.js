@@ -31,5 +31,5 @@ export const DOMANDE = [
   },
   { id: 'data_addebito', sezione: 'fatto', tipo: 'data', etichetta: 'In che giorno è avvenuto il pagamento o l\'addebito?', visibile: pagato },
   { id: 'data_scoperta', sezione: 'fatto', tipo: 'data', etichetta: 'In che giorno ti sei accorto della truffa?', visibile: pagato },
-  { id: 'importo', sezione: 'fatto', tipo: 'euro', etichetta: 'Quanto?', visibile: pagato },
+  { id: 'importo', sezione: 'fatto', tipo: 'euro', segnaposto: 'es. 500,00', etichetta: 'Quanto?', visibile: pagato },
 ];

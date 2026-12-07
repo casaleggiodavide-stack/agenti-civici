@@ -60,9 +60,9 @@ export const DOMANDE = [
     aiuto: 'Cerca una frase come «non contestata immediatamente perché…».', visibile: (r) => notificato(r) && tipo(r, 'altro'),
   },
 
-  { id: 'importo', sezione: 'importi', tipo: 'euro', etichetta: 'Importo da pagare entro 60 giorni', aiuto: 'La cifra intera senza lo sconto del 30%, comprese le spese di notifica.' },
-  { id: 'spese', sezione: 'importi', tipo: 'euro', etichetta: 'Di cui spese di notifica e procedimento', aiuto: 'Se il verbale le indica a parte. Se non le trovi, lascia vuoto.' },
-  { id: 'massimo', sezione: 'importi', tipo: 'euro', etichetta: 'Sanzione massima prevista, se il verbale la indica', aiuto: 'Serve a capire quanto rischi davanti al Giudice di Pace. Se non c\'è, lascia vuoto.' },
+  { id: 'importo', sezione: 'importi', tipo: 'euro', segnaposto: 'es. 173,00', etichetta: 'Importo da pagare entro 60 giorni', aiuto: 'La cifra intera senza lo sconto del 30%, comprese le spese di notifica.' },
+  { id: 'spese', sezione: 'importi', tipo: 'euro', segnaposto: 'es. 14,50', etichetta: 'Di cui spese di notifica e procedimento', aiuto: 'Se il verbale le indica a parte. Se non le trovi, lascia vuoto.' },
+  { id: 'massimo', sezione: 'importi', tipo: 'euro', segnaposto: 'es. 695,00', etichetta: 'Sanzione massima prevista, se il verbale la indica', aiuto: 'Serve a capire quanto rischi davanti al Giudice di Pace. Se non c\'è, lascia vuoto.' },
   { id: 'punti', sezione: 'importi', tipo: 'numero', etichetta: 'Punti della patente da togliere', segnaposto: '0' },
   { id: 'sospensione', sezione: 'importi', tipo: 'si_no', etichetta: 'Il verbale prevede la sospensione della patente o la confisca del veicolo?' },
 
@@ -78,8 +78,8 @@ export const DOMANDE = [
   },
   { id: 'taratura', sezione: 'velocita', tipo: 'data', etichetta: 'Data dell\'ultima taratura scritta sul verbale', aiuto: 'Se il verbale non la indica, lascia vuoto e rispondi alla domanda dopo.', visibile: (r) => tipo(r, 'velocita') },
   { id: 'taratura_indicata', sezione: 'velocita', tipo: 'si_no', etichetta: 'Il verbale cita la verifica di taratura?', visibile: (r) => tipo(r, 'velocita') && !r.taratura },
-  { id: 'vel_rilevata', sezione: 'velocita', tipo: 'numero', etichetta: 'Velocità rilevata (km/h)', visibile: (r) => tipo(r, 'velocita') },
-  { id: 'vel_contestata', sezione: 'velocita', tipo: 'numero', etichetta: 'Velocità contestata, dopo la tolleranza (km/h)', visibile: (r) => tipo(r, 'velocita') },
+  { id: 'vel_rilevata', sezione: 'velocita', tipo: 'numero', segnaposto: 'es. 67', etichetta: 'Velocità rilevata (km/h)', visibile: (r) => tipo(r, 'velocita') },
+  { id: 'vel_contestata', sezione: 'velocita', tipo: 'numero', segnaposto: 'es. 62', etichetta: 'Velocità contestata, dopo la tolleranza (km/h)', visibile: (r) => tipo(r, 'velocita') },
   { id: 'cartello', sezione: 'velocita', tipo: 'si_no', nonSo: true, etichetta: 'Prima dell\'apparecchio c\'era un cartello di preavviso ben visibile?', visibile: (r) => tipo(r, 'velocita') },
   { id: 'stessa_ora', sezione: 'velocita', tipo: 'si_no', etichetta: 'Hai altre multe per velocità dello stesso ente, prese entro un\'ora da questa?', visibile: (r) => tipo(r, 'velocita') },
 
@@ -87,8 +87,8 @@ export const DOMANDE = [
   { id: 'permesso', sezione: 'ztl', tipo: 'si_no', etichetta: 'Avevi un permesso valido per entrare (residente, disabile, carico e scarico)?', visibile: (r) => tipo(r, 'ztl') },
 
   { id: 'ticket', sezione: 'strisce', tipo: 'si_no', etichetta: 'Avevi pagato il parcheggio?', visibile: (r) => tipo(r, 'strisce_blu') },
-  { id: 'minuti_pagati', sezione: 'strisce', tipo: 'numero', etichetta: 'Quanti minuti avevi pagato?', visibile: (r) => tipo(r, 'strisce_blu') && r.ticket === true },
-  { id: 'minuti_oltre', sezione: 'strisce', tipo: 'numero', etichetta: 'Di quanti minuti eri oltre l\'orario pagato, secondo il verbale?', visibile: (r) => tipo(r, 'strisce_blu') && r.ticket === true },
+  { id: 'minuti_pagati', sezione: 'strisce', tipo: 'numero', segnaposto: 'es. 60', etichetta: 'Quanti minuti avevi pagato?', visibile: (r) => tipo(r, 'strisce_blu') && r.ticket === true },
+  { id: 'minuti_oltre', sezione: 'strisce', tipo: 'numero', segnaposto: 'es. 15', etichetta: 'Di quanti minuti eri oltre l\'orario pagato, secondo il verbale?', visibile: (r) => tipo(r, 'strisce_blu') && r.ticket === true },
 
   {
     id: 'provincia', sezione: 'dove', tipo: 'elenco', etichetta: 'Provincia in cui è avvenuta la violazione',

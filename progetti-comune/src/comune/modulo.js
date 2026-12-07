@@ -17,7 +17,7 @@ function campo(d) {
     case 'numero':
       return `<label for="${id}">${esc(d.etichetta)}</label>${aiuto}<input type="number" inputmode="${d.passo ? 'decimal' : 'numeric'}"${d.passo ? ` step="${d.passo}"` : ''} id="${id}" name="${d.id}" style="max-width:140px"${desc}${ph}>`;
     case 'euro':
-      return `<label for="${id}">${esc(d.etichetta)}</label>${aiuto}<div class="euro"><input type="text" inputmode="decimal" id="${id}" name="${d.id}"${desc}${ph || ' placeholder="es. 173,00"'}></div>`;
+      return `<label for="${id}">${esc(d.etichetta)}</label>${aiuto}<div class="euro"><input type="text" inputmode="decimal" id="${id}" name="${d.id}"${desc}${ph}></div>`;
     case 'data':
       return `<label for="${id}">${esc(d.etichetta)}</label>${aiuto}<input type="date" id="${id}" name="${d.id}"${desc}>`;
     case 'testo':

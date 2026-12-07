@@ -41,12 +41,12 @@ export const DOMANDE = [
   { id: 'data_prima', sezione: 'fatti', tipo: 'data', etichetta: 'Data fissata per la prima convocazione (facoltativa)', visibile: caso('delibera') },
   { id: 'data_seconda', sezione: 'fatti', tipo: 'data', etichetta: 'Data della seconda convocazione (facoltativa)', visibile: (r) => r.caso === 'delibera' && r.convocazione === 'seconda' },
   { id: 'data_avviso', sezione: 'fatti', tipo: 'data', etichetta: 'Quando ti è arrivato l\'avviso di convocazione? (facoltativa)', visibile: caso('delibera') },
-  { id: 'partecipanti', sezione: 'numeri', tipo: 'numero', etichetta: 'Quanti sono i condòmini dell\'edificio?', aiuto: 'Le persone, non gli appartamenti. Più comproprietari di uno stesso appartamento hanno un solo rappresentante.', visibile: (r) => r.caso === 'delibera' || (r.caso === 'assemblea' && r.amministratore_presente === false) },
+  { id: 'partecipanti', sezione: 'numeri', tipo: 'numero', segnaposto: 'es. 12', etichetta: 'Quanti sono i condòmini dell\'edificio?', aiuto: 'Le persone, non gli appartamenti. Più comproprietari di uno stesso appartamento hanno un solo rappresentante.', visibile: (r) => r.caso === 'delibera' || (r.caso === 'assemblea' && r.amministratore_presente === false) },
   { id: 'totale_millesimi', sezione: 'numeri', tipo: 'numero', passo: '0.01', etichetta: 'Millesimi totali dell\'edificio', aiuto: 'Di solito 1000.', segnaposto: '1000', visibile: caso('delibera', 'assemblea', 'spese', 'lavori_urgenti') },
-  { id: 'presenti_teste', sezione: 'numeri', tipo: 'numero', etichetta: 'Condòmini presenti, anche per delega', visibile: caso('delibera') },
-  { id: 'presenti_millesimi', sezione: 'numeri', tipo: 'numero', passo: '0.01', etichetta: 'Millesimi presenti', visibile: caso('delibera') },
-  { id: 'favorevoli_teste', sezione: 'numeri', tipo: 'numero', etichetta: 'Condòmini che hanno votato a favore', visibile: caso('delibera') },
-  { id: 'favorevoli_millesimi', sezione: 'numeri', tipo: 'numero', passo: '0.01', etichetta: 'Millesimi che hanno votato a favore', visibile: caso('delibera') },
+  { id: 'presenti_teste', sezione: 'numeri', tipo: 'numero', segnaposto: 'es. 9', etichetta: 'Condòmini presenti, anche per delega', visibile: caso('delibera') },
+  { id: 'presenti_millesimi', sezione: 'numeri', tipo: 'numero', segnaposto: 'es. 650', passo: '0.01', etichetta: 'Millesimi presenti', visibile: caso('delibera') },
+  { id: 'favorevoli_teste', sezione: 'numeri', tipo: 'numero', segnaposto: 'es. 8', etichetta: 'Condòmini che hanno votato a favore', visibile: caso('delibera') },
+  { id: 'favorevoli_millesimi', sezione: 'numeri', tipo: 'numero', segnaposto: 'es. 520', passo: '0.01', etichetta: 'Millesimi che hanno votato a favore', visibile: caso('delibera') },
 
   // 3. documenti e conti
   { id: 'documenti_cosa', sezione: 'fatti', tipo: 'scelta', etichetta: 'Cosa vuoi vedere?', visibile: caso('documenti'), opzioni: [['giustificativi', 'Fatture e documenti delle spese'], ['registri', 'I registri: verbali, anagrafe, contabilità'], ['conto', 'I movimenti del conto corrente del condominio'], ['attestazione', 'Lo stato dei miei pagamenti e le cause in corso'], ['rendiconto', 'Il rendiconto, che non è stato presentato']] },
@@ -57,25 +57,25 @@ export const DOMANDE = [
   // 4. chiedere un'assemblea
   { id: 'amministratore_presente', sezione: 'fatti', tipo: 'si_no', etichetta: 'C\'è un amministratore?', visibile: caso('assemblea') },
   { id: 'motivo_assemblea', sezione: 'fatti', tipo: 'scelta', etichetta: 'Per cosa la chiedi?', visibile: caso('assemblea'), opzioni: [['generale', 'Un argomento qualsiasi'], ['innovazioni_agevolate', 'Lavori per sicurezza, risparmio energetico, rinnovabili, parcheggi, antenna o fibra'], ['barriere', 'Eliminare barriere architettoniche'], ['ricarica', 'Un punto di ricarica per l\'auto elettrica'], ['irregolarita', 'Revocare l\'amministratore per irregolarità fiscali o per il conto corrente']] },
-  { id: 'richiedenti', sezione: 'numeri', tipo: 'numero', etichetta: 'Quanti condòmini firmano la richiesta?', visibile: (r) => r.caso === 'assemblea' && r.amministratore_presente !== false && ['generale', 'ricarica', undefined].includes(r.motivo_assemblea) },
-  { id: 'millesimi_richiedenti', sezione: 'numeri', tipo: 'numero', passo: '0.01', etichetta: 'Quanti millesimi avete insieme?', visibile: (r) => r.caso === 'assemblea' && r.amministratore_presente !== false && ['generale', 'ricarica', undefined].includes(r.motivo_assemblea) },
+  { id: 'richiedenti', sezione: 'numeri', tipo: 'numero', segnaposto: 'es. 2', etichetta: 'Quanti condòmini firmano la richiesta?', visibile: (r) => r.caso === 'assemblea' && r.amministratore_presente !== false && ['generale', 'ricarica', undefined].includes(r.motivo_assemblea) },
+  { id: 'millesimi_richiedenti', sezione: 'numeri', tipo: 'numero', segnaposto: 'es. 170', passo: '0.01', etichetta: 'Quanti millesimi avete insieme?', visibile: (r) => r.caso === 'assemblea' && r.amministratore_presente !== false && ['generale', 'ricarica', undefined].includes(r.motivo_assemblea) },
   { id: 'ordine_giorno', sezione: 'fatti', tipo: 'area', etichetta: 'Cosa volete mettere all\'ordine del giorno?', segnaposto: 'es. 1. Rifacimento della facciata: preventivi; 2. Varie', visibile: caso('assemblea') },
 
   // 5. chi paga
   { id: 'voce_spesa', sezione: 'fatti', tipo: 'scelta', etichetta: 'Che spesa è?', visibile: caso('spese'), opzioni: [['generali', 'Parti comuni di tutto l\'edificio: tetto, facciata, portone, pulizie'], ['gruppo', 'Una scala, un cortile o un impianto che serve solo una parte dell\'edificio'], ['uso', 'Un servizio usato in misura diversa: acqua, riscaldamento'], ['scale_ascensore', 'Scale o ascensore'], ['lastrico', 'Lastrico solare o terrazza di copertura'], ['solaio', 'Solaio o soffitto tra due appartamenti'], ['balcone', 'Balconi'], ['riscaldamento', 'Voglio staccarmi dal riscaldamento centralizzato']] },
-  { id: 'importo', sezione: 'numeri', tipo: 'euro', etichetta: 'Importo totale della spesa', visibile: caso('spese', 'lavori_urgenti') },
-  { id: 'millesimi', sezione: 'numeri', tipo: 'numero', passo: '0.01', etichetta: 'I tuoi millesimi di proprietà', visibile: (r) => (r.caso === 'spese' && ['generali', 'gruppo', 'lastrico'].includes(r.voce_spesa)) || r.caso === 'lavori_urgenti' },
-  { id: 'millesimi_serviti', sezione: 'numeri', tipo: 'numero', passo: '0.01', etichetta: 'Millesimi, insieme, delle unità servite', aiuto: 'Per il lastrico: se copre tutto l\'edificio lascia vuoto.', visibile: (r) => r.caso === 'spese' && ['gruppo', 'lastrico'].includes(r.voce_spesa) },
+  { id: 'importo', sezione: 'numeri', tipo: 'euro', segnaposto: 'es. 45.000', etichetta: 'Importo totale della spesa', visibile: caso('spese', 'lavori_urgenti') },
+  { id: 'millesimi', sezione: 'numeri', tipo: 'numero', segnaposto: 'es. 85', passo: '0.01', etichetta: 'I tuoi millesimi di proprietà', visibile: (r) => (r.caso === 'spese' && ['generali', 'gruppo', 'lastrico'].includes(r.voce_spesa)) || r.caso === 'lavori_urgenti' },
+  { id: 'millesimi_serviti', sezione: 'numeri', tipo: 'numero', segnaposto: 'es. 400', passo: '0.01', etichetta: 'Millesimi, insieme, delle unità servite', aiuto: 'Per il lastrico: se copre tutto l\'edificio lascia vuoto.', visibile: (r) => r.caso === 'spese' && ['gruppo', 'lastrico'].includes(r.voce_spesa) },
   { id: 'lastrico_uso', sezione: 'fatti', tipo: 'scelta', etichetta: 'Chi usa il lastrico?', visibile: (r) => r.caso === 'spese' && r.voce_spesa === 'lastrico', opzioni: [['mio', 'Lo uso solo io (o con pochi altri)'], ['altro', 'Lo usa in esclusiva un altro condòmino'], ['comune', 'È di uso comune']] },
-  { id: 'utenti_esclusivi', sezione: 'numeri', tipo: 'numero', etichetta: 'Quanti hanno l\'uso esclusivo, te compreso?', visibile: (r) => r.caso === 'spese' && r.lastrico_uso === 'mio' },
-  { id: 'millesimi_scale', sezione: 'numeri', tipo: 'numero', passo: '0.01', etichetta: 'I tuoi millesimi nella tabella scale o ascensore', visibile: (r) => r.caso === 'spese' && r.voce_spesa === 'scale_ascensore' },
+  { id: 'utenti_esclusivi', sezione: 'numeri', tipo: 'numero', segnaposto: 'es. 4', etichetta: 'Quanti hanno l\'uso esclusivo, te compreso?', visibile: (r) => r.caso === 'spese' && r.lastrico_uso === 'mio' },
+  { id: 'millesimi_scale', sezione: 'numeri', tipo: 'numero', segnaposto: 'es. 90', passo: '0.01', etichetta: 'I tuoi millesimi nella tabella scale o ascensore', visibile: (r) => r.caso === 'spese' && r.voce_spesa === 'scale_ascensore' },
   { id: 'totale_scale', sezione: 'numeri', tipo: 'numero', passo: '0.01', etichetta: 'Totale della tabella scale o ascensore', segnaposto: '1000', visibile: (r) => r.caso === 'spese' && r.voce_spesa === 'scale_ascensore' },
   { id: 'piano_solaio', sezione: 'fatti', tipo: 'scelta', etichetta: 'Tu stai…', visibile: (r) => r.caso === 'spese' && r.voce_spesa === 'solaio', opzioni: [['sopra', 'Sopra il solaio'], ['sotto', 'Sotto il solaio']] },
 
   // 6. morosità
   { id: 'ruolo', sezione: 'fatti', tipo: 'scelta', etichetta: 'Chi è in ritardo?', visibile: caso('morosita'), opzioni: [['io', 'Io'], ['altro', 'Un altro condòmino']] },
   { id: 'data_scadenza_rata', sezione: 'fatti', tipo: 'data', etichetta: 'Scadenza della prima rata non pagata', visibile: caso('morosita') },
-  { id: 'debito', sezione: 'numeri', tipo: 'euro', etichetta: 'Quanto manca da pagare?', visibile: (r) => r.caso === 'morosita' && r.ruolo === 'io' },
+  { id: 'debito', sezione: 'numeri', tipo: 'euro', segnaposto: 'es. 1.800,00', etichetta: 'Quanto manca da pagare?', visibile: (r) => r.caso === 'morosita' && r.ruolo === 'io' },
   { id: 'sospeso', sezione: 'fatti', tipo: 'si_no', etichetta: 'Ti hanno già sospeso un servizio?', visibile: (r) => r.caso === 'morosita' && r.ruolo === 'io' },
   { id: 'data_sospensione', sezione: 'fatti', tipo: 'data', etichetta: 'Da quando?', visibile: (r) => r.caso === 'morosita' && r.sospeso === true },
 

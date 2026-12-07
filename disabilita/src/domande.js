@@ -24,7 +24,7 @@ const LAVORO = [['no', 'Non lavora'], ['dipendente_privato', 'Dipendente di un\'
 export const DOMANDE = [
   // chi
   { id: 'chi', sezione: 'chi', tipo: 'scelta', etichetta: 'Chi compila?', opzioni: [['persona', 'Sono io la persona con disabilità'], ['familiare', 'Sono un familiare che la assiste']] },
-  { id: 'eta', sezione: 'chi', tipo: 'numero', etichetta: 'Età della persona con disabilità', segnaposto: 'anni' },
+  { id: 'eta', sezione: 'chi', tipo: 'numero', etichetta: 'Età della persona con disabilità', segnaposto: 'es. 52' },
   { id: 'provincia', sezione: 'chi', tipo: 'elenco', etichetta: 'Provincia in cui vive', aiuto: 'Fino al 31 dicembre 2026 la procedura per il riconoscimento dipende dalla provincia.', opzioni: PROVINCE },
 
   // riconoscimento
@@ -46,9 +46,9 @@ export const DOMANDE = [
   { id: 'data_revisione', sezione: 'verbale', tipo: 'data', etichetta: 'Data di revisione scritta nel verbale (se c\'è)', visibile: ha },
 
   // soldi
-  { id: 'reddito', sezione: 'soldi', tipo: 'euro', etichetta: 'Reddito personale annuo della persona con disabilità', aiuto: 'Il reddito ai fini IRPEF della sola persona, non della famiglia. Per un bambino di solito è zero.' },
+  { id: 'reddito', sezione: 'soldi', tipo: 'euro', segnaposto: 'es. 15.000', etichetta: 'Reddito personale annuo della persona con disabilità', aiuto: 'Il reddito ai fini IRPEF della sola persona, non della famiglia. Per un bambino di solito è zero.' },
   { id: 'coniugato', sezione: 'soldi', tipo: 'si_no', etichetta: 'La persona è sposata?', visibile: adulto },
-  { id: 'reddito_coniuge', sezione: 'soldi', tipo: 'euro', etichetta: 'Reddito annuo del coniuge', visibile: (r) => r.coniugato === true },
+  { id: 'reddito_coniuge', sezione: 'soldi', tipo: 'euro', segnaposto: 'es. 22.000', etichetta: 'Reddito annuo del coniuge', visibile: (r) => r.coniugato === true },
   { id: 'ricoverato', sezione: 'soldi', tipo: 'si_no', etichetta: 'È ricoverata a tempo pieno in una struttura, a carico pubblico?' },
   { id: 'frequenta', sezione: 'soldi', tipo: 'si_no', etichetta: 'Frequenta scuola, nido o centri di terapia e riabilitazione?', visibile: minore },
 
@@ -75,7 +75,7 @@ export const DOMANDE = [
   { id: 'adattata', sezione: 'auto', tipo: 'si_no', etichetta: 'L\'auto è (o sarà) adattata, anche solo con il cambio automatico prescritto?', visibile: (r) => (r.auto === 'ha' || r.auto === 'compra') && r.limitazione === 'motoria' },
   { id: 'alimentazione', sezione: 'auto', tipo: 'scelta', etichetta: 'Motore', visibile: (r) => r.auto === 'ha' || r.auto === 'compra', opzioni: [['benzina', 'Benzina'], ['ibrido_benzina', 'Ibrido a benzina'], ['diesel', 'Diesel'], ['ibrido_diesel', 'Ibrido diesel'], ['elettrico', 'Elettrico']] },
   { id: 'cilindrata', sezione: 'auto', tipo: 'numero', etichetta: 'Cilindrata (cc)', segnaposto: 'es. 1400', visibile: (r) => (r.auto === 'ha' || r.auto === 'compra') && r.alimentazione && r.alimentazione !== 'elettrico' },
-  { id: 'kw', sezione: 'auto', tipo: 'numero', etichetta: 'Potenza (kW)', visibile: (r) => (r.auto === 'ha' || r.auto === 'compra') && r.alimentazione === 'elettrico' },
+  { id: 'kw', sezione: 'auto', tipo: 'numero', segnaposto: 'es. 70', etichetta: 'Potenza (kW)', visibile: (r) => (r.auto === 'ha' || r.auto === 'compra') && r.alimentazione === 'elettrico' },
   { id: 'intestatario', sezione: 'auto', tipo: 'scelta', etichetta: 'A chi è (o sarà) intestata?', visibile: (r) => r.auto === 'ha' || r.auto === 'compra', opzioni: [['persona', 'Alla persona con disabilità'], ['familiare_carico', 'A un familiare di cui la persona è fiscalmente a carico'], ['altro', 'A un\'altra persona']] },
   { id: 'data_ultimo_acquisto', sezione: 'auto', tipo: 'data', etichetta: 'Data dell\'ultimo acquisto di un\'auto con le agevolazioni (se c\'è)', visibile: (r) => r.auto === 'compra' },
   { id: 'cude', sezione: 'auto', tipo: 'si_no', etichetta: 'Ha già il contrassegno di parcheggio (CUDE)?' },

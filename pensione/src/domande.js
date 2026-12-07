@@ -16,7 +16,7 @@ export const DOMANDE = [
   { id: 'nascita_mese', sezione: 'tu', tipo: 'elenco', etichetta: 'Mese di nascita', opzioni: MESI.map((m, i) => [String(i + 1), m]) },
   { id: 'nascita_anno', sezione: 'tu', tipo: 'numero', etichetta: 'Anno di nascita', segnaposto: 'es. 1962' },
   { id: 'sesso', sezione: 'tu', tipo: 'scelta', etichetta: 'Sesso', aiuto: 'Per la pensione anticipata uomini e donne hanno requisiti diversi; alcune uscite sono solo per le donne.', opzioni: [['donna', 'Donna'], ['uomo', 'Uomo']] },
-  { id: 'figli', sezione: 'tu', tipo: 'numero', etichetta: 'Quanti figli hai?', aiuto: 'Per le donne abbassa alcuni requisiti (APE sociale, Opzione donna, soglia dell\'anticipata contributiva).', visibile: (r) => r.sesso === 'donna' },
+  { id: 'figli', sezione: 'tu', tipo: 'numero', segnaposto: 'es. 2', etichetta: 'Quanti figli hai?', aiuto: 'Per le donne abbassa alcuni requisiti (APE sociale, Opzione donna, soglia dell\'anticipata contributiva).', visibile: (r) => r.sesso === 'donna' },
 
   { id: 'contributi_anni', sezione: 'contributi', tipo: 'numero', etichetta: 'Anni di contributi già versati', segnaposto: 'es. 35' },
   { id: 'contributi_mesi', sezione: 'contributi', tipo: 'numero', etichetta: 'e mesi', segnaposto: 'da 0 a 11' },

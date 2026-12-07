@@ -34,7 +34,7 @@ export const DOMANDE = [
   { id: 'data_fine', sezione: 'voto', tipo: 'data', etichetta: 'Ultimo giorno del periodo di voto europeo', aiuto: 'Per chi è all\'estero per un periodo: il termine per votare al consolato si conta da qui. Lo pubblica il Ministero in Gazzetta Ufficiale.', visibile: (r) => r.tipo === 'europee' && r.estero === 'temporaneo' },
 
   { id: 'cittadinanza', sezione: 'tu', tipo: 'scelta', etichetta: 'Che cittadinanza hai?', opzioni: [['italiana', 'Italiana'], ['ue', 'Di un altro Paese dell\'Unione europea'], ['altra', 'Di un Paese fuori dall\'Unione europea']] },
-  { id: 'eta', sezione: 'tu', tipo: 'numero', etichetta: 'Quanti anni hai?' },
+  { id: 'eta', sezione: 'tu', tipo: 'numero', segnaposto: 'es. 34', etichetta: 'Quanti anni hai?' },
   { id: 'diciotto', sezione: 'tu', tipo: 'si_no', etichetta: 'Compi 18 anni entro il primo giorno del voto?', visibile: (r) => Number(r.eta) === 17 },
   { id: 'ue_iscritto', sezione: 'tu', tipo: 'si_no', nonSo: true, etichetta: 'Sei già iscritto nella lista elettorale aggiunta del tuo Comune?', aiuto: 'Te l\'ha comunicato il Comune dopo una domanda fatta per un voto precedente.', visibile: (r) => r.cittadinanza === 'ue' && ['comunali', 'europee'].includes(r.tipo) },
 
@@ -43,11 +43,11 @@ export const DOMANDE = [
   { id: 'estero_ue', sezione: 'dove', tipo: 'si_no', etichetta: 'Il Paese in cui ti trovi è nell\'Unione europea?', visibile: (r) => italiano(r) && ['aire', 'temporaneo'].includes(r.estero) && r.tipo === 'europee' },
   { id: 'motivo_estero', sezione: 'dove', tipo: 'scelta', etichetta: 'Perché sei all\'estero?', visibile: (r) => italiano(r) && r.estero === 'temporaneo' && nazionale(r),
     opzioni: [['lavoro', 'Lavoro'], ['studio', 'Studio'], ['cure', 'Cure mediche'], ['familiare', 'Accompagno un familiare con cui vivo, che è lì per uno di questi motivi']] },
-  { id: 'mesi_estero', sezione: 'dove', tipo: 'numero', etichetta: 'Per quanti mesi in tutto resti all\'estero?', aiuto: 'Servono almeno tre mesi, e il periodo deve comprendere il giorno del voto.', visibile: (r) => italiano(r) && r.estero === 'temporaneo' && ['politiche', 'referendum'].includes(r.tipo) },
+  { id: 'mesi_estero', sezione: 'dove', tipo: 'numero', segnaposto: 'es. 6', etichetta: 'Per quanti mesi in tutto resti all\'estero?', aiuto: 'Servono almeno tre mesi, e il periodo deve comprendere il giorno del voto.', visibile: (r) => italiano(r) && r.estero === 'temporaneo' && ['politiche', 'referendum'].includes(r.tipo) },
 
   { id: 'fuori_sede', sezione: 'fuori', tipo: 'scelta', etichetta: 'Abiti per un periodo in un\'altra regione?', visibile: inItalia,
     opzioni: [['no', 'No'], ['studio', 'Sì, per studio'], ['lavoro', 'Sì, per lavoro'], ['cure', 'Sì, per curarmi in una struttura sanitaria'], ['caregiver', 'Sì, per assistere un familiare in cura (anche un figlio minore)']] },
-  { id: 'mesi_fuori', sezione: 'fuori', tipo: 'numero', etichetta: 'Per quanti mesi in tutto?', aiuto: 'La permanenza prevista: servono almeno 9 mesi per studio o lavoro, 3 per le cure o l\'assistenza.', visibile: (r) => inItalia(r) && fuori(r) && nazionale(r) },
+  { id: 'mesi_fuori', sezione: 'fuori', tipo: 'numero', segnaposto: 'es. 5', etichetta: 'Per quanti mesi in tutto?', aiuto: 'La permanenza prevista: servono almeno 9 mesi per studio o lavoro, 3 per le cure o l\'assistenza.', visibile: (r) => inItalia(r) && fuori(r) && nazionale(r) },
   { id: 'dal', sezione: 'fuori', tipo: 'data', etichetta: 'Da quando sei lì (o da quando inizi)?', aiuto: 'Serve per capire quale termine vale: 31 dicembre, oppure 30 giorni per chi diventa fuori sede dopo.', visibile: (r) => inItalia(r) && fuori(r) && nazionale(r) },
   { id: 'comprende_voto', sezione: 'fuori', tipo: 'si_no', nonSo: true, etichetta: 'Il periodo di cure comprende il giorno del voto?', visibile: (r) => inItalia(r) && cura(r) && nazionale(r) },
 

@@ -40,11 +40,11 @@ export const DOMANDE = [
     ['prezzo', 'Il prezzo dell\'energia o del gas e la quota fissa'],
     ['non_so', 'Non lo so'],
   ] },
-  { id: 'spesa_luce', sezione: 'oggi', tipo: 'euro', etichetta: 'Spesa annua per la luce, in euro', visibile: (r) => luce(r) && r.come_paghi === 'spesa' },
+  { id: 'spesa_luce', sezione: 'oggi', tipo: 'euro', segnaposto: 'es. 750', etichetta: 'Spesa annua per la luce, in euro', visibile: (r) => luce(r) && r.come_paghi === 'spesa' },
   { id: 'prezzo_luce', sezione: 'oggi', tipo: 'numero', passo: '0.0001', etichetta: 'Prezzo della luce, in euro per kWh (IVA esclusa)', segnaposto: 'es. 0.1450', visibile: (r) => luce(r) && r.come_paghi === 'prezzo',
     aiuto: 'Nella scheda sintetica o nel dettaglio della bolletta: il prezzo della componente energia. Se hai un\'offerta variabile, somma l\'indice del mese e lo spread.' },
   { id: 'fissa_luce', sezione: 'oggi', tipo: 'euro', etichetta: 'Quota fissa di vendita della luce, in euro al mese', segnaposto: 'es. 10,00', visibile: (r) => luce(r) && r.come_paghi === 'prezzo' },
-  { id: 'spesa_gas', sezione: 'oggi', tipo: 'euro', etichetta: 'Spesa annua per il gas, in euro', visibile: (r) => gas(r) && r.come_paghi === 'spesa' },
+  { id: 'spesa_gas', sezione: 'oggi', tipo: 'euro', segnaposto: 'es. 1.100', etichetta: 'Spesa annua per il gas, in euro', visibile: (r) => gas(r) && r.come_paghi === 'spesa' },
   { id: 'prezzo_gas', sezione: 'oggi', tipo: 'numero', passo: '0.0001', etichetta: 'Prezzo del gas, in euro per Smc (IVA esclusa)', segnaposto: 'es. 0.9800', visibile: (r) => gas(r) && r.come_paghi === 'prezzo' },
   { id: 'fissa_gas', sezione: 'oggi', tipo: 'euro', etichetta: 'Quota fissa di vendita del gas, in euro al mese', segnaposto: 'es. 10,00', visibile: (r) => gas(r) && r.come_paghi === 'prezzo' },
 

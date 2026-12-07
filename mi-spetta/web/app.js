@@ -81,7 +81,7 @@ function campo(d) {
   const desc = d.aiuto ? ` aria-describedby="${id}-aiuto"` : '';
   if (d.tipo === 'numero') {
     return `<label for="${id}">${esc(d.etichetta)}</label>${aiuto}
-      <input class="numero" type="number" inputmode="${d.passo ? 'decimal' : 'numeric'}" id="${id}" name="${d.id}" min="${d.min ?? 0}" max="${d.max ?? 999}"${d.passo ? ` step="${d.passo}"` : ''}${desc}>`;
+      <input class="numero" type="number" inputmode="${d.passo ? 'decimal' : 'numeric'}" id="${id}" name="${d.id}" min="${d.min ?? 0}" max="${d.max ?? 999}"${d.passo ? ` step="${d.passo}"` : ''}${d.segnaposto ? ` placeholder="${esc(d.segnaposto)}"` : ''}${desc}>`;
   }
   if (d.tipo === 'elenco') {
     return `<label for="${id}">${esc(d.etichetta)}</label>${aiuto}
@@ -89,7 +89,7 @@ function campo(d) {
   }
   if (d.tipo === 'euro') {
     return `<label for="${id}">${esc(d.etichetta)}</label>${aiuto}
-      <div class="euro"><input type="text" inputmode="numeric" id="${id}" name="${d.id}" placeholder="es. 15.000"${desc}></div>`;
+      <div class="euro"><input type="text" inputmode="numeric" id="${id}" name="${d.id}" ${d.segnaposto ? ` placeholder="${esc(d.segnaposto)}"` : ''}${desc}></div>`;
   }
   if (d.tipo === 'si_no') {
     return `<span class="etichetta" id="${id}-et">${esc(d.etichetta)}</span>${aiuto}
