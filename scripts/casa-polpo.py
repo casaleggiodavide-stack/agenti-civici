@@ -1,7 +1,8 @@
-"""La pagina d'ingresso, semplice: il Polpo con le sue otto braccia che girano una alla volta
-(ogni braccio un mestiere e i suoi strumenti), sotto tutte le braccia in una griglia e una riga
-di collegamenti. Sostituisce tutto quello che sta tra l'inizio di <div class="max"> (dopo la banda)
-e <section class="principi">, e scrive le regole CSS tra /*casa*/ e /*/casa*/.
+"""La pagina d'ingresso: il banco dello scrivano. Il Polpo sta dietro al banco, davanti c'è un foglio
+dove scrivere con parole proprie (lo sportello, sportello/web/sportello.js) e le braccia porgono sei
+biglietti per chi non sa da dove partire. Sotto: l'indice delle otto braccia con i loro strumenti
+(dove arrivano i collegamenti ../#braccio-N), «Dimmi dove abiti» e le letture.
+Sostituisce tutto quello che sta tra <!--casa--> e <!--/casa-->, e scrive le regole CSS tra /*casa*/ e /*/casa*/.
 Uso: python3 -I scripts/casa-polpo.py
 """
 import html
@@ -119,18 +120,6 @@ def link(nome, href, classe=''):
     return f'<a{c} href="{href}" data-strumento="{href.strip("/")}">{nome}</a>'
 
 
-def braccio_svg(k):
-    """Un braccio in posizione «a destra»; il gruppo lo ruota di k*45 gradi."""
-    ondulato = 'M58 0 C92 -34 118 30 150 2 S 196 -22 214 0'
-    ventose = 'M80 9 C104 -8 124 30 152 12 S 190 -6 206 8'
-    _, mestiere, _, icona, _ = BRACCIA[k]
-    return (f'<g class="b" data-k="{k}" style="--a:{k * 45}deg" transform="rotate({k * 45})">'
-            f'<path class="b-arto" d="{ondulato}"/><path class="b-ventose" d="{ventose}"/>'
-            f'<g class="b-stazione" transform="translate(252 0)"><circle r="36"/>'
-            f'<g class="b-icona"><g transform="scale(1.75)"><rect x="-12" y="-12" width="24" height="24" fill="none" stroke="none"/><path transform="translate(-12 -12)" d="{icona}"/></g></g></g>'
-            f'<title>{mestiere}</title></g>')
-
-
 TESTA = ('<g class="testa"><path class="t-corpo" d="M-82 34 C-104 -96 104 -96 82 34 C64 64 -64 64 -82 34 Z"/>'
          '<circle class="t-lente" cx="-26" cy="-6" r="22"/><circle class="t-lente" cx="26" cy="-6" r="22"/><path class="t-lente" d="M-4 -6 H4"/>'
          '<circle class="t-occhio" cx="-26" cy="-4" r="7"/><circle class="t-occhio" cx="26" cy="-4" r="7"/>'
@@ -172,56 +161,44 @@ def polpo_mini(attivo=None, fisso=False, classe='logo-polpo', etichetta=''):
     return f'<svg class="{classe}" viewBox="-300 -300 600 600" {aria}>{"".join(pezzi)}{testa}</svg>'
 
 
-def pannello(k):
-    lato, mestiere, spiega, _, strumenti = BRACCIA[k]
-    bottoni = ''.join(link(n, h, 'btn btn-primario' if i == 0 else 'btn') for i, (n, h) in enumerate(strumenti))
-    return (f'<span class="g-n">{k + 1:02d} / 08 · {LATI[lato]}</span><h2 class="g-titolo">{mestiere}</h2>'
-            f'<p class="g-spiega">{spiega}</p><p class="g-strumenti">{bottoni}</p>' + leggi_riga(k))
-
-
-def leggi_riga(k):
-    l = letture_di(k)
-    g = giochi_di(k)
-    return ((f'<p class="g-leggi"><span>Da leggere</span>{"".join(link(t, h) for t, h in l)}</p>' if l else '')
-            + (f'<p class="g-leggi"><span>Da giocare</span>{"".join(link(t, h) for t, h in g)}</p>' if g else ''))
+# Le sei porte: i biglietti che le braccia porgono sotto il foglio. Stesso ordine di GUIDA in
+# sportello/web/sportello.js, che apre la conversazione dalla porta toccata.
+PORTE = [
+    ('Mi è arrivato qualcosa da pagare', 'multa, cartella, bolletta'),
+    ('Ho subito un torto', 'volo, lavoro, banca, acquisti'),
+    ('Voglio sapere cosa mi spetta', 'bonus, pensione, disabilità'),
+    ('È successa una cosa e non so cosa fare', 'un lutto, una pratica, la salute'),
+    ('Un ufficio non mi risponde', 'pratiche ferme, documenti negati'),
+    ('Voglio capire dove abito', 'il Comune, le strade, il voto'),
+]
 
 
 def griglia():
     out = []
     for k, (lato, mestiere, spiega, icona, strumenti) in enumerate(BRACCIA):
-        out.append(f'<li class="tessera" data-lato="{lato}"><button type="button" class="tessera-icona" data-vai="{k}" aria-label="Mostra il braccio {k + 1}: {mestiere}">'
-                   f'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="{icona}"/></svg></button>'
-                   f'<span class="tessera-n">{k + 1:02d}</span><h3>{mestiere}</h3>'
-                   f'<p>{"".join(link(n, h) for n, h in strumenti)}</p>'
-                   + ''.join(f'<p class="tessera-leggi"><span>Da leggere</span>{link(t, h)}</p>' for t, h in letture_di(k))
-                   + ''.join(f'<p class="tessera-leggi"><span>Da giocare</span>{link(t, h)}</p>' for t, h in giochi_di(k)) + '</li>')
+        out.append(f'<li class="braccio-riga" id="braccio-{k + 1}"><svg class="br-icona" viewBox="0 0 24 24" aria-hidden="true"><path d="{icona}"/></svg>'
+                   f'<div><h3>{mestiere}</h3><p>{"".join(link(n, h) for n, h in strumenti)}</p></div></li>')
     return ''.join(out)
 
 
 def letture():
-    schede = ''.join(f'<li><a href="{h}">{polpo_mini(b, classe="lt-polpo")}<span><b>{t}</b>{d}</span></a></li>' for h, t, d, b in LETTURE)
+    righe = ''.join(f'<li><a href="{h}"><b>{t}</b><span>{d}</span></a></li>' for h, t, d, b in LETTURE)
     h, t, d = STORIE
-    schede += f'<li class="lt-storie"><a href="{h}">{polpo_mini(None, classe="lt-polpo")}<span><b>{t}</b>{d}</span></a></li>'
-    schede += ''.join(f'<li class="lt-gioco"><a href="{h}">{polpo_mini(b, classe="lt-polpo")}<span><b>Gioca: {t}</b>{d}</span></a></li>' for h, t, d, b in GIOCHI_CASA)
+    righe += f'<li><a href="{h}"><b>{t}</b><span>{d}</span></a></li>'
+    giochi = ''.join(link(t, h) for h, t, d, b in GIOCHI_CASA)
     return f'''<section class="letture" aria-labelledby="t-letture">
-    <div class="letture-testa"><h2 id="t-letture">Il Polpo legge per te</h2><p>Migliaia di documenti pubblici che nessuno legge per intero, riassunti con le fonti: ogni frase rimanda al documento da cui viene. E un gioco per imparare.</p><a class="letture-tutti" href="legge/">Tutti i dossier</a></div>
-    <ul class="letture-schede">{schede}</ul>
+    <div class="sez-testa"><h2 id="t-letture">Il Polpo legge per te</h2><p>Migliaia di documenti pubblici che nessuno legge per intero, riassunti con le fonti: ogni frase rimanda al documento da cui viene.</p></div>
+    <ul class="letture-righe">{righe}</ul>
+    <p class="letture-coda"><a href="legge/">Tutti i dossier</a></p>
+    <p class="giochi-riga"><b>E per imparare giocando</b>{giochi}</p>
   </section>'''
 
 
-ESEMPI_SPORTELLO = [
-    ('multa', 'Mi è arrivata ieri una multa per autovelox a Bari del 2 agosto, 175 euro'),
-    ('volo', 'Il volo da Roma a Parigi del 28 novembre è arrivato con 4 ore di ritardo'),
-    ('licenziato', 'Mi hanno licenziato, la lettera è del 20 novembre'),
-    ('lutto', 'È morto mio padre il 10 ottobre, aveva una casa'),
-    ('buca', "C'è una buca pericolosa in via Garibaldi a Lecce"),
-    ('bonus', 'Ho due figli e abito a Treviso: che aiuti ci sono?'),
-]
 SEGNAPOSTO = ['mi è arrivata una multa dopo quattro mesi…', 'il volo era in ritardo di cinque ore…', 'non mi pagano lo stipendio da due mesi…', "davanti a casa c'è una buca…", 'mi è arrivato un SMS strano dalla banca…', "abito a Matera, cosa c'è per me?"]
 
 
 def sportello_dati():
-    """Per lo sportello: il braccio di ogni strumento (per girare il Polpo) e le letture da proporre se nessuno strumento c'entra."""
+    """Per lo sportello: il braccio di ogni strumento e le letture da proporre se nessuno strumento c'entra."""
     braccia = {}
     for k, b in enumerate(BRACCIA):
         for _, h in b[4]:
@@ -231,62 +208,79 @@ def sportello_dati():
     return json.dumps({'braccia': braccia, 'letture': letture, 'segnaposto': SEGNAPOSTO}, ensure_ascii=False).replace('</', '<\\/')
 
 
-def chiedi():
-    esempi = ''.join(f'<button type="button" data-sportello-esempio="{html.escape(t, quote=True)}">{breve}</button>' for breve, t in ESEMPI_SPORTELLO)
-    occhi = ('<svg class="sp-occhi" viewBox="0 0 26 14" aria-hidden="true"><circle cx="6" cy="7" r="5.2" fill="none" stroke="currentColor" stroke-width="1.6"/>'
-             '<circle cx="20" cy="7" r="5.2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M11.2 7h3.6" stroke="currentColor" stroke-width="1.6"/>'
-             '<circle class="p" cx="6" cy="7" r="2" fill="currentColor"/><circle class="p" cx="20" cy="7" r="2" fill="currentColor"/></svg>')
-    return f'''<section class="sportello" aria-labelledby="t-sportello">
+ARTO = 'fill="none" stroke-linecap="round" vector-effect="non-scaling-stroke"'
+
+
+def arto(d, classe=''):
+    """Un braccio: il tratto pieno e sopra la fila di ventose."""
+    c = f' class="{classe}"' if classe else ''
+    return f'<g{c}><path class="arto" d="{d}" {ARTO}/><path class="ventose" d="{d}" {ARTO}/></g>'
+
+
+def polpo_banco():
+    """Il Polpo dietro al banco: la testa spunta sopra il foglio, due braccia riposano sul bordo."""
+    testa = ('<path class="pb-corpo" d="M-82 40 C-104 -96 104 -96 82 40 Z"/>'
+             '<circle class="pb-lente" cx="-26" cy="-8" r="22"/><circle class="pb-lente" cx="26" cy="-8" r="22"/><path class="pb-lente" d="M-4 -8 H4"/>'
+             '<g class="pb-pupille"><circle cx="-26" cy="-6" r="8"/><circle cx="26" cy="-6" r="8"/></g>'
+             '<path class="pb-bocca" d="M-13 24 Q0 33 13 24"/>')
+    lungo = arto('M-64 26 C-120 4 -150 44 -200 24 S-290 6 -340 26', 'arto-lungo') + arto('M64 26 C120 4 150 44 200 24 S290 6 340 26', 'arto-lungo')
+    corto = arto('M-64 26 C-96 8 -118 40 -150 24', 'arto-corto') + arto('M64 26 C96 8 118 40 150 24', 'arto-corto')
+    return f'<svg class="polpo-banco" viewBox="-360 -70 720 110" preserveAspectRatio="xMidYMax slice" aria-hidden="true">{lungo}{corto}{testa}</svg>'
+
+
+def braccia_sotto():
+    """Le braccia che escono da sotto il foglio e porgono i biglietti: un disegno per 6, 3 e 2 colonne."""
+    sei = ''.join(arto(f'M{600 + (i - 2.5) * 120:.0f} 0 C{600 + (i - 2.5) * 120 + (30 if i % 2 else -30):.0f} 55 {100 + 200 * i + (-36 if i % 2 else 36):.0f} 40 {100 + 200 * i} 100') for i in range(6))
+    tre = ''.join(arto(f'M{600 + (i - 1) * 150} 0 C{600 + (i - 1) * 150} 9 {200 + 400 * i} 5 {200 + 400 * i} 14 S{200 + 400 * i + 14} 42 {200 + 400 * i} 58 S{200 + 400 * i - 14} 86 {200 + 400 * i} 100') for i in range(3))
+    due = ''.join(arto(f'M{480 + 240 * i} 0 C{480 + 240 * i} 6 {300 + 600 * i} 4 {300 + 600 * i} 9 S{300 + 600 * i + 16} 30 {300 + 600 * i} 44 S{300 + 600 * i - 16} 62 {300 + 600 * i} 76 S{300 + 600 * i + 16} 92 {300 + 600 * i} 100') for i in range(2))
+    svg = lambda cl, corpo: f'<svg class="braccia-sotto {cl}" viewBox="0 0 1200 100" preserveAspectRatio="none" aria-hidden="true">{corpo}</svg>'
+    return svg('bs-6', sei) + svg('bs-3', tre) + svg('bs-2', due)
+
+
+def banco():
+    biglietti = ''.join(f'<li><button type="button" class="biglietto" data-sportello-porta="{i}"><b>{t}</b><span>{n}</span></button></li>' for i, (t, n) in enumerate(PORTE))
+    return f'''<section class="banco" aria-labelledby="t-banco">
       <link rel="stylesheet" href="sportello/web/sportello.css">
+      <h1 id="t-banco">Dimmi cosa ti è arrivato.</h1>
+      <p class="banco-promessa">Ti faccio due o tre domande, ti dico la cosa che conta e ti apro lo strumento giusto, già compilato.</p>
+      {polpo_banco()}
       <form class="sp-form" id="sportello-form" action="navigatore/" novalidate>
-        <label id="t-sportello" for="sportello-testo">{occhi}Raccontalo al Polpo</label>
+        <label class="sp-solo-lettori" for="sportello-testo">Raccontalo al Polpo</label>
         <textarea id="sportello-testo" name="q" rows="2" placeholder="Scrivi con parole tue, come lo diresti a un amico" aria-describedby="sportello-spiega" enterkeyhint="send" autocomplete="off"></textarea>
         <div class="sp-capito" id="sportello-capito"></div>
         <div class="sp-barra-form">
-          <span class="sp-privato" id="sportello-spiega"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Lo leggo qui, sul tuo dispositivo: non parte niente</span>
-          <button class="sp-invia" id="sportello-invia" type="submit" data-vuoto>Vai →</button>
+          <span class="sp-privato" id="sportello-spiega">Lo leggo qui, sul tuo dispositivo: non parte niente.</span>
+          <button class="sp-invia" id="sportello-invia" type="submit" data-vuoto>Vai</button>
         </div>
       </form>
-      <p class="sp-esempi"><span>Prova</span>{esempi}<button type="button" class="sp-nonso" id="sportello-guida">Non so da dove partire</button></p>
+      <div class="banco-sotto">
+        {braccia_sotto()}
+        <h2 class="sp-solo-lettori" id="t-porte">Oppure scegli da qui</h2>
+        <ul class="biglietti" aria-labelledby="t-porte">{biglietti}</ul>
+      </div>
+      <section class="sportello-filo" id="sportello-filo" aria-live="polite" aria-label="Conversazione con il Polpo" hidden></section>
       <script type="application/json" id="sportello-dati">{sportello_dati()}</script>
       <script type="module" src="sportello/web/sportello.js"></script>
     </section>'''
 
 
 def blocco():
-    braccia = ''.join(braccio_svg(k) for k in range(8))
-    dati = json.dumps([{'lato': LATI[b[0]], 'mestiere': b[1], 'spiega': b[2], 'strumenti': b[4], 'leggi': letture_di(k), 'gioca': giochi_di(k)} for k, b in enumerate(BRACCIA)], ensure_ascii=False)
-    punti = ''.join(f'<button type="button" class="g-punto" data-vai="{k}" aria-label="{k + 1}: {b[1]}"></button>' for k, b in enumerate(BRACCIA))
-    return f'''<!--casa--><header class="casa">
-    <div class="casa-testa">
-      <div class="occhiello">Al servizio del cittadino</div>
-      <h1>Il Polpo civico</h1>
-      <p class="casa-motto">La burocrazia ha mille tentacoli. <span>Il Polpo ne ha otto, tutti dalla tua parte.</span></p>
-    </div>
-    <section class="giostra" aria-roledescription="carosello" aria-label="Le otto braccia del Polpo" style="--rot:0deg">
-      <div class="giostra-scena">
-        <svg class="polpo" viewBox="-300 -300 600 600" role="img" aria-label="Il Polpo con gli occhialini e le sue otto braccia; il braccio in evidenza indica il mestiere descritto accanto">
-          <g class="braccia">{braccia}</g>{TESTA}
-        </svg>
-      </div>
-      <div class="giostra-pannello">
-        {chiedi()}
-        <div class="g-testo" aria-live="polite">{pannello(0)}</div>
-        <div class="g-comandi">
-          <button type="button" class="g-freccia" data-passo="-1" aria-label="Braccio precedente">←</button>
-          <span class="g-punti">{punti}</span>
-          <button type="button" class="g-freccia" data-passo="1" aria-label="Braccio successivo">→</button>
-          <button type="button" class="g-pausa" aria-pressed="false">Ferma</button>
-        </div>
-      </div>
-    </section>
+    return f'''<!--casa--><header class="marca-riga">
+    <a class="marca" href="./" aria-current="page"><img src="comune/marchio.svg" alt="" width="34" height="37">Il Polpo civico</a>
+    <nav aria-label="Principale"><a href="#cosa-puoi-fare">Tutti gli strumenti</a><a href="storie/">Le storie del Polpo</a></nav>
   </header>
 
-  <section class="sportello-filo" id="sportello-filo" aria-live="polite" aria-label="Conversazione con il Polpo" hidden></section>
+  <main id="contenuto">
+  {banco()}
+
+  <section class="tutte" id="cosa-puoi-fare" aria-labelledby="t-tutte">
+    <div class="sez-testa"><h2 id="t-tutte">Otto braccia, tutte dalla tua parte</h2><p>La burocrazia ha mille tentacoli. Il Polpo ne ha otto, e ognuna fa un mestiere: se sai già cosa cerchi, lo trovi qui.</p></div>
+    <ol class="braccia-indice">{griglia()}</ol>
+    <p class="arrivo"><b>In arrivo.</b> Le carte del potere: chi siede sulle poltrone nominate dalla politica, chi l'ha nominato, quando scade.</p>
+  </section>
 
   <section class="per-te-casa" aria-labelledby="t-per-te">
     <div class="pt-testo">
-      <p class="occhiello">Per te</p>
       <h2 id="t-per-te">Dimmi dove abiti</h2>
       <p>Una scheda con quello che vale per te, presa da tutte le braccia: chi raccoglie i rifiuti, dove mandare il ricorso per una multa, come vanno i conti del tuo Comune e, se vuoi, gli aiuti per la tua famiglia.</p>
     </div>
@@ -313,7 +307,7 @@ def blocco():
           pronta.innerHTML = '';
           const a = document.createElement('a');
           a.href = 'per-te/'; a.className = 'btn';
-          a.textContent = 'La tua scheda di ' + p.nome + ' è pronta →';
+          a.textContent = 'La tua scheda di ' + p.nome + ' è pronta';
           pronta.append(a);
         }}
       }} catch {{ /* niente */ }}
@@ -323,12 +317,6 @@ def blocco():
 
   {letture()}
 
-  <section class="tutte" id="cosa-puoi-fare" aria-labelledby="t-tutte">
-    <h2 id="t-tutte">Tutte le otto braccia</h2>
-    <ol class="tessere">{griglia()}</ol>
-    <p class="arrivo"><span>In arrivo</span> Le carte del potere: chi siede sulle poltrone nominate dalla politica, chi l'ha nominato, quando scade.</p>
-  </section>
-
   <nav class="altro" aria-label="Altro">
     <a href="storie/">Le storie del Polpo</a>
     <a href="legge/">Il Polpo legge per te</a>
@@ -337,150 +325,140 @@ def blocco():
     <a href="mondo/">L'Atlante degli strumenti civici nel mondo</a>
     <a href="catalogo/">Il catalogo completo</a>
   </nav>
-<script>
-/* La giostra: un braccio alla volta. Il gruppo delle braccia gira perché il braccio scelto
-   indichi il testo. Gira da sola; dopo un clic si riposa qualche secondo e riparte; si ferma
-   del tutto solo con «Ferma», e non cambia mentre la tastiera è al suo interno o la pagina non si vede.
-   Con #braccio-N nell'indirizzo parte da quel braccio (ci arrivano gli strumenti). */
-(() => {{
-  const DATI = {dati};
-  const g = document.querySelector('.giostra');
-  if (!g) return;
-  const testo = g.querySelector('.g-testo');
-  const pausa = g.querySelector('.g-pausa');
-  const meno = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let k = 0, giri = 0, fermo = false, tastiera = false, riposo = 0;
-  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({{'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}}[c]));
-  const a = (n, h, cl) => h.startsWith('http')
-    ? `<a class="${{cl}}" href="${{h}}" target="_blank" rel="noopener">${{esc(n)}}</a>`
-    : `<a class="${{cl}}" href="${{h}}" data-strumento="${{h.replace(/\\//g, '')}}">${{esc(n)}}</a>`;
-  function mostra(nuovo, passo) {{
-    const d = ((nuovo % 8) + 8) % 8;
-    let delta = passo ?? (((d - k) % 8) + 8) % 8;
-    if (passo === undefined && delta > 4) delta -= 8;
-    giri += delta; k = d;
-    g.style.setProperty('--rot', (-giri * 45) + 'deg');
-    g.querySelectorAll('.b').forEach((b) => b.classList.toggle('attivo', +b.dataset.k === k));
-    g.querySelectorAll('.g-punto').forEach((p, i) => p.setAttribute('aria-current', i === k ? 'true' : 'false'));
-    const x = DATI[k];
-    testo.innerHTML = `<span class="g-n">${{String(k + 1).padStart(2, '0')}} / 08 · ${{x.lato}}</span><h2 class="g-titolo">${{esc(x.mestiere)}}</h2>`
-      + `<p class="g-spiega">${{esc(x.spiega)}}</p><p class="g-strumenti">${{x.strumenti.map(([n, h], i) => a(n, h, i ? 'btn' : 'btn btn-primario')).join('')}}</p>`
-      + (x.leggi.length ? `<p class="g-leggi"><span>Da leggere</span>${{x.leggi.map(([n, h]) => a(n, h, '')).join('')}}</p>` : '')
-      + (x.gioca.length ? `<p class="g-leggi"><span>Da giocare</span>${{x.gioca.map(([n, h]) => a(n, h, '')).join('')}}</p>` : '');
-  }}
-  setInterval(() => {{ if (!fermo && !tastiera && !document.hidden && Date.now() > riposo) mostra(k + 1, 1); }}, meno ? 6000 : 4200);
-  const tocca = () => {{ riposo = Date.now() + 12000; }};
-  function ferma(si) {{ fermo = si; pausa.setAttribute('aria-pressed', si ? 'true' : 'false'); pausa.textContent = si ? 'Riprendi' : 'Ferma'; if (!si) riposo = 0; }}
-  g.querySelectorAll('[data-passo]').forEach((b) => b.addEventListener('click', () => {{ tocca(); mostra(k + +b.dataset.passo, +b.dataset.passo); }}));
-  g.querySelectorAll('.g-punto').forEach((b) => b.addEventListener('click', () => {{ tocca(); mostra(+b.dataset.vai); }}));
-  g.querySelectorAll('.b').forEach((b) => b.addEventListener('click', () => {{ tocca(); mostra(+b.dataset.k); }}));
-  document.querySelectorAll('.tessera-icona').forEach((b) => b.addEventListener('click', () => {{ tocca(); mostra(+b.dataset.vai); g.scrollIntoView({{ behavior: meno ? 'auto' : 'smooth', block: 'center' }}); }}));
-  pausa.addEventListener('click', () => ferma(!fermo));
-  g.addEventListener('focusin', (e) => {{ tastiera = e.target.matches(':focus-visible'); }});
-  g.addEventListener('focusout', () => {{ tastiera = false; }});
-  function daIndirizzo() {{
-    const m = location.hash.match(/^#braccio-([1-8])$/);
-    if (!m) return false;
-    tocca(); mostra(+m[1] - 1);
-    g.scrollIntoView({{ block: 'center' }});
-    return true;
-  }}
-  window.polpoMostra = (n) => {{ tocca(); mostra(n); }};
-  addEventListener('hashchange', daIndirizzo);
-  if (!daIndirizzo()) mostra(0, 0);
-}})();
-</script><!--/casa-->
+  </main><!--/casa-->
 '''
 
 
 CSS = '''/*casa*/
-  /* La pagina d'ingresso semplice: il Polpo e le otto braccia (scripts/casa-polpo.py) */
-  .casa { padding: clamp(12px, 2vw, 22px) 0 8px; }
-  .casa-testa { display: grid; gap: 8px; max-width: 900px; }
-  .casa-testa h1 { font-size: clamp(42px, 6.4vw, 84px); line-height: .88; letter-spacing: -0.06em; margin: 2px 0 4px; }
-  .casa-motto { font-family: var(--titoli); font-weight: 600; font-size: clamp(20px, 2.4vw, 30px); letter-spacing: -0.03em; line-height: 1.15; margin: 0; max-width: 30ch; }
-  .casa-motto span { color: var(--accento); }
-  .giostra { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: clamp(8px, 3vw, 40px); align-items: center; margin-top: clamp(8px, 2vw, 18px); }
-  .giostra-scena { aspect-ratio: 1; max-height: min(560px, 68vh); justify-self: center; width: 100%; }
-  .polpo { width: 100%; height: 100%; overflow: visible; }
-  .polpo .braccia { transform-box: view-box; transform-origin: 0 0; transform: rotate(var(--rot)); transition: transform .9s cubic-bezier(.6, .05, .25, 1); }
-  .b { cursor: pointer; }
-  .b-arto { fill: none; stroke: var(--inchiostro-3); stroke-width: 18; stroke-linecap: round; transition: stroke .4s; }
-  .b-ventose { fill: none; stroke: var(--fondo, #0B0B0A); stroke-width: 5; stroke-linecap: round; stroke-dasharray: 0 13; opacity: .55; }
-  .b-stazione circle { fill: var(--carta); stroke: var(--inchiostro-3); stroke-width: 3; transition: fill .4s, stroke .4s; }
-  .b-icona { transform-box: fill-box; transform-origin: center; transform: rotate(calc(-1 * (var(--a) + var(--rot)))); transition: transform .9s cubic-bezier(.6, .05, .25, 1); }
-  .b-icona path { fill: none; stroke: var(--inchiostro); stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
-  .b-stazione .b-icona { transform-origin: center; }
-  .b.attivo .b-arto { stroke: var(--accento); }
-  .b.attivo .b-stazione circle { fill: var(--accento); stroke: var(--accento); }
-  .b.attivo .b-icona path { stroke: #0B0B0A; stroke-width: 2.2; }
-  .b:hover .b-stazione circle { stroke: var(--accento); }
-  .b-stazione { transform-box: fill-box; }
-  .testa .t-corpo { fill: var(--carta); stroke: var(--inchiostro); stroke-width: 5; }
-  .testa .t-lente { fill: none; stroke: var(--inchiostro); stroke-width: 4.5; }
-  .testa .t-occhio { fill: var(--inchiostro); }
-  .testa .t-bocca { fill: none; stroke: var(--inchiostro); stroke-width: 4; stroke-linecap: round; }
-  .giostra-pannello { display: grid; gap: 18px; align-content: center; min-height: 300px; }
-  .g-testo { display: grid; gap: 10px; }
-  .g-n { font-family: var(--cifre); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--inchiostro-3); }
-  .g-titolo { font-size: clamp(30px, 3.6vw, 48px); line-height: 1; letter-spacing: -0.045em; margin: 0; }
-  .g-spiega { font-size: var(--s1); color: var(--inchiostro-2); margin: 0; max-width: 42ch; }
-  .g-strumenti { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0 0; }
-  .g-comandi { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-  .g-freccia, .g-pausa { font: inherit; font-family: var(--cifre); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--inchiostro); background: none; border: 1px solid var(--riga); border-radius: 999px; padding: 7px 12px; cursor: pointer; }
-  .g-freccia:hover, .g-pausa:hover, .g-freccia:focus-visible, .g-pausa:focus-visible { border-color: var(--accento); outline: none; }
-  .g-punti { display: inline-flex; gap: 6px; }
-  .g-punto { width: 10px; height: 10px; border-radius: 50%; border: 1.5px solid var(--inchiostro-3); background: none; padding: 0; cursor: pointer; position: relative; }
-  .g-punto::after { content: ""; position: absolute; inset: -8px; }
-  .g-punto[aria-current="true"] { background: var(--accento); border-color: var(--accento); }
-  .g-punto:focus-visible { outline: 2px solid var(--accento); outline-offset: 2px; }
-  .casa-azioni { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin: clamp(10px, 2vw, 20px) 0 0; color: var(--inchiostro-2); }
-  .tutte { margin-top: clamp(36px, 5vw, 64px); border-top: 1px solid var(--riga); padding-top: 22px; }
-  .tutte h2 { font-size: clamp(26px, 3vw, 38px); letter-spacing: -0.04em; margin: 0 0 14px; }
-  .tessere { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; border-top: 1px solid var(--riga); }
-  .tessera { padding: 16px 16px 18px 0; border-bottom: 1px solid var(--riga); display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; align-content: start; }
-  .tessera-icona { grid-row: span 3; width: 40px; height: 40px; border-radius: 50%; border: 1.5px solid var(--inchiostro-3); background: var(--carta); display: grid; place-items: center; cursor: pointer; padding: 0; }
-  .tessera-icona svg { width: 20px; height: 20px; fill: none; stroke: var(--inchiostro); stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
-  .tessera-icona:hover, .tessera-icona:focus-visible { border-color: var(--accento); outline: none; }
-  .tessera-n { font-family: var(--cifre); font-size: 11px; color: var(--inchiostro-3); }
-  .tessera h3 { font-family: var(--titoli); font-size: 18px; letter-spacing: -0.02em; line-height: 1.15; margin: 0; }
-  .tessera p { margin: 2px 0 0; display: flex; flex-wrap: wrap; gap: 4px 12px; }
-  .tessera p a { font-size: 14.5px; }
-  .arrivo { margin: 14px 0 0; color: var(--inchiostro-3); font-size: 14px; }
-  .arrivo span { font-family: var(--cifre); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; border: 1px solid var(--riga); border-radius: 999px; padding: 3px 9px; margin-right: 8px; }
-  .altro { display: flex; flex-wrap: wrap; gap: 10px; margin: clamp(28px, 4vw, 44px) 0 0; }
-  .altro a { font-family: var(--cifre); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; text-decoration: none; color: var(--inchiostro); border: 1px solid var(--riga); border-radius: 999px; padding: 9px 14px; }
-  .altro a:hover { border-color: var(--accento); }
-  @media (max-width: 1000px) { .tessere { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-  @media (max-width: 760px) {
-    .giostra { grid-template-columns: minmax(0, 1fr); }
-    .giostra-scena { max-width: 420px; }
-    .giostra-pannello { min-height: 0; }
+  /* La pagina d'ingresso (scripts/casa-polpo.py): il banco dello scrivano. Carta crema, il Polpo rosso
+     dietro al banco, un foglio dove scrivere, le braccia che porgono sei biglietti. Sotto, l'indice.
+     Solo qui la pagina è chiara: i colori di comune/stile.css sono riscritti per questa pagina. */
+  :root:root:root:root {
+    --fondo: #F2EFE8; --carta: #FFFDF8; --inchiostro: #17202E; --inchiostro-2: #2B3444; --inchiostro-3: #5D6270;
+    --riga: #CFC7B4; --riga-tenue: #E4DDCC; --accento: #C2362B; --accento-tenue: #F6E3DF; --sul-accento: #FFFDF8; --rosso: #FF4A36; --crema-2: #D9D5CB;
+    --si: #16734A; --si-tenue: #DCF0E5; --forse: #8F5B00; --forse-tenue: #F7EACB; --no: #7A4A2E; --no-tenue: #F1E4D8;
+    --neutro: #6C7A86; --neutro-tenue: #EDE6D6;
+    --titoli: "Bricolage Grotesque", system-ui, sans-serif; --cifre: var(--testo);
+    --molla: cubic-bezier(.2, .9, .25, 1.15);
+    color-scheme: light;
   }
-  @media (max-width: 520px) { .tessere { grid-template-columns: minmax(0, 1fr); } }
-  @media (prefers-reduced-motion: reduce) { .polpo .braccia, .b-icona { transition: none; } }
-  .letture { margin-top: clamp(36px, 5vw, 64px); border-top: 1px solid var(--riga); padding-top: 22px; }
-  .letture-testa { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 18px; margin-bottom: 14px; }
-  .letture-testa h2 { font-size: clamp(26px, 3vw, 38px); letter-spacing: -0.04em; margin: 0; }
-  .letture-testa p { margin: 0; flex: 1 1 320px; color: var(--inchiostro-2); font-size: var(--s0); }
-  .letture-tutti { font-family: var(--cifre); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--accento); }
-  .letture-tutti::after { content: " →"; }
-  .letture-schede { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 12px; }
-  .letture-schede a { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 12px; height: 100%; padding: 16px; background: var(--carta); border: 1px solid var(--riga); border-radius: 4px; color: inherit; text-decoration: none; font-size: 14.5px; color: var(--inchiostro-2); line-height: 1.4; }
-  .letture-schede a:hover, .letture-schede a:focus-visible { border-color: var(--accento); }
-  .letture-schede b { display: block; font-family: var(--titoli); font-size: 19px; letter-spacing: -0.02em; line-height: 1.15; color: var(--inchiostro); margin-bottom: 6px; }
-  .lt-polpo { width: 44px; height: 44px; overflow: visible; }
-  .g-leggi, .tessera-leggi { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: baseline; margin: 10px 0 0; font-size: 14.5px; }
-  .g-leggi span, .tessera-leggi span { font-family: var(--cifre); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--inchiostro-3); }
-  .tessera-leggi { margin-top: 4px; grid-column: 2; }
-  .per-te-casa { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 14px 32px; align-items: center; margin: 8px 0 40px; padding: 22px 26px; background: var(--carta); border: 1px solid var(--accento); border-radius: 8px; }
-  .per-te-casa h2 { margin: 2px 0 6px; font-size: var(--s3); }
-  .per-te-casa .pt-testo p:last-child { margin: 0; color: var(--inchiostro-2); }
-  .per-te-form { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-  .per-te-form label { flex-basis: 100%; font-family: var(--cifre); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--accento); }
-  .per-te-form input { flex: 1 1 180px; min-width: 0; max-width: none; }
+  html { overflow-x: clip; scroll-behavior: smooth; }
+  body { background: var(--fondo); overflow-x: clip; }
+  ::selection { background: var(--inchiostro); color: var(--fondo); }
+  h1, h2, h3 { font-family: var(--titoli); font-weight: 800; letter-spacing: -0.035em; text-wrap: balance; }
+  :focus-visible { outline: 3px solid var(--inchiostro); outline-offset: 3px; box-shadow: 0 0 0 3px var(--carta); }
+  .banda-sostieni, .notizie { font-size: 14px; }
+  .banda-sostieni a.sostieni { color: var(--inchiostro); border-color: var(--inchiostro); padding: 4px 14px; }
+  .banda-sostieni a.sostieni:hover { background: var(--inchiostro); color: var(--fondo); }
+  .max .notizie-et, .max .notizie-ferma, .max .occhiello { font-size: 14px; letter-spacing: 0; text-transform: none; }
+  .max .notizie-et { color: var(--inchiostro); font-weight: 600; }
+  .notizie-et::before { background: var(--rosso); }
+  .max .notizie-ferma { color: var(--inchiostro-2); text-decoration: underline; text-underline-offset: 3px; }
+  .btn { font-family: var(--titoli); font-size: 16px; font-weight: 700; letter-spacing: -0.01em; text-transform: none; border: 2px solid var(--inchiostro); color: var(--inchiostro); padding: 10px 20px; text-decoration: none; }
+  .btn:hover { background: var(--inchiostro); color: var(--fondo); }
+  .btn-primario, .btn.btn-primario { background: var(--inchiostro) !important; border-color: var(--inchiostro) !important; color: var(--fondo) !important; }
+  .btn-primario:hover { background: var(--rosso) !important; border-color: var(--inchiostro) !important; color: var(--inchiostro) !important; }
+  input[type="text"], input[type="date"], textarea { background: var(--carta); border: 2px solid var(--inchiostro); border-radius: 10px; color: var(--inchiostro); }
+  .sp-solo-lettori { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+  .marca-riga { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px; padding-block: 14px 0; }
+  .marca { display: inline-flex; align-items: center; gap: 10px; font-family: var(--titoli); font-weight: 800; font-size: 21px; letter-spacing: -0.03em; color: var(--inchiostro); text-decoration: none; }
+  .marca img { width: 34px; height: 37px; }
+  .marca-riga nav { display: flex; flex-wrap: wrap; gap: 4px 22px; }
+  .marca-riga nav a { color: var(--inchiostro); font-size: 16px; padding-block: 6px; }
+
+  .banco { display: grid; justify-items: center; padding-block: clamp(14px, 3.4vh, 34px) clamp(40px, 7vh, 72px); }
+  .banco h1 { font-size: clamp(38px, min(6.6vw, 10.5vh), 96px); line-height: .95; letter-spacing: -0.04em; margin: 0; text-align: center; }
+  .banco-promessa { margin: clamp(8px, 1.6vh, 16px) 0 0; max-width: 52ch; text-align: center; font-size: clamp(16px, 1.3vw, 19px); color: var(--inchiostro-2); text-wrap: balance; }
+  .polpo-banco { display: block; width: min(100%, 820px); height: clamp(76px, 12vh, 110px); margin-top: clamp(10px, 2vh, 22px); overflow: visible; }
+  .arto { stroke: var(--inchiostro); stroke-width: 17; }
+  .ventose { stroke: var(--fondo); stroke-width: 4; stroke-dasharray: 0.1 11; }
+  .pb-corpo { fill: var(--rosso); stroke: var(--inchiostro); stroke-width: 5; stroke-linejoin: round; }
+  .pb-lente { fill: var(--rosso); stroke: var(--inchiostro); stroke-width: 5; }
+  .pb-pupille { fill: var(--inchiostro); transition: transform .35s var(--molla); }
+  .pb-bocca { fill: none; stroke: var(--inchiostro); stroke-width: 4.5; stroke-linecap: round; }
+  .banco:has(.sp-form:focus-within) .pb-pupille, .banco:has(.sportello-filo:not([hidden])) .pb-pupille { transform: translateY(6px); }
+  .banco:has(.sp-contento) .pb-pupille { transform: translate(3px, 7px); }
+  .arto-corto { display: none; }
+  .banco .sp-form { position: relative; z-index: 2; width: min(100%, 820px); }
+  .banco-sotto { position: relative; width: 100%; padding-top: clamp(56px, 11vh, 112px); }
+  .braccia-sotto { position: absolute; left: 0; top: -12px; width: 100%; height: calc(clamp(56px, 11vh, 112px) + 26px); overflow: visible; }
+  .bs-3, .bs-2 { display: none; height: calc(100% - 28px); }
+  .biglietti { position: relative; list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 14px; }
+  .biglietti li { display: grid; }
+  .biglietto { appearance: none; text-align: left; cursor: pointer; display: grid; gap: 6px; align-content: start; background: var(--carta); color: var(--inchiostro); border: 2.5px solid var(--inchiostro); border-radius: 6px; padding: 14px 14px 16px; min-height: 108px; transition: transform .18s var(--molla), background-color .15s; }
+  .biglietto b { font: 800 clamp(16px, 1.35vw, 19.5px)/1.12 var(--titoli); letter-spacing: -0.02em; }
+  .biglietto span { font-size: 14.5px; line-height: 1.3; color: var(--inchiostro-2); }
+  .biglietti li:nth-child(odd) .biglietto { transform: rotate(-1.4deg); }
+  .biglietti li:nth-child(even) .biglietto { transform: rotate(1.1deg) translateY(6px); }
+  .biglietti .biglietto:hover, .biglietti .biglietto:focus-visible { transform: translateY(-6px); background: var(--rosso); }
+  .biglietti .biglietto:hover span, .biglietti .biglietto:focus-visible span { color: var(--inchiostro); }
+  .biglietti .biglietto:active { transform: translateY(-2px) scale(.98); }
+  .banco:has(.sportello-filo:not([hidden])) .banco-sotto { display: none; }
+  .banco .sportello-filo { width: min(100%, 820px); margin: 26px 0 0; }
+
+  .sez-testa { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 10px 40px; align-items: end; margin-bottom: clamp(20px, 3vw, 34px); }
+  .sez-testa h2 { font-size: clamp(32px, 4.4vw, 60px); line-height: .98; letter-spacing: -0.045em; margin: 0; }
+  .sez-testa p { margin: 0; color: var(--inchiostro-2); max-width: 54ch; }
+  .tutte, .letture { margin-top: clamp(64px, 9vw, 120px); }
+  .braccia-indice { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(24px, 4vw, 64px); border-top: 2.5px solid var(--inchiostro); }
+  .braccio-riga { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 16px; align-items: start; padding: 20px 0 22px; border-bottom: 1px solid var(--riga); scroll-margin-top: 20px; }
+  .br-icona { width: 44px; height: 44px; padding: 9px; border-radius: 50%; background: var(--inchiostro); fill: none; stroke: var(--fondo); stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+  .braccio-riga:target .br-icona { background: var(--rosso); stroke: var(--inchiostro); }
+  .braccio-riga:target h3 { text-decoration: underline; text-decoration-color: var(--rosso); text-decoration-thickness: 4px; text-underline-offset: 5px; }
+  .braccio-riga h3 { font-size: clamp(21px, 2vw, 26px); line-height: 1.1; margin: 4px 0 8px; }
+  .braccio-riga p { margin: 0; display: flex; flex-wrap: wrap; gap: 4px 18px; }
+  .braccio-riga p a, .giochi-riga a, .altro a, .letture-coda a { color: var(--inchiostro); font-size: 16px; padding-block: 3px; text-decoration-color: var(--inchiostro-3); }
+  .braccio-riga p a:hover, .giochi-riga a:hover, .altro a:hover, .letture-coda a:hover, .marca-riga nav a:hover { text-decoration-color: var(--rosso); text-decoration-thickness: 3px; }
+  .arrivo { margin: 22px 0 0; color: var(--inchiostro-2); font-size: 16px; max-width: 70ch; }
+  .arrivo b { color: var(--inchiostro); }
+
+  .per-te-casa { margin-top: clamp(64px, 9vw, 120px); display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 20px clamp(24px, 5vw, 72px); align-items: center; padding: clamp(24px, 4vw, 48px); background: var(--inchiostro); color: var(--fondo); border-radius: 10px; }
+  .per-te-casa h2 { font-size: clamp(32px, 4.4vw, 60px); line-height: .98; letter-spacing: -0.045em; margin: 0 0 12px; }
+  .per-te-casa .pt-testo p { margin: 0; color: var(--crema-2); max-width: 52ch; }
+  .per-te-form { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  .per-te-form label { flex-basis: 100%; font-family: var(--titoli); font-weight: 700; font-size: 17px; }
+  .per-te-form input { flex: 1 1 200px; min-width: 0; max-width: none; padding: 12px 16px; font-size: 18px; border-color: var(--fondo); }
+  .per-te-casa .btn { border-color: var(--fondo); color: var(--fondo); }
+  .per-te-casa .btn-primario, .per-te-casa .btn:hover { background: var(--rosso) !important; border-color: var(--rosso) !important; color: var(--inchiostro) !important; }
+  .per-te-casa .btn-primario:hover { background: var(--fondo) !important; border-color: var(--fondo) !important; }
+  .per-te-casa :focus-visible { outline-color: var(--fondo); box-shadow: 0 0 0 3px var(--inchiostro); }
   .per-te-pronta { grid-column: 1 / -1; margin: 0; }
-  @media (max-width: 760px) { .per-te-casa { grid-template-columns: 1fr; padding: 18px; } }
+
+  .letture-righe { list-style: none; margin: 0; padding: 0; border-top: 2.5px solid var(--inchiostro); }
+  .letture-righe a { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 4px 40px; align-items: baseline; padding: 16px 0 18px; border-bottom: 1px solid var(--riga); color: inherit; text-decoration: none; }
+  .letture-righe b { font: 800 clamp(20px, 2vw, 26px)/1.12 var(--titoli); letter-spacing: -0.03em; }
+  .letture-righe span { color: var(--inchiostro-2); font-size: 16px; line-height: 1.45; }
+  .letture-righe a:hover b, .letture-righe a:focus-visible b { text-decoration: underline; text-decoration-color: var(--rosso); text-decoration-thickness: 4px; text-underline-offset: 4px; }
+  .letture-coda { margin: 16px 0 0; }
+  .giochi-riga { margin: clamp(28px, 4vw, 44px) 0 0; display: flex; flex-wrap: wrap; gap: 4px 20px; align-items: baseline; }
+  .giochi-riga b { font: 800 20px/1.2 var(--titoli); letter-spacing: -0.02em; flex-basis: 100%; margin-bottom: 4px; }
+  .altro { display: flex; flex-wrap: wrap; gap: 6px 26px; margin: clamp(64px, 9vw, 120px) 0 0; padding-top: 20px; border-top: 2.5px solid var(--inchiostro); }
+  .principi { margin-top: 40px; border-top: 1px solid var(--riga); font-size: 16px; }
+  .crediti-casa { margin-top: 48px; }
+  .crediti-casa h2 { font-size: clamp(22px, 2.2vw, 28px); overflow-wrap: break-word; min-width: 0; }
+  .piede { font-size: 15px; }
+
+  @media (max-width: 1000px) {
+    .biglietti { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .biglietti li:nth-child(n) .biglietto { transform: none; min-height: 96px; }
+    .biglietti li:nth-child(n) .biglietto:hover, .biglietti li:nth-child(n) .biglietto:focus-visible { transform: translateY(-4px); }
+    .bs-6 { display: none; } .bs-3 { display: block; }
+  }
+  @media (max-width: 760px) {
+    .sez-testa, .letture-righe a, .per-te-casa, .braccia-indice { grid-template-columns: minmax(0, 1fr); }
+    .arto-lungo { display: none; } .arto-corto { display: inline; }
+  }
+  @media (max-width: 600px) {
+    .marca-riga nav a[href^="storie"] { display: none; }
+    .banco-promessa { font-size: 16px; }
+    .biglietti { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .biglietti li:nth-child(n) .biglietto { padding: 12px; min-height: 0; }
+    .biglietto span { font-size: 14px; }
+    .bs-3 { display: none; } .bs-2 { display: block; }
+    .banco-sotto { padding-top: 44px; }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .pb-pupille, .biglietto { transition: none; } }
 /*/casa*/'''
 
 

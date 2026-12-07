@@ -17,7 +17,6 @@ PIEDE = (f'<!--crediti--><p class="crediti">Il Polpo civico è promosso dall\'<a
          f'<a class="sostieni" href="{DONA}" {FUORI}>Sostieni l\'iniziativa</a></p><!--/crediti-->')
 CASA = f'''<!--crediti-casa--><section class="crediti-casa" aria-labelledby="t-crediti">
     <div>
-      <div class="occhiello">Chi c'è dietro</div>
       <h2 id="t-crediti">Promosso dall'Associazione Gianroberto Casaleggio</h2>
       <p>Il Polpo civico è promosso dall'Associazione Gianroberto Casaleggio, che non ha fini di lucro. Gli strumenti sono gratuiti, aperti, senza pubblicità e senza tracciamento: chiunque può usarli e controllarne le regole. Vivono grazie a chi decide di sostenerli.</p>
     </div>
