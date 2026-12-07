@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Icone del browser per tutte le pagine.
 
-Il sito (pagina d'ingresso, storie, catalogo, atlante) usa il marchio del Polpo (comune/marchio.svg);
+Il sito (pagina d'ingresso, storie, catalogo, atlante) usa il marchio del Polpo, l'asterisco con otto braccia (comune/marchio.svg);
 ogni strumento la testa del Polpo con il distintivo rosso del suo braccio (<strumento>/src/icona.svg,
 scritta da questo script: a 16 pixel il Polpo con otto braccia non si legge). Accanto all'SVG servono due PNG:
   icona-32.png   per i browser che non leggono le icone SVG (Safari)
@@ -34,12 +34,9 @@ def png(svg, uscita, lato):
 
 
 def quadrato_marchio():
-    """Il marchio è 64×70 con l'angolo arrotondato: per l'iPhone lo centro su un quadrato pieno."""
+    """Il marchio ha l'angolo arrotondato: per l'iPhone il fondo va pieno (lo arrotonda lui)."""
     s = open(os.path.join(REPO, 'comune', 'marchio.svg'), encoding='utf-8').read()
-    interno = re.sub(r'^<svg[^>]*>|</svg>\s*$', '', s.strip())
-    interno = re.sub(r'<rect [^>]*/>', '', interno, count=1)
-    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="-11 -6 86 86"><rect x="-11" y="-6" width="86" height="86" fill="{FONDO}"/>'
-            f'{interno}</svg>')
+    return re.sub(r'rx="\d+"', 'rx="0"', s, count=1)
 
 
 def icona_strumento(k, angoli=True):
