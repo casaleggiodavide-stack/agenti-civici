@@ -221,11 +221,12 @@ def polpo_banco():
     """Il Polpo dietro al banco: la testa spunta sopra il foglio, due braccia riposano sul bordo."""
     testa = ('<path class="pb-corpo" d="M-82 40 C-104 -96 104 -96 82 40 Z"/>'
              '<circle class="pb-lente" cx="-26" cy="-8" r="22"/><circle class="pb-lente" cx="26" cy="-8" r="22"/><path class="pb-lente" d="M-4 -8 H4"/>'
-             '<g class="pb-pupille"><circle cx="-26" cy="-6" r="8"/><circle cx="26" cy="-6" r="8"/></g>'
+             '<g class="pb-pupille"><circle class="pb-occhio" cx="-26" cy="-6" r="8"/><circle class="pb-occhio" cx="26" cy="-6" r="8"/></g>'
              '<path class="pb-bocca" d="M-13 24 Q0 33 13 24"/>')
-    lungo = arto('M-64 26 C-120 4 -150 44 -200 24 S-290 6 -340 26', 'arto-lungo') + arto('M64 26 C120 4 150 44 200 24 S290 6 340 26', 'arto-lungo')
-    corto = arto('M-64 26 C-96 8 -118 40 -150 24', 'arto-corto') + arto('M64 26 C96 8 118 40 150 24', 'arto-corto')
-    return f'<svg class="polpo-banco" viewBox="-360 -70 720 110" preserveAspectRatio="xMidYMax slice" aria-hidden="true">{lungo}{corto}{testa}</svg>'
+    lungo = arto('M-64 26 C-120 4 -150 44 -200 24 S-290 6 -340 26', 'arto-lungo arto-sx') + arto('M64 26 C120 4 150 44 200 24 S290 6 340 26', 'arto-lungo arto-dx')
+    corto = arto('M-64 26 C-96 8 -118 40 -150 24', 'arto-corto arto-sx') + arto('M64 26 C96 8 118 40 150 24', 'arto-corto arto-dx')
+    return (f'<svg class="polpo-banco" viewBox="-360 -70 720 110" preserveAspectRatio="xMidYMax slice" aria-hidden="true">'
+            f'<g class="pb-su">{lungo}{corto}<g class="pb-testa">{testa}</g></g></svg>')
 
 
 def braccia_sotto():
@@ -238,10 +239,10 @@ def braccia_sotto():
 
 
 def banco():
-    biglietti = ''.join(f'<li><button type="button" class="biglietto" data-sportello-porta="{i}"><b>{t}</b><span>{n}</span></button></li>' for i, (t, n) in enumerate(PORTE))
+    biglietti = ''.join(f'<li style="--i:{i}"><button type="button" class="biglietto" data-sportello-porta="{i}"><b>{t}</b><span>{n}</span></button></li>' for i, (t, n) in enumerate(PORTE))
     return f'''<section class="banco" aria-labelledby="t-banco">
       <link rel="stylesheet" href="sportello/web/sportello.css">
-      <h1 id="t-banco">Dimmi cosa ti è arrivato.</h1>
+      <h1 id="t-banco">Come posso aiutarti come cittadino?</h1>
       <p class="banco-promessa">Ti faccio due o tre domande, ti dico la cosa che conta e ti apro lo strumento giusto, già compilato.</p>
       {polpo_banco()}
       <form class="sp-form" id="sportello-form" action="navigatore/" novalidate>
@@ -259,6 +260,24 @@ def banco():
         <ul class="biglietti" aria-labelledby="t-porte">{biglietti}</ul>
       </div>
       <section class="sportello-filo" id="sportello-filo" aria-live="polite" aria-label="Conversazione con il Polpo" hidden></section>
+      <script>
+      /* Il Polpo segue con gli occhi il puntatore (o il dito), finché non guarda il foglio. */
+      (() => {{
+        const p = document.querySelector('.polpo-banco');
+        if (!p || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        let in_attesa = false;
+        addEventListener('pointermove', (e) => {{
+          if (in_attesa) return;
+          in_attesa = true;
+          requestAnimationFrame(() => {{
+            in_attesa = false;
+            const r = p.getBoundingClientRect(), dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height * .55), d = Math.hypot(dx, dy) || 1, k = Math.min(1, d / 220);
+            p.style.setProperty('--gx', (dx / d * 7 * k).toFixed(1) + 'px');
+            p.style.setProperty('--gy', (dy / d * 6 * k).toFixed(1) + 'px');
+          }});
+        }}, {{ passive: true }});
+      }})();
+      </script>
       <script type="application/json" id="sportello-dati">{sportello_dati()}</script>
       <script type="module" src="sportello/web/sportello.js"></script>
     </section>'''
@@ -368,21 +387,40 @@ CSS = '''/*casa*/
   .marca-riga nav a { color: var(--inchiostro); font-size: 16px; padding-block: 6px; }
 
   .banco { display: grid; justify-items: center; padding-block: clamp(14px, 3.4vh, 34px) clamp(40px, 7vh, 72px); }
-  .banco h1 { font-size: clamp(38px, min(6.6vw, 10.5vh), 96px); line-height: .95; letter-spacing: -0.04em; margin: 0; text-align: center; }
+  .banco h1 { font-size: clamp(34px, min(5.6vw, 8vh), 76px); line-height: .98; max-width: 16ch; letter-spacing: -0.04em; margin: 0; text-align: center; }
   .banco-promessa { margin: clamp(8px, 1.6vh, 16px) 0 0; max-width: 52ch; text-align: center; font-size: clamp(16px, 1.3vw, 19px); color: var(--inchiostro-2); text-wrap: balance; }
   .polpo-banco { display: block; width: min(100%, 820px); height: clamp(76px, 12vh, 110px); margin-top: clamp(10px, 2vh, 22px); overflow: visible; }
   .arto { stroke: var(--inchiostro); stroke-width: 17; }
   .ventose { stroke: var(--fondo); stroke-width: 4; stroke-dasharray: 0.1 11; }
   .pb-corpo { fill: var(--rosso); stroke: var(--inchiostro); stroke-width: 5; stroke-linejoin: round; }
   .pb-lente { fill: var(--rosso); stroke: var(--inchiostro); stroke-width: 5; }
-  .pb-pupille { fill: var(--inchiostro); transition: transform .35s var(--molla); }
+  .pb-pupille { fill: var(--inchiostro); transform: translate(var(--gx, 0px), var(--gy, 0px)); transition: transform .25s ease-out; }
   .pb-bocca { fill: none; stroke: var(--inchiostro); stroke-width: 4.5; stroke-linecap: round; }
   .banco:has(.sp-form:focus-within) .pb-pupille, .banco:has(.sportello-filo:not([hidden])) .pb-pupille { transform: translateY(6px); }
   .banco:has(.sp-contento) .pb-pupille { transform: translate(3px, 7px); }
   .arto-corto { display: none; }
+  /* Il Polpo è vivo: spunta da dietro il banco, respira, sbatte gli occhi, tamburella con due braccia;
+     le ventose scorrono lungo le braccia che porgono i biglietti, e i biglietti ondeggiano appena. */
+  .polpo-banco { margin-bottom: -6px; }
+  .pb-su { animation: pb-spunta .8s var(--molla) backwards; }
+  .pb-testa { animation: pb-respira 3.8s ease-in-out infinite alternate; }
+  .pb-occhio { transform-box: fill-box; transform-origin: center; animation: pb-batte 5.5s infinite; }
+  .arto-sx, .arto-dx { transform-box: view-box; animation: pb-tamburella 4.6s ease-in-out infinite alternate; }
+  .arto-sx { transform-origin: -64px 26px; }
+  .arto-dx { transform-origin: 64px 26px; animation-duration: 5.8s; animation-direction: alternate-reverse; }
+  .braccia-sotto .ventose { animation: pb-scorre 2.6s linear infinite; }
+  .biglietti li { animation: pb-arriva .55s var(--molla) calc(.35s + var(--i) * 70ms) backwards, pb-ondeggia 3.4s ease-in-out calc(1.2s + var(--i) * -.55s) infinite alternate; }
+  .biglietti li:has(.biglietto:hover), .biglietti li:has(.biglietto:focus-visible) { animation-play-state: running, paused; }
+  @keyframes pb-spunta { from { transform: translateY(70px); } }
+  @keyframes pb-respira { to { transform: translateY(-4px); } }
+  @keyframes pb-batte { 0%, 93%, 100% { transform: scaleY(1); } 96% { transform: scaleY(.12); } }
+  @keyframes pb-tamburella { from { transform: rotate(-1.6deg); } to { transform: rotate(2.4deg); } }
+  @keyframes pb-scorre { to { stroke-dashoffset: -11.1; } }
+  @keyframes pb-arriva { from { opacity: 0; transform: translateY(-26px) scale(.94); } }
+  @keyframes pb-ondeggia { to { transform: translateY(-5px); } }
   .banco .sp-form { position: relative; z-index: 2; width: min(100%, 820px); }
-  .banco-sotto { position: relative; width: 100%; padding-top: clamp(56px, 11vh, 112px); }
-  .braccia-sotto { position: absolute; left: 0; top: -12px; width: 100%; height: calc(clamp(56px, 11vh, 112px) + 26px); overflow: visible; }
+  .banco-sotto { position: relative; width: 100%; padding-top: clamp(48px, 9vh, 92px); }
+  .braccia-sotto { position: absolute; left: 0; top: -12px; width: 100%; height: calc(clamp(48px, 9vh, 92px) + 26px); overflow: visible; }
   .bs-3, .bs-2 { display: none; height: calc(100% - 28px); }
   .biglietti { position: relative; list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 14px; }
   .biglietti li { display: grid; }
@@ -458,7 +496,7 @@ CSS = '''/*casa*/
     .bs-3 { display: none; } .bs-2 { display: block; }
     .banco-sotto { padding-top: 44px; }
   }
-  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .pb-pupille, .biglietto { transition: none; } }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .pb-pupille, .biglietto { transition: none; } .pb-su, .pb-testa, .pb-occhio, .arto-sx, .arto-dx, .braccia-sotto .ventose, .biglietti li { animation: none; } }
 /*/casa*/'''
 
 
