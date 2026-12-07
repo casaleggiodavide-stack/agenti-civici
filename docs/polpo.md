@@ -12,7 +12,7 @@ Un polpo che fa lo scrivano pubblico, come quello che nell'Italia dell'Ottocento
 
 Perché un polpo: il suo corpo è già il mestiere.
 
-- **Ha il suo inchiostro**: è il filo rosso del sito, e nel logo disegna il labirinto.
+- **Ha il suo inchiostro**: è il filo rosso del sito, e il rosso del logo.
 - **Otto braccia che pensano**: circa due terzi dei neuroni di un polpo stanno nelle braccia. Ognuna lavora per conto suo, ma il polpo è uno: come gli strumenti del sito, che fanno lavori diversi con le stesse regole controllate.
 - **Esce dai labirinti**: i polpi risolvono percorsi e aprono barattoli. Il motto del sito è «il filo per uscire dal labirinto».
 - **Ha la presa giusta**: le ventose tengono ferme le carte che a tutti scivolano di mano.
@@ -36,9 +36,9 @@ Le carte del potere (le nomine pubbliche) restano fuori dalle braccia: vedi «La
 
 ## Come appare
 
-![Il logo: il Polpo con gli occhialini e il braccio rosso che disegna il labirinto](../comune/marchio.svg)
+![Il logo: il Polpo visto dall'alto, un asterisco rosso con otto braccia e gli occhialini](../comune/marchio.svg)
 
-- **Il logo** è il Polpo con gli occhialini, quattro braccia in vista e un braccio rosso che disegna il labirinto quadrato e finisce nel nodo.
+- **Il logo** è il Polpo visto dall'alto: otto braccia a raggiera intorno alla testa con gli occhialini. È un asterisco, il segno delle clausole scritte in piccolo: lui le legge per te. Rosso pieno su blu notte nell'icona; nelle pagine il rosso è quello del filo (dal 07/12/2026; prima era il Polpo a linea con il braccio che disegnava il labirinto).
 - **Nelle immagini degli strumenti** è un manifesto serigrafico a tre soli inchiostri: blu notte #17202E, rosso #FF4A36, carta crema #F2EFE8, con il retino e qualche fuori registro. Il Polpo è rosso, con gli occhialini tondi, sta in piena luce all'altezza delle persone e con le braccia porge sempre qualcosa: una penna, una lettera, una moneta, il capo del filo. Una scena per strumento, sempre lo stesso personaggio; si ottengono partendo dall'immagine di Faccio ricorso? come riferimento di stile.
 - **Ricorre ovunque**: nel logo, nella giostra della pagina d'ingresso, nelle immagini di ogni strumento. Le persone ci sono sempre: il Polpo lavora per loro.
 

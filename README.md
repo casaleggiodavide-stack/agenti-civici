@@ -1,4 +1,4 @@
-<img src="comune/marchio.svg" width="72" alt="Il marchio del Polpo civico: il Polpo con gli occhialini e un braccio rosso che disegna un labirinto e finisce in un nodo">
+<img src="comune/marchio.svg" width="72" alt="Il marchio del Polpo civico: un asterisco rosso con otto braccia e gli occhialini">
 
 # Il Polpo civico
 
