@@ -19,7 +19,7 @@ Perché un polpo: il suo corpo è già il mestiere.
 
 ## Le otto braccia
 
-Sono la pagina d'ingresso: il Polpo gira e mostra un braccio alla volta, con il suo mestiere e gli strumenti (`scripts/casa-polpo.py`). Quattro braccia per la burocrazia, quattro per la vita pubblica.
+Sono l'indice della pagina d'ingresso, sotto il banco: ogni braccio con il suo mestiere e i suoi strumenti (`scripts/casa-polpo.py`). In alto c'è il banco dello scrivano: il Polpo dietro un foglio dove si scrive con parole proprie, e sei braccia che porgono un biglietto ciascuna a chi non sa da dove partire. Quattro braccia per la burocrazia, quattro per la vita pubblica.
 
 | | Braccio | Strumenti |
 |---|---|---|

@@ -78,7 +78,7 @@ let stato = null;
 
 function apriFilo() {
   filo.hidden = false;
-  filo.innerHTML = '<div class="sp-filo-testa"><span>Sportello del Polpo</span><button type="button" class="sp-chiudi" aria-label="Chiudi la conversazione">Chiudi ×</button></div>';
+  filo.innerHTML = '<div class="sp-filo-testa"><span>Sportello del Polpo</span><button type="button" class="sp-chiudi" aria-label="Chiudi la conversazione">Chiudi</button></div>';
   filo.querySelector('.sp-chiudi').onclick = () => { filo.hidden = true; filo.innerHTML = ''; stato = null; t.focus(); };
 }
 
@@ -108,7 +108,7 @@ function passo(testa = '') {
   const q = prossima(caso, risposte, chieste, perId);
   if (!q) return fine(testa);
   const fatte = stato.gettoni.length + chieste.size, tot = fatte + restanti(caso, risposte, chieste);
-  const nuv = polpo(`${testa}<p class="sp-domanda">${esc(q.testo)}</p>${q.aiuto ? `<p class="sp-aiuto">${esc(q.aiuto)}</p>` : ''}<div class="sp-risposte"></div><div class="sp-barra" aria-hidden="true"><i style="width:${Math.round((100 * fatte) / Math.max(tot, 1))}%"></i></div>`);
+  const nuv = polpo(`${testa}<p class="sp-domanda">${esc(q.testo)}</p>${q.aiuto ? `<p class="sp-aiuto">${esc(q.aiuto)}</p>` : ''}<div class="sp-risposte"></div><div class="sp-barra" aria-hidden="true"><i style="--fatto:${(fatte / Math.max(tot, 1)).toFixed(2)}"></i></div>`);
   const box = nuv.querySelector('.sp-risposte');
   const bottone = (et, fare, cl = '') => { const b = document.createElement('button'); b.type = 'button'; b.textContent = et; if (cl) b.className = cl; b.onclick = fare; box.append(b); return b; };
   const oggi = oggiDi(stato.c.oggi);
@@ -172,7 +172,7 @@ async function fine(testa) {
   const p = porta(caso, risposte);
   nuv.innerHTML = `${testa}${sc.length ? '' : '<p>Ho quello che serve per cominciare.</p>'}`
     + sc.map((x, i) => `<div class="sp-scoperta" data-tono="${esc(x.tono)}" style="--i:${i}">${icona(x.tono)}<div>${x.titolo ? `<b>${esc(x.titolo)}</b> ` : ''}${esc(x.testo || '')}${x.fonte ? `<span class="sp-fonte">${esc(x.fonte)}</span>` : ''}</div></div>`).join('')
-    + `<div class="sp-porta"><a class="sp-apri" href="${esc(p.href)}" data-strumento="${esc(caso.strumento)}"><small>${scritte ? `${scritte === 1 ? 'una risposta già scritta' : `${scritte} risposte già scritte`}` : 'apri lo strumento'}</small>Apri ${esc(caso.nome)} →</a>`
+    + `<div class="sp-porta"><a class="sp-apri" href="${esc(p.href)}" data-strumento="${esc(caso.strumento)}"><small>${scritte ? `${scritte === 1 ? 'una risposta già scritta' : `${scritte} risposte già scritte`}` : 'apri lo strumento'}</small>Apri ${esc(caso.nome)}</a>`
     + '<button type="button" class="sp-link" data-altro>Non è questo</button></div>';
   nuv.querySelector('.sp-apri').addEventListener('click', () => { if (p.chiave) scriviPassaggio(p.chiave, risposte); });
   nuv.querySelector('[data-altro]').onclick = () => altro(altri);
@@ -203,10 +203,22 @@ function carte(nuv, voci) {
 }
 const vaiA = (s) => { const k = casoDi(s); if (k) { const l = capisci([k], stato?.testo || '', { indice, strumento: s }); inizia(k, l.risposte, l.gettoni, l.c, [], stato?.testo || ''); } };
 
+const preciso = (sotto) => carte(polpo('<p>Più precisamente?</p><div class="sp-carte"></div>'), sotto.filter(([, s]) => casoDi(s)).map(([et, s]) => [et, casoDi(s).nome, () => vaiA(s)]));
+const porte = () => GUIDA.map(([a, b, sotto]) => [a, b, () => preciso(sotto)]);
+
 function guida(primo = true) {
   if (primo) apriFilo();
-  carte(polpo(`<p class="sp-occhiello">Da dove partire</p><p class="sp-riassunto">${primo ? 'Nessun problema: dimmi di cosa si tratta.' : 'Scegli da qui:'}</p><div class="sp-carte"></div>`),
-    GUIDA.map(([a, b, sotto]) => [a, b, () => carte(polpo('<p>Più precisamente?</p><div class="sp-carte"></div>'), sotto.filter(([, s]) => casoDi(s)).map(([et, s]) => [et, casoDi(s).nome, () => vaiA(s)]))]));
+  carte(polpo(`<p class="sp-occhiello">Da dove partire</p><p class="sp-riassunto">${primo ? 'Nessun problema: dimmi di cosa si tratta.' : 'Scegli da qui:'}</p><div class="sp-carte"></div>`), porte());
+}
+
+// Un biglietto della home (data-sportello-porta="N", lo stesso ordine di GUIDA): la conversazione parte da quella porta.
+function daPorta(n) {
+  const g = GUIDA[n];
+  if (!g) return guida(true);
+  caricaComuni(); for (const k of CASI) { try { k.prepara?.(); } catch { /* niente */ } }
+  apriFilo(); stato = { testo: '' };
+  mio(g[0]);
+  preciso(g[2]);
 }
 
 function chat(testo) {
@@ -230,19 +242,11 @@ function nonCapito(testo) {
   const lettura = LETTURE.find(([, , parole]) => parole.some((p) => x.includes(p)));
   const nuv = polpo(`<p class="sp-riassunto">Non sono sicuro di aver capito.</p><p>${lettura ? `Forse cerchi <a href="${esc(lettura[1])}">${esc(lettura[0])}</a>. Oppure` : 'Dimmelo con altre parole, oppure'} scegli da qui, o <button type="button" class="sp-link" data-chat>raccontalo in chat all'assistente AI</button>.</p><div class="sp-carte"></div>`);
   nuv.querySelector('[data-chat]').onclick = () => chat(testo);
-  carte(nuv, GUIDA.map(([a, b, sotto]) => [a, b, () => carte(polpo('<p>Più precisamente?</p><div class="sp-carte"></div>'), sotto.filter(([, s]) => casoDi(s)).map(([et, s]) => [et, casoDi(s).nome, () => vaiA(s)]))]));
+  carte(nuv, porte());
 }
 
-// ---------- esempi e segnaposto che si scrive da solo ----------
-let scrivendo = null;
-function scriviPiano(testo) {
-  clearInterval(scrivendo); t.value = ''; t.focus();
-  if (calma) { t.value = testo; t.dispatchEvent(new Event('input')); return; }
-  let i = 0;
-  scrivendo = setInterval(() => { t.value = testo.slice(0, ++i); t.dispatchEvent(new Event('input')); if (i >= testo.length) clearInterval(scrivendo); }, 26);
-}
-document.querySelectorAll('[data-sportello-esempio]').forEach((b) => b.addEventListener('click', () => scriviPiano(b.dataset.sportelloEsempio)));
-$('#sportello-guida')?.addEventListener('click', () => guida(true));
+// ---------- i biglietti e il segnaposto che si scrive da solo ----------
+document.querySelectorAll('[data-sportello-porta]').forEach((b) => b.addEventListener('click', () => daPorta(+b.dataset.sportelloPorta)));
 
 const SEGNAPOSTO = (dati.segnaposto || []).filter(Boolean);
 if (SEGNAPOSTO.length && !calma) {
