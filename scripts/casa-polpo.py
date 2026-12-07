@@ -226,7 +226,39 @@ def polpo_banco():
     lungo = arto('M-64 26 C-120 4 -150 44 -200 24 S-290 6 -340 26', 'arto-lungo arto-sx') + arto('M64 26 C120 4 150 44 200 24 S290 6 340 26', 'arto-lungo arto-dx')
     corto = arto('M-64 26 C-96 8 -118 40 -150 24', 'arto-corto arto-sx') + arto('M64 26 C96 8 118 40 150 24', 'arto-corto arto-dx')
     return (f'<svg class="polpo-banco" viewBox="-360 -70 720 110" preserveAspectRatio="xMidYMax slice" aria-hidden="true">'
-            f'<g class="pb-su">{lungo}{corto}<g class="pb-testa">{testa}</g></g></svg>')
+            f'<g class="pb-su">{lungo}{corto}{gesti_dietro()}<g class="pb-testa">{testa}</g>{gesto_occhiali()}</g></svg>')
+
+
+def gesto(nome, lato, braccio, oggetto='', fermo='', apri=0):
+    """Un gesto a sorpresa: un braccio in più che esce da dietro la testa, con in punta l'attrezzo del mestiere.
+    `apri` lo inclina verso l'esterno, perché l'attrezzo stia di fianco alla testa e non sopra il testo."""
+    dentro = f'{arto(braccio)}{oggetto}'
+    if apri:
+        dentro = f'<g transform="rotate({apri if lato == "dx" else -apri} {56 if lato == "dx" else -56} 24)">{dentro}</g>'
+    return f'<g class="pb-gesto g-{nome} g-{lato}"><g class="pb-mossa">{dentro}</g>{fermo}</g>'
+
+
+def gesti_dietro():
+    """Ogni tanto il Polpo fa una cosa inattesa: saluta, timbra, scrive, guarda con la lente, porge una lettera, alza lo scudo."""
+    su_sx, su_dx = 'M-56 24 C-100 36 -150 12 -150 -22', 'M56 24 C100 36 150 12 150 -22'
+    return ''.join([
+        gesto('saluta', 'dx', 'M56 24 C100 36 156 10 146 -30 S172 -64 184 -44', apri=20),
+        gesto('timbra', 'sx', 'M-56 24 C-90 -34 -150 -52 -160 -18',
+              '<path class="pb-ogg" d="M-167 -16 h14 v15 h-14 Z"/><path class="pb-ogg pb-rosso" d="M-177 -1 h34 v10 h-34 Z"/>',
+              '<g class="pb-segno"><circle class="pb-ogg pb-rosso" cx="-214" cy="-34" r="13"/><path class="pb-tratto pb-chiaro" d="M-221 -34 l5 5 l9 -11"/></g>'),
+        gesto('scrive', 'dx', 'M56 24 C96 38 132 8 164 -18', '',
+              '<g transform="rotate(7 198 -20)"><path class="pb-ogg" d="M172 -56 h52 v70 h-52 Z"/>'
+              '<path class="pb-tratto pb-riga" pathLength="1" d="M181 -40 h34"/><path class="pb-tratto pb-riga r2" pathLength="1" d="M181 -26 h34"/>'
+              '<path class="pb-tratto pb-riga r3" pathLength="1" d="M181 -12 h34"/><path class="pb-tratto pb-riga r4" pathLength="1" d="M181 2 h20"/></g>'),
+        gesto('lente', 'sx', su_sx, '<circle class="pb-ogg pb-vetro" cx="-150" cy="-46" r="21"/><path class="pb-tratto" d="M-160 -52 q4 -8 12 -8"/>', apri=24),
+        gesto('lettera', 'dx', su_dx, '<path class="pb-ogg" d="M122 -62 h56 v38 h-56 Z"/><path class="pb-tratto" d="M122 -62 l28 21 l28 -21"/><circle class="pb-rosso" cx="150" cy="-40" r="5"/>', apri=24),
+        gesto('scudo', 'sx', su_sx, '<path class="pb-ogg pb-rosso" d="M-150 -72 l23 8 v15 c0 15 -10 24 -23 30 c-13 -6 -23 -15 -23 -30 v-15 Z"/><path class="pb-tratto pb-chiaro" d="M-160 -46 l7 7 l13 -15"/>', apri=24),
+    ])
+
+
+def gesto_occhiali():
+    """Davanti alla testa: un braccio che si sistema gli occhiali."""
+    return gesto('occhiali', 'davanti', 'M-72 30 C-122 26 -124 -32 -56 -18')
 
 
 def braccia_sotto():
@@ -276,6 +308,26 @@ def banco():
             p.style.setProperty('--gy', (dy / d * 6 * k).toFixed(1) + 'px');
           }});
         }}, {{ passive: true }});
+      }})();
+      /* Ogni tanto il Polpo fa un gesto a sorpresa: saluta, timbra, scrive, controlla, porge, difende. Mai mentre scrivi o leggi la risposta. */
+      (() => {{
+        const p = document.querySelector('.polpo-banco');
+        if (!p || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        const gesti = ['saluta', 'timbra', 'scrive', 'lente', 'lettera', 'scudo', 'occhiali', 'onda'];
+        let mazzo = [], occupato = false, prossimo;
+        const libero = () => !document.hidden && !document.querySelector('.sp-form:focus-within, .sportello-filo:not([hidden])');
+        const fai = () => {{
+          if (occupato) return;
+          if (!mazzo.length) mazzo = gesti.slice().sort(() => Math.random() - .5);
+          const nome = mazzo.pop(), g = p.querySelector('.g-' + nome);
+          occupato = true;
+          p.dataset.gesto = nome;
+          if (g) g.classList.add('attivo');
+          setTimeout(() => {{ delete p.dataset.gesto; if (g) g.classList.remove('attivo'); occupato = false; }}, 3500);
+        }};
+        const giro = (ms) => {{ clearTimeout(prossimo); prossimo = setTimeout(() => {{ if (libero()) fai(); giro(9000 + Math.random() * 9000); }}, ms); }};
+        giro(4500);
+        p.addEventListener('click', () => {{ fai(); giro(12000); }});
       }})();
       </script>
       <script type="application/json" id="sportello-dati">{sportello_dati()}</script>
@@ -411,6 +463,46 @@ CSS = '''/*casa*/
   .braccia-sotto .ventose { animation: pb-scorre 2.6s linear infinite; }
   .biglietti li { animation: pb-arriva .55s var(--molla) calc(.35s + var(--i) * 70ms) backwards, pb-ondeggia 3.4s ease-in-out calc(1.2s + var(--i) * -.55s) infinite alternate; }
   .biglietti li:has(.biglietto:hover), .biglietti li:has(.biglietto:focus-visible) { animation-play-state: running, paused; }
+  /* I gesti a sorpresa: fermi e invisibili finché lo script non ne sceglie uno. */
+  .pb-gesto { opacity: 0; transform-box: view-box; transform-origin: 56px 24px; }
+  .pb-gesto.g-sx { transform-origin: -56px 24px; }
+  .pb-gesto.g-davanti { transform-origin: -72px 30px; }
+  .pb-mossa, .pb-segno { transform-box: view-box; transform-origin: inherit; }
+  .pb-ogg { fill: var(--fondo); stroke: var(--inchiostro); stroke-width: 4.5; stroke-linejoin: round; }
+  .pb-rosso { fill: var(--rosso); }
+  .pb-vetro { fill-opacity: .55; stroke-width: 6; }
+  .pb-tratto { fill: none; stroke: var(--inchiostro); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+  .pb-chiaro { stroke: var(--fondo); }
+  .pb-riga { stroke-width: 3; stroke-dasharray: 1; stroke-dashoffset: 1; }
+  .pb-segno { transform-box: fill-box; transform-origin: center; }
+  .pb-gesto.attivo { animation: pb-esce 3.4s both; }
+  .g-saluta.attivo .pb-mossa { animation: pb-g-saluta 3.4s ease-in-out both; }
+  .g-timbra.attivo .pb-mossa { animation: pb-g-timbra 3.4s ease-in both; }
+  .g-timbra.attivo .pb-segno { animation: pb-g-segno 3.4s var(--molla) both; }
+  .g-scrive.attivo .pb-mossa { animation: pb-g-scrive .34s ease-in-out .5s 6 alternate; }
+  .g-scrive.attivo .pb-riga { animation: pb-g-riga .45s ease-out .55s forwards; }
+  .g-scrive.attivo .pb-riga.r2 { animation-delay: 1s; } .g-scrive.attivo .pb-riga.r3 { animation-delay: 1.45s; } .g-scrive.attivo .pb-riga.r4 { animation-delay: 1.9s; }
+  .g-lente.attivo .pb-mossa { animation: pb-g-lente 3.4s ease-in-out both; }
+  .g-lettera.attivo .pb-mossa { animation: pb-g-lettera 3.4s ease-in-out both; }
+  .g-scudo.attivo .pb-mossa { animation: pb-g-scudo 3.4s ease-in-out both; }
+  .g-occhiali.attivo .pb-mossa { animation: pb-g-occhiali .3s ease-in-out .6s 6 alternate; }
+  .polpo-banco[data-gesto="occhiali"] .pb-lente { animation: pb-g-lenti .3s ease-in-out .6s 6 alternate; }
+  .polpo-banco[data-gesto="onda"] .arto-sx { animation: pb-g-onda-sx 3s ease-in-out; }
+  .polpo-banco[data-gesto="onda"] .arto-dx { animation: pb-g-onda-dx 3s ease-in-out; }
+  .polpo-banco[data-gesto] .pb-bocca { d: path("M-13 22 Q0 37 13 22"); }
+  @keyframes pb-esce { 0% { opacity: 0; transform: scale(.2); } 5% { opacity: 1; } 16% { transform: scale(1.05); } 22%, 84% { opacity: 1; transform: scale(1); } 100% { opacity: 0; transform: scale(.2); } }
+  @keyframes pb-g-saluta { 0%, 18%, 86%, 100% { transform: rotate(0); } 30%, 54%, 76% { transform: rotate(9deg); } 42%, 66% { transform: rotate(-7deg); } }
+  @keyframes pb-g-timbra { 0%, 22% { transform: none; } 34% { transform: translateY(-16px); } 40%, 46% { transform: translateY(13px); } 58% { transform: translateY(-14px); } 64%, 70% { transform: translateY(13px); } 82%, 100% { transform: none; } }
+  @keyframes pb-g-segno { 0%, 42% { opacity: 0; transform: scale(.2) rotate(-30deg); } 52%, 100% { opacity: 1; transform: scale(1) rotate(-12deg); } }
+  @keyframes pb-g-scrive { to { transform: rotate(-5deg); } }
+  @keyframes pb-g-riga { to { stroke-dashoffset: 0; } }
+  @keyframes pb-g-lente { 0%, 20%, 100% { transform: rotate(0); } 42% { transform: rotate(-13deg); } 68% { transform: rotate(9deg); } 84% { transform: rotate(0); } }
+  @keyframes pb-g-lettera { 0%, 20%, 100% { transform: none; } 38% { transform: translateY(-9px) rotate(5deg); } 56% { transform: translateY(-3px) rotate(-4deg); } 72% { transform: translateY(-9px) rotate(4deg); } 84% { transform: none; } }
+  @keyframes pb-g-scudo { 0%, 22%, 52%, 84%, 100% { transform: none; } 36%, 68% { transform: translateY(-10px) scale(1.06); } }
+  @keyframes pb-g-occhiali { to { transform: rotate(4deg); } }
+  @keyframes pb-g-lenti { to { transform: translateY(-3px); } }
+  @keyframes pb-g-onda-sx { 0%, 100% { transform: rotate(0); } 25%, 65% { transform: rotate(11deg); } 45% { transform: rotate(4deg); } 82% { transform: rotate(-2deg); } }
+  @keyframes pb-g-onda-dx { 0%, 100% { transform: rotate(0); } 30%, 70% { transform: rotate(-11deg); } 50% { transform: rotate(-4deg); } 86% { transform: rotate(2deg); } }
   @keyframes pb-spunta { from { transform: translateY(70px); } }
   @keyframes pb-respira { to { transform: translateY(-4px); } }
   @keyframes pb-batte { 0%, 93%, 100% { transform: scaleY(1); } 96% { transform: scaleY(.12); } }
