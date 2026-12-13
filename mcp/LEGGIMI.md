@@ -39,6 +39,16 @@ Strumenti (tutti in sola lettura, nessun dato salvato):
 | `problemi_banca` | Problemi con la banca: Arbitro Bancario Finanziario, conto di base, mutuo, Centrale dei rischi |
 | `rischi_territorio` | I rischi del mio territorio: zona sismica, frane, alluvioni e vulcani del Comune |
 | `scuole_comune` | Le scuole del mio Comune: agibilità, antincendio e collaudo degli edifici scolastici |
+| `detrazioni_730` | Il 730 senza perdere soldi: le spese da detrarre, i tetti e la stima |
+| `stima_isee` | Il mio ISEE: stima passo per passo, ISEE corrente, difformità, aiuti con soglia |
+| `basta_telefonate` | Telefonate commerciali: Registro delle opposizioni, richiesta GDPR, reclamo al Garante |
+| `incidente_stradale` | Incidente stradale: procedura, termini dell'assicurazione, prescrizione, IVASS e Arbitro Assicurativo |
+| `costo_colf_badante` | Colf, badanti e baby sitter: minimi 2026, contributi, scadenze, agevolazioni |
+| `calcola_naspi` | NASpI: requisiti, importo, durata, domanda entro 68 giorni |
+| `comprare_casa_tasse` | Comprare casa: imposte con e senza prima casa, Fondo Consap, controlli |
+| `bollo_rc_revisione` | Bollo per Regione, classe di merito e revisione dell'auto |
+| `amministratore_sostegno` | Amministratore di sostegno: quando serve, giudice tutelare, costi e tempi |
+| `universita_tasse_borse` | Università: tasse, no tax area, borse di studio, ricorsi |
 | `scheda_comune` | Per te: la scheda di un Comune con il dato che conta da ogni strumento e, con le risposte a fasce, gli aiuti probabili |
 | `search`, `fetch` | Cerca e leggi le schede (prestazioni e strumenti), anche per le funzioni di ricerca approfondita |
 

@@ -43,12 +43,13 @@ import { valuta as valutaReclamoPa } from '../reclami-pa/src/regole.js';
 import { DOMANDE as D_RECPA } from '../reclami-pa/src/domande.js';
 import { lettera as letteraPa, destinatario as destinatarioPa } from '../reclami-pa/src/documento.js';
 import { aggiungiStrumenti, SCHEDE_STRUMENTI } from './strumenti.js';
+import { aggiungiDicembre, SCHEDE_DICEMBRE } from './strumenti-dicembre.js';
 import { TOOL_SCHEDA, rispostaScheda } from './scheda.js';
 import { PERSONALI } from '../comune/campi.js';
 import RACCOLTE, { LETTO as LETTO_FIRME, SERIE as SERIE_FIRME } from '../raccolte-firme/dati/raccolte.js';
 import { stima as stimaFirme, LIVELLI as LIVELLI_FIRME, dettaglio as dettaglioFirme, FONTI as FONTI_FIRME } from '../raccolte-firme/src/stima.js';
 
-export const INFO = { name: 'agenti-civici', title: 'Polpo civico', version: '0.10.0' };
+export const INFO = { name: 'agenti-civici', title: 'Polpo civico', version: '0.11.0' };
 const AVVERTENZA = 'Stima informativa basata su norme pubbliche verificate all\'11/10/2026: non è un parere legale. Decide sempre l\'ente o il giudice competente.';
 
 let indiceEnti = null;
@@ -209,7 +210,7 @@ STRUMENTI_SCHEDE.push(
   ['raccolta', 'Chi raccoglie i rifiuti?', 'Per ogni Comune italiano il gestore della raccolta dei rifiuti (dalla Ricerca operatori di ARERA), il sito, il telefono, la pagina del calendario della raccolta e la PEC del Comune; i diritti di chi paga la TARI: calendario pubblico, 30 giorni di preavviso, numero verde, ingombranti gratis a domicilio. Strumento: raccolta_rifiuti.'],
 );
 
-STRUMENTI_SCHEDE.push(...SCHEDE_STRUMENTI);
+STRUMENTI_SCHEDE.push(...SCHEDE_STRUMENTI, ...SCHEDE_DICEMBRE);
 
 const SCHEDE = [
   ...STRUMENTI_SCHEDE.map(([slug, titolo, testo]) => ({ id: `strumento:${slug}`, title: titolo, text: testo, url: `${SITO}${slug}/`, metadata: { tipo: 'strumento' } })),
@@ -412,7 +413,8 @@ TOOLS.push(
 );
 
 const NUOVI = aggiungiStrumenti({ schema, testo, enti, cercaEnte: cerca });
-TOOLS.push(...NUOVI.tools, TOOL_SCHEDA);
+const DICEMBRE = aggiungiDicembre({ schema });
+TOOLS.push(...NUOVI.tools, ...DICEMBRE.tools, TOOL_SCHEDA);
 
 const TITOLI = { valuta_reclamo: 'Mi rimborsano? Reclami e rimborsi', valuta_prestazioni: 'Mi spetta: bonus e prestazioni', valuta_multa: 'Faccio ricorso? Controllo della multa', cerca_ente: 'Cerca un ente pubblico', prepara_accesso_atti: 'Chiedo gli atti' };
 for (const t of TOOLS) {
@@ -434,12 +436,12 @@ function rispostaRaccolta({ comune = '', provincia = '' } = {}) {
 }
 const normalizzaNome = (t) => norm(t).replace(/[^a-z0-9]+/g, ' ').trim();
 
-const GESTORI = { raccolta_rifiuti: rispostaRaccolta, garanzia_recesso: rispostaGaranzia, visita_nei_tempi: rispostaAttesa, e_una_truffa: rispostaTruffa, raccolte_firme: rispostaFirme, prepara_segnalazione: rispostaSegnalazione, reclamo_pa: rispostaReclamoPa, trova_pratica: rispostaPratica, bilancio_comune: rispostaBilancio, appalti_ente: rispostaAppalti, search: rispostaSearch, fetch: rispostaFetch, ...NUOVI.gestori, scheda_comune: rispostaScheda, valuta_reclamo: rispostaReclamo, valuta_prestazioni: rispostaPrestazioni, valuta_multa: rispostaMulta, cerca_ente: rispostaEnte, prepara_accesso_atti: rispostaAccesso };
+const GESTORI = { raccolta_rifiuti: rispostaRaccolta, garanzia_recesso: rispostaGaranzia, visita_nei_tempi: rispostaAttesa, e_una_truffa: rispostaTruffa, raccolte_firme: rispostaFirme, prepara_segnalazione: rispostaSegnalazione, reclamo_pa: rispostaReclamoPa, trova_pratica: rispostaPratica, bilancio_comune: rispostaBilancio, appalti_ente: rispostaAppalti, search: rispostaSearch, fetch: rispostaFetch, ...NUOVI.gestori, ...DICEMBRE.gestori, scheda_comune: rispostaScheda, valuta_reclamo: rispostaReclamo, valuta_prestazioni: rispostaPrestazioni, valuta_multa: rispostaMulta, cerca_ente: rispostaEnte, prepara_accesso_atti: rispostaAccesso };
 
 
 export const ISTRUZIONI = [
   'Sono gli strumenti del Polpo, lo scrivano civico: come lo scrivano pubblico, leggono le carte del cittadino, fanno i conti e preparano la lettera giusta, che resta da firmare a lui. Quando citi un risultato puoi dire che viene dal Polpo civico.',
-  'Strumenti civici italiani con regole verificate sulle fonti ufficiali: bonus e prestazioni nazionali e regionali (valuta_prestazioni), multe stradali (valuta_multa), accesso agli atti (cerca_ente, prepara_accesso_atti), reclami e rimborsi per voli, bagagli, treni, bollette, telefono e banche (valuta_reclamo), pratiche e servizi pubblici passo per passo (trova_pratica), segnalazioni di problemi in strada (prepara_segnalazione), reclami verso uffici pubblici e difensore civico (reclamo_pa), raccolte firme in corso (raccolte_firme), bilancio dei Comuni (bilancio_comune), segnali di rischio negli appalti (appalti_ente), garanzia e recesso (garanzia_recesso), liste d\'attesa (visita_nei_tempi), messaggi sospetti (e_una_truffa), raccolta dei rifiuti (raccolta_rifiuti), date della pensione (quando_pensione), IMU (calcola_imu), offerte di luce e gas (confronta_bollette), disdette (disdetta_contratto), affitto (affitto_casa), condominio (condominio), progetti del PNRR del Comune (progetti_pnrr_comune), IRPEF e dove vanno le tasse (dove_vanno_le_tasse), chi rappresenta un Comune (chi_mi_rappresenta), detrazioni per i lavori in casa (detrazioni_lavori_casa), disabilità (disabilita_diritti), cartelle e avvisi da pagare (cartella_esattoriale), sanità (diritti_sanita), eredità (eredita), voto (come_si_vota), lavoro (diritti_lavoro), banca (problemi_banca), rischi naturali del Comune (rischi_territorio), edifici scolastici (scuole_comune); la scheda di un Comune con il dato che conta da ogni strumento, per cominciare (scheda_comune); search e fetch per consultare le schede.',
+  'Strumenti civici italiani con regole verificate sulle fonti ufficiali: bonus e prestazioni nazionali e regionali (valuta_prestazioni), multe stradali (valuta_multa), accesso agli atti (cerca_ente, prepara_accesso_atti), reclami e rimborsi per voli, bagagli, treni, bollette, telefono e banche (valuta_reclamo), pratiche e servizi pubblici passo per passo (trova_pratica), segnalazioni di problemi in strada (prepara_segnalazione), reclami verso uffici pubblici e difensore civico (reclamo_pa), raccolte firme in corso (raccolte_firme), bilancio dei Comuni (bilancio_comune), segnali di rischio negli appalti (appalti_ente), garanzia e recesso (garanzia_recesso), liste d\'attesa (visita_nei_tempi), messaggi sospetti (e_una_truffa), raccolta dei rifiuti (raccolta_rifiuti), date della pensione (quando_pensione), IMU (calcola_imu), offerte di luce e gas (confronta_bollette), disdette (disdetta_contratto), affitto (affitto_casa), condominio (condominio), progetti del PNRR del Comune (progetti_pnrr_comune), IRPEF e dove vanno le tasse (dove_vanno_le_tasse), chi rappresenta un Comune (chi_mi_rappresenta), detrazioni per i lavori in casa (detrazioni_lavori_casa), disabilità (disabilita_diritti), cartelle e avvisi da pagare (cartella_esattoriale), sanità (diritti_sanita), eredità (eredita), voto (come_si_vota), lavoro (diritti_lavoro), banca (problemi_banca), rischi naturali del Comune (rischi_territorio), edifici scolastici (scuole_comune); la scheda di un Comune con il dato che conta da ogni strumento, per cominciare (scheda_comune); spese da detrarre nel 730 (detrazioni_730), stima dell\'ISEE (stima_isee), telefonate commerciali (basta_telefonate), incidente stradale (incidente_stradale), colf e badanti (costo_colf_badante), NASpI (calcola_naspi), comprare casa (comprare_casa_tasse), bollo e RC auto (bollo_rc_revisione), amministratore di sostegno (amministratore_sostegno), tasse e borse dell\'università (universita_tasse_borse); search e fetch per consultare le schede.',
   'Importi, soglie, termini e indirizzi vengono solo dai risultati degli strumenti: non usare la memoria per questi dati. Riporta sempre fonti e scadenze.',
   'Non chiedere e non trascrivere nome, codice fiscale, indirizzo o IBAN: i documenti restituiti hanno campi tra [ ] da completare a mano.',
   'Non sono pareri legali: decide sempre l\'ente o il giudice. Per i casi complessi indica un patronato, un CAF, un\'associazione di consumatori o un avvocato.',

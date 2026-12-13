@@ -330,6 +330,79 @@ SCENE = {
         '<path class="s-l" d="M120 22 H200 V104 H120 Z" style="fill:var(--carta)"/><path class="s-l" d="M134 42 H186 M134 56 H186 M134 70 H170"/><path class="s-t" d="M136 86 L146 96 L166 76"/>'
         '<path class="s-l" d="M70 112 C96 100 110 104 130 108 H190 C200 108 200 120 190 120 H150 M90 124 C120 132 200 132 250 112 C258 108 254 98 246 100 L206 110"/>',
         'Una mano aperta che riceve un documento con la spunta', '0 0 320 130'),
+
+    'dichiarazione': svg(
+        '<path class="s-l" d="M40 70 H130 V120 H40 Z M40 70 L56 56 H146 L130 70 M146 56 V106 L130 120" style="fill:var(--carta)"/>'
+        '<path class="s-l" d="M62 70 V40 L68 44 L74 40 L80 44 L86 40 V70 M66 52 H82 M66 60 H78"/><path class="s-l" d="M96 70 V46 H118 V70 M100 54 H114"/>'
+        '<rect class="s-l" x="168" y="38" width="62" height="78" rx="4" style="fill:var(--carta)"/><path class="s-l" d="M168 54 H230"/><text class="s-testo" x="181" y="86">730</text>'
+        '<rect class="s-l" x="250" y="36" width="50" height="50" rx="4" style="fill:var(--carta)"/><path class="s-l" d="M250 50 H300 M262 30 V42 M288 30 V42"/><circle class="s-p" cx="275" cy="68" r="10"/>'
+        f'{NODO(24, 120, 5)}<path class="s-t" d="M30 118 C34 112 36 106 40 100 M146 80 C156 80 160 78 168 76 M230 70 C240 68 244 66 250 64"/>',
+        'Una scatola di ricevute e scontrini, una cartellina con scritto 730 e un calendario con un giorno cerchiato', '0 0 320 140'),
+    'isee': svg(
+        '<path class="s-l" d="M160 30 V112 M130 118 H190 M96 46 H224 M160 30 L156 24 H164 Z"/>'
+        '<path class="s-l" d="M96 46 L76 86 H116 Z M224 46 L204 86 H244 Z"/>'
+        '<path class="s-l" d="M84 86 V72 L96 62 L108 72 V86" style="fill:var(--carta)"/><rect class="s-l" x="210" y="70" width="28" height="16" rx="2" style="fill:var(--carta)"/><path class="s-l" d="M214 66 H234 V70"/>'
+        '<rect class="s-l" x="258" y="40" width="44" height="40" rx="4" style="fill:var(--carta)"/><path class="s-l" d="M266 54 H294 M280 46 V62 M266 70 H294"/><circle class="s-p" cx="280" cy="94" r="8"/>'
+        f'{NODO(24, 120, 5)}<path class="s-t" d="M30 118 C44 112 56 100 76 90 M244 86 C252 84 256 80 258 76"/>',
+        'Una bilancia con una casetta su un piatto e un salvadanaio sull\'altro, accanto a un foglio con una divisione: la stima dell\'ISEE', '0 0 320 140'),
+    'telemarketing': svg(
+        '<rect class="s-l" x="56" y="30" width="44" height="80" rx="8" style="fill:var(--carta)"/><path class="s-l" d="M70 100 H86 M64 44 H92 V86 H64 Z"/>'
+        '<path class="s-l" d="M108 44 C116 52 116 64 108 72 M118 36 C130 50 130 66 118 80 M38 44 C30 52 30 64 38 72"/>'
+        '<rect class="s-l" x="150" y="44" width="74" height="52" rx="3" style="fill:var(--carta)"/><path class="s-l" d="M150 44 L187 72 L224 44"/><circle class="s-p" cx="220" cy="92" r="12"/><path class="s-l" d="M214 92 H226"/>'
+        '<path class="s-l" d="M244 40 H296 V108 H244 Z M270 40 V108 M252 54 H264 M252 66 H264 M276 54 H288 M276 66 H288"/>'
+        f'{NODO(24, 120, 5)}<path class="s-t" d="M30 118 C40 112 48 108 56 104 M100 96 C120 96 136 90 150 82 M224 70 C232 66 238 62 244 60"/>',
+        'Un telefono che squilla, una lettera con il cartello di stop e un registro aperto: lo stop alle telefonate commerciali', '0 0 320 140'),
+    'incidente': svg(
+        '<path class="s-l" d="M34 96 V80 L46 66 H86 L98 80 H108 V96 Z" style="fill:var(--carta)"/><circle class="s-l" cx="54" cy="98" r="8"/><circle class="s-l" cx="94" cy="98" r="8"/>'
+        '<path class="s-l" d="M176 96 V80 L164 66 H124 L112 80 H110 V96 Z" style="fill:var(--carta)"/><circle class="s-l" cx="128" cy="98" r="8"/><circle class="s-l" cx="164" cy="98" r="8"/><path class="s-l" d="M104 74 L110 70 L108 78 L114 76"/>'
+        '<rect class="s-l" x="200" y="34" width="54" height="72" rx="3" style="fill:var(--carta)"/><path class="s-l" d="M200 50 H254 M227 50 V106 M206 62 H220 M234 62 H248 M206 74 H220 M234 74 H248"/>'
+        '<rect class="s-l" x="266" y="50" width="40" height="40" rx="4" style="fill:var(--carta)"/><path class="s-l" d="M266 62 H306"/><circle class="s-p" cx="286" cy="78" r="8"/>'
+        f'{NODO(24, 120, 5)}<path class="s-t" d="M30 118 C30 112 32 108 36 104 M176 86 C186 84 192 80 200 76 M254 70 C258 70 262 70 266 70"/>',
+        'Due auto che si sono toccate, il modulo della constatazione amichevole e un calendario con il giorno dell\'offerta cerchiato', '0 0 320 140'),
+    'colf-badanti': svg(
+        '<path class="s-l" d="M30 92 H170 M46 92 V122 M154 92 V122"/>'
+        '<path class="s-l" d="M60 92 V76 H80 V92 M80 80 C88 80 88 88 80 88" style="fill:var(--carta)"/>'
+        '<rect class="s-l" x="98" y="58" width="50" height="34" rx="2" style="fill:var(--carta)"/><path class="s-l" d="M106 68 H140 M106 76 H134"/>'
+        '<rect class="s-l" x="190" y="34" width="54" height="54" rx="4" style="fill:var(--carta)"/><path class="s-l" d="M190 48 H244 M202 28 V40 M232 28 V40 M200 60 H210 M216 60 H226 M232 60 H240 M200 74 H210"/><circle class="s-p" cx="205" cy="60" r="7"/><circle class="s-p" cx="236" cy="74" r="7"/>'
+        '<path class="s-l" d="M262 96 C262 80 274 72 286 72 C298 72 306 80 306 96 Z M280 76 H292" style="fill:var(--carta)"/><path class="s-l" d="M270 96 V104 M298 96 V104"/>'
+        f'{NODO(24, 120, 5)}<path class="s-t" d="M30 118 C32 108 36 100 46 96 M148 74 C166 70 176 64 190 60 M244 70 C254 74 260 80 264 86"/>',
+        'Un tavolo di cucina con una tazza e la lettera di assunzione, un calendario con le scadenze dei contributi e un salvadanaio', '0 0 320 140'),
+    'naspi': svg(
+        '<path class="s-l" d="M40 110 H290"/>'
+        '<rect class="s-l" x="56" y="44" width="26" height="66" rx="3" style="fill:var(--carta)"/><rect class="s-l" x="92" y="54" width="26" height="56" rx="3" style="fill:var(--carta)"/>'
+        '<rect class="s-l" x="128" y="64" width="26" height="46" rx="3" style="fill:var(--carta)"/><rect class="s-l" x="164" y="74" width="26" height="36" rx="3" style="fill:var(--carta)"/>'
+        '<path class="s-l" d="M56 56 H82 M56 68 H82 M92 66 H118 M92 78 H118 M128 76 H154 M164 86 H190"/>'
+        '<rect class="s-l" x="220" y="30" width="62" height="62" rx="4" style="fill:var(--carta)"/><path class="s-l" d="M220 46 H282 M234 24 V36 M268 24 V36"/><text class="s-testo" x="238" y="78">68</text><circle class="s-l" cx="251" cy="72" r="16" style="stroke:var(--accento)"/>'
+        f'{NODO(24, 120, 5)}<path class="s-t" d="M30 118 C38 116 46 112 56 108 M190 92 C200 86 210 74 220 66"/>',
+        'Colonne di monete che scendono piano e un calendario con il giorno 68 cerchiato: la NASpI e la sua domanda', '0 0 320 140'),
+    'comprare-casa': svg(
+        '<path class="s-l" d="M44 112 V70 L92 34 L140 70 V112 Z" style="fill:var(--carta)"/><path class="s-l" d="M80 112 V84 H104 V112 M54 78 H70 V94 H54 Z M114 78 H130 V94 H114 Z"/>'
+        '<circle class="s-l" cx="176" cy="60" r="12"/><path class="s-l" d="M186 66 L214 90 M206 84 L200 90 M212 90 L206 96"/>'
+        '<rect class="s-l" x="234" y="32" width="58" height="78" rx="6" style="fill:var(--carta)"/><rect class="s-l" x="242" y="40" width="42" height="18" rx="2"/><text class="s-testo" x="250" y="54">2%</text>'
+        '<path class="s-l" d="M244 70 H254 M262 70 H272 M244 82 H254 M262 82 H272 M244 94 H254 M262 94 H272"/><circle class="s-p" cx="282" cy="94" r="6"/>'
+        f'{NODO(24, 120, 5)}<path class="s-t" d="M30 118 C34 114 38 112 44 110 M140 82 C152 78 158 72 164 66 M214 92 C222 92 228 90 234 88"/>',
+        'Una casa, un mazzo di chiavi e una calcolatrice con il 2 per cento: le imposte della prima casa', '0 0 320 140'),
+    'auto': svg(
+        '<path class="s-l" d="M36 104 V84 L54 64 H118 L138 84 H150 V104 Z" style="fill:var(--carta)"/><circle class="s-l" cx="62" cy="106" r="10"/><circle class="s-l" cx="124" cy="106" r="10"/><path class="s-l" d="M60 82 L68 70 H92 V82 Z M98 70 H114 L126 82 H98 Z"/>'
+        '<circle class="s-p" cx="108" cy="76" r="5"/>'
+        '<rect class="s-l" x="186" y="30" width="96" height="70" rx="4" style="fill:var(--carta)"/><path class="s-l" d="M186 46 H282 M206 24 V36 M262 24 V36 M200 60 H212 M224 60 H236 M248 60 H260 M200 76 H212 M224 76 H236 M248 76 H260 M200 90 H212"/>'
+        '<circle class="s-l" cx="206" cy="60" r="8" style="stroke:var(--accento)"/><circle class="s-l" cx="254" cy="76" r="8" style="stroke:var(--accento)"/><circle class="s-l" cx="206" cy="90" r="8" style="stroke:var(--accento)"/>'
+        f'{NODO(24, 120, 5)}<path class="s-t" d="M30 118 C32 112 34 108 36 104 M150 92 C164 86 174 76 186 68"/>',
+        'Un\'utilitaria con il tagliando sul parabrezza e un calendario con tre giorni cerchiati: bollo, assicurazione e revisione', '0 0 320 140'),
+    'amministratore-sostegno': svg(
+        '<circle class="s-l" cx="70" cy="44" r="12" style="fill:var(--carta)"/><path class="s-l" d="M70 56 V92 M70 66 L54 82 M70 66 L90 74 M70 92 L60 118 M70 92 L80 118 M54 82 V118"/>'
+        '<circle class="s-l" cx="118" cy="40" r="12" style="fill:var(--carta)"/><path class="s-l" d="M118 52 V92 M118 64 L92 74 M118 64 L136 78 M118 92 L108 118 M118 92 L128 118"/>'
+        '<rect class="s-l" x="170" y="30" width="64" height="84" rx="3" style="fill:var(--carta)"/><path class="s-l" d="M182 46 H222 M182 58 H222 M182 70 H210"/><circle class="s-p" cx="216" cy="96" r="11"/><path class="s-l" d="M210 96 L214 100 L222 92"/>'
+        '<path class="s-l" d="M276 34 V104 M256 104 H296 M256 50 H296 M256 50 L248 72 H264 Z M296 50 L288 72 H304 Z"/>'
+        f'{NODO(24, 120, 5)}<path class="s-t" d="M30 118 C36 112 42 108 54 104 M136 78 C150 76 160 72 170 70 M234 70 C244 66 250 62 256 58"/>',
+        'Una persona che ne sostiene un\'altra, un ricorso approvato e la bilancia della giustizia: l\'amministratore di sostegno', '0 0 320 140'),
+    'universita': svg(
+        '<path class="s-l" d="M40 60 L96 38 L152 60 L96 82 Z" style="fill:var(--carta)"/><path class="s-l" d="M64 70 V94 C80 104 112 104 128 94 V70 M152 60 V86"/><circle class="s-r" cx="152" cy="90" r="4"/>'
+        '<path class="s-l" d="M176 104 V50 C190 44 206 44 220 50 C234 44 250 44 264 50 V104 C250 98 234 98 220 104 C206 98 190 98 176 104 Z M220 50 V104" style="fill:var(--carta)"/>'
+        '<path class="s-l" d="M186 62 H210 M186 72 H206 M230 62 H254 M230 72 H250"/>'
+        '<circle class="s-l" cx="286" cy="56" r="10"/><path class="s-l" d="M286 66 V104 M286 84 H296 M286 96 H294"/><circle class="s-p" cx="286" cy="56" r="4"/>'
+        f'{NODO(24, 120, 5)}<path class="s-t" d="M30 118 C40 110 52 100 64 94 M152 92 C162 96 170 98 176 98 M264 74 C270 70 274 66 276 62"/>',
+        'Il tocco della laurea, un libro aperto e una chiave della residenza: tasse e borse di studio dell\'università', '0 0 320 140'),
 }
 
 # Dove vanno le scene: (file, ancora dopo cui inserire, nome della scena)
@@ -347,7 +420,7 @@ def inserisci(testo, ancora, nome):
     return testo.replace(ancora, ancora + blocco, 1)
 
 
-STRUMENTI = ['assistente', 'mi-spetta', 'faccio-ricorso', 'chiedo-gli-atti', 'mi-rimborsano', 'bilancio-comune', 'appalti', 'navigatore', 'segnalazioni', 'reclami-pa', 'raccolte-firme', 'garanzia', 'liste-attesa', 'truffe', 'raccolta', 'per-te', 'progetti-comune', 'bollette', 'imu', 'eletti', 'disdette', 'affitto', 'condominio', 'pensione', 'tasse', 'rischi', 'scuole', 'eredita', 'lavoro', 'disabilita', 'cartelle', 'lavori-casa', 'banca', 'sanita', 'voto']
+STRUMENTI = ['assistente', 'mi-spetta', 'faccio-ricorso', 'chiedo-gli-atti', 'mi-rimborsano', 'bilancio-comune', 'appalti', 'navigatore', 'segnalazioni', 'reclami-pa', 'raccolte-firme', 'garanzia', 'liste-attesa', 'truffe', 'raccolta', 'per-te', 'progetti-comune', 'bollette', 'imu', 'eletti', 'disdette', 'affitto', 'condominio', 'pensione', 'tasse', 'rischi', 'scuole', 'eredita', 'lavoro', 'disabilita', 'cartelle', 'lavori-casa', 'banca', 'sanita', 'voto', 'dichiarazione', 'isee', 'telemarketing', 'incidente', 'colf-badanti', 'naspi', 'comprare-casa', 'auto', 'amministratore-sostegno', 'universita']
 
 # Pagine con un loro foglio di stile (Atlante, catalogo): stesse classi, colori presi dai loro token
 STILE_ESTERNO = '''<style>
@@ -461,6 +534,16 @@ LOGHI['lavori-casa'] = ('Lavori in casa: quanto detrai', LOGHI['reclami-pa'][1])
 LOGHI['banca'] = ('Problemi con la banca', LOGHI['reclami-pa'][1])
 LOGHI['sanita'] = ('Sanità: i tuoi diritti', LOGHI['reclami-pa'][1])
 LOGHI['voto'] = ('Come si vota', LOGHI['reclami-pa'][1])
+LOGHI['dichiarazione'] = ('Il 730 senza perdere soldi', LOGHI['reclami-pa'][1])
+LOGHI['isee'] = ('Il mio ISEE: stima e cosa cambia', LOGHI['reclami-pa'][1])
+LOGHI['telemarketing'] = ('Basta telefonate e pubblicità', LOGHI['reclami-pa'][1])
+LOGHI['incidente'] = ('Incidente stradale e assicurazione', LOGHI['reclami-pa'][1])
+LOGHI['colf-badanti'] = ('Colf, badanti e baby sitter', LOGHI['reclami-pa'][1])
+LOGHI['naspi'] = ('NASpI: quanto e per quanto', LOGHI['reclami-pa'][1])
+LOGHI['comprare-casa'] = ('Comprare casa: tasse e controlli', LOGHI['reclami-pa'][1])
+LOGHI['auto'] = ("Bollo, RC e revisione dell'auto", LOGHI['reclami-pa'][1])
+LOGHI['amministratore-sostegno'] = ('Amministratore di sostegno', LOGHI['reclami-pa'][1])
+LOGHI['universita'] = ('Università: tasse e borse di studio', LOGHI['reclami-pa'][1])
 
 STILE_LOGO = ('.lg-f{fill:var(--carta,#FFFDF8);stroke:var(--inchiostro,#17202E);stroke-width:2.4}'
               '.lg-i{fill:none;stroke:var(--inchiostro,#17202E);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}'
@@ -483,7 +566,7 @@ def favicon(nome):
 def applica_loghi():
     nomi_h1 = {'assistente': 'Chiedi al Polpo', 'navigatore': 'Navigatore dei servizi', 'mi-spetta': 'Mi spetta', 'faccio-ricorso': 'Faccio ricorso?',
                'chiedo-gli-atti': 'Chiedo gli atti', 'mi-rimborsano': 'Mi rimborsano?', 'reclami-pa': 'Reclami alla PA', 'segnalazioni': 'Segnalazioni urbane',
-               'bilancio-comune': 'Il bilancio del mio Comune', 'appalti': 'Red flag sugli appalti', 'raccolte-firme': 'Raccolte firme in corso', 'garanzia': 'Si è rotto o ci ho ripensato', 'liste-attesa': 'La visita nei tempi', 'truffe': 'È una truffa?', 'raccolta': 'Chi raccoglie i rifiuti?', 'per-te': 'Per te', 'progetti-comune': 'I fondi europei nel mio Comune', 'bollette': 'Quanto risparmi in bolletta?', 'imu': 'Quanto pago di IMU?', 'eletti': 'Chi ti rappresenta', 'disdette': 'Disdici un abbonamento', 'affitto': 'Affitto: i tuoi diritti', 'condominio': 'Condominio: i tuoi diritti', 'pensione': 'Quando vado in pensione?', 'tasse': 'Dove finiscono le mie tasse', 'rischi': 'I rischi del mio territorio', 'scuole': 'Le scuole del mio Comune', 'eredita': "Un'eredità: cosa fare e entro quando", 'lavoro': 'Lavoro: i tuoi diritti', 'disabilita': 'Disabilità: permessi e agevolazioni', 'cartelle': 'Una cartella o un avviso da pagare', 'lavori-casa': 'Lavori in casa: quanto detrai', 'banca': 'Problemi con la banca', 'sanita': 'Sanità: i tuoi diritti', 'voto': 'Come si vota'}
+               'bilancio-comune': 'Il bilancio del mio Comune', 'appalti': 'Red flag sugli appalti', 'raccolte-firme': 'Raccolte firme in corso', 'garanzia': 'Si è rotto o ci ho ripensato', 'liste-attesa': 'La visita nei tempi', 'truffe': 'È una truffa?', 'raccolta': 'Chi raccoglie i rifiuti?', 'per-te': 'Per te', 'progetti-comune': 'I fondi europei nel mio Comune', 'bollette': 'Quanto risparmi in bolletta?', 'imu': 'Quanto pago di IMU?', 'eletti': 'Chi ti rappresenta', 'disdette': 'Disdici un abbonamento', 'affitto': 'Affitto: i tuoi diritti', 'condominio': 'Condominio: i tuoi diritti', 'pensione': 'Quando vado in pensione?', 'tasse': 'Dove finiscono le mie tasse', 'rischi': 'I rischi del mio territorio', 'scuole': 'Le scuole del mio Comune', 'eredita': "Un'eredità: cosa fare e entro quando", 'lavoro': 'Lavoro: i tuoi diritti', 'disabilita': 'Disabilità: permessi e agevolazioni', 'cartelle': 'Una cartella o un avviso da pagare', 'lavori-casa': 'Lavori in casa: quanto detrai', 'banca': 'Problemi con la banca', 'sanita': 'Sanità: i tuoi diritti', 'voto': 'Come si vota', 'dichiarazione': 'Il 730 senza perdere soldi', 'isee': 'Il mio ISEE: stima e cosa cambia', 'telemarketing': 'Basta telefonate e pubblicità', 'incidente': 'Incidente stradale e assicurazione', 'colf-badanti': 'Colf, badanti e baby sitter', 'naspi': 'NASpI: quanto e per quanto', 'comprare-casa': 'Comprare casa: tasse e controlli', 'auto': "Bollo, RC e revisione dell'auto", 'amministratore-sostegno': 'Amministratore di sostegno', 'universita': 'Università: tasse e borse di studio'}
     for t, h1 in nomi_h1.items():
         cartella = os.path.join(REPO, t)
         open(os.path.join(cartella, 'src', 'logo.svg'), 'w', encoding='utf-8').write(favicon(t))

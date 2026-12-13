@@ -11,7 +11,7 @@ _spec = importlib.util.spec_from_file_location('casa', os.path.join(REPO, 'scrip
 casa = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(casa)
 
-IN_FONDO = ['navigatore', 'mi-spetta', 'per-te']
+IN_FONDO = ['navigatore', 'mi-spetta', 'naspi', 'per-te']
 
 
 def main():

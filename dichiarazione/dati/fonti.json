@@ -1,0 +1,302 @@
+{
+ "verificato_il": "2026-12-13",
+ "nota": "Norme lette sui testi vigenti al 13/12/2026 (parametro !vig=2026-12-13) su Normattiva, con User-Agent «PolpoCivico/1.0 (strumenti civici)», una richiesta per volta e almeno un secondo di pausa; per le leggi di bilancio 2006 e 2020 l'atto intero esportato in Akoma Ntoso. I testi normativi non sono coperti da diritto d'autore (legge 633/1941, art. 5). Generato da scripts/dichiarazione-dati.mjs.",
+ "robots": {
+  "www.normattiva.it": "robots.txt letto il 13/12/2026: consentito tutto tranne /ricerca/ e /mfr/ricerca/; lette solo pagine uri-res ed esportazioni dell'atto",
+  "www.gazzettaufficiale.it": "nessun robots.txt (risponde 404); una pagina provata, senza esito utile",
+  "www.agenziaentrate.gov.it": "bloccato ai programmi («Access Denied» anche su robots.txt): non letto, blocco rispettato",
+  "www.finanze.gov.it": "bloccato ai programmi («Access Denied» anche su robots.txt): non letto, blocco rispettato",
+  "def.finanze.it": "bloccato ai programmi («Access Denied» anche su robots.txt): non letto",
+  "www.mef.gov.it": "robots.txt consentito a tutti; nessuna pagina necessaria"
+ },
+ "fonti": [
+  {
+   "id": "tuir15",
+   "titolo": "TUIR (DPR 917/1986), art. 15, comma 1: detrazione del 19% per spese sanitarie oltre 129,11 euro (lett. c), veterinarie fino a 550 euro (c-bis), funebri fino a 1.550 euro (d), università (e), scuola fino a 1.000 euro per alunno (e-bis), musica (e-quater), assicurazioni (f, f-bis), sport dei ragazzi fino a 210 euro (i-quinquies), affitto degli studenti fuori sede fino a 2.633 euro (i-sexies), addetti all'assistenza fino a 2.100 euro (i-septies), erogazioni alle scuole (i-octies), abbonamenti al trasporto pubblico fino a 250 euro (i-decies), interessi del mutuo per l'abitazione principale fino a 4.000 euro (b), agenzia immobiliare fino a 1.000 euro (b-bis)",
+   "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.presidente.repubblica:1986-12-22;917~art15!vig=2026-12-13",
+   "letto_il": "2026-12-13",
+   "controllato": "Testo vigente al 13/12/2026, comma 1: lett. b) 4.000 euro di interessi; b-bis) 1.000 euro; c) spese sanitarie (la franchigia nel testo è ancora in lire, 250 mila = 129,11 euro, come riportato in euro nel d.lgs. 117/2026, art. 14); c-bis) 550 euro oltre 129,11; d) 1.550 euro per decesso; e) università; e-bis) 1.000 euro per alunno; e-quater) 1.000 euro con reddito fino a 36.000; f) 530, 750 e 1.291,14 euro; f-bis) calamità; i-quinquies) 210 euro; i-sexies) 2.633 euro; i-septies) 2.100 euro con reddito fino a 40.000; i-octies) erogazioni alle scuole; i-decies) 250 euro. La misura del 19% nel testo di Normattiva resta «22 per cento» (modificata da norme non testuali): il 19% è quello riportato dal d.lgs. 117/2026, art. 14, comma 1, che cita il d.l. 669/1996, art. 1, comma 4.",
+   "cifre": [
+    "c-bis) le spese veterinarie, fino all'importo di euro 550, limitatamente alla parte che eccede euro 129,11",
+    "per importo non superiore a euro 1.550",
+    "((a 1.000 euro))",
+    "per un importo non superiore a 210 euro",
+    "per un importo non superiore a 2.633 euro",
+    "per un importo non superiore a 2.100 euro",
+    "se il reddito complessivo non supera 40.000 euro",
+    "per un importo non superiore a 250 euro",
+    "per un importo non superiore a 4.000 euro",
+    "per un importo non superiore ad euro 1.000 per ciascuna annualità",
+    "euro 530",
+    "a euro 750",
+    "a euro 1.291,14",
+    "con reddito complessivo non superiore a 36.000 euro",
+    "f-bis) i premi per assicurazioni aventi per oggetto il rischio di eventi calamitosi"
+   ]
+  },
+  {
+   "id": "tuir15_familiari",
+   "titolo": "TUIR, art. 15, comma 2: le spese sanitarie, di istruzione, di assicurazione, di sport, di affitto degli studenti e di trasporto pubblico si detraggono anche se sostenute per i familiari a carico; gli addetti all'assistenza anche per i familiari non a carico",
+   "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.presidente.repubblica:1986-12-22;917~art15!vig=2026-12-13",
+   "letto_il": "2026-12-13",
+   "controllato": "Comma 2: lettere c), e), e-bis), e-ter), e-quater), f), i-quinquies), i-sexies) e i-decies) anche per le persone dell'art. 12 nelle condizioni del comma 2; i-septies) anche per i familiari non a carico.",
+   "cifre": [
+    "2. Per gli oneri indicati alle lettere c ), e), e-bis), e-ter), e-quater), f), i-quinquies), i-sexies) e i-decies) del comma 1 la detrazione spetta anche se sono stati sostenuti nell'interesse delle persone indicate nell'articolo 12",
+    "Per le spese di cui alla lettera i-septies)"
+   ]
+  },
+  {
+   "id": "tuir15_120",
+   "titolo": "TUIR, art. 15, commi 3-bis, 3-ter e 3-quater: oltre 120.000 euro di reddito (senza l'abitazione principale) le detrazioni dell'art. 15 scendono in proporzione e si azzerano a 240.000 euro; restano intere interessi del mutuo e spese sanitarie",
+   "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.presidente.repubblica:1986-12-22;917~art15!vig=2026-12-13",
+   "letto_il": "2026-12-13",
+   "controllato": "Commi 3-bis (intero fino a 120.000, poi (240.000 − reddito) / 120.000), 3-ter (reddito senza l'abitazione principale), 3-quater (esclusi interessi del mutuo, lett. a, b e comma 1-ter, e spese sanitarie). L'asilo nido è in una legge a parte e il d.lgs. 117/2026, art. 14, comma 10, lo lascia fuori dalla riduzione.",
+   "cifre": [
+    "3-bis. La detrazione di cui al presente articolo spetta",
+    "tra l'importo di 240.000 euro, diminuito del reddito complessivo, e 120.000 euro",
+    "3-quater. La detrazione compete per l'intero importo"
+   ]
+  },
+  {
+   "id": "tuir16ter",
+   "titolo": "TUIR, art. 16-ter, commi 1-6 (legge 207/2024, art. 1, comma 10): oltre 75.000 euro di reddito le spese detraibili dell'anno, insieme, stanno entro 14.000 euro (fino a 100.000) o 8.000 euro, per un coefficiente legato ai figli a carico (0,50, 0,70, 0,85, 1); escluse le spese sanitarie e, se il contratto è fino al 2024, interessi del mutuo e assicurazioni",
+   "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.presidente.repubblica:1986-12-22;917~art16ter!vig=2026-12-13",
+   "letto_il": "2026-12-13",
+   "controllato": "Testo vigente, commi 1-6: base 14.000 euro (75.000-100.000) o 8.000 euro; coefficienti 0,50, 0,70, 0,85, 1 (più di due figli o un figlio con disabilità); esclusi spese sanitarie, start-up e PMI innovative; contano le rate di spesa; esclusi interessi di mutui e premi di polizze fino al 31/12/2024 e rate di spese edilizie fino al 31/12/2024.",
+   "cifre": [
+    "a) 14.000 euro",
+    "b) 8.000 euro",
+    "a) 0,50",
+    "b) 0,70",
+    "c) 0,85",
+    "d) 1, se nel nucleo familiare sono presenti più di due figli",
+    "mutui contratti fino al 31 dicembre 2024",
+    "contratti stipulati fino al 31 dicembre 2024",
+    "a) le spese sanitarie detraibili"
+   ]
+  },
+  {
+   "id": "tuir16ter_440",
+   "titolo": "TUIR, art. 16-ter, comma 5-bis (legge 199/2025, art. 1, comma 4): oltre 200.000 euro di reddito le detrazioni al 19% (tranne le spese sanitarie) diminuiscono di 440 euro",
+   "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.presidente.repubblica:1986-12-22;917~art16ter!vig=2026-12-13",
+   "letto_il": "2026-12-13",
+   "controllato": "Comma 5-bis inserito dalla legge 199/2025, art. 1, comma 4 (letto): oltre 200.000 euro −440 euro sulle detrazioni al 19% (tranne le sanitarie), sulle erogazioni ai partiti e sui premi contro le calamità del d.l. 34/2020, dopo i commi 1-5 e l'art. 15, c. 3-bis. La legge non indica da quale anno: lo strumento lo applica dalle spese del 2026.",
+   "cifre": [
+    "diminuito di un importo pari a 440 euro",
+    "fatta eccezione per le spese sanitarie"
+   ]
+  },
+  {
+   "id": "tuir16",
+   "titolo": "TUIR, art. 16: detrazioni per chi è in affitto nella casa dove abita (300 o 150 euro; 495,80 o 247,90 con il canone concordato; 991,60 o 495,80 per chi si trasferisce per lavoro; giovani dai 20 ai 30 anni: 991,60 euro o il 20% del canone fino a 2.000 euro), in proporzione ai mesi, e il credito se l'imposta non basta (comma 1-sexies)",
+   "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.presidente.repubblica:1986-12-22;917~art16!vig=2026-12-13",
+   "letto_il": "2026-12-13",
+   "controllato": "Commi 01, 1, 1-bis, 1-ter, 1-quater, 1-quinquies, 1-sexies. I commi 1 e 1-bis hanno ancora gli importi in lire (960.000 e 480.000; 1.920.000 e 960.000; soglie 30 e 60 milioni), riportati in euro (495,80 e 247,90; 991,60 e 495,80; 15.493,71 e 30.987,41) dal d.lgs. 117/2026, art. 16.",
+   "cifre": [
+    "a) euro 300, se il reddito complessivo non supera euro 15.493,71",
+    "b) euro 150, se il reddito complessivo supera euro 15.493,71 ma non euro 30.987,41",
+    "pari a euro 991,60, ovvero, se superiore, pari al 20 per cento",
+    "limite massimo di euro 2.000",
+    "rapportate al periodo dell'anno",
+    "1-sexies."
+   ]
+  },
+  {
+   "id": "tuir10",
+   "titolo": "TUIR, art. 10, comma 1, lett. e-bis) e comma 2: si deducono dal reddito i contributi alla previdenza complementare e i contributi previdenziali per colf e badanti fino a 1.549,37 euro",
+   "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.presidente.repubblica:1986-12-22;917~art10!vig=2026-12-13",
+   "letto_il": "2026-12-13",
+   "controllato": "Comma 1, lett. e-bis) previdenza complementare nei limiti del d.lgs. 252/2005; comma 2: contributi per gli addetti ai servizi domestici e all'assistenza «fino all'importo di lire 3.000.000», cioè 1.549,37 euro come riportato dal d.lgs. 117/2026, art. 10, comma 2.",
+   "cifre": [
+    "e-bis) i contributi versati alle forme pensionistiche complementari",
+    "fino all'importo di lire 3.000.000, i medesimi oneri versati per gli addetti ai servizi domestici"
+   ]
+  },
+  {
+   "id": "tuir11",
+   "titolo": "TUIR, art. 11, comma 1: aliquote IRPEF 23% fino a 28.000 euro, 33% fino a 50.000 euro (35% fino al 2025, legge 199/2025, art. 1, comma 3), 43% oltre",
+   "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.presidente.repubblica:1986-12-22;917~art11!vig=2026-12-13",
+   "letto_il": "2026-12-13",
+   "controllato": "Comma 1: 23% fino a 28.000 euro, ((33 per cento)) oltre 28.000 e fino a 50.000 euro (legge 199/2025, art. 1, comma 3, che sostituisce «35 per cento»), 43% oltre 50.000.",
+   "cifre": [
+    "a) fino a 28.000 euro, 23 per cento",
+    "((33 per cento))",
+    "c) oltre 50.000 euro, 43 per cento"
+   ]
+  },
+  {
+   "id": "tuir12",
+   "titolo": "TUIR, art. 12, comma 2 e comma 4-ter: è a carico chi ha un reddito fino a 2.840,51 euro (4.000 euro per i figli fino a 24 anni); contano coniuge, figli di ogni età e, se conviventi o se ricevono gli alimenti fuori da un provvedimento del giudice, gli altri familiari dell'art. 433 del codice civile",
+   "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.presidente.repubblica:1986-12-22;917~art12!vig=2026-12-13",
+   "letto_il": "2026-12-13",
+   "controllato": "Comma 2: 2.840,51 euro, 4.000 per i figli fino a 24 anni. Comma 4-ter (d.lgs. 192/2025 e d.lgs. 148/2026, dal periodo d'imposta in corso al 20/12/2025): per le norme che rinviano all'art. 12 contano coniuge, figli e persone dell'art. 433 c.c., queste ultime se conviventi o con assegni alimentari non da provvedimenti del giudice.",
+   "cifre": [
+    "non superiore a 2.840,51 euro",
+    "elevato a 4.000 euro",
+    "4-ter. Quando le disposizioni fiscali fanno riferimento alle persone indicate nel presente articolo"
+   ]
+  },
+  {
+   "id": "dlgs252",
+   "titolo": "D.lgs. 252/2005, art. 8, commi 4 e 5: contributi alla previdenza complementare deducibili fino a 5.164,57 euro, 5.300 euro dal periodo d'imposta 2026 (legge 199/2025); i contributi non dedotti si comunicano al fondo entro il 31 dicembre dell'anno dopo",
+   "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2005-12-05;252~art8!vig=2026-12-13",
+   "letto_il": "2026-12-13",
+   "controllato": "Art. 8, comma 4: 5.164,57 euro; «A decorrere dal periodo d'imposta 2026, il limite di cui al primo periodo è innalzato a euro 5.300» (legge 199/2025); comunicazione dei contributi non dedotti entro il 31 dicembre dell'anno successivo. Comma 5: familiari a carico.",
+   "cifre": [
+    "innalzato a euro 5.300",
+    "non superiore ad euro 5.164,57",
+    "entro il 31 dicembre dell'anno successivo"
+   ]
+  },
+  {
+   "id": "asili",
+   "titolo": "Legge 266/2005, art. 1, comma 335, resa permanente dalla legge 203/2008, art. 2, comma 6: 19% delle rette dell'asilo nido pagate dai genitori, fino a 632 euro per figlio (raccolta nel d.lgs. 117/2026, art. 14, comma 1, lett. aa)",
+   "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:2005-12-23;266~art1-com335!vig=2026-12-13",
+   "letto_il": "2026-12-13",
+   "controllato": "Legge 266/2005, art. 1, comma 335 (letto nell'atto esportato da Normattiva): 632 euro per figlio, 19%, per le rette pagate dai genitori; la limitazione al 2005 è superata dalla legge 203/2008, art. 2, comma 6 (non letta da programma: riscontro nel d.lgs. 117/2026, art. 14, comma 1, lett. aa, che la riporta a regime).",
+   "cifre": [
+    "632 euro annui per ogni figlio ospitato negli stessi"
+   ]
+  },
+  {
+   "id": "tracciabile",
+   "titolo": "Legge 160/2019, art. 1, commi 679 e 680: le detrazioni al 19% spettano solo se paghi con bonifico, carta, bancomat o altri mezzi tracciabili; fanno eccezione medicinali, dispositivi medici e prestazioni di strutture pubbliche o accreditate al Servizio sanitario nazionale",
+   "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:2019-12-27;160~art1-com679!vig=2026-12-13",
+   "letto_il": "2026-12-13",
+   "controllato": "Legge 160/2019, art. 1, commi 679 e 680 (letti nell'atto esportato da Normattiva): 19% solo con versamento bancario o postale o altri sistemi tracciabili; esclusi medicinali, dispositivi medici e prestazioni di strutture pubbliche o accreditate.",
+   "cifre": [
+    "679. Ai fini dell'imposta sul reddito delle persone fisiche, la detrazione dall'imposta lorda nella misura del 19 per cento",
+    "acquisto di medicinali e di dispositivi medici"
+   ]
+  },
+  {
+   "id": "ets",
+   "titolo": "D.lgs. 117/2017 (Codice del Terzo settore), art. 83, commi 1 e 2: erogazioni agli enti del Terzo settore detraibili al 30% (35% alle organizzazioni di volontariato) fino a 30.000 euro l'anno, pagate in modo tracciabile, oppure deducibili fino al 10% del reddito",
+   "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2017-07-03;117~art83!vig=2026-12-13",
+   "letto_il": "2026-12-13",
+   "controllato": "Art. 83, commi 1 e 2, testo vigente: 30% fino a 30.000 euro, 35% per le organizzazioni di volontariato, pagamento tracciabile; in alternativa deduzione nel limite del 10% del reddito complessivo; comma 4: niente cumulo.",
+   "cifre": [
+    "pari al 30 per cento",
+    "elevato al 35 per cento",
+    "non superiore a 30.000 euro",
+    "nel limite del 10 per cento del reddito complessivo"
+   ]
+  },
+  {
+   "id": "scuola_1000",
+   "titolo": "Legge 207/2024 (bilancio 2025), art. 1, comma 13: il tetto delle spese per la scuola sale da 800 a 1.000 euro per alunno",
+   "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:2024-12-30;207~art1-com13!vig=2026-12-13",
+   "letto_il": "2026-12-13",
+   "controllato": "Legge 207/2024, art. 1, comma 13 (letto): «a 1.000 euro» al posto di 800 euro nell'art. 15, c. 1, lett. e-bis.",
+   "cifre": [
+    "sono sostituite dalle seguenti: «a 1.000 euro»"
+   ]
+  },
+  {
+   "id": "dm164_13",
+   "titolo": "DM 31 maggio 1999, n. 164, art. 13, comma 1: il 730 si presenta entro il 30 settembre al sostituto d'imposta o al CAF",
+   "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:ministero.finanze:decreto:1999-05-31;164~art13!vig=2026-12-13",
+   "letto_il": "2026-12-13",
+   "controllato": "Art. 13, comma 1, lett. a) e b): entro il 30 settembre al sostituto d'imposta o al CAF.",
+   "cifre": [
+    "a) entro il 30 settembre",
+    "b) entro il 30 settembre"
+   ]
+  },
+  {
+   "id": "dm164_14",
+   "titolo": "DM 164/1999, art. 14: il 730 integrativo si presenta al CAF entro il 25 ottobre, per correggere errori a tuo favore o che non cambiano l'imposta",
+   "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:ministero.finanze:decreto:1999-05-31;164~art14!vig=2026-12-13",
+   "letto_il": "2026-12-13",
+   "controllato": "Art. 14: integrativa al CAF «((entro il 25 ottobre))» per errori che non incidono sull'imposta o che portano un rimborso o un minor debito.",
+   "cifre": [
+    "((entro il 25 ottobre))"
+   ]
+  },
+  {
+   "id": "precompilata",
+   "titolo": "D.lgs. 141/2026 (testo unico adempimenti e accertamento, dal 1° gennaio 2027), art. 66, commi 1 e 2: la precompilata è disponibile entro il 30 aprile (il modello Redditi precompilato entro il 20 maggio); art. 68, comma 3: invio diretto entro il 30 settembre; art. 69: controlli sugli oneri modificati (fino al 2026: d.lgs. 175/2014, artt. 1, 4 e 5)",
+   "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2026-08-05;141:1~art66!vig=2026-12-13",
+   "letto_il": "2026-12-13",
+   "controllato": "D.lgs. 141/2026, allegato, art. 66, commi 1 e 2 (30 aprile; 20 maggio dal 2026 per la precompilata non 730), art. 68, comma 3 (invio diretto entro il 30 settembre), art. 69 (controlli formali sugli oneri modificati), art. 368 (si applica dal 1° gennaio 2027).",
+   "cifre": [
+    "entro il 30 aprile di ciascun anno",
+    "entro il 20 maggio di ciascun anno"
+   ]
+  },
+  {
+   "id": "senza_sostituto",
+   "titolo": "D.lgs. 141/2026, art. 84 (fino al 2026: d.l. 69/2013, art. 51-bis): 730 «senza sostituto» per chi non ha un sostituto d'imposta che fa il conguaglio e, dal 2024, anche per chi ce l'ha; se risulta un debito si paga con la delega F24",
+   "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2026-08-05;141:1~art84!vig=2026-12-13",
+   "letto_il": "2026-12-13",
+   "controllato": "D.lgs. 141/2026, art. 84, commi 1-3: 730 senza sostituto; dal 2024 anche in presenza di un sostituto; debito pagato con la delega di versamento.",
+   "cifre": [
+    "anche in presenza di un sostituto d'imposta tenuto a effettuare il conguaglio"
+   ]
+  },
+  {
+   "id": "dpr322",
+   "titolo": "DPR 322/1998, art. 2, commi 1 e 8: modello Redditi in via telematica entro il 31 ottobre (su carta, dove ammesso, entro il 30 giugno); dichiarazione integrativa entro i termini dell'accertamento",
+   "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:presidente.repubblica:decreto:1998-07-22;322~art2!vig=2026-12-13",
+   "letto_il": "2026-12-13",
+   "controllato": "Art. 2, comma 1: telematica dal 15 aprile al 31 ottobre, su carta tramite le Poste dal 15 aprile al 30 giugno; comma 8: integrativa entro i termini dell'art. 43 del DPR 600/1973. Il d.lgs. 141/2026, art. 75, lo lascia in vigore dal 2027.",
+   "cifre": [
+    "in via telematica tra il 15 aprile e il 31 ottobre",
+    "tra il 15 aprile ed il 30 giugno",
+    "8. Salva l'applicazione delle sanzioni"
+   ]
+  },
+  {
+   "id": "accertamento",
+   "titolo": "D.lgs. 141/2026, art. 293 (fino al 2026: DPR 600/1973, art. 43): termine del 31 dicembre del quinto anno successivo a quello di presentazione della dichiarazione",
+   "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2026-08-05;141:1~art293!vig=2026-12-13",
+   "letto_il": "2026-12-13",
+   "controllato": "D.lgs. 141/2026, art. 293, comma 1 (fino al 2026: DPR 600/1973, art. 43, comma 1, letto): 31 dicembre del quinto anno successivo a quello di presentazione della dichiarazione.",
+   "cifre": [
+    "entro il 31 dicembre del quinto anno successivo a quello in cui è stata presentata la dichiarazione"
+   ]
+  },
+  {
+   "id": "proroga",
+   "titolo": "D.l. 70/2011, art. 7, comma 2, lett. l): gli adempimenti fiscali che scadono di sabato o in un giorno festivo slittano al primo giorno lavorativo successivo (abrogato dal 1° gennaio 2027 dal d.lgs. 141/2026, art. 367)",
+   "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legge:2011-05-13;70~art7!vig=2026-12-13",
+   "letto_il": "2026-12-13",
+   "controllato": "D.l. 70/2011, art. 7, comma 2, lett. l), testo vigente: adempimenti verso le Agenzie fiscali che scadono di sabato o di giorno festivo prorogati al primo giorno lavorativo successivo. Abrogato dal d.lgs. 141/2026, art. 367, lett. zz): non è stato trovato l'articolo che lo sostituisce, per questo dal 2027 lo strumento invita a inviare prima.",
+   "cifre": [
+    "i cui termini scadono di sabato o di giorno festivo, sono prorogati al primo giorno lavorativo successivo"
+   ]
+  },
+  {
+   "id": "testo_unico",
+   "titolo": "D.lgs. 19 giugno 2026, n. 117: nuovo testo unico delle imposte sui redditi, si applica dal 1° gennaio 2027 (art. 377) e abroga gli articoli 1-191 del TUIR (art. 376). Detrazioni per oneri all'art. 14 (ex art. 15), affitto all'art. 16, limite per reddito all'art. 18 (ex art. 16-ter), oneri deducibili all'art. 10",
+   "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2026-06-19;117:1~art14!vig=2026-12-13",
+   "letto_il": "2026-12-13",
+   "controllato": "D.lgs. 117/2026: art. 377 «si applicano a decorrere dal 1° gennaio 2027»; art. 376, lett. e) abroga gli articoli da 1 a 191 del TUIR; art. 10 (oneri deducibili, 1.549,37 euro), art. 14 (detrazione per oneri, 19%, 129,11 euro, asili nido 632 euro, tracciabilità ai commi 2 e 3, riduzione oltre 120.000 ai commi 8-10), art. 16 (affitto), art. 18 (ex 16-ter).",
+   "cifre": [
+    "si applicano a decorrere dal 1° gennaio 2027"
+   ]
+  },
+  {
+   "id": "agenzia",
+   "titolo": "Agenzia delle Entrate, istruzioni del modello 730 e guide sulle agevolazioni (prassi su documenti e casi particolari; sito non leggibile da programmi)",
+   "url": "https://www.agenziaentrate.gov.it/",
+   "letto_il": null,
+   "controllato": "Non letto: il sito risponde «Access Denied» ai programmi, anche su robots.txt, e il blocco è stato rispettato. Citato solo per la prassi (marcatura CE dei dispositivi, prescrizione dei sussidi informatici, spese scolastiche comprese, certificato di non autosufficienza): da ricontrollare a mano.",
+   "cifre": []
+  }
+ ],
+ "legge_bilancio_2027": {
+  "stato": "Disegno di legge in discussione in Parlamento al 13/12/2026: nel calcolo nessuna regola nuova, solo l'avvertenza. Le spese già pagate nel 2026 seguono le regole in vigore nel 2026."
+ },
+ "testi_unici_2027": "D.lgs. 117/2026 (imposte sui redditi) e d.lgs. 141/2026 (adempimenti e accertamento) si applicano dal 1° gennaio 2027: le regole delle detrazioni restano, cambiano gli articoli (art. 15 → 14, 16-ter → 18; DPR 600/1973 art. 43 → d.lgs. 141/2026 art. 293; d.lgs. 175/2014 → d.lgs. 141/2026 artt. 66-72).",
+ "da_verificare_a_mano": [
+  "Istruzioni del modello 730/2027 (non ancora pubblicate e comunque sul sito dell'Agenzia, bloccato ai programmi): quali articoli citano, ordine dei tagli quando il limite dell'art. 16-ter colpisce spese con percentuali diverse.",
+  "Da quale anno si applica il taglio di 440 euro oltre 200.000 euro (art. 16-ter, c. 5-bis): la legge 199/2025 non lo dice; lo strumento lo applica dalle spese del 2026.",
+  "Dove passa dal 2027 la proroga degli adempimenti che scadono di sabato o nei festivi (d.l. 70/2011, art. 7, c. 2, lett. l, abrogato dal d.lgs. 141/2026): per il 31 ottobre 2027 lo strumento invita a inviare prima.",
+  "Tetto di 1.000 euro per la musica dei figli: lo strumento lo applica per contribuente (in tutto), la lettera e-quater non dice «per ragazzo».",
+  "Tetto di 2.633 euro per gli studenti fuori sede: lo strumento lo applica per contribuente, come il testo della lettera i-sexies.",
+  "Prassi dell'Agenzia delle Entrate: marcatura CE dei dispositivi medici, prescrizione per i sussidi informatici, quali spese scolastiche rientrano (mensa, gite), certificato di non autosufficienza per gli addetti all'assistenza, cumulo con il Bonus asilo nido INPS.",
+  "Tetti delle università non statali: decreto annuale del Ministero dell'università (lo strumento chiede il valore, non lo conosce).",
+  "Tipologie di animali per le spese veterinarie (decreto del Ministero delle finanze richiamato dalla lett. c-bis, non letto)."
+ ]
+}

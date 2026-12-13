@@ -6,6 +6,9 @@ import { livello } from '../../appalti/src/indicatori.js';
 import { ispettorato } from '../../lavoro/src/regole.js';
 import { procedura } from '../../disabilita/src/regole.js';
 import { adeguamenti } from '../../pensione/src/regole.js';
+import { riquadroPerTe as riqIsee } from '../../isee/src/regole.js';
+import { riquadroPerTe as riqUniversita } from '../../universita/src/regole.js';
+import { riquadroPerTe as riqAuto } from '../../auto/src/regole.js';
 
 export const VERIFICATO = '2026-11-05';
 
@@ -370,6 +373,9 @@ function votoComunale(c, extra, oggi) {
   };
 }
 
+/** Un riquadro che non si può calcolare non deve rompere la scheda. */
+const prova = (f) => { try { return f() || null; } catch { return null; } };
+
 const ORDINE_EXTRA = ['tasse', 'imu', 'fondi-ue', 'scuole', 'rischi', 'eletti'];
 
 const MASCHILI = new Set(['Veneto', 'Lazio', 'Piemonte', 'Molise', 'Friuli Venezia Giulia', 'Trentino-Alto Adige']);
@@ -397,6 +403,10 @@ export function riquadri(t, p, ai) {
     atti(c, x),
     lavoro(c, p),
     disabilita(c, p, oggi),
+    // dagli strumenti di dicembre: soglia della casa nell'ISEE, ente per il diritto allo studio, bollo della Regione
+    prova(() => { const r = riqIsee(c); return r && { ...r, gruppo: 'soldi' }; }),
+    prova(() => riqUniversita({ regione: c.regione, sigla: c.sigla })),
+    prova(() => riqAuto(c, oggi)),
     x.b ? bilancio(c, x.b) : null,
     x.a ? appalti(x.a) : null,
     ...extra.map(({ turno, ...r }) => r),

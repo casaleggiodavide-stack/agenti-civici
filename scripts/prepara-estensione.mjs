@@ -15,10 +15,10 @@ const uscita = join(radice, 'dist/agenti-civici.mcpb');
 
 rmSync(cartella, { recursive: true, force: true });
 mkdirSync(join(cartella, 'server/mcp'), { recursive: true });
-for (const f of ['nucleo.js', 'strumenti.js', 'scheda.js', 'server.js']) cpSync(join(radice, 'mcp', f), join(cartella, 'server/mcp', f));
+for (const f of ['nucleo.js', 'strumenti.js', 'strumenti-dicembre.js', 'scheda.js', 'server.js']) cpSync(join(radice, 'mcp', f), join(cartella, 'server/mcp', f));
 for (const t of ['mi-spetta', 'faccio-ricorso', 'chiedo-gli-atti', 'mi-rimborsano', 'bilancio-comune', 'appalti', 'navigatore', 'segnalazioni', 'reclami-pa', 'raccolte-firme', 'garanzia', 'liste-attesa', 'truffe', 'raccolta',
   'pensione', 'imu', 'bollette', 'disdette', 'affitto', 'condominio', 'progetti-comune', 'tasse', 'eletti', 'lavori-casa',
-  'disabilita', 'cartelle', 'sanita', 'eredita', 'voto', 'lavoro', 'banca', 'rischi', 'scuole', 'per-te']) {
+  'disabilita', 'cartelle', 'sanita', 'eredita', 'voto', 'lavoro', 'banca', 'rischi', 'scuole', 'per-te', 'dichiarazione', 'isee', 'telemarketing', 'incidente', 'colf-badanti', 'naspi', 'comprare-casa', 'auto', 'amministratore-sostegno', 'universita']) {
   cpSync(join(radice, t, 'src'), join(cartella, 'server', t, 'src'), { recursive: true, filter: (p) => !/\/test\/|\.test\.js$|\.css$/.test(p) });
   if (existsSync(join(radice, t, 'dati'))) cpSync(join(radice, t, 'dati'), join(cartella, 'server', t, 'dati'), { recursive: true });
 }

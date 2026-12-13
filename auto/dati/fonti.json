@@ -1,0 +1,365 @@
+{
+ "verificato_il": "2026-12-13",
+ "nota": "Norme lette sui testi vigenti al 13/12/2026 su Normattiva (parametro !vig=2026-12-13), regolamento IVASS e pagina del Ministero dei trasporti dai siti ufficiali; tariffe regionali dai tariffari 2026 pubblicati da ACI e dalle Regioni. User-Agent «PolpoCivico/1.0 (strumenti civici)», una richiesta per volta, almeno un secondo di pausa (5 secondi su ivass.it, 10 sul sito del Veneto). I testi normativi non sono coperti da diritto d'autore (legge 633/1941, art. 5). Generato da scripts/auto-dati.mjs.",
+ "robots": {
+  "www.normattiva.it": "consentito tranne /ricerca/ e /mfr/ricerca/",
+  "www.ivass.it": "consentito per le pagine e i documenti, Crawl-delay 5 rispettato; vietate le pagine di ricerca",
+  "www.preventivass.it": "consentite solo home e pagine informative: il servizio non è stato usato da programma",
+  "www.mit.gov.it": "consentito (vietate solo cartelle tecniche e di amministrazione)",
+  "www.aci.it": "consentito (Disallow vuoto)",
+  "aci.gov.it": "robots.txt assente (404): consentito",
+  "www.lautomobile.aci.it": "robots.txt assente (404): consentito",
+  "www.regione.toscana.it": "consentito (vietati search, ricerca, login, asset_publisher)",
+  "www.regione.piemonte.it": "consentito (vietato /web/core/)",
+  "www.regione.veneto.it": "consentito con crawl-delay 10 (rispettato); vietati /documents/, /NR/, /channels/ ecc.",
+  "drive.google.com": "/file consentito (letto con il visualizzatore), /uc vietato (non usato)",
+  "www.regione.molise.it": "consentito (Allow: /)",
+  "finanze.regione.emilia-romagna.it": "consentito",
+  "www.unrae.it": "consentito",
+  "www.regione.calabria.it": "VIETATO a ClaudeBot, anthropic-ai, Claude-Web: non usato",
+  "www.regione.liguria.it": "VIETATO (Disallow: / per tutti, ammessi solo alcuni motori di ricerca): non usato",
+  "www.regione.marche.it": "BLOCCATO da anti-bot Radware (redirect a validate.perfdrive.com); robots.txt non leggibile: non usato",
+  "www.consiglioregionale.calabria.it": "consentito ma con Request-rate 1/30 e Visit-time 06:00-08:45 UTC: non usato"
+ },
+ "fonti": [
+  {
+   "id": "l296_321",
+   "titolo": "Legge 296/2006, art. 1, comma 321 e Tabella 2: tariffe nazionali del bollo per kW e classe Euro (fino a 100 kW e oltre)",
+   "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:2006-12-27;296~art1-com321!vig=2026-12-13",
+   "letto_il": "2026-12-13",
+   "controllato": "Comma 321 letto sul testo vigente: dai pagamenti successivi al 1° gennaio 2007 la tabella del DM 27/12/1997 è sostituita dalla Tabella 2 della legge. La Tabella 2 non è nel testo esportato: valori riscontrati sui tariffari 2026 di Friuli Venezia Giulia e Sardegna (tassa gestita dall'Agenzia delle Entrate) e di Basilicata, Puglia, Sicilia, Umbria, Valle d'Aosta e Lombardia."
+  },
+  {
+   "id": "dlgs147_20",
+   "titolo": "D.lgs. 147/2026, art. 20: le Euro 6 e successive pagano come le Euro 4 e 5",
+   "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2026-08-07;147~art20!vig=2026-12-13",
+   "letto_il": "2026-12-13",
+   "controllato": "Art. 20: nella tabella le parole «Euro 4 e Euro 5» diventano «Euro 4, Euro 5 e superiori» (le Euro 6 pagano come le Euro 4 e 5)."
+  },
+  {
+   "id": "dl98_23",
+   "titolo": "D.l. 98/2011, art. 23, comma 21: superbollo di 20 euro per ogni kW oltre 185",
+   "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legge:2011-07-06;98~art23!vig=2026-12-13",
+   "letto_il": "2026-12-13",
+   "controllato": "Art. 23, comma 21: addizionale erariale (superbollo) di 20 euro per ogni kW oltre 185 kW, dal 2012; sanzione del 30% per omesso versamento."
+  },
+  {
+   "id": "dl201_16",
+   "titolo": "D.l. 201/2011, art. 16, comma 15-ter: superbollo al 60, 30 e 15% dopo 5, 10 e 15 anni dalla costruzione, niente dopo 20",
+   "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legge:2011-12-06;201~art16!vig=2026-12-13",
+   "letto_il": "2026-12-13",
+   "controllato": "Art. 16, comma 15-ter (nota all'art. 23 del d.l. 98/2011): superbollo ridotto al 60, 30 e 15% dopo cinque, dieci e quindici anni dalla costruzione; non dovuto dopo venti anni."
+  },
+  {
+   "id": "dlgs147_13",
+   "titolo": "D.lgs. 147/2026, art. 13, comma 2: dal 2027 le esenzioni regionali non tolgono il superbollo",
+   "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2026-08-07;147~art13!vig=2026-12-13",
+   "letto_il": "2026-12-13",
+   "controllato": "Art. 13, comma 2: dal 1° gennaio 2027 le esenzioni decise dalle Regioni non tolgono il superbollo, per il quale valgono solo le esenzioni di legge statale."
+  },
+  {
+   "id": "dl162_2",
+   "titolo": "D.l. 162/2026, art. 2 (convertito dalla legge 209/2026): esenzione dal bollo 2027 per un'auto a benzina o gasolio fino a 80 kW",
+   "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legge:2026-09-17;162~art2!vig=2026-12-13",
+   "letto_il": "2026-12-13",
+   "controllato": "Art. 2 (testo coordinato con la legge di conversione 209/2026): esenzione per il 2027, per i pagamenti con termine ordinario dal 1° gennaio al 31 dicembre 2027, per una sola auto assicurata di una persona fisica, a benzina o gasolio anche in combinazione con altra alimentazione, fino a 80 kW; con più auto vale per quella con meno kW (a parità, il bollo più basso). Moto e ciclomotori a benzina solo se la persona non ha auto fino a 80 kW. Regioni a statuto speciale e Province autonome: previo accordo con lo Stato."
+  },
+  {
+   "id": "dpr39_20",
+   "titolo": "DPR 39/1953 (testo unico delle tasse automobilistiche), art. 20: auto elettriche nuove esenti per cinque anni",
+   "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.presidente.repubblica:1953-02-05;39!vig=2026-12-13",
+   "letto_il": "2026-12-13",
+   "controllato": "Testo unico (atto esportato da Normattiva, vigente al 13/12/2026), art. 20: autoveicoli, motocicli e ciclomotori nuovi a motore elettrico esenti per cinque anni dalla data del collaudo."
+  },
+  {
+   "id": "l449_17",
+   "titolo": "Legge 449/1997, art. 17, comma 5: un quarto della tassa per le auto solo a GPL o metano e per le elettriche dopo i cinque anni",
+   "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:1997-12-27;449~art17!vig=2026-12-13",
+   "letto_il": "2026-12-13",
+   "controllato": "Art. 17, comma 5: tassa ridotta a un quarto per le auto solo a GPL o metano e per le elettriche dopo i cinque anni di esenzione."
+  },
+  {
+   "id": "l449_8",
+   "titolo": "Legge 449/1997, art. 8, comma 7: niente bollo per i veicoli delle persone con disabilità (commi 1 e 3)",
+   "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:1997-12-27;449~art8!vig=2026-12-13",
+   "letto_il": "2026-12-13",
+   "controllato": "Art. 8, comma 7: bollo non dovuto per i veicoli dei commi 1 e 3 (persone con disabilità; benzina o ibrido fino a 2.000 cc, diesel o ibrido fino a 2.800 cc, elettrico fino a 150 kW)."
+  },
+  {
+   "id": "l342_63",
+   "titolo": "Legge 342/2000, art. 63: esenti dal trentesimo anno (tassa di circolazione forfettaria se circolano); comma 1-bis: metà bollo per le auto di 20-29 anni con certificato di rilevanza storica",
+   "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:2000-11-21;342~art63!vig=2026-12-13",
+   "letto_il": "2026-12-13",
+   "controllato": "Art. 63: esenti dal trentesimo anno dalla costruzione (salvo uso professionale), con tassa di circolazione forfettaria se circolano (comma 4); comma 1-bis (legge 145/2018, art. 1, c. 1048): riduzione del 50% per le auto di 20-29 anni con certificato di rilevanza storica annotato sulla carta di circolazione."
+  },
+  {
+   "id": "dm462",
+   "titolo": "DM 18 novembre 1998, n. 462, artt. 1 e 2: periodi fissi del bollo e primo pagamento delle auto nuove",
+   "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:ministero.finanze:decreto:1998-11-18;462~art1!vig=2026-12-13",
+   "letto_il": "2026-12-13",
+   "controllato": "Art. 1: autovetture oltre 35 kW con periodi annuali dal 1° gennaio, 1° maggio o 1° settembre; fino a 35 kW e moto dal 1° febbraio o 1° agosto; si paga nel mese iniziale del periodo. Art. 2: auto nuove, si paga nel mese di immatricolazione (o nel mese dopo se negli ultimi dieci giorni), per più di otto mesi fino alla scadenza di aprile, agosto o dicembre (oltre 35 kW) o per più di sei mesi fino a gennaio o luglio (fino a 35 kW)."
+  },
+  {
+   "id": "dl953_5",
+   "titolo": "D.l. 953/1982, art. 5: chi paga il bollo; prescrizione con il decorso del terzo anno successivo a quello in cui andava pagato",
+   "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legge:1982-12-30;953~art5!vig=2026-12-13",
+   "letto_il": "2026-12-13",
+   "controllato": "Art. 5, comma 31 e seguenti: soggetti obbligati, periodi fissi, perdita del possesso, fermo amministrativo (testo aggiornato dal d.lgs. 147/2026); comma 51: prescrizione con il decorso del terzo anno successivo a quello in cui doveva essere effettuato il pagamento, stesso termine per i rimborsi."
+  },
+  {
+   "id": "dlgs147_15",
+   "titolo": "D.lgs. 147/2026, art. 15: dal 1° gennaio 2028 un pagamento l'anno nel mese di immatricolazione per i veicoli nuovi",
+   "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2026-08-07;147~art15!vig=2026-12-13",
+   "letto_il": "2026-12-13",
+   "controllato": "Art. 15: dal 1° gennaio 2028 paga chi è proprietario il primo giorno del periodo; per i veicoli immatricolati da allora un pagamento l'anno nel mese di immatricolazione (il primo entro la fine del mese dopo); abrogato il DM 462/1998; per i veicoli già immatricolati al 31/12/2027 restano le scadenze di prima, salvo leggi regionali."
+  },
+  {
+   "id": "dlgs147_16",
+   "titolo": "D.lgs. 147/2026, art. 16: dal 2027 nel noleggio a lungo termine paga l'utilizzatore",
+   "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2026-08-07;147~art16!vig=2026-12-13",
+   "letto_il": "2026-12-13",
+   "controllato": "Art. 16: dal 1° gennaio 2027 per i contratti di noleggio a lungo termine senza conducente annotati al PRA paga l'utilizzatore."
+  },
+  {
+   "id": "cap_134",
+   "titolo": "Codice delle assicurazioni (d.lgs. 209/2005), art. 134: attestato di rischio elettronico; comma 4-bis, legge Bersani e RC familiare (d.l. 124/2019, art. 55-bis)",
+   "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2005-09-07;209~art134!vig=2026-12-13",
+   "letto_il": "2026-12-13",
+   "controllato": "Art. 134: attestazione telematica (comma 1), classe riferita al proprietario (comma 3), comma 4-bis (legge Bersani come modificata dal d.l. 124/2019, art. 55-bis): per un ulteriore veicolo, anche di diversa tipologia, della persona già assicurata o di un familiare stabilmente convivente, nuovo contratto o rinnovo, se non ci sono sinistri con responsabilità esclusiva, principale o paritaria negli ultimi cinque anni, classe non peggiore di quella dell'ultimo attestato; comma 4-ter.2: dopo un sinistro oltre 5.000 euro con il veicolo di diversa tipologia, fino a cinque classi in più."
+  },
+  {
+   "id": "ivass58",
+   "titolo": "Regolamento IVASS n. 58 del 10 febbraio 2026, artt. 4, 5 (Tabella 1), 6 e 8: classe CU 14 di ingresso, evoluzione della classe, periodo di osservazione, validità dell'attestato",
+   "url": "https://www.ivass.it/normativa/nazionale/secondaria-ivass/regolamenti/2026/n58/index.html",
+   "letto_il": "2026-12-13",
+   "controllato": "Regolamento IVASS n. 58 del 10 febbraio 2026 (PDF dal sito IVASS, robots.txt consentito con 5 secondi di pausa): art. 4, classe CU 14 per prima immatricolazione o voltura; art. 5 e Tabella 1, evoluzione della classe CU per numero di sinistri con responsabilità principale; art. 6, periodo di osservazione che termina sessanta giorni prima della scadenza; art. 8, attestato valido cinque anni e dichiarazione di mancato utilizzo dopo 15 giorni. Sostituisce il Provvedimento 72/2018 (stessa Tabella 1)."
+  },
+  {
+   "id": "cap_170bis",
+   "titolo": "Codice delle assicurazioni, art. 170-bis: contratto annuale senza tacito rinnovo, avviso 30 giorni prima, garanzia fino a 15 giorni dopo la scadenza",
+   "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2005-09-07;209~art170bis!vig=2026-12-13",
+   "letto_il": "2026-12-13",
+   "controllato": "Art. 170-bis: durata annuale, niente tacito rinnovo, preavviso di scadenza di almeno trenta giorni, garanzia operante non oltre il quindicesimo giorno dopo la scadenza fino all'effetto della nuova polizza."
+  },
+  {
+   "id": "cap_132",
+   "titolo": "Codice delle assicurazioni, art. 132: obbligo a contrarre, anche per il rinnovo; reclami all'IVASS con termini dimezzati (comma 3-bis)",
+   "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2005-09-07;209~art132!vig=2026-12-13",
+   "letto_il": "2026-12-13",
+   "controllato": "Art. 132: obbligo a contrarre (comma 1-bis), salvo dati non corretti (1-ter, con nuovo preventivo); comma 3-bis: per le segnalazioni di violazione dell'obbligo a contrarre, incluso il rinnovo, i termini dei reclami all'IVASS sono dimezzati."
+  },
+  {
+   "id": "cap_136",
+   "titolo": "Codice delle assicurazioni, art. 136, comma 3-bis: il confronto pubblico delle tariffe RC auto (Preventivass)",
+   "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2005-09-07;209~art136!vig=2026-12-13",
+   "letto_il": "2026-12-13",
+   "controllato": "Art. 136, comma 3-bis: servizio pubblico di confronto delle tariffe sul profilo individuale (Preventivass)."
+  },
+  {
+   "id": "preventivass",
+   "titolo": "Preventivass, il servizio pubblico di IVASS e Ministero delle imprese per confrontare i preventivi RC auto",
+   "url": "https://www.preventivass.it/",
+   "letto_il": "2026-12-13",
+   "controllato": "Robots.txt letto: consentite solo home e pagine informative; il servizio di preventivo non è stato usato da programma."
+  },
+  {
+   "id": "cds_193",
+   "titolo": "Codice della strada, art. 193: circolare senza assicurazione, da 866 a 3.464 euro e veicolo rimosso",
+   "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:1992-04-30;285~art193!vig=2026-12-13",
+   "letto_il": "2026-12-13",
+   "controllato": "Art. 193, comma 2: senza assicurazione da 866 a 3.464 euro; comma 4: il veicolo viene rimosso e depositato."
+  },
+  {
+   "id": "cds_80",
+   "titolo": "Codice della strada, art. 80, commi 3, 4 e 14: revisione dopo 4 anni e poi ogni 2 (ogni anno per taxi e noleggio con conducente); sanzioni",
+   "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:1992-04-30;285~art80!vig=2026-12-13",
+   "letto_il": "2026-12-13",
+   "controllato": "Art. 80, comma 3: autovetture, prima revisione entro quattro anni dalla prima immatricolazione, poi ogni due anni; comma 4: ogni anno per taxi, noleggio con conducente e ambulanze; comma 14: da 173 a 694 euro, raddoppiabile se omessa più volte, veicolo sospeso fino alla revisione; se circola sospeso da 1.998 a 7.993 euro e fermo di 90 giorni."
+  },
+  {
+   "id": "mit_revisione",
+   "titolo": "Ministero delle infrastrutture e dei trasporti, revisione periodica dei veicoli: entro il mese di rilascio della carta di circolazione, poi entro il mese dell'ultima revisione",
+   "url": "https://www.mit.gov.it/revisione-periodica-veicoli",
+   "letto_il": "2026-12-13",
+   "controllato": "Pagina del Ministero letta il 13/12/2026 (robots.txt consentito): prima revisione dopo 4 anni entro il mese di rilascio della carta di circolazione, poi ogni 2 anni entro il mese dell'ultima revisione."
+  },
+  {
+   "id": "aci",
+   "titolo": "ACI, guida al bollo auto e tariffari 2026 delle Regioni convenzionate",
+   "url": "https://aci.gov.it/approfondimento/guida-al-bollo-auto/",
+   "letto_il": "2026-12-13",
+   "controllato": "Pagine «Guida al bollo auto» e tariffari 2026 delle Regioni convenzionate (aci.gov.it, nessun robots.txt; www.aci.it consente tutto)."
+  }
+ ],
+ "regioni": {
+  "abruzzo": {
+   "nome": "Abruzzo",
+   "stato": "verificato",
+   "fonte": "https://aci.gov.it/app/uploads/2026/01/Tariffario-Abruzzo-2026.pdf",
+   "fonte_titolo": "ACI - Tariffario Regione Abruzzo, tasse automobilistiche dal 1° gennaio 2026; pagina ACI Regione Abruzzo (aggiornata 18/08/2026)",
+   "robots": "consentito (aci.gov.it: robots.txt assente, 404)",
+   "note": "Pagina di servizio: https://aci.gov.it/approfondimento/guida-al-bollo-auto/regioni-e-province-autonome-convenzionate/regione-abruzzo/"
+  },
+  "basilicata": {
+   "nome": "Basilicata",
+   "stato": "verificato",
+   "fonte": "https://aci.gov.it/app/uploads/2026/01/Tariffario-Basilicata-2026.pdf",
+   "fonte_titolo": "ACI - Tariffario Regione Basilicata 2026; pagina ACI Regione Basilicata (aggiornata 03/11/2026)",
+   "robots": "consentito (aci.gov.it: robots.txt assente, 404)",
+   "note": null
+  },
+  "calabria": {
+   "nome": "Calabria",
+   "stato": "da_verificare",
+   "fonte": null,
+   "fonte_titolo": null,
+   "robots": "vietato: www.regione.calabria.it/robots.txt vieta ClaudeBot, anthropic-ai e Claude-Web; non usato. Calabria non è convenzionata con ACI (nessun tariffario su aci.gov.it)",
+   "note": "Solo fonti non ufficiali: L'Automobile (rivista ACI, 21/01/2026, https://www.lautomobile.aci.it/attualita/bollo-auto-2026-scadenze-tariffe-ed-esenzioni-la-guida-completa/) indica per Calabria 3,30 €/kW Euro 0 e 2,84 €/kW Euro 4-6 (cioè +10%); UNRAE (Documento bollo e incentivi 2026/06, https://www.unrae.it/files/Documento%20bollo%20e%20incentivi%20-%20edizione%202026_6_6a2fbca5285bc.pdf) dice tariffario 'in vigore dal 2009', elettriche 5 anni poi 1/4, ultratrentennali circolazione 30 €, ventennali con CRS -50%, nessun incentivo previsto"
+  },
+  "campania": {
+   "nome": "Campania",
+   "stato": "verificato",
+   "fonte": "https://aci.gov.it/app/uploads/2026/01/Tariffario-Campania-2026.pdf",
+   "fonte_titolo": "ACI - Tariffario Regione Campania 2026; pagina ACI Regione Campania (aggiornata 25/08/2026)",
+   "robots": "consentito (aci.gov.it: robots.txt assente, 404)",
+   "note": null
+  },
+  "emilia_romagna": {
+   "nome": "Emilia-Romagna",
+   "stato": "verificato",
+   "fonte": "https://aci.gov.it/app/uploads/2026/02/Tariffario-Emilia-Romagna-2026.pdf",
+   "fonte_titolo": "ACI - Tariffario Regione Emilia-Romagna 2026; pagina ACI Regione Emilia-Romagna (aggiornata 23/11/2026)",
+   "robots": "consentito (aci.gov.it: robots.txt assente, 404); finanze.regione.emilia-romagna.it consentito",
+   "note": "Nel tariffario Euro 0 oltre 100 kW = 4,90 ed Euro 1 oltre 100 kW = 4,78 (un +10% esatto darebbe 4,95 e 4,79): riportati come letti"
+  },
+  "friuli": {
+   "nome": "Friuli Venezia Giulia",
+   "stato": "verificato",
+   "fonte": "https://aci.gov.it/app/uploads/2025/12/Friuli-e-Sardegna-2026.pdf",
+   "fonte_titolo": "ACI - Tariffario Regioni Friuli Venezia Giulia e Sardegna, dal 1° gennaio 2026; pagina ACI Regione FVG (aggiornata 05/10/2026)",
+   "robots": "consentito (aci.gov.it: robots.txt assente, 404)",
+   "note": "Valori letti dall'immagine della pagina 1 del PDF (tabella non estraibile come testo)"
+  },
+  "lazio": {
+   "nome": "Lazio",
+   "stato": "verificato",
+   "fonte": "https://aci.gov.it/app/uploads/2026/01/Tariffario-Lazio-2026.pdf",
+   "fonte_titolo": "ACI - Tariffario Regione Lazio 2026 (anche Regione Lazio, DD G17596 del 22/12/2025); pagina ACI Regione Lazio (aggiornata 18/08/2026)",
+   "robots": "consentito (aci.gov.it: robots.txt assente, 404)",
+   "note": "Nel PDF ACI le colonne sono invertite (prima 'frazionati', poi 'annuali'): riportati i valori annuali"
+  },
+  "liguria": {
+   "nome": "Liguria",
+   "stato": "da_verificare",
+   "fonte": "https://aci.gov.it/approfondimento/guida-al-bollo-auto/regioni-e-province-autonome-convenzionate/regione-liguria/",
+   "fonte_titolo": null,
+   "robots": "www.regione.liguria.it vietato (robots.txt: Disallow / per tutti tranne alcuni motori di ricerca); usata solo la pagina ACI (consentita)",
+   "note": "Tariffe non trovate su fonte ufficiale leggibile (ACI non pubblica il tariffario ligure; il calcolo ACI richiede la targa). Fonti non ufficiali: Alvolante gen. 2026 (https://www.alvolante.it/da_sapere/legge-e-burocrazia/bollo-auto-2026-regione-liguria-calcolo-pagamento-e-modulo-esenzione-379525) riporta 3,30/4,95 Euro 0 e 3,19/4,79 Euro 1; L'Automobile (ACI) indica 2,84 €/kW per Euro 4-6 (+10%) e un ulteriore +10% su Euro 0 e 1 dal 2023"
+  },
+  "lombardia": {
+   "nome": "Lombardia",
+   "stato": "verificato",
+   "fonte": "https://aci.gov.it/app/uploads/2026/01/Tariffario_Lombardia_2026.pdf",
+   "fonte_titolo": "Tariffario Regione Lombardia 2026 (L.R. 14 luglio 2003 n. 10), pubblicato da ACI; pagina ACI Regione Lombardia (aggiornata 11/12/2026)",
+   "robots": "consentito (aci.gov.it: robots.txt assente, 404)",
+   "note": "Tariffario letto dall'immagine del PDF"
+  },
+  "marche": {
+   "nome": "Marche",
+   "stato": "da_verificare",
+   "fonte": "https://www.regione.marche.it/Regione-Utile/Finanze-e-Tributi/Tassa-Automobilistica",
+   "fonte_titolo": null,
+   "robots": "bloccato: le pagine di www.regione.marche.it reindirizzano a validate.perfdrive.com (anti-bot Radware); robots.txt non leggibile (risposta HTML). Non usato, nessun aggiramento. Marche non convenzionata con ACI",
+   "note": "Solo fonti non ufficiali: secondo Quattroruote/Motor1 Euro 4-6 2,79/4,18 €/kW, Euro 1 3,13 €/kW fino a 100 kW, elettriche/GPL/metano 2,79 €/kW, ultratrentennali circolazione 27,88 €; UNRAE 2026/06: ibride ≤66 kW immatricolate nelle Marche 2023-2026 esenti primo periodo + 5 annualità, elettriche 5 anni. Una notizia regionale (titolo letto solo nei risultati di ricerca) annuncia l'applicazione del D.L. 162/2026 art. 2"
+  },
+  "molise": {
+   "nome": "Molise",
+   "stato": "verificato",
+   "fonte": "https://www.regione.molise.it/flex/cm/pages/ServeBLOB.php/L/IT/IDPagina/359",
+   "fonte_titolo": "Regione Molise - Tasse automobilistiche; allegato 'Tariffario tassa automobilistica per il Molise in vigore dal 2016'; FAQ ordinarie (PDF del 22/12/2021)",
+   "robots": "consentito (Allow: /)",
+   "note": "Il tariffario è quello 'in vigore dal 2016' indicato come vigente sulla pagina regionale; non esiste una versione 2026. Molise non convenzionata con ACI"
+  },
+  "piemonte": {
+   "nome": "Piemonte",
+   "stato": "verificato",
+   "fonte": "https://www.regione.piemonte.it/web/temi/tributi/tassa-automobilistica-bollo-auto/bollo-auto-quanto-pagare",
+   "fonte_titolo": "Regione Piemonte - Bollo auto: quanto pagare; Tariffario Regione Piemonte dal 1° gennaio 2025 (https://www.regione.piemonte.it/web/media/57917/download); FAQ esenzioni elettrici e gas",
+   "robots": "consentito (vieta solo /web/core/)",
+   "note": "Pagina esenzioni elettriche: https://www.regione.piemonte.it/web/temi/tributi/tassa-automobilistica-bollo-auto/esenzioni-per-autoveicoli-elettrici-quelli-alimentati-gas-metano-gas-propano-liquido-gpl . Piemonte non convenzionata con ACI"
+  },
+  "puglia": {
+   "nome": "Puglia",
+   "stato": "verificato",
+   "fonte": "https://aci.gov.it/app/uploads/2026/01/Tariffario-Puglia-2026.pdf",
+   "fonte_titolo": "ACI - Tariffario Regione Puglia 2026; pagina ACI Regione Puglia (aggiornata 18/08/2026)",
+   "robots": "consentito (aci.gov.it: robots.txt assente, 404)",
+   "note": null
+  },
+  "sardegna": {
+   "nome": "Sardegna",
+   "stato": "verificato",
+   "fonte": "https://aci.gov.it/app/uploads/2025/12/Friuli-e-Sardegna-2026.pdf",
+   "fonte_titolo": "ACI - Tariffario Regioni Friuli Venezia Giulia e Sardegna 2026; pagina ACI Regione Sardegna (aggiornata 05/10/2026)",
+   "robots": "consentito (aci.gov.it: robots.txt assente, 404)",
+   "note": "Valori letti dall'immagine della pagina 1 del PDF"
+  },
+  "sicilia": {
+   "nome": "Sicilia",
+   "stato": "verificato",
+   "fonte": "https://aci.gov.it/approfondimento/guida-al-bollo-auto/regioni-e-province-autonome-convenzionate/regione-sicilia/",
+   "fonte_titolo": "Pagina ACI Regione Siciliana (aggiornata 02/12/2026); ACI - Tariffario Regione Siciliana 2026 (https://aci.gov.it/app/uploads/2026/03/Tariffario-Sicilia-2026.pdf)",
+   "robots": "consentito (aci.gov.it: robots.txt assente, 404)",
+   "note": null
+  },
+  "toscana": {
+   "nome": "Toscana",
+   "stato": "verificato",
+   "fonte": "https://www.regione.toscana.it/documents/d/guest/toscana-2026-pdf",
+   "fonte_titolo": "Tariffario Regione Toscana, tasse automobilistiche dal 1° gennaio 2026 (stesso file pubblicato da ACI); pagina ACI Regione Toscana (aggiornata 02/03/2026)",
+   "robots": "consentito (www.regione.toscana.it vieta solo ricerca/login; aci.gov.it senza robots.txt)",
+   "note": "Euro 1 oltre 100 kW = 5,37 come scritto nel tariffario: probabile refuso per 5,27 (il frazionato è 5,42, come in Campania dove l'annuale è 5,27). Verificare prima dell'uso"
+  },
+  "umbria": {
+   "nome": "Umbria",
+   "stato": "verificato",
+   "fonte": "https://aci.gov.it/app/uploads/2026/01/Tariffario-Umbria-2026.pdf",
+   "fonte_titolo": "ACI - Tariffario Regione Umbria 2026; pagina ACI Regione Umbria (aggiornata 22/09/2026)",
+   "robots": "consentito (aci.gov.it: robots.txt assente, 404)",
+   "note": null
+  },
+  "valle_aosta": {
+   "nome": "Valle d'Aosta",
+   "stato": "verificato",
+   "fonte": "https://aci.gov.it/app/uploads/2026/02/Tariffario-Valle-dAosta-2026.pdf",
+   "fonte_titolo": "ACI - Tariffario Regione Valle d'Aosta 2026; pagina ACI Regione Valle d'Aosta (aggiornata 18/08/2026)",
+   "robots": "consentito (aci.gov.it: robots.txt assente, 404)",
+   "note": null
+  },
+  "veneto": {
+   "nome": "Veneto",
+   "stato": "verificato",
+   "fonte": "https://www.regione.veneto.it/web/tributi-regionali/quanto-pagare",
+   "fonte_titolo": "Regione Veneto - Quanto pagare (con tabella tariffe su Google Drive 'tabellatariffe.pdf'); pagine Esenzioni, Veicoli storici, Notizie (aggiornata 18/02/2026)",
+   "robots": "consentito con crawl-delay 10 s (rispettato); /documents/ vietato. Tabella su drive.google.com letta dal visualizzatore /file (consentito; /uc vietato)",
+   "note": "La tabella non ha data; la pagina regionale conferma con esempi 2,97 €/kW (Euro 3) e 2,84 + 4,26 €/kW (Euro 4)"
+  },
+  "trento": {
+   "nome": "Provincia autonoma di Trento",
+   "stato": "verificato",
+   "fonte": "https://aci.gov.it/app/uploads/2026/01/Tariffario-Trento-2026.pdf",
+   "fonte_titolo": "ACI - Tariffario Provincia autonoma di Trento 2026; pagina ACI P.A. Trento (aggiornata 02/03/2026)",
+   "robots": "consentito (aci.gov.it: robots.txt assente, 404)",
+   "note": null
+  },
+  "bolzano": {
+   "nome": "Provincia autonoma di Bolzano",
+   "stato": "verificato",
+   "fonte": "https://aci.gov.it/app/uploads/2026/01/Tariffario-Bolzano-Italiano-2026.pdf",
+   "fonte_titolo": "ACI - Tariffario provinciale Bolzano 2026; pagina ACI P.A. Bolzano (aggiornata 27/02/2026)",
+   "robots": "consentito (aci.gov.it: robots.txt assente, 404)",
+   "note": "Gestione: Alto Adige Riscossioni"
+  }
+ },
+ "legge_bilancio_2027": "Disegno di legge in discussione al 13/12/2026: nel calcolo nessuna regola nuova, solo l'avvertenza (secondo la stampa potrebbe rendere stabile l'esenzione per le auto fino a 80 kW; non verificato su fonte ufficiale)."
+}

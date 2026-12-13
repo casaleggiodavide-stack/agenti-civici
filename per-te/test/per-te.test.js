@@ -108,7 +108,7 @@ test('dopo le risposte: aiuti probabili al posto dell\'anteprima, e domanda salt
   assert.ok(r.some((x) => x.id.startsWith('aiuto-') && x.gruppo === 'soldi'));
   assert.ok(!r.some((x) => x.id === 'aiuti-anteprima'));
   const s = riquadri(territorio(), { ...base, famiglia: 'saltata' }, null);
-  assert.ok(!s.some((x) => x.gruppo === 'soldi'));
+  assert.ok(!s.some((x) => /^aiut|^scadenza-/.test(x.id)), 'senza la famiglia niente aiuti (restano ISEE e bollo, che dipendono dal Comune)');
 });
 
 test('senza dati sui rifiuti rimanda allo strumento con il Comune', () => {
