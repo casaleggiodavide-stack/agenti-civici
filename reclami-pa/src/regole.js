@@ -140,6 +140,7 @@ export function valuta(r, opz = {}) {
     fonti.push({ titolo: 'Garante privacy, come presentare un reclamo', url: GARANTE_PRIVACY.url });
     verdetto = { tono: 'si', titolo: 'Prima scrivi al responsabile della protezione dei dati dell\'ente, poi al Garante privacy', testo: `${GARANTE_PRIVACY.cosa} ${GARANTE_PRIVACY.termini || ''}`.trim() };
     passi.push({ titolo: 'Il reclamo al Garante', testo: `Gratuito, solo via PEC a ${GARANTE_PRIVACY.pec}, raccomandata o a mano, con firma digitale o autografa e copia del documento.` });
+    passi.push({ titolo: 'Per gli altri casi sui dati personali usa «I miei dati personali»', testo: 'Lettere pronte per accesso, cancellazione, rettifica, opposizione e deindicizzazione, con le date entro cui devono risponderti.', link: '../privacy/' });
     documento = { tipo: 'reclamo', variante: 'privacy' };
   }
 

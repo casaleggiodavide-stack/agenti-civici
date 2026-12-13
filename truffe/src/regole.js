@@ -4,6 +4,15 @@
 import { data, iso, oggi as oggiDi, giorniTra, aggiungiGiorni } from './comune/date.js';
 import { analizza } from './segnali.js';
 
+/** Tre mesi sul calendario (art. 14 c.p.): 30 novembre + 3 mesi = 28 o 29 febbraio. */
+function treMesi(d) {
+  const x = data(d);
+  if (!x) return null;
+  const anno = x.getUTCFullYear(), mese = x.getUTCMonth() + 3, giorno = x.getUTCDate();
+  const ultimo = new Date(Date.UTC(anno, mese + 1, 0, 12)).getUTCDate();
+  return new Date(Date.UTC(anno, mese, Math.min(giorno, ultimo), 12));
+}
+
 export const VERIFICATO = '2026-10-25';
 const N = 'https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:';
 export const FONTI = {
@@ -73,7 +82,7 @@ export function valuta(r, opz = {}) {
       azioni.push('Ricariche, buoni regalo e criptovalute sono difficilissimi da recuperare: avvisa subito l\'emittente (la banca della carta prepagata, il negozio del buono, la piattaforma di cambio) e conserva ricevute e messaggi.');
     }
     azioni.push('Fai denuncia alla Polizia Postale o a qualsiasi ufficio di polizia o dei carabinieri, portando screenshot, numeri, link e ricevute: serve anche alla banca.');
-    scad(aggiungiGiorni(scoperta, 90), 'Termine per la querela (circa)', 'La truffa si punisce su querela, da presentare entro tre mesi da quando hai scoperto il fatto. Calcoliamo 90 giorni: non aspettare l\'ultimo giorno.');
+    scad(treMesi(scoperta), 'Termine per la querela', 'La truffa si punisce di solito su querela, da presentare entro tre mesi da quando hai scoperto il fatto (art. 124 c.p., mesi contati sul calendario come dice l\'art. 14 c.p.). Non aspettare l\'ultimo giorno: la pagina «Denuncia e querela» ti aiuta a scriverla.');
   }
   if (segnali.some((s) => s.id.startsWith('consob')) || r.chi === 'investimento') azioni.push('Segnala il sito alla CONSOB dalla pagina «Occhio alle truffe!».');
 

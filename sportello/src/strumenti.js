@@ -4,13 +4,18 @@
 import s_isee from '../../isee/src/sportello.js';
 import s_dichiarazione from '../../dichiarazione/src/sportello.js';
 import s_pensione from '../../pensione/src/sportello.js';
+import s_reversibilita from '../../reversibilita/src/sportello.js';
+import s_nascita from '../../nascita/src/sportello.js';
 import s_disabilita from '../../disabilita/src/sportello.js';
 import s_imu from '../../imu/src/sportello.js';
+import s_tari from '../../tari/src/sportello.js';
 import s_lavori_casa from '../../lavori-casa/src/sportello.js';
 import s_bollette from '../../bollette/src/sportello.js';
 import s_mi_rimborsano from '../../mi-rimborsano/src/sportello.js';
 import s_colf_badanti from '../../colf-badanti/src/sportello.js';
 import s_comprare_casa from '../../comprare-casa/src/sportello.js';
+import s_mutuo from '../../mutuo/src/sportello.js';
+import s_partita_iva from '../../partita-iva/src/sportello.js';
 import s_auto from '../../auto/src/sportello.js';
 import s_universita from '../../universita/src/sportello.js';
 import s_faccio_ricorso from '../../faccio-ricorso/src/sportello.js';
@@ -20,17 +25,32 @@ import s_reclami_pa from '../../reclami-pa/src/sportello.js';
 import s_disdette from '../../disdette/src/sportello.js';
 import s_telemarketing from '../../telemarketing/src/sportello.js';
 import s_amministratore_sostegno from '../../amministratore-sostegno/src/sportello.js';
+import s_privacy from '../../privacy/src/sportello.js';
+import s_patrocinio from '../../patrocinio/src/sportello.js';
+import s_testamento from '../../testamento/src/sportello.js';
+import s_documenti from '../../documenti/src/sportello.js';
+import s_residenza from '../../residenza/src/sportello.js';
+import s_soggiorno from '../../soggiorno/src/sportello.js';
+import s_separazione from '../../separazione/src/sportello.js';
+import s_permessi_edilizi from '../../permessi-edilizi/src/sportello.js';
+import s_associazione from '../../associazione/src/sportello.js';
+import s_concorsi from '../../concorsi/src/sportello.js';
 import s_liste_attesa from '../../liste-attesa/src/sportello.js';
 import s_sanita from '../../sanita/src/sportello.js';
 import s_eredita from '../../eredita/src/sportello.js';
 import s_voto from '../../voto/src/sportello.js';
 import s_garanzia from '../../garanzia/src/sportello.js';
 import s_truffe from '../../truffe/src/sportello.js';
+import s_denuncia from '../../denuncia/src/sportello.js';
 import s_incidente from '../../incidente/src/sportello.js';
+import s_infortunio from '../../infortunio/src/sportello.js';
 import s_lavoro from '../../lavoro/src/sportello.js';
 import s_banca from '../../banca/src/sportello.js';
+import s_debiti from '../../debiti/src/sportello.js';
+import s_pignoramento from '../../pignoramento/src/sportello.js';
 import s_affitto from '../../affitto/src/sportello.js';
 import s_condominio from '../../condominio/src/sportello.js';
+import s_vicini from '../../vicini/src/sportello.js';
 import s_bilancio_comune from '../../bilancio-comune/src/sportello.js';
 import s_progetti_comune from '../../progetti-comune/src/sportello.js';
 import s_tasse from '../../tasse/src/sportello.js';
@@ -51,13 +71,18 @@ export default [
   s_isee,
   s_dichiarazione,
   s_pensione,
+  s_reversibilita,
+  s_nascita,
   s_disabilita,
   s_imu,
+  s_tari,
   s_lavori_casa,
   s_bollette,
   s_mi_rimborsano,
   s_colf_badanti,
   s_comprare_casa,
+  s_mutuo,
+  s_partita_iva,
   s_auto,
   s_universita,
   s_faccio_ricorso,
@@ -67,17 +92,32 @@ export default [
   s_disdette,
   s_telemarketing,
   s_amministratore_sostegno,
+  s_privacy,
+  s_patrocinio,
+  s_testamento,
+  s_documenti,
+  s_residenza,
+  s_soggiorno,
+  s_separazione,
+  s_permessi_edilizi,
+  s_associazione,
+  s_concorsi,
   s_liste_attesa,
   s_sanita,
   s_eredita,
   s_voto,
   s_garanzia,
   s_truffe,
+  s_denuncia,
   s_incidente,
+  s_infortunio,
   s_lavoro,
   s_banca,
+  s_debiti,
+  s_pignoramento,
   s_affitto,
   s_condominio,
+  s_vicini,
   s_bilancio_comune,
   s_progetti_comune,
   s_tasse,

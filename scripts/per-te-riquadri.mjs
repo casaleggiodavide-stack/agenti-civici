@@ -18,6 +18,8 @@ import * as rischi from '../rischi/src/regole.js';
 import * as imu from '../imu/src/regole.js';
 import * as tasse from '../tasse/src/regole.js';
 import * as eletti from '../eletti/src/regole.js';
+import * as tari from '../tari/src/regole.js';
+import * as patrocinio from '../patrocinio/src/regole.js';
 
 const REPO = join(dirname(fileURLToPath(import.meta.url)), '..');
 const json = (rel) => JSON.parse(readFileSync(join(REPO, rel), 'utf8'));
@@ -96,6 +98,18 @@ const sigleDi = (righe) => [...new Set(righe.map((r) => r.sigla))];
     for (const r of idx.righe.filter((x) => x.sigla === sigla)) aggiungi(r.istat, segna('eletti', eletti.riquadroPerTe(eletti.rappresentanti(idx, r.istat))));
   });
 }
+
+// ---------- TARI: costo del servizio rifiuti per abitante ----------
+{
+  const elenco = json('tari/dati/comuni.json').comuni;
+  const confronto = json('tari/dati/confronto.json');
+  perProvincia('tari', [...new Set(elenco.map((r) => r[2]))], (sigla, prov) => {
+    for (const [istat, nome, s, regione] of elenco.filter((r) => r[2] === sigla)) aggiungi(istat, segna('tari', tari.riquadroPerTe(tari.schedaComune({ istat, nome, sigla: s, regione }, prov[istat] || null, confronto))));
+  });
+}
+
+// ---------- avvocato pagato dallo Stato: il Consiglio dell'ordine ----------
+for (const [istat] of perTe.comuni) aggiungi(istat, segna('patrocinio', patrocinio.riquadroPerTe(istat)));
 
 // ---------- scrittura, un file per provincia (le sigle di Per te) ----------
 const dir = join(REPO, 'per-te/dati/r');

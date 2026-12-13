@@ -49,6 +49,26 @@ Strumenti (tutti in sola lettura, nessun dato salvato):
 | `bollo_rc_revisione` | Bollo per Regione, classe di merito e revisione dell'auto |
 | `amministratore_sostegno` | Amministratore di sostegno: quando serve, giudice tutelare, costi e tempi |
 | `universita_tasse_borse` | Università: tasse, no tax area, borse di studio, ricorsi |
+| `calcola_reversibilita` | Pensione di reversibilità: chi ha diritto, percentuali, taglio per redditi |
+| `fare_testamento` | Testamento: legittima, quota disponibile, forme |
+| `infortunio_lavoro` | Infortunio sul lavoro e malattia professionale: scadenze, indennità INAIL, opposizione |
+| `denuncia_querela` | Denuncia e querela: termini, dove, archiviazione; violenza e stalking |
+| `cosa_possono_pignorare` | Pignoramento di stipendio, pensione, conto, casa: quanto resta |
+| `dati_personali` | Dati personali (GDPR): diritti, termini, Garante |
+| `scadenze_documenti` | Carta d'identità, passaporto e patente: scadenze e costi |
+| `quanto_pago_tari` | TARI: costo per abitante del Comune, riduzioni, contestazioni |
+| `separazione_divorzio` | Separazione e divorzio: strade, date, costi |
+| `cambio_residenza` | Cambio di residenza: scadenze e chi avvisare |
+| `calendario_nascita` | Nascita: maternità, paternità, congedo parentale |
+| `valuta_mutuo` | Mutuo: rata, surroga, estinzione, Fondo prima casa, usura |
+| `permesso_soggiorno_cittadinanza` | Permesso di soggiorno, ricongiungimento, cittadinanza |
+| `conti_partita_iva` | Partita IVA forfettaria: imposta, contributi, netto |
+| `patrocinio_spese_stato` | Patrocinio a spese dello Stato: soglia e istanza |
+| `titolo_edilizio` | Permessi edilizi: CILA, SCIA, permesso di costruire |
+| `valuta_debiti` | Sovraindebitamento: procedure del Codice della crisi, usura |
+| `fondare_associazione` | Fondare un'associazione: forma, costi, RUNTS |
+| `liti_vicini` | Liti con i vicini: distanze, mediazione, giudice |
+| `concorsi_pubblici` | Concorsi pubblici: requisiti, accesso agli atti, ricorsi |
 | `scheda_comune` | Per te: la scheda di un Comune con il dato che conta da ogni strumento e, con le risposte a fasce, gli aiuti probabili |
 | `search`, `fetch` | Cerca e leggi le schede (prestazioni e strumenti), anche per le funzioni di ricerca approfondita |
 

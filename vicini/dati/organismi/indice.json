@@ -1,0 +1,448 @@
+{
+ "letto_il": "2026-12-13",
+ "fonte": "https://mediazione.giustizia.it/ROM/ALBOORGANISMIMEDIAZIONE.ASPX",
+ "licenza": "Dati pubblici del Registro degli organismi di mediazione (Ministero della Giustizia, d.m. 150/2023)",
+ "province": {
+  "AG": {
+   "sedi": 77,
+   "organismi": 33
+  },
+  "AL": {
+   "sedi": 44,
+   "organismi": 24
+  },
+  "AN": {
+   "sedi": 34,
+   "organismi": 24
+  },
+  "AO": {
+   "sedi": 9,
+   "organismi": 8
+  },
+  "AP": {
+   "sedi": 32,
+   "organismi": 25
+  },
+  "AQ": {
+   "sedi": 33,
+   "organismi": 24
+  },
+  "AR": {
+   "sedi": 25,
+   "organismi": 16
+  },
+  "AT": {
+   "sedi": 13,
+   "organismi": 12
+  },
+  "AV": {
+   "sedi": 75,
+   "organismi": 39
+  },
+  "BA": {
+   "sedi": 137,
+   "organismi": 55
+  },
+  "BG": {
+   "sedi": 68,
+   "organismi": 39
+  },
+  "BI": {
+   "sedi": 10,
+   "organismi": 9
+  },
+  "BL": {
+   "sedi": 15,
+   "organismi": 15
+  },
+  "BN": {
+   "sedi": 48,
+   "organismi": 39
+  },
+  "BO": {
+   "sedi": 99,
+   "organismi": 60
+  },
+  "BR": {
+   "sedi": 42,
+   "organismi": 27
+  },
+  "BS": {
+   "sedi": 73,
+   "organismi": 39
+  },
+  "BT": {
+   "sedi": 46,
+   "organismi": 32
+  },
+  "BZ": {
+   "sedi": 31,
+   "organismi": 17
+  },
+  "CA": {
+   "sedi": 31,
+   "organismi": 24
+  },
+  "CB": {
+   "sedi": 38,
+   "organismi": 21
+  },
+  "CE": {
+   "sedi": 135,
+   "organismi": 62
+  },
+  "CH": {
+   "sedi": 51,
+   "organismi": 30
+  },
+  "CL": {
+   "sedi": 54,
+   "organismi": 27
+  },
+  "CN": {
+   "sedi": 49,
+   "organismi": 28
+  },
+  "CO": {
+   "sedi": 45,
+   "organismi": 30
+  },
+  "CR": {
+   "sedi": 26,
+   "organismi": 16
+  },
+  "CS": {
+   "sedi": 131,
+   "organismi": 50
+  },
+  "CT": {
+   "sedi": 106,
+   "organismi": 49
+  },
+  "CZ": {
+   "sedi": 70,
+   "organismi": 38
+  },
+  "EN": {
+   "sedi": 39,
+   "organismi": 23
+  },
+  "FC": {
+   "sedi": 36,
+   "organismi": 22
+  },
+  "FE": {
+   "sedi": 28,
+   "organismi": 23
+  },
+  "FG": {
+   "sedi": 77,
+   "organismi": 34
+  },
+  "FI": {
+   "sedi": 78,
+   "organismi": 48
+  },
+  "FM": {
+   "sedi": 19,
+   "organismi": 18
+  },
+  "FR": {
+   "sedi": 82,
+   "organismi": 48
+  },
+  "GE": {
+   "sedi": 62,
+   "organismi": 35
+  },
+  "GO": {
+   "sedi": 12,
+   "organismi": 11
+  },
+  "GR": {
+   "sedi": 39,
+   "organismi": 19
+  },
+  "IM": {
+   "sedi": 28,
+   "organismi": 17
+  },
+  "IS": {
+   "sedi": 22,
+   "organismi": 18
+  },
+  "KR": {
+   "sedi": 40,
+   "organismi": 27
+  },
+  "LC": {
+   "sedi": 26,
+   "organismi": 22
+  },
+  "LE": {
+   "sedi": 50,
+   "organismi": 35
+  },
+  "LI": {
+   "sedi": 23,
+   "organismi": 21
+  },
+  "LO": {
+   "sedi": 12,
+   "organismi": 11
+  },
+  "LT": {
+   "sedi": 91,
+   "organismi": 50
+  },
+  "LU": {
+   "sedi": 26,
+   "organismi": 19
+  },
+  "MB": {
+   "sedi": 53,
+   "organismi": 38
+  },
+  "MC": {
+   "sedi": 24,
+   "organismi": 18
+  },
+  "ME": {
+   "sedi": 130,
+   "organismi": 61
+  },
+  "MI": {
+   "sedi": 205,
+   "organismi": 98
+  },
+  "MN": {
+   "sedi": 23,
+   "organismi": 14
+  },
+  "MO": {
+   "sedi": 38,
+   "organismi": 25
+  },
+  "MS": {
+   "sedi": 22,
+   "organismi": 18
+  },
+  "MT": {
+   "sedi": 33,
+   "organismi": 25
+  },
+  "NA": {
+   "sedi": 358,
+   "organismi": 105
+  },
+  "NO": {
+   "sedi": 35,
+   "organismi": 23
+  },
+  "NU": {
+   "sedi": 11,
+   "organismi": 11
+  },
+  "OG": {
+   "sedi": 2,
+   "organismi": 2
+  },
+  "OR": {
+   "sedi": 10,
+   "organismi": 10
+  },
+  "OT": {
+   "sedi": 34,
+   "organismi": 22
+  },
+  "PA": {
+   "sedi": 132,
+   "organismi": 56
+  },
+  "PC": {
+   "sedi": 37,
+   "organismi": 26
+  },
+  "PD": {
+   "sedi": 69,
+   "organismi": 45
+  },
+  "PE": {
+   "sedi": 29,
+   "organismi": 21
+  },
+  "PG": {
+   "sedi": 88,
+   "organismi": 41
+  },
+  "PI": {
+   "sedi": 50,
+   "organismi": 30
+  },
+  "PN": {
+   "sedi": 15,
+   "organismi": 15
+  },
+  "PO": {
+   "sedi": 21,
+   "organismi": 19
+  },
+  "PR": {
+   "sedi": 25,
+   "organismi": 22
+  },
+  "PT": {
+   "sedi": 24,
+   "organismi": 23
+  },
+  "PU": {
+   "sedi": 24,
+   "organismi": 21
+  },
+  "PV": {
+   "sedi": 38,
+   "organismi": 25
+  },
+  "PZ": {
+   "sedi": 82,
+   "organismi": 34
+  },
+  "RA": {
+   "sedi": 38,
+   "organismi": 23
+  },
+  "RC": {
+   "sedi": 135,
+   "organismi": 50
+  },
+  "RE": {
+   "sedi": 41,
+   "organismi": 25
+  },
+  "RG": {
+   "sedi": 44,
+   "organismi": 30
+  },
+  "RI": {
+   "sedi": 22,
+   "organismi": 19
+  },
+  "RM": {
+   "sedi": 469,
+   "organismi": 144
+  },
+  "RN": {
+   "sedi": 34,
+   "organismi": 23
+  },
+  "RO": {
+   "sedi": 33,
+   "organismi": 27
+  },
+  "SA": {
+   "sedi": 205,
+   "organismi": 65
+  },
+  "SI": {
+   "sedi": 28,
+   "organismi": 23
+  },
+  "SO": {
+   "sedi": 21,
+   "organismi": 16
+  },
+  "SP": {
+   "sedi": 16,
+   "organismi": 14
+  },
+  "SR": {
+   "sedi": 76,
+   "organismi": 40
+  },
+  "SS": {
+   "sedi": 34,
+   "organismi": 25
+  },
+  "SU": {
+   "sedi": 11,
+   "organismi": 11
+  },
+  "SV": {
+   "sedi": 26,
+   "organismi": 20
+  },
+  "TA": {
+   "sedi": 69,
+   "organismi": 35
+  },
+  "TE": {
+   "sedi": 25,
+   "organismi": 21
+  },
+  "TN": {
+   "sedi": 27,
+   "organismi": 18
+  },
+  "TO": {
+   "sedi": 183,
+   "organismi": 69
+  },
+  "TP": {
+   "sedi": 55,
+   "organismi": 36
+  },
+  "TR": {
+   "sedi": 21,
+   "organismi": 17
+  },
+  "TS": {
+   "sedi": 13,
+   "organismi": 12
+  },
+  "TV": {
+   "sedi": 44,
+   "organismi": 33
+  },
+  "UD": {
+   "sedi": 33,
+   "organismi": 23
+  },
+  "VA": {
+   "sedi": 98,
+   "organismi": 50
+  },
+  "VB": {
+   "sedi": 9,
+   "organismi": 7
+  },
+  "VC": {
+   "sedi": 26,
+   "organismi": 18
+  },
+  "VE": {
+   "sedi": 69,
+   "organismi": 40
+  },
+  "VI": {
+   "sedi": 49,
+   "organismi": 36
+  },
+  "VR": {
+   "sedi": 70,
+   "organismi": 44
+  },
+  "VS": {
+   "sedi": 1,
+   "organismi": 1
+  },
+  "VT": {
+   "sedi": 32,
+   "organismi": 23
+  },
+  "VV": {
+   "sedi": 32,
+   "organismi": 22
+  }
+ },
+ "organismi_attivi": 492
+}

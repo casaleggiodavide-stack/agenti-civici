@@ -405,6 +405,151 @@ SCENE = {
         'Il tocco della laurea, un libro aperto e una chiave della residenza: tasse e borse di studio dell\'università', '0 0 320 140'),
 }
 
+# Scene dei venti strumenti del 13/12/2026 sera
+CARTA = 'style="fill:var(--carta)"'
+ROSSO = 'style="stroke:var(--accento)"'
+def cal(x, y, testo=None, cerchio=True, w=62):
+    s = f'<rect class="s-l" x="{x}" y="{y}" width="{w}" height="{w}" rx="4" {CARTA}/><path class="s-l" d="M{x} {y+16} H{x+w} M{x+14} {y-6} V{y+6} M{x+w-14} {y-6} V{y+6}"/>'
+    if testo:
+        s += f'<text class="s-testo" x="{x+w/2-8 if len(testo)>1 else x+w/2-4}" y="{y+46}">{testo}</text>'
+        if cerchio:
+            s += f'<circle class="s-l" cx="{x+w/2}" cy="{y+40}" r="14" {ROSSO}/>'
+    return s
+
+SCENE.update({
+    'reversibilita': svg(
+        f'<rect class="s-l" x="44" y="50" width="86" height="56" rx="3" {CARTA}/><path class="s-l" d="M44 50 L87 82 L130 50"/><text class="s-testo" x="70" y="100">INPS</text>'
+        + cal(160, 34, '1') + persona(268, 112) + '<rect class="s-l" x="282" y="86" width="12" height="20" rx="3"/>'
+        + f'{NODO(24, 120, 5)}<path class="s-t" d="M30 118 C36 112 40 108 44 104 M130 78 C142 74 150 70 160 66 M222 70 C234 74 242 80 252 88"/>',
+        'Una busta dell\'INPS, un calendario con il primo del mese cerchiato e un ragazzo con lo zaino: la pensione di reversibilità', '0 0 320 140'),
+    'testamento': svg(
+        f'<rect class="s-l" x="44" y="28" width="70" height="88" rx="3" {CARTA}/><path class="s-l" d="M54 44 C64 40 74 48 84 44 C92 41 98 46 104 44 M54 58 C66 54 76 62 88 58 C94 56 100 60 104 58 M54 72 C64 68 74 76 84 72 M70 100 C78 94 86 104 98 98"/>'
+        '<path class="s-l" d="M122 108 L152 66 L160 72 L130 114 Z"/>'
+        f'<circle class="s-l" cx="232" cy="72" r="34" {CARTA}/><path class="s-p" d="M232 72 L262 88 A34 34 0 0 1 200 84 Z" style="opacity:.35"/><path class="s-l" d="M232 72 V38 M232 72 L262 88 M232 72 L200 84"/>'
+        + f'{NODO(24, 120, 5)}<path class="s-t" d="M30 118 C34 114 38 112 44 110 M160 70 C176 70 188 72 198 74"/>',
+        'Un foglio scritto a mano, una penna e una torta divisa in fette con la quota disponibile più chiara: fare testamento', '0 0 320 140'),
+    'infortunio': svg(
+        f'<rect class="s-l" x="44" y="94" width="58" height="22" rx="2" {CARTA}/>' + persona(73, 94) + '<path class="s-l" d="M60 80 L82 88 L92 76" style="stroke:var(--accento)"/>'
+        f'<rect class="s-l" x="130" y="34" width="56" height="74" rx="3" {CARTA}/><path class="s-l" d="M140 50 H176 M140 62 H176 M140 74 H164"/><circle class="s-p" cx="170" cy="94" r="9"/>'
+        + cal(220, 34, '2')
+        + f'{NODO(24, 120, 5)}<path class="s-t" d="M30 118 C34 116 38 112 44 108 M102 100 C112 96 122 90 130 86 M186 70 C198 68 210 66 220 64"/>',
+        'Una persona con il braccio al collo seduta su una cassa, il certificato con il timbro e un calendario con il secondo giorno cerchiato: l\'infortunio sul lavoro', '0 0 320 140'),
+    'denuncia': svg(
+        f'<rect class="s-l" x="40" y="32" width="108" height="82" rx="2" {CARTA}/><path class="s-l" d="M40 32 L94 18 L148 32 M56 46 H132 V98 H56 Z M94 46 V98"/>'
+        f'<rect class="s-l" x="174" y="40" width="50" height="66" rx="3" {CARTA}/><path class="s-l" d="M184 54 H214 M184 66 H214 M184 78 H204"/><path class="s-l" d="M208 104 L230 80 L236 85 L214 109 Z"/>'
+        f'<rect class="s-l" x="250" y="38" width="56" height="30" rx="4" {CARTA}/><text class="s-testo" x="258" y="59">1522</text><path class="s-l" d="M278 68 V112"/>'
+        + f'{NODO(24, 120, 5)}<path class="s-t" d="M30 118 C34 116 36 114 40 112 M148 80 C158 78 166 76 174 74 M224 60 C234 58 242 56 250 54"/>',
+        'La finestra di una caserma, il foglio della querela con la penna e il cartello del 1522: denuncia e querela', '0 0 320 140'),
+    'pignoramento': svg(
+        f'<rect class="s-l" x="36" y="56" width="72" height="48" rx="3" {CARTA}/><path class="s-l" d="M36 56 L72 82 L108 56"/>'
+        '<path class="s-l" d="M176 32 V108 M152 108 H200 M144 44 H208 M144 44 L132 72 H156 Z M208 44 L198 70 H218 Z"/><circle class="s-p" cx="144" cy="62" r="10"/><circle class="s-l" cx="208" cy="64" r="4"/>'
+        f'<rect class="s-l" x="240" y="34" width="54" height="74" rx="3" {CARTA}/><path class="s-l" d="M250 50 L254 54 L260 46 M266 50 H284 M250 68 L254 72 L260 64 M266 68 H284 M250 86 L254 90 L260 82 M266 86 H284"/>'
+        + f'{NODO(24, 120, 5)}<path class="s-t" d="M30 118 C32 112 34 108 36 102 M108 78 C118 74 126 70 132 66 M218 64 C226 62 234 60 240 58"/>',
+        'Una busta dell\'ufficiale giudiziario, una bilancia con una moneta grande e una piccola e la lista dei mobili che non si toccano: il pignoramento', '0 0 320 140'),
+    'privacy': svg(
+        f'<rect class="s-l" x="40" y="30" width="64" height="84" rx="3" {CARTA}/><path class="s-l" d="M40 86 H104 M64 100 H80"/><rect class="s-l" x="32" y="56" width="80" height="24" rx="2" {CARTA}/><path class="s-l" d="M64 68 H80"/>'
+        f'<rect class="s-l" x="138" y="38" width="72" height="48" rx="3" {CARTA}/><circle class="s-l" cx="156" cy="56" r="7"/><path class="s-l" d="M170 52 H200 M170 62 H196 M148 74 H200"/>'
+        '<rect class="s-p" x="166" y="92" width="34" height="14" rx="3" transform="rotate(-12 183 99)"/>'
+        f'<path class="s-l" d="M304 30 V112"/><rect class="s-l" x="246" y="44" width="40" height="22" rx="3" {CARTA}/><circle class="s-l" cx="292" cy="55" r="6"/><path class="s-l" d="M258 66 L252 86 M242 86 H264"/>'
+        + f'{NODO(24, 120, 5)}<path class="s-t" d="M30 118 C32 104 32 90 32 80 M112 68 C122 64 130 62 138 60 M210 62 C224 58 236 56 246 54"/>',
+        'Uno schedario aperto, la scheda con i tuoi dati, una gomma che cancella e una telecamera girata verso il muro: i tuoi dati personali', '0 0 320 140'),
+    'documenti': svg(
+        f'<rect class="s-l" x="38" y="40" width="80" height="50" rx="5" {CARTA}/><circle class="s-l" cx="58" cy="62" r="9"/><path class="s-l" d="M74 56 H108 M74 66 H104 M48 80 H108"/><rect class="s-p" x="96" y="44" width="14" height="10" rx="2"/>'
+        f'<rect class="s-l" x="136" y="30" width="52" height="72" rx="4" {CARTA}/><circle class="s-l" cx="162" cy="58" r="12"/><path class="s-l" d="M150 58 H174 M162 46 C156 52 156 64 162 70 C168 64 168 52 162 46 M148 86 H176"/>'
+        f'<rect class="s-l" x="212" y="36" width="56" height="56" rx="4" {CARTA}/><path class="s-l" d="M212 50 H268 M224 30 V42 M256 30 V42 M228 84 V72 H252 V84 Z M240 72 V64"/><circle class="s-r" cx="240" cy="61" r="3"/>'
+        f'<rect class="s-l" x="276" y="78" width="34" height="22" rx="3" {CARTA}/><path class="s-l" d="M282 86 H302 M282 94 H296"/>'
+        + f'{NODO(24, 120, 5)}<path class="s-t" d="M30 118 C32 108 34 98 38 90 M118 66 C126 62 130 60 136 58 M188 62 C198 60 206 60 212 60 M268 82 C272 82 274 84 276 86"/>',
+        'Una carta d\'identità elettronica, un passaporto, un calendario con la torta del compleanno e una patente: i documenti e le loro scadenze', '0 0 320 140'),
+    'tari': svg(
+        f'<rect class="s-l" x="38" y="32" width="84" height="64" {CARTA}/><path class="s-l" d="M80 32 V66 H122 M38 66 H62"/><path class="s-l" d="M38 108 H122 M38 104 V112 M122 104 V112" {ROSSO}/>'
+        f'<rect class="s-l" x="146" y="30" width="58" height="80" rx="3" {CARTA}/><path class="s-l" d="M156 44 H194 M156 56 H194 M156 68 H184"/><text class="s-testo" x="170" y="96">€</text><circle class="s-l" cx="175" cy="90" r="12" {ROSSO}/>'
+        f'<path class="s-l" d="M226 62 H254 L250 108 H230 Z M262 62 H290 L286 108 H266 Z" {CARTA}/><path class="s-l" d="M224 62 H256 M260 62 H292 M236 56 H244 M272 56 H280"/>'
+        + f'{NODO(24, 120, 5)}<path class="s-t" d="M30 118 C32 112 34 104 38 96 M122 66 C132 64 140 62 146 62 M204 74 C212 74 218 72 226 72"/>',
+        'La pianta di una casa con il metro, l\'avviso della TARI con la cifra cerchiata e i bidoni della differenziata: quanto paghi di TARI', '0 0 320 140'),
+    'separazione': svg(
+        persona(70, 110) + persona(130, 110)
+        + f'<path class="s-l" d="M206 48 V30 L222 20 L238 30 V48 Z" {CARTA}/><path class="s-l" d="M216 48 V40 H228 V48"/>'
+        '<path class="s-l" d="M204 80 H240 M210 80 V90 M234 80 V90 M214 76 L220 66 M224 76 L230 66"/>'
+        f'<path class="s-l" d="M202 104 L222 96 L242 104 Z" {CARTA}/><path class="s-l" d="M206 106 V124 M222 106 V124 M238 106 V124 M200 126 H244"/>'
+        + cal(262, 50, '6', False, 44)
+        + f'{NODO(24, 120, 5)}<path class="s-t" d="M30 118 C70 120 120 92 164 80 M164 80 C180 64 190 50 200 42 M164 80 C178 82 190 84 200 86 M164 80 C178 96 188 106 198 112"/>',
+        'Due persone e un filo che si divide in tre sentieri: il Comune, gli avvocati e il tribunale. Accanto, un calendario con sei mesi: separazione e divorzio', '0 0 320 140'),
+    'residenza': svg(
+        f'<rect class="s-l" x="40" y="44" width="36" height="68" rx="2" {CARTA}/><circle class="s-l" cx="68" cy="80" r="2"/>'
+        f'<rect class="s-l" x="96" y="82" width="42" height="30" {CARTA}/><rect class="s-l" x="104" y="56" width="30" height="26" {CARTA}/><path class="s-l" d="M96 94 H138 M104 68 H134"/>'
+        '<circle class="s-l" cx="172" cy="40" r="8"/><path class="s-l" d="M180 40 H200 M192 40 V48 M198 40 V46"/>'
+        f'<path class="s-l" d="M220 112 V62 L258 34 L296 62 V112 Z" {CARTA}/><rect class="s-l" x="246" y="80" width="24" height="32" rx="2"/>'
+        '<rect class="s-p" x="150" y="70" width="12" height="8" rx="1"/><rect class="s-p" x="198" y="80" width="12" height="8" rx="1"/>'
+        + f'{NODO(24, 120, 5)}<path class="s-t" d="M30 118 C34 114 38 112 40 108 M76 64 C110 50 150 66 180 76 C204 84 228 92 246 96"/>',
+        'Una porta vecchia, gli scatoloni, la chiave nuova e una casa nuova legate da un filo con le lettere da spedire: il cambio di residenza', '0 0 320 140'),
+    'nascita': svg(
+        f'<rect class="s-l" x="40" y="30" width="80" height="78" rx="4" {CARTA}/><path class="s-l" d="M40 46 H120 M56 24 V36 M104 24 V36 M52 60 H60 M70 60 H78 M88 60 H96 M106 60 H114 M52 76 H60 M70 76 H78 M88 76 H96 M106 76 H114 M52 92 H60 M70 92 H78"/>'
+        f'<circle class="s-l" cx="56" cy="60" r="7" {ROSSO}/><circle class="s-l" cx="92" cy="76" r="7" {ROSSO}/><circle class="s-l" cx="74" cy="92" r="7" {ROSSO}/>'
+        f'<path class="s-l" d="M146 70 H226 C226 96 210 108 186 108 C162 108 146 96 146 70 Z" {CARTA}/><path class="s-l" d="M160 106 L152 118 M212 106 L220 118 M146 70 C150 50 170 44 186 52"/><circle class="s-p" cx="198" cy="76" r="8"/>'
+        f'<rect class="s-l" x="246" y="46" width="54" height="40" rx="3" {CARTA}/><path class="s-l" d="M246 46 L273 68 L300 46"/>'
+        + f'{NODO(24, 120, 5)}<path class="s-t" d="M30 118 C34 112 38 108 40 104 M120 70 C130 70 138 70 146 72 M226 76 C234 72 240 68 246 66"/>',
+        'Un calendario con tre giorni cerchiati, una culla di carta e la lettera per il datore di lavoro: congedi e aiuti per chi aspetta un bambino', '0 0 320 140'),
+    'mutuo': svg(
+        f'<rect class="s-l" x="38" y="36" width="88" height="70" rx="2" {CARTA}/><path class="s-l" d="M38 36 C30 36 30 48 38 48 M48 56 H116 M48 68 H116 M48 80 H116 M48 92 H116 M74 48 V104 M96 48 V104"/>'
+        f'<path class="s-l" d="M150 108 V74 L176 54 L202 74 V108 Z" {CARTA}/><circle class="s-l" cx="176" cy="86" r="6"/><path class="s-l" d="M176 92 V102"/>'
+        '<path class="s-l" d="M262 30 V108 M240 108 H284 M232 42 H292 M232 42 L222 66 H242 Z M292 42 L282 72 H302 Z"/><circle class="s-p" cx="232" cy="58" r="6"/><circle class="s-l" cx="292" cy="62" r="8"/>'
+        + f'{NODO(24, 120, 5)}<path class="s-t" d="M30 118 C32 112 34 108 38 104 M126 76 C136 76 144 80 150 84 M202 84 C212 76 218 66 224 60"/>',
+        'Un piano di ammortamento srotolato, una piccola casa con la serratura e una bilancia con due tassi: il tuo mutuo', '0 0 320 140'),
+    'soggiorno': svg(
+        f'<rect class="s-l" x="36" y="40" width="80" height="72" rx="2" {CARTA}/><path class="s-l" d="M36 58 H116 M52 72 H100 V100 H52 Z"/>'
+        f'<rect class="s-l" x="136" y="58" width="56" height="38" rx="3" {CARTA}/><path class="s-l" d="M136 58 L164 78 L192 58"/><path d="M137 89 H191" style="stroke:var(--accento);stroke-width:4"/>'
+        + persona(230, 114) + persona(266, 114) + persona(298, 116, 0.65)
+        + f'{NODO(24, 120, 5)}<path class="s-t" d="M30 118 C32 116 34 114 36 110 M116 78 C124 76 130 76 136 76 M192 80 C202 84 208 88 214 94"/>',
+        'Lo sportello delle Poste, la busta con la striscia colorata del permesso e una famiglia: permesso di soggiorno e cittadinanza', '0 0 320 140'),
+    'partita-iva': svg(
+        f'<rect class="s-l" x="40" y="30" width="62" height="82" rx="3" {CARTA}/><path class="s-l" d="M50 46 H92 M50 58 H92 M50 70 H82 M50 96 H70"/><rect class="s-p" x="78" y="88" width="16" height="16" rx="2"/>'
+        f'<ellipse class="s-l" cx="170" cy="82" rx="38" ry="26" {CARTA}/><path class="s-l" d="M170 56 V108 M148 104 V116 M192 104 V116 M160 62 H180"/><circle class="s-l" cx="196" cy="76" r="2"/>'
+        f'<rect class="s-l" x="232" y="36" width="72" height="30" rx="4" {CARTA}/><text class="s-testo" x="240" y="57">85.000</text><path class="s-l" d="M268 66 V112"/>'
+        + f'{NODO(24, 120, 5)}<path class="s-t" d="M30 118 C34 114 36 112 40 108 M102 72 C114 70 124 72 132 76 M208 70 C218 62 226 56 232 52"/>',
+        'Una fattura con la marca da bollo, un salvadanaio diviso in due tra imposta e contributi e il cartello degli 85.000 euro: la partita IVA', '0 0 320 140'),
+    'patrocinio': svg(
+        persona(66, 112) + '<path class="s-l" d="M54 100 V108 H62 V100 M70 100 V108 H78 V100"/>'
+        f'<path class="s-l" d="M110 82 H170 L176 106 H104 Z" {CARTA}/><path class="s-l" d="M122 82 V106 M156 82 V106"/>'
+        '<path class="s-l" d="M246 28 V108 M224 108 H268 M210 40 H282 M210 40 L198 64 H222 Z M282 40 L272 64 H292 Z"/><circle class="s-l" cx="204" cy="58" r="4"/><circle class="s-l" cx="214" cy="58" r="4"/>'
+        f'<rect class="s-l" x="274" y="44" width="16" height="16" rx="1" {CARTA}/><circle class="s-p" cx="282" cy="52" r="4"/>'
+        + f'{NODO(24, 120, 5)}<path class="s-t" d="M30 118 C36 114 42 112 48 110 M176 94 C186 86 192 76 198 66"/>',
+        'Una persona con le tasche vuote, una toga piegata e una bilancia con le monete da una parte e il foglio dell\'ammissione dall\'altra: l\'avvocato pagato dallo Stato', '0 0 320 140'),
+    'permessi-edilizi': svg(
+        f'<rect class="s-l" x="38" y="34" width="86" height="64" rx="2" {CARTA}/><path class="s-l" d="M50 46 H112 V86 H50 Z M80 46 V70 H112"/><circle class="s-p" cx="104" cy="80" r="9"/>'
+        f'<path class="s-l" d="M156 110 V70 L190 46 L224 70 V110 Z" {CARTA}/><path class="s-l" d="M148 110 V56 M232 110 V56 M148 70 H232 M148 90 H232"/>'
+        '<path class="s-l" d="M252 110 V64 M296 110 V64 M246 64 H302 M252 72 H296 M258 64 V58 M270 64 V58 M282 64 V58 M294 64 V58"/>'
+        + f'{NODO(24, 120, 5)}<path class="s-t" d="M30 118 C34 110 36 104 38 98 M124 70 C134 70 142 72 148 74 M232 86 C240 84 246 80 252 76"/>',
+        'Una pianta con il timbro, una casa sotto il ponteggio e una pergola: che permesso serve per i lavori', '0 0 320 140'),
+    'debiti': svg(
+        f'<rect class="s-l" x="36" y="86" width="62" height="26" rx="2" {CARTA}/><rect class="s-l" x="42" y="64" width="62" height="24" rx="2" {CARTA}/><rect class="s-l" x="34" y="44" width="62" height="22" rx="2" {CARTA}/><path class="s-l" d="M34 44 L65 58 L96 44"/>'
+        f'<rect class="s-l" x="126" y="36" width="64" height="76" rx="3" {CARTA}/><path class="s-l" d="M158 44 V104 M134 58 H152 M134 70 H150 M134 82 H152 M164 58 H182 M164 70 H178"/><text class="s-testo" x="136" y="52">+</text><text class="s-testo" x="168" y="52">−</text>'
+        f'<rect class="s-l" x="230" y="30" width="58" height="82" {CARTA}/><path class="s-l" d="M230 30 L252 38 V120 L230 112 Z" style="fill:var(--accento-tenue)"/><text class="s-testo" x="256" y="54">OCC</text>'
+        + f'{NODO(24, 120, 5)}<path class="s-t" d="M30 118 C34 116 36 114 36 112 M104 76 C112 72 120 70 126 70 M190 74 C206 74 218 76 236 80"/>',
+        'Una pila di buste da pagare, un foglio con le entrate e le uscite e una porta socchiusa con scritto OCC: come uscire dai debiti', '0 0 320 140'),
+    'associazione': svg(
+        '<path class="s-l" d="M44 92 H212 M58 92 V120 M198 92 V120"/>'
+        '<path class="s-l" d="M64 70 V92 M80 70 V92 M64 70 H80 M96 70 V92 M112 70 V92 M96 70 H112 M128 70 V92 M144 70 V92 M128 70 H144 M160 70 V92 M176 70 V92 M160 70 H176 M36 98 V122 M36 106 H46 M220 98 V122 M220 106 H210"/>'
+        f'<rect class="s-l" x="236" y="28" width="56" height="74" rx="3" {CARTA}/><path class="s-l" d="M246 42 H282 M246 54 H282 M246 66 H274 M246 90 H264"/><circle class="s-p" cx="280" cy="88" r="7"/>'
+        '<circle class="s-l" cx="300" cy="118" r="9"/><path class="s-l" d="M292 114 L308 122 M300 109 V127"/>'
+        + f'{NODO(24, 120, 5)}<path class="s-t" d="M30 118 C34 110 38 100 44 94 M212 88 C222 82 230 76 236 70"/>',
+        'Un tavolo con sette sedie, lo statuto con il timbro e un pallone: fondare un\'associazione', '0 0 320 140'),
+    'vicini': svg(
+        f'<path class="s-l" d="M36 112 V66 L70 42 L104 66 V112 Z" {CARTA}/><rect class="s-l" x="60" y="80" width="18" height="16"/>'
+        '<path class="s-l" d="M122 112 V84"/><circle class="s-l" cx="122" cy="72" r="13"/>'
+        f'<path class="s-l" d="M150 112 C144 100 148 88 156 84 C150 74 160 64 168 70 C174 60 186 66 184 76 C192 80 192 96 186 112 Z" {CARTA}/>'
+        f'<path class="s-l" d="M122 120 H168 M122 116 V124 M168 116 V124" {ROSSO}/>'
+        f'<path class="s-l" d="M226 112 V66 L260 42 L294 66 V112 Z" {CARTA}/><rect class="s-l" x="250" y="80" width="18" height="16"/>'
+        + f'{NODO(24, 120, 5)}<path class="s-t" d="M30 118 C32 116 34 114 36 112 M104 92 C110 88 112 86 114 82 M186 96 C200 92 214 88 226 86"/>',
+        'Due case divise da una siepe, un albero e il metro che misura la distanza dal confine: le liti con i vicini', '0 0 320 140'),
+    'concorsi': svg(
+        f'<rect class="s-l" x="40" y="32" width="62" height="80" rx="3" {CARTA}/><path class="s-l" d="M50 48 h8 v8 h-8 z M64 52 H92 M50 66 h8 v8 h-8 z M64 70 H92 M50 84 h8 v8 h-8 z M64 88 H92"/><path class="s-l" d="M51 52 L54 55 L59 48" {ROSSO}/>'
+        f'<rect class="s-l" x="132" y="40" width="70" height="66" rx="3" {CARTA}/><text class="s-testo" x="140" y="60">1</text><text class="s-testo" x="140" y="78">2</text><text class="s-testo" x="140" y="96">3</text><path class="s-l" d="M156 56 H192 M156 74 H192 M156 92 H186"/><circle class="s-l" cx="144" cy="73" r="9" {ROSSO}/>'
+        + cal(228, 36, '60', False)
+        + f'{NODO(24, 120, 5)}<path class="s-t" d="M30 118 C34 114 38 112 40 110 M102 72 C114 70 124 70 132 70 M202 70 C212 68 220 66 228 66"/>',
+        'Un foglio con le risposte crocettate, una graduatoria e un calendario con i 60 giorni per il ricorso: i concorsi pubblici', '0 0 320 140'),
+})
+
+
 # Dove vanno le scene: (file, ancora dopo cui inserire, nome della scena)
 POSTI = [
 ]
@@ -420,7 +565,7 @@ def inserisci(testo, ancora, nome):
     return testo.replace(ancora, ancora + blocco, 1)
 
 
-STRUMENTI = ['assistente', 'mi-spetta', 'faccio-ricorso', 'chiedo-gli-atti', 'mi-rimborsano', 'bilancio-comune', 'appalti', 'navigatore', 'segnalazioni', 'reclami-pa', 'raccolte-firme', 'garanzia', 'liste-attesa', 'truffe', 'raccolta', 'per-te', 'progetti-comune', 'bollette', 'imu', 'eletti', 'disdette', 'affitto', 'condominio', 'pensione', 'tasse', 'rischi', 'scuole', 'eredita', 'lavoro', 'disabilita', 'cartelle', 'lavori-casa', 'banca', 'sanita', 'voto', 'dichiarazione', 'isee', 'telemarketing', 'incidente', 'colf-badanti', 'naspi', 'comprare-casa', 'auto', 'amministratore-sostegno', 'universita']
+STRUMENTI = ['assistente', 'mi-spetta', 'faccio-ricorso', 'chiedo-gli-atti', 'mi-rimborsano', 'bilancio-comune', 'appalti', 'navigatore', 'segnalazioni', 'reclami-pa', 'raccolte-firme', 'garanzia', 'liste-attesa', 'truffe', 'raccolta', 'per-te', 'progetti-comune', 'bollette', 'imu', 'eletti', 'disdette', 'affitto', 'condominio', 'pensione', 'tasse', 'rischi', 'scuole', 'eredita', 'lavoro', 'disabilita', 'cartelle', 'lavori-casa', 'banca', 'sanita', 'voto', 'dichiarazione', 'isee', 'telemarketing', 'incidente', 'colf-badanti', 'naspi', 'comprare-casa', 'auto', 'amministratore-sostegno', 'universita', 'reversibilita', 'testamento', 'infortunio', 'denuncia', 'pignoramento', 'privacy', 'documenti', 'tari', 'separazione', 'residenza', 'nascita', 'mutuo', 'soggiorno', 'partita-iva', 'patrocinio', 'permessi-edilizi', 'debiti', 'associazione', 'vicini', 'concorsi']
 
 # Pagine con un loro foglio di stile (Atlante, catalogo): stesse classi, colori presi dai loro token
 STILE_ESTERNO = '''<style>
@@ -544,6 +689,26 @@ LOGHI['comprare-casa'] = ('Comprare casa: tasse e controlli', LOGHI['reclami-pa'
 LOGHI['auto'] = ("Bollo, RC e revisione dell'auto", LOGHI['reclami-pa'][1])
 LOGHI['amministratore-sostegno'] = ('Amministratore di sostegno', LOGHI['reclami-pa'][1])
 LOGHI['universita'] = ('Università: tasse e borse di studio', LOGHI['reclami-pa'][1])
+LOGHI['reversibilita'] = ('Pensione di reversibilità', LOGHI['reclami-pa'][1])
+LOGHI['testamento'] = ('Fare testamento', LOGHI['reclami-pa'][1])
+LOGHI['infortunio'] = ('Infortunio sul lavoro e malattia professionale', LOGHI['reclami-pa'][1])
+LOGHI['denuncia'] = ('Denuncia e querela', LOGHI['reclami-pa'][1])
+LOGHI['pignoramento'] = ('Cosa possono pignorarmi', LOGHI['reclami-pa'][1])
+LOGHI['privacy'] = ('I miei dati personali', LOGHI['reclami-pa'][1])
+LOGHI['documenti'] = ("Carta d'identità, passaporto e patente", LOGHI['reclami-pa'][1])
+LOGHI['tari'] = ('Quanto pago di TARI', LOGHI['reclami-pa'][1])
+LOGHI['separazione'] = ('Separazione e divorzio', LOGHI['reclami-pa'][1])
+LOGHI['residenza'] = ('Cambio di residenza: chi avvisare', LOGHI['reclami-pa'][1])
+LOGHI['nascita'] = ('Aspetto un bambino: congedi e aiuti', LOGHI['reclami-pa'][1])
+LOGHI['mutuo'] = ('Il mio mutuo', LOGHI['reclami-pa'][1])
+LOGHI['soggiorno'] = ('Permesso di soggiorno e cittadinanza', LOGHI['reclami-pa'][1])
+LOGHI['partita-iva'] = ('Aprire la partita IVA: quanto pago', LOGHI['reclami-pa'][1])
+LOGHI['patrocinio'] = ("L'avvocato pagato dallo Stato", LOGHI['reclami-pa'][1])
+LOGHI['permessi-edilizi'] = ('Che permesso serve per i lavori', LOGHI['reclami-pa'][1])
+LOGHI['debiti'] = ('Troppi debiti: come uscirne', LOGHI['reclami-pa'][1])
+LOGHI['associazione'] = ("Fondare un'associazione", LOGHI['reclami-pa'][1])
+LOGHI['vicini'] = ('Liti con i vicini', LOGHI['reclami-pa'][1])
+LOGHI['concorsi'] = ('Concorsi pubblici', LOGHI['reclami-pa'][1])
 
 STILE_LOGO = ('.lg-f{fill:var(--carta,#FFFDF8);stroke:var(--inchiostro,#17202E);stroke-width:2.4}'
               '.lg-i{fill:none;stroke:var(--inchiostro,#17202E);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}'
@@ -566,7 +731,7 @@ def favicon(nome):
 def applica_loghi():
     nomi_h1 = {'assistente': 'Chiedi al Polpo', 'navigatore': 'Navigatore dei servizi', 'mi-spetta': 'Mi spetta', 'faccio-ricorso': 'Faccio ricorso?',
                'chiedo-gli-atti': 'Chiedo gli atti', 'mi-rimborsano': 'Mi rimborsano?', 'reclami-pa': 'Reclami alla PA', 'segnalazioni': 'Segnalazioni urbane',
-               'bilancio-comune': 'Il bilancio del mio Comune', 'appalti': 'Red flag sugli appalti', 'raccolte-firme': 'Raccolte firme in corso', 'garanzia': 'Si è rotto o ci ho ripensato', 'liste-attesa': 'La visita nei tempi', 'truffe': 'È una truffa?', 'raccolta': 'Chi raccoglie i rifiuti?', 'per-te': 'Per te', 'progetti-comune': 'I fondi europei nel mio Comune', 'bollette': 'Quanto risparmi in bolletta?', 'imu': 'Quanto pago di IMU?', 'eletti': 'Chi ti rappresenta', 'disdette': 'Disdici un abbonamento', 'affitto': 'Affitto: i tuoi diritti', 'condominio': 'Condominio: i tuoi diritti', 'pensione': 'Quando vado in pensione?', 'tasse': 'Dove finiscono le mie tasse', 'rischi': 'I rischi del mio territorio', 'scuole': 'Le scuole del mio Comune', 'eredita': "Un'eredità: cosa fare e entro quando", 'lavoro': 'Lavoro: i tuoi diritti', 'disabilita': 'Disabilità: permessi e agevolazioni', 'cartelle': 'Una cartella o un avviso da pagare', 'lavori-casa': 'Lavori in casa: quanto detrai', 'banca': 'Problemi con la banca', 'sanita': 'Sanità: i tuoi diritti', 'voto': 'Come si vota', 'dichiarazione': 'Il 730 senza perdere soldi', 'isee': 'Il mio ISEE: stima e cosa cambia', 'telemarketing': 'Basta telefonate e pubblicità', 'incidente': 'Incidente stradale e assicurazione', 'colf-badanti': 'Colf, badanti e baby sitter', 'naspi': 'NASpI: quanto e per quanto', 'comprare-casa': 'Comprare casa: tasse e controlli', 'auto': "Bollo, RC e revisione dell'auto", 'amministratore-sostegno': 'Amministratore di sostegno', 'universita': 'Università: tasse e borse di studio'}
+               'bilancio-comune': 'Il bilancio del mio Comune', 'appalti': 'Red flag sugli appalti', 'raccolte-firme': 'Raccolte firme in corso', 'garanzia': 'Si è rotto o ci ho ripensato', 'liste-attesa': 'La visita nei tempi', 'truffe': 'È una truffa?', 'raccolta': 'Chi raccoglie i rifiuti?', 'per-te': 'Per te', 'progetti-comune': 'I fondi europei nel mio Comune', 'bollette': 'Quanto risparmi in bolletta?', 'imu': 'Quanto pago di IMU?', 'eletti': 'Chi ti rappresenta', 'disdette': 'Disdici un abbonamento', 'affitto': 'Affitto: i tuoi diritti', 'condominio': 'Condominio: i tuoi diritti', 'pensione': 'Quando vado in pensione?', 'tasse': 'Dove finiscono le mie tasse', 'rischi': 'I rischi del mio territorio', 'scuole': 'Le scuole del mio Comune', 'eredita': "Un'eredità: cosa fare e entro quando", 'lavoro': 'Lavoro: i tuoi diritti', 'disabilita': 'Disabilità: permessi e agevolazioni', 'cartelle': 'Una cartella o un avviso da pagare', 'lavori-casa': 'Lavori in casa: quanto detrai', 'banca': 'Problemi con la banca', 'sanita': 'Sanità: i tuoi diritti', 'voto': 'Come si vota', 'dichiarazione': 'Il 730 senza perdere soldi', 'isee': 'Il mio ISEE: stima e cosa cambia', 'telemarketing': 'Basta telefonate e pubblicità', 'incidente': 'Incidente stradale e assicurazione', 'colf-badanti': 'Colf, badanti e baby sitter', 'naspi': 'NASpI: quanto e per quanto', 'comprare-casa': 'Comprare casa: tasse e controlli', 'auto': "Bollo, RC e revisione dell'auto", 'amministratore-sostegno': 'Amministratore di sostegno', 'universita': 'Università: tasse e borse di studio', 'reversibilita': 'Pensione di reversibilità', 'testamento': 'Fare testamento', 'infortunio': 'Infortunio sul lavoro e malattia professionale', 'denuncia': 'Denuncia e querela', 'pignoramento': 'Cosa possono pignorarmi', 'privacy': 'I miei dati personali', 'documenti': "Carta d'identità, passaporto e patente", 'tari': 'Quanto pago di TARI', 'separazione': 'Separazione e divorzio', 'residenza': 'Cambio di residenza: chi avvisare', 'nascita': 'Aspetto un bambino: congedi e aiuti', 'mutuo': 'Il mio mutuo', 'soggiorno': 'Permesso di soggiorno e cittadinanza', 'partita-iva': 'Aprire la partita IVA: quanto pago', 'patrocinio': "L'avvocato pagato dallo Stato", 'permessi-edilizi': 'Che permesso serve per i lavori', 'debiti': 'Troppi debiti: come uscirne', 'associazione': "Fondare un'associazione", 'vicini': 'Liti con i vicini', 'concorsi': 'Concorsi pubblici'}
     for t, h1 in nomi_h1.items():
         cartella = os.path.join(REPO, t)
         open(os.path.join(cartella, 'src', 'logo.svg'), 'w', encoding='utf-8').write(favicon(t))

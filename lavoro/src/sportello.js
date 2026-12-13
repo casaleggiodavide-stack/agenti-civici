@@ -24,7 +24,7 @@ export default {
   strumento: 'lavoro',
   nome: 'Lavoro: i tuoi diritti',
   chiave: 'lavoro-v1',
-  parole: ['licenziat', 'licenziament', 'licenziarmi', 'mi hanno mandato via', 'mandato a casa', 'dimission', 'dimettermi', 'mi sono dimess', 'preavviso', 'contratto a termine', 'tempo determinato', ' tfr', 'trattamento di fine rapporto', 'stipendio', 'stipendi ', 'non mi pagano', 'busta paga', 'buste paga', 'cedolino', 'contestazione disciplinare', 'lettera di contestazione', 'mi hanno contestato', 'richiamo disciplinare', 'ispettorato del lavoro', 'il mio capo', 'periodo di prova', ' ferie'],
+  parole: ['incinta e mi hanno licenziat', 'licenziata incinta', 'licenziata in gravidanza', 'licenziat', 'licenziament', 'licenziarmi', 'mi hanno mandato via', 'mandato a casa', 'dimission', 'dimettermi', 'mi sono dimess', 'preavviso', 'contratto a termine', 'tempo determinato', ' tfr', 'trattamento di fine rapporto', 'stipendio', 'stipendi ', 'non mi pagano', 'busta paga', 'buste paga', 'cedolino', 'contestazione disciplinare', 'lettera di contestazione', 'mi hanno contestato', 'richiamo disciplinare', 'ispettorato del lavoro', 'il mio capo', 'periodo di prova', ' ferie'],
 
   leggi(x, L, c) {
     const r = {}, g = [];

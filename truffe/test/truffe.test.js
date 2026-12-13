@@ -51,7 +51,7 @@ test('email della banca senza link: nessun segnale forte, ma mai «sicuro»', ()
 test('addebito con carta del 1/9/2026: contestare entro il 1/10/2027, querela entro 3 mesi', () => {
   const v = valuta({ fatto: 'pagato', come: 'carta', data_addebito: '2026-09-01', data_scoperta: '2026-10-25', testo: 'addebito non riconosciuto' }, { oggi: OGGI, siti });
   assert.equal(v.scadenze.find((s) => /contestare/.test(s.titolo)).data, '2027-10-01');
-  assert.equal(v.scadenze.find((s) => /querela/.test(s.titolo)).data, '2027-01-23');
+  assert.equal(v.scadenze.find((s) => /querela/.test(s.titolo)).data, '2027-01-25');
 });
 
 test('domini ufficiali e PA riconosciuti, link e dati personali', () => {

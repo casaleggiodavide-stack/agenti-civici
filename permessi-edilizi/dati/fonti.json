@@ -1,0 +1,661 @@
+{
+ "verificato_il": "2026-12-13",
+ "nota": "Norme lette sui testi vigenti al 13/12/2026 (parametro !vig=2026-12-13) su Normattiva, il glossario dell'edilizia libera sulla Gazzetta Ufficiale n. 81 del 7/4/2018 (PDF del fascicolo, pagine 30-38), con User-Agent «PolpoCivico/1.0 (strumenti civici)», una richiesta per volta e almeno un secondo di pausa. I testi normativi non sono coperti da diritto d'autore (legge 633/1941, art. 5). Copie di lavoro in ~/dati-civici/permessi-edilizi/norme, fuori dal repository. Il campo «frase» è un pezzo del testo vigente che scripts/permessi-edilizi-dati.py --verifica cerca di nuovo sulla pagina.",
+ "robots": {
+  "www.normattiva.it": "consentito a tutti tranne /ricerca/ e /mfr/ricerca/: lette solo pagine uri-res ed esporta/attoCompleto",
+  "www.gazzettaufficiale.it": "nessun robots.txt (risponde con una pagina 404): letti la pagina dell'atto e il PDF del fascicolo",
+  "www.mit.gov.it": "consentito tranne cartelle tecniche, ricerca e login: letta una pagina di notizie",
+  "www.camera.it": "consentito a tutti: letta la scheda dell'A.C. 2826",
+  "territorio.regione.emilia-romagna.it": "nessun divieto per gli altri programmi: scaricato il PDF del decreto, che però non contiene la tabella (allegato in formato grafico); non usato",
+  "www.regione.calabria.it": "vieta i programmi di alcuni assistenti AI: non letto, divieto rispettato"
+ },
+ "fonti": [
+  {
+   "id": "dpr380_3",
+   "titolo": "D.P.R. 380/2001 (testo unico edilizia), art. 3: definizioni di manutenzione ordinaria e straordinaria (anche frazionamenti e modifiche ai prospetti), restauro, ristrutturazione, nuova costruzione e pertinenze oltre il 20% del volume",
+   "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.presidente.repubblica:2001-06-06;380~art3!vig=2026-12-13",
+   "letto_il": "2026-12-13",
+   "frase": "frazionamento o accorpamento delle unità immobiliari con esecuzione di opere",
+   "controllato": "Comma 1, lett. a) manutenzione ordinaria; b) manutenzione straordinaria, compresi frazionamento e accorpamento con opere senza cambiare volume e destinazione, e le modifiche ai prospetti per agibilità o accesso (non sugli immobili tutelati); d) ristrutturazione, con il limite per zone A e immobili tutelati; e.1) ampliamento fuori sagoma = nuova costruzione; e.6) pertinenze qualificate dal piano come nuova costruzione o oltre il 20% del volume."
+  },
+  {
+   "id": "dpr380_6",
+   "titolo": "D.P.R. 380/2001, art. 6: attività edilizia libera (manutenzione ordinaria, barriere architettoniche senza ascensori esterni, VEPA, tende e pergotende, opere temporanee fino a 180 giorni, arredi delle aree pertinenziali)",
+   "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.presidente.repubblica:2001-06-06;380~art6!vig=2026-12-13",
+   "letto_il": "2026-12-13",
+   "frase": "vetrate panoramiche amovibili e totalmente trasparenti",
+   "controllato": "Comma 1, lett. a), b), b-bis) VEPA anche nei porticati (esclusi quelli di uso pubblico o sui fronti verso aree pubbliche), b-ter) tende, pergole bioclimatiche con telo retrattile o elementi mobili, senza spazio stabilmente chiuso, e-bis) opere temporanee entro 180 giorni con comunicazione di avvio lavori, e-ter) pavimentazioni esterne, e-quinquies) arredi delle aree pertinenziali. Lettere a-bis) (pompe di calore) ed e-quater) (fotovoltaico) abrogate dal d.lgs. 190/2024. Comma 5: aggiornamento catastale. Comma 6: le Regioni possono estendere l'elenco."
+  },
+  {
+   "id": "dpr380_6bis",
+   "titolo": "D.P.R. 380/2001, art. 6-bis: comunicazione di inizio lavori asseverata (CILA); comma 5: 1.000 euro se manca, ridotti di due terzi se presentata spontaneamente a lavori in corso",
+   "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.presidente.repubblica:2001-06-06;380~art6bis!vig=2026-12-13",
+   "letto_il": "2026-12-13",
+   "frase": "comporta la sanzione pecuniaria pari a 1.000 euro",
+   "controllato": "Comma 1: CILA per gli interventi non riconducibili agli artt. 6, 10 e 22. Comma 2: asseverazione di un tecnico abilitato, elaborato progettuale, nessun interessamento delle parti strutturali, dati dell'impresa. Comma 3: variazione catastale inoltrata dal Comune. Comma 5: 1.000 euro, ridotta di due terzi se presentata spontaneamente durante i lavori."
+  },
+  {
+   "id": "dpr380_9bis",
+   "titolo": "D.P.R. 380/2001, art. 9-bis, commi 1-bis e 1-ter: lo stato legittimo dell'immobile (testo del d.l. 69/2024, «Salva casa»)",
+   "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.presidente.repubblica:2001-06-06;380~art9bis!vig=2026-12-13",
+   "letto_il": "2026-12-13",
+   "frase": "Lo stato legittimo dell'immobile o dell'unità immobiliare è quello stabilito dal titolo abilitativo",
+   "controllato": "Comma 1-bis: titolo della costruzione o dell'ultimo intervento sull'intero immobile, se il Comune ha verificato i titoli precedenti, più i titoli parziali successivi; contano anche sanatorie (artt. 34-ter, 36, 36-bis, 38), sanzioni pagate e tolleranze; per gli immobili costruiti quando il titolo non serviva valgono catasto di primo impianto, foto, cartografie e documenti d'archivio. Comma 1-ter: le difformità sulle parti comuni non contano per la singola unità e viceversa."
+  },
+  {
+   "id": "dpr380_10",
+   "titolo": "D.P.R. 380/2001, art. 10: interventi che richiedono il permesso di costruire (nuove costruzioni, ristrutturazioni pesanti, cambi d'uso con ristrutturazione nelle zone A)",
+   "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.presidente.repubblica:2001-06-06;380~art10!vig=2026-12-13",
+   "letto_il": "2026-12-13",
+   "frase": "limitatamente agli immobili compresi nelle zone omogenee A, comportino mutamenti della destinazione d'uso",
+   "controllato": "Comma 1, lett. a) nuova costruzione; c) ristrutturazione con modifica della volumetria, o con cambio d'uso nelle zone A, o con modifica di sagoma, volumetria o prospetti degli immobili tutelati. Comma 2: le Regioni decidono quali cambi d'uso chiedono permesso o SCIA, fermo l'art. 23-ter, comma 1-quinquies. Comma 3: le Regioni possono aggiungere interventi."
+  },
+  {
+   "id": "dpr380_11",
+   "titolo": "D.P.R. 380/2001, art. 11: il permesso di costruire è rilasciato al proprietario o a chi ha titolo per chiederlo",
+   "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.presidente.repubblica:2001-06-06;380~art11!vig=2026-12-13",
+   "letto_il": "2026-12-13",
+   "frase": "Il permesso di costruire è rilasciato al proprietario dell'immobile o a chi abbia titolo per richiederlo",
+   "controllato": "Comma 1: rilasciato al proprietario o a chi ha titolo. Comma 2: trasferibile con l'immobile, oneroso (art. 16)."
+  },
+  {
+   "id": "dpr380_15",
+   "titolo": "D.P.R. 380/2001, art. 15: lavori da iniziare entro un anno dal permesso e da finire entro tre anni dall'inizio",
+   "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.presidente.repubblica:2001-06-06;380~art15!vig=2026-12-13",
+   "letto_il": "2026-12-13",
+   "frase": "Il termine per l'inizio dei lavori non può essere superiore ad un anno dal rilascio del titolo",
+   "controllato": "Comma 2: inizio entro un anno dal rilascio, ultimazione entro tre anni dall'inizio, proroga da chiedere prima della scadenza."
+  },
+  {
+   "id": "dpr380_20",
+   "titolo": "D.P.R. 380/2001, art. 20: procedimento del permesso di costruire (60 giorni di istruttoria, 30 per decidere, silenzio-assenso salvo i vincoli)",
+   "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.presidente.repubblica:2001-06-06;380~art20!vig=2026-12-13",
+   "letto_il": "2026-12-13",
+   "frase": "si intende formato il silenzio-assenso",
+   "controllato": "Comma 2: responsabile del procedimento comunicato entro 10 giorni. Comma 3: istruttoria entro 60 giorni. Comma 5: una sola interruzione entro 30 giorni per documenti. Comma 6: provvedimento entro 30 giorni dalla proposta (40 dopo il preavviso di diniego). Comma 7: termini raddoppiati per progetti particolarmente complessi. Comma 8: silenzio-assenso; con vincoli idrogeologici, ambientali, paesaggistici o culturali solo se gli atti di assenso sono già stati ottenuti; attestazione entro 15 giorni dalla richiesta."
+  },
+  {
+   "id": "dpr380_22",
+   "titolo": "D.P.R. 380/2001, art. 22: interventi con SCIA (manutenzione straordinaria su strutture o prospetti, restauro strutturale, ristrutturazione leggera)",
+   "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.presidente.repubblica:2001-06-06;380~art22!vig=2026-12-13",
+   "letto_il": "2026-12-13",
+   "frase": "qualora riguardino le parti strutturali dell'edificio",
+   "controllato": "Comma 1, lett. a) manutenzione straordinaria che riguarda parti strutturali o prospetti; b) restauro strutturale; c) ristrutturazione diversa da quella dell'art. 10. Comma 4: le Regioni possono ampliare o ridurre. Comma 6: con vincoli servono prima parere o autorizzazione. Comma 7: si può sempre chiedere il permesso di costruire."
+  },
+  {
+   "id": "dpr380_23",
+   "titolo": "D.P.R. 380/2001, art. 23: SCIA in alternativa al permesso di costruire, da presentare almeno 30 giorni prima dei lavori",
+   "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.presidente.repubblica:2001-06-06;380~art23!vig=2026-12-13",
+   "letto_il": "2026-12-13",
+   "frase": "almeno trenta giorni prima dell'effettivo inizio dei lavori",
+   "controllato": "Comma 01: ristrutturazioni dell'art. 10, c. 1, lett. c), nuove costruzioni in piani attuativi o strumenti generali con precise disposizioni plano-volumetriche, con contributo di costruzione. Comma 1: proprietario o chi ha titolo, almeno 30 giorni prima, relazione di un progettista abilitato. Comma 2: efficacia massima tre anni. Comma 6: ordine di non effettuare l'intervento entro il termine. Comma 7: collaudo finale e variazione catastale."
+  },
+  {
+   "id": "dpr380_23bis",
+   "titolo": "D.P.R. 380/2001, art. 23-bis, comma 4: nelle zone A (centri storici) la SCIA con modifica della sagoma può essere esclusa e i lavori con SCIA non partono prima di 30 giorni",
+   "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.presidente.repubblica:2001-06-06;380~art23bis!vig=2026-12-13",
+   "letto_il": "2026-12-13",
+   "frase": "non possono in ogni caso avere inizio prima che siano decorsi trenta giorni",
+   "controllato": "Comma 4: nelle zone A i Comuni individuano le aree dove la SCIA per demolizione e ricostruzione o varianti con modifica della sagoma non si applica; nelle restanti aree delle zone A i lavori con SCIA non iniziano prima di 30 giorni dalla presentazione; senza delibera, niente SCIA con modifica della sagoma nelle zone A. Commi 1-3: atti di assenso chiesti allo sportello unico prima o insieme a SCIA e CILA."
+  },
+  {
+   "id": "dpr380_23ter",
+   "titolo": "D.P.R. 380/2001, art. 23-ter: cambio di destinazione d'uso (testo del d.l. 69/2024, «Salva casa»): categorie, cambi sempre ammessi nelle zone A, B e C, SCIA senza opere",
+   "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.presidente.repubblica:2001-06-06;380~art23ter!vig=2026-12-13",
+   "letto_il": "2026-12-13",
+   "frase": "il mutamento di destinazione d'uso è soggetto al rilascio dei seguenti titoli",
+   "controllato": "Comma 1: senza opere = nessuna opera o solo opere libere; categorie residenziale, turistico-ricettiva, produttiva e direzionale, commerciale, rurale. Comma 1-bis: sempre consentito nella stessa categoria. Comma 1-ter: sempre ammesso tra residenziale, turistico-ricettiva, produttiva e direzionale e commerciale per una singola unità nelle zone A, B e C. Comma 1-quater: niente obbligo di nuovi standard e parcheggi; possibili oneri di urbanizzazione secondaria; primo piano fuori terra e seminterrati regolati dalla legge regionale. Comma 1-quinquies: SCIA senza opere o con opere da CILA, altrimenti il titolo delle opere."
+  },
+  {
+   "id": "dpr380_24",
+   "titolo": "D.P.R. 380/2001, art. 24: segnalazione certificata di agibilità entro 15 giorni dalla fine dei lavori; da 77 a 464 euro se manca",
+   "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.presidente.repubblica:2001-06-06;380~art24!vig=2026-12-13",
+   "letto_il": "2026-12-13",
+   "frase": "da euro 77 a euro 464",
+   "controllato": "Comma 2: entro 15 giorni dall'ultimazione delle finiture per nuove costruzioni, ricostruzioni o sopraelevazioni e interventi sull'esistente che possono influire su sicurezza, igiene, salubrità, risparmio energetico. Comma 3: sanzione da 77 a 464 euro. Comma 5: documenti allegati (direttore lavori, collaudo, barriere, catasto, conformità impianti)."
+  },
+  {
+   "id": "dpr380_34bis",
+   "titolo": "D.P.R. 380/2001, art. 34-bis: tolleranze costruttive (2%, e dal 2% al 6% per i lavori fatti entro il 24 maggio 2024 secondo la superficie utile)",
+   "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.presidente.repubblica:2001-06-06;380~art34bis!vig=2026-12-13",
+   "letto_il": "2026-12-13",
+   "frase": "del 6 per cento delle misure previste nel titolo abilitativo per le unità immobiliari con superficie utile inferiore ai 60 metri quadrati",
+   "controllato": "Comma 1: 2% delle misure del titolo. Comma 1-bis: per gli interventi entro il 24/5/2024: 2% oltre 500 mq, 3% tra 300 e 500, 4% tra 100 e 300, 5% sotto 100, 6% sotto 60. Comma 1-ter: superficie assentita, al netto dei frazionamenti; gli scostamenti valgono anche per distanze e requisiti igienico-sanitari minimi. Commi 2 e 2-bis: tolleranze esecutive (non sugli immobili tutelati). Comma 3: le dichiara un tecnico abilitato. Comma 3-bis: nelle zone sismiche serve anche l'attestazione strutturale."
+  },
+  {
+   "id": "dpr380_36bis",
+   "titolo": "D.P.R. 380/2001, art. 36-bis: sanatoria delle difformità parziali e delle SCIA mancanti (d.l. 69/2024), con oblazione e silenzio-assenso in 45 giorni",
+   "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.presidente.repubblica:2001-06-06;380~art36bis!vig=2026-12-13",
+   "letto_il": "2026-12-13",
+   "frase": "non inferiore a 1.032 euro e non superiore a 10.328 euro",
+   "controllato": "Comma 1: permesso o SCIA in sanatoria se l'opera è conforme alla disciplina urbanistica di oggi e ai requisiti edilizi dell'epoca. Comma 5, lett. b): per la SCIA mancante, doppio dell'aumento di valore venale, tra 1.032 e 10.328 euro (tra 516 e 5.164 se conforme sia allora sia oggi). Comma 6: sul permesso in sanatoria decisione in 45 giorni, poi accolto; sulla SCIA in sanatoria 30 giorni."
+  },
+  {
+   "id": "dpr380_31_36",
+   "titolo": "D.P.R. 380/2001, artt. 31 e 36: lavori senza permesso di costruire: ingiunzione di demolizione entro 90 giorni; permesso in sanatoria solo con la doppia conformità, oblazione pari al doppio del contributo, dopo 60 giorni la domanda si intende rifiutata",
+   "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.presidente.repubblica:2001-06-06;380~art36!vig=2026-12-13",
+   "letto_il": "2026-12-13",
+   "frase": "sia al momento della realizzazione dello stesso, sia al momento della presentazione della domanda",
+   "controllato": "Art. 31 (letto alla stessa data), commi 2 e 3: ingiunzione di rimozione o demolizione, acquisizione al Comune se non si demolisce entro 90 giorni. Art. 36, comma 1: permesso in sanatoria (anche per la SCIA alternativa mancante) se conforme sia al momento della realizzazione sia della domanda; comma 2: oblazione pari al contributo di costruzione doppio; comma 3: dopo 60 giorni la richiesta si intende rifiutata."
+  },
+  {
+   "id": "dpr380_37",
+   "titolo": "D.P.R. 380/2001, art. 37: lavori senza SCIA (triplo dell'aumento di valore, almeno 1.032 euro; 516 euro se la SCIA si presenta spontaneamente a lavori in corso)",
+   "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.presidente.repubblica:2001-06-06;380~art37!vig=2026-12-13",
+   "letto_il": "2026-12-13",
+   "frase": "comporta il pagamento, a titolo di sanzione, della somma di 516 euro",
+   "controllato": "Comma 1: triplo dell'aumento del valore venale, non meno di 1.032 euro. Comma 5: SCIA spontanea a lavori in corso, 516 euro. Comma 6: niente sanzioni penali dell'art. 44 per la sola SCIA mancante, salvi i casi degli artt. 31, 33, 34, 35 e 44."
+  },
+  {
+   "id": "dpr380_44",
+   "titolo": "D.P.R. 380/2001, art. 44: reato per i lavori senza permesso di costruire o senza SCIA alternativa (arresto fino a due anni e ammenda)",
+   "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.presidente.repubblica:2001-06-06;380~art44!vig=2026-12-13",
+   "letto_il": "2026-12-13",
+   "frase": "l'arresto fino a due anni e l'ammenda da 5164 a 51645 euro",
+   "controllato": "Comma 1, lett. b): arresto fino a due anni e ammenda da 5.164 a 51.645 euro per lavori in assenza o totale difformità dal permesso; lett. c): ammenda da 15.493 a 51.645 euro nelle zone vincolate. Comma 2-bis: vale anche per la SCIA alternativa mancante. Nota di Normattiva: le sanzioni pecuniarie sono aumentate del 100% dal d.l. 269/2003, art. 32, comma 47."
+  },
+  {
+   "id": "dpr380_93",
+   "titolo": "D.P.R. 380/2001, artt. 93 e 94-bis: nelle zone sismiche i lavori sulle strutture vanno denunciati allo sportello unico con il progetto strutturale",
+   "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.presidente.repubblica:2001-06-06;380~art93!vig=2026-12-13",
+   "letto_il": "2026-12-13",
+   "frase": "chiunque intenda procedere a costruzioni, riparazioni e sopraelevazioni",
+   "controllato": "Art. 93, comma 1: preavviso scritto allo sportello unico, trasmesso all'ufficio tecnico regionale; comma 2: progetto firmato da un tecnico iscritto all'albo. Art. 94-bis: interventi rilevanti, di minore rilevanza o privi di rilevanza per la pubblica incolumità (letto alla stessa data)."
+  },
+  {
+   "id": "l241_19",
+   "titolo": "Legge 241/1990, art. 19: con la SCIA i lavori partono dalla presentazione; in edilizia il Comune può vietarli entro 30 giorni",
+   "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:1990-08-07;241~art19!vig=2026-12-13",
+   "letto_il": "2026-12-13",
+   "frase": "Nei casi di Scia in materia edilizia, il termine di sessanta giorni di cui al primo periodo del comma 3 è ridotto a trenta giorni",
+   "controllato": "Comma 1: SCIA con asseverazioni di tecnici abilitati, esclusi i casi con vincoli ambientali, paesaggistici o culturali per gli atti di assenso. Comma 2: attività avviata dalla presentazione. Comma 3: divieto di prosecuzione o richiesta di conformarsi. Comma 6-bis: in edilizia 30 giorni."
+  },
+  {
+   "id": "l241_22",
+   "titolo": "Legge 241/1990, artt. 22 e 25: accesso ai documenti amministrativi per chi ha un interesse diretto, concreto e attuale; dopo 30 giorni senza risposta la richiesta si intende respinta",
+   "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:1990-08-07;241~art22!vig=2026-12-13",
+   "letto_il": "2026-12-13",
+   "frase": "interesse diretto, concreto e attuale",
+   "controllato": "Art. 22, comma 1, lett. b): interessati con interesse diretto, concreto e attuale. Art. 25 (letto alla stessa data): esame gratuito, copia al costo di riproduzione salvi bollo e diritti di ricerca e visura; richiesta motivata; dopo 30 giorni si intende respinta; ricorso al TAR o al difensore civico."
+  },
+  {
+   "id": "dpr31_allegati",
+   "titolo": "D.P.R. 31/2017, artt. 2 e 3 e Allegati A e B: interventi esclusi dall'autorizzazione paesaggistica (A) e interventi di lieve entità con procedura semplificata (B)",
+   "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:presidente.repubblica:decreto:2017-02-13;31~art2!vig=2026-12-13",
+   "letto_il": "2026-12-13",
+   "frase": "Interventi ed opere non soggetti ad autorizzazione paesaggistica",
+   "controllato": "Allegato A (31 voci) e Allegato B (42 voci) letti sull'atto completo esportato da Normattiva: in particolare A.1 opere interne, A.2 prospetti e coperture con stesse caratteristiche e coibentazioni, A.4 barriere, A.5 condizionatori non visibili, A.6 pannelli solari, A.12 aree di pertinenza, A.13 recinzioni, A.22 tende parasole; B.1 aumenti di volume fino al 10% e 100 mc, B.2 aperture negli immobili vincolati, B.3 prospetti e chiusura di balconi, B.4 coperture, B.5 isolamento con materiali diversi, B.6 ascensori esterni visibili, B.7 condizionatori visibili, B.8 pannelli, B.17 tettoie fino a 30 mq, B.18 pertinenze, B.21 recinzioni."
+  },
+  {
+   "id": "dpr31_tempi",
+   "titolo": "D.P.R. 31/2017, artt. 10 e 11: autorizzazione paesaggistica semplificata entro 60 giorni; se la Soprintendenza tace si forma il silenzio-assenso",
+   "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:presidente.repubblica:decreto:2017-02-13;31~art11!vig=2026-12-13",
+   "letto_il": "2026-12-13",
+   "frase": "si forma il silenzio assenso",
+   "controllato": "Art. 10: provvedimento entro il termine tassativo di 60 giorni dalla domanda. Art. 11, comma 5: 20 giorni al Comune per la proposta, 20 alla Soprintendenza per il parere, 10 per il provvedimento; comma 9: silenzio-assenso sul parere della Soprintendenza (art. 17-bis della legge 241/1990)."
+  },
+  {
+   "id": "dlgs42_21",
+   "titolo": "D.lgs. 42/2004 (codice dei beni culturali), artt. 21 e 22: ogni lavoro su un bene culturale richiede l'autorizzazione del soprintendente, da rilasciare entro 120 giorni",
+   "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2004-01-22;42~art21!vig=2026-12-13",
+   "letto_il": "2026-12-13",
+   "frase": "l'esecuzione di opere e lavori di qualunque genere su beni culturali è subordinata ad autorizzazione del soprintendente",
+   "controllato": "Art. 21, comma 4: autorizzazione del soprintendente per opere e lavori di qualunque genere; cambio d'uso comunicato. Comma 5: lavori da iniziare entro cinque anni, poi possibili nuove prescrizioni. Art. 22 (letto alla stessa data): 120 giorni dalla richiesta, sospesi per chiarimenti; poi diffida e ricorso."
+  },
+  {
+   "id": "dlgs42_146",
+   "titolo": "D.lgs. 42/2004, art. 146: autorizzazione paesaggistica ordinaria (40 giorni al Comune, 45 alla Soprintendenza, 20 per decidere; valida cinque anni; mai in sanatoria salvo l'art. 167)",
+   "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2004-01-22;42~art146!vig=2026-12-13",
+   "letto_il": "2026-12-13",
+   "frase": "L'autorizzazione è efficace per un periodo di cinque anni",
+   "controllato": "Comma 2: niente lavori prima dell'autorizzazione. Comma 4: atto autonomo e presupposto del titolo edilizio, non in sanatoria salvo art. 167 commi 4 e 5, efficace cinque anni più un anno per finire. Comma 7: 40 giorni per trasmettere alla Soprintendenza. Comma 8: 45 giorni per il parere, 20 per provvedere. Comma 9: dopo 60 giorni di silenzio della Soprintendenza l'amministrazione decide comunque. Comma 10: potere sostitutivo della Regione."
+  },
+  {
+   "id": "dlgs42_167",
+   "titolo": "D.lgs. 42/2004, artt. 167 e 181: senza autorizzazione paesaggistica rimessione in pristino o sanzione, e reato; compatibilità paesaggistica solo senza nuove superfici o volumi",
+   "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2004-01-22;42~art167!vig=2026-12-13",
+   "letto_il": "2026-12-13",
+   "frase": "il trasgressore è sempre tenuto alla rimessione in pristino a proprie spese",
+   "controllato": "Art. 167, commi 1, 4 e 5: rimessione in pristino; accertamento di compatibilità solo per lavori senza nuove superfici utili o volumi, materiali difformi o manutenzione; sanzione pari al maggiore tra danno e profitto; 180 giorni, parere della Soprintendenza in 90. Art. 181 (letto alla stessa data), comma 1: pene dell'art. 44, lett. c), del d.P.R. 380/2001; comma 1-quinquies: la rimessione in pristino spontanea estingue il reato."
+  },
+  {
+   "id": "dlgs190_7",
+   "titolo": "D.lgs. 190/2024 (regimi per le rinnovabili), art. 7 e Allegato A: fotovoltaico sul tetto, solare termico e pompe di calore in attività libera; nelle aree vincolate procedura semplificata o autorizzazione in 30 giorni",
+   "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2024-11-25;190~art7!vig=2026-12-13",
+   "letto_il": "2026-12-13",
+   "frase": "si applica il regime della procedura abilitativa semplificata",
+   "controllato": "Art. 7, comma 1: nessun titolo né comunicazione per gli interventi dell'Allegato A, nel rispetto di piani e regolamenti. Comma 2 (testo del d.lgs. 178/2025): non si applica ai beni culturali, aree protette e Natura 2000; su beni culturali e paesaggistici si applica la PAS, salvo i commi 4-6. Commi 4-5: immobili e aree dell'art. 136, c. 1, lett. b) e c) con provvedimento: autorizzazione paesaggistica in 30 giorni con parere della Soprintendenza in 20, poi assenso. Comma 6: per la lett. c) nessuna autorizzazione se non visibili o con coperture in materiali tradizionali. Allegato A, sez. I: lett. a) fotovoltaico integrato sui tetti con la stessa inclinazione, b) fotovoltaico sugli edifici fuori dalle zone A, m) solare termico fuori dalle zone A, n) pompe di calore, r) generatori di calore. Allegato B, sez. I, lett. a): gli altri impianti fotovoltaici sugli edifici sono in PAS."
+  },
+  {
+   "id": "dlgs190_8",
+   "titolo": "D.lgs. 190/2024, art. 8: procedura abilitativa semplificata (PAS) al Comune, assenso dopo 30 giorni (45 se servono atti comunali)",
+   "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2024-11-25;190~art8!vig=2026-12-13",
+   "letto_il": "2026-12-13",
+   "frase": "il titolo abilitativo si intende perfezionato senza prescrizioni",
+   "controllato": "Comma 4: progetto con asseverazioni di tecnici abilitati, disponibilità della superficie, CILA o SCIA per le opere edilizie se servono. Comma 6: senza diniego entro 30 giorni il titolo è perfezionato. Comma 7: 45 giorni se servono atti di assenso comunali. Comma 8: conferenza di servizi se servono atti di altre amministrazioni."
+  },
+  {
+   "id": "dlgs222_tabA",
+   "titolo": "D.lgs. 222/2016, Tabella A, sezione II (edilizia): pertinenze minori con CILA (attività 34) e con permesso di costruire se il piano le qualifica nuova costruzione o superano il 20% del volume (attività 17)",
+   "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2016-11-25;222~art1!vig=2026-12-13",
+   "letto_il": "2026-12-13",
+   "frase": "Individuazione di procedimenti oggetto di autorizzazione",
+   "controllato": "Tabella A letta sull'atto completo esportato da Normattiva: attività 17 «Realizzazione di pertinenze» qualificate nuova costruzione o oltre il 20% del volume, permesso di costruire (art. 3, c. 1, lett. e.6, e art. 20 del d.P.R. 380/2001); attività 34 «Realizzazione di pertinenze minori», CILA (art. 6-bis)."
+  },
+  {
+   "id": "dm_glossario",
+   "titolo": "Decreto del Ministro delle infrastrutture 2 marzo 2018: Glossario unico delle 58 principali opere di edilizia libera (Gazzetta Ufficiale n. 81 del 7 aprile 2018)",
+   "url": "https://www.gazzettaufficiale.it/atto/serie_generale/caricaDettaglioAtto/originario?atto.dataPubblicazioneGazzetta=2018-04-07&atto.codiceRedazionale=18A02406",
+   "letto_il": "2026-12-13",
+   "frase": "glossario contenente l'elenco non esaustivo delle principali opere edilizie",
+   "controllato": "Testo del decreto dalla pagina della Gazzetta; tabella delle 58 opere dal PDF del fascicolo n. 81 (pagine 30-38). Le voci 26 (pompe di calore, art. 6, c. 1, lett. a-bis) e 42 (fotovoltaico, lett. e-quater) si appoggiano oggi al d.lgs. 190/2024; le opere temporanee (voci 53-58) oggi durano fino a 180 giorni (art. 6, c. 1, lett. e-bis); le tende e pergotende (voce 50) sono anche nella lett. b-ter dal d.l. 69/2024."
+  },
+  {
+   "id": "dl69_2024",
+   "titolo": "D.l. 69/2024 («Salva casa»), convertito dalla legge 105/2024, art. 1: VEPA nei porticati, tende e pergotende, stato legittimo, cambi d'uso, tolleranze, sanatoria",
+   "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legge:2024-05-29;69~art1!vig=2026-12-13",
+   "letto_il": "2026-12-13",
+   "frase": "dopo la lettera b-bis), è inserita la seguente",
+   "controllato": "Art. 1, comma 1: modifiche agli artt. 2-bis, 6 (b-bis e b-ter), 9-bis, 10, 23-ter, 34-bis, 36-bis, 37 e altri del d.P.R. 380/2001."
+  },
+  {
+   "id": "cc_1122",
+   "titolo": "Codice civile, art. 1122: in condominio niente opere che danneggiano le parti comuni o il decoro; va data notizia prima all'amministratore",
+   "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:regio.decreto:1942-03-16;262:2~art1122!vig=2026-12-13",
+   "letto_il": "2026-12-13",
+   "frase": "In ogni caso è data preventiva notizia all'amministratore che ne riferisce all'assemblea",
+   "controllato": "Opere nell'unità o nelle parti in uso individuale: vietate se danneggiano parti comuni, stabilità, sicurezza o decoro architettonico; preventiva notizia all'amministratore."
+  },
+  {
+   "id": "cc_1122bis",
+   "titolo": "Codice civile, art. 1122-bis: pannelli e impianti individuali da rinnovabili sul lastrico o su parti comuni, con comunicazione all'amministratore",
+   "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:regio.decreto:1942-03-16;262:2~art1122bis!vig=2026-12-13",
+   "letto_il": "2026-12-13",
+   "frase": "ne dà comunicazione all'amministratore indicando il contenuto specifico e le modalità di esecuzione degli interventi",
+   "controllato": "Secondo e terzo comma: impianti per singole unità sul lastrico e su superfici comuni; comunicazione all'amministratore se si modificano parti comuni; l'assemblea può prescrivere modalità e cautele con la maggioranza dell'art. 1136, quinto comma."
+  },
+  {
+   "id": "cc_1120",
+   "titolo": "Codice civile, art. 1120: innovazioni sulle parti comuni (risparmio energetico e barriere architettoniche con la maggioranza dell'art. 1136, secondo comma)",
+   "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:regio.decreto:1942-03-16;262:2~art1120!vig=2026-12-13",
+   "letto_il": "2026-12-13",
+   "frase": "per il contenimento del consumo energetico degli edifici",
+   "controllato": "Secondo comma: barriere architettoniche, contenimento dei consumi, parcheggi e rinnovabili con la maggioranza del secondo comma dell'art. 1136; terzo comma: assemblea entro 30 giorni dalla richiesta anche di un solo condòmino."
+  },
+  {
+   "id": "l13_2",
+   "titolo": "Legge 13/1989, art. 2: barriere architettoniche in condominio; se l'assemblea rifiuta o non decide entro tre mesi, servoscala e strutture mobili a proprie spese",
+   "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:1989-01-09;13~art2!vig=2026-12-13",
+   "letto_il": "2026-12-13",
+   "frase": "non assuma entro tre mesi dalla richiesta fatta per iscritto",
+   "controllato": "Comma 1: delibere con le maggioranze dell'art. 1120, secondo comma, c.c. Comma 2: rifiuto o silenzio per tre mesi: servoscala, strutture mobili e facilmente rimovibili, porte più larghe a proprie spese."
+  },
+  {
+   "id": "ac2826",
+   "titolo": "Camera dei deputati, A.C. 2826 «Delega al Governo per l'adozione del codice dell'edilizia e delle costruzioni»: in esame in Commissione",
+   "url": "https://www.camera.it/leg19/126?tab=&leg=19&idDocumento=2826&sede=&tipo=",
+   "letto_il": "2026-12-13",
+   "frase": "codice dell",
+   "controllato": "Scheda letta il 13/12/2026: presentato il 27/2/2026, «In corso di esame in Commissione» (VIII Ambiente), abbinato a C. 535 e C. 2332. Nessuna regola nuova in vigore: solo l'avvertenza."
+  }
+ ],
+ "glossario": [
+  {
+   "n": 1,
+   "elemento": "Pavimentazione esterna e interna",
+   "opere": "Riparazione, sostituzione, rinnovamento (comprese le opere correlate quali guaine, sottofondi, etc.)",
+   "categoria": "Manutenzione ordinaria"
+  },
+  {
+   "n": 2,
+   "elemento": "Intonaco interno e esterno",
+   "opere": "Rifacimento, riparazione, tinteggiatura (comprese le opere correlate)",
+   "categoria": "Manutenzione ordinaria"
+  },
+  {
+   "n": 3,
+   "elemento": "Elemento decorativo delle facciate (es. marcapiani, modanature, corniciature, lesene)",
+   "opere": "Riparazione, sostituzione, rinnovamento",
+   "categoria": "Manutenzione ordinaria"
+  },
+  {
+   "n": 4,
+   "elemento": "Opera di lattoneria (es. grondaie, tubi, pluviali) e impianto di scarico",
+   "opere": "Riparazione, sostituzione, rinnovamento",
+   "categoria": "Manutenzione ordinaria"
+  },
+  {
+   "n": 5,
+   "elemento": "Rivestimento interno e esterno",
+   "opere": "Riparazione, sostituzione, rinnovamento",
+   "categoria": "Manutenzione ordinaria"
+  },
+  {
+   "n": 6,
+   "elemento": "Serramento e infisso interno e esterno",
+   "opere": "Riparazione, sostituzione, rinnovamento",
+   "categoria": "Manutenzione ordinaria"
+  },
+  {
+   "n": 7,
+   "elemento": "Inferriata/Altri sistemi anti intrusione",
+   "opere": "Installazione comprese le opere correlate, riparazione, sostituzione, rinnovamento",
+   "categoria": "Manutenzione ordinaria"
+  },
+  {
+   "n": 8,
+   "elemento": "Elemento di rifinitura delle scale",
+   "opere": "Riparazione, sostituzione, rinnovamento, inserimento eventuali elementi accessori, rifiniture necessarie (comprese le opere correlate)",
+   "categoria": "Manutenzione ordinaria"
+  },
+  {
+   "n": 9,
+   "elemento": "Scala retrattile e di arredo",
+   "opere": "Riparazione, sostituzione, rinnovamento, inserimento eventuali elementi accessori, rifiniture necessarie (comprese le opere correlate)",
+   "categoria": "Manutenzione ordinaria"
+  },
+  {
+   "n": 10,
+   "elemento": "Parapetto e ringhiera",
+   "opere": "Riparazione, sostituzione, rinnovamento, messa a norma",
+   "categoria": "Manutenzione ordinaria"
+  },
+  {
+   "n": 11,
+   "elemento": "Manto di copertura",
+   "opere": "Riparazione, rinnovamento, sostituzione nel rispetto delle caratteristiche tipologiche e dei materiali (comprese le opere correlate quali l'inserimento di strati isolanti e coibenti)",
+   "categoria": "Manutenzione ordinaria"
+  },
+  {
+   "n": 12,
+   "elemento": "Controsoffitto non strutturale",
+   "opere": "Riparazione, sostituzione, installazione",
+   "categoria": "Manutenzione ordinaria"
+  },
+  {
+   "n": 13,
+   "elemento": "Controsoffitto strutturale",
+   "opere": "Riparazione, rinnovamento",
+   "categoria": "Manutenzione ordinaria"
+  },
+  {
+   "n": 14,
+   "elemento": "Comignolo o terminale a tetto di impianti di estrazione fumi",
+   "opere": "Riparazione, sostituzione, rinnovamento, realizzazione finalizzata all'integrazione impiantistica e messa a norma",
+   "categoria": "Manutenzione ordinaria"
+  },
+  {
+   "n": 15,
+   "elemento": "Ascensore e impianti di sollevamento verticale",
+   "opere": "Riparazione, rinnovamento o sostituzione di elementi tecnologici o delle cabine e messa a norma",
+   "categoria": "Manutenzione ordinaria"
+  },
+  {
+   "n": 16,
+   "elemento": "Rete fognaria e rete dei sottoservizi",
+   "opere": "Riparazione e/o sostituzione, realizzazione di tratto di canalizzazione e sottoservizi e/o messa a norma",
+   "categoria": "Manutenzione ordinaria"
+  },
+  {
+   "n": 17,
+   "elemento": "Impianto elettrico",
+   "opere": "Riparazione, integrazione, efficientamento, rinnovamento e/o messa a norma",
+   "categoria": "Manutenzione ordinaria"
+  },
+  {
+   "n": 18,
+   "elemento": "Impianto per la distribuzione e l'utilizzazione di gas",
+   "opere": "Riparazione, integrazione, efficientamento, rinnovamento, compreso il tratto fino all'allacciamento alla rete pubblica e/o messa a norma",
+   "categoria": "Manutenzione ordinaria"
+  },
+  {
+   "n": 19,
+   "elemento": "Impianto igienico e idro-sanitario",
+   "opere": "Riparazione, integrazione, efficientamento, rinnovamento, sostituzione e integrazione apparecchi sanitari e impianti di scarico e/o messa a norma",
+   "categoria": "Manutenzione ordinaria"
+  },
+  {
+   "n": 20,
+   "elemento": "Impianto di illuminazione esterno",
+   "opere": "Installazione, riparazione, integrazione, rinnovamento, efficientamento e/o messa a norma",
+   "categoria": "Manutenzione ordinaria"
+  },
+  {
+   "n": 21,
+   "elemento": "Impianto di protezione antincendio",
+   "opere": "Installazione, adeguamento, integrazione, rinnovamento, efficientamento, riparazione e/o messa a norma",
+   "categoria": "Manutenzione ordinaria"
+  },
+  {
+   "n": 22,
+   "elemento": "Impianto di climatizzazione",
+   "opere": "Installazione, adeguamento, integrazione, efficientamento (comprese le opere correlate di canalizzazione) e/o messa a norma",
+   "categoria": "Manutenzione ordinaria"
+  },
+  {
+   "n": 23,
+   "elemento": "Impianto di estrazione fumi",
+   "opere": "Riparazione, adeguamento, integrazione, efficientamento (comprese le opere correlate di canalizzazione) e/o messa a norma",
+   "categoria": "Manutenzione ordinaria"
+  },
+  {
+   "n": 24,
+   "elemento": "Antenna/parabola e altri sistemi di ricezione e trasmissione",
+   "opere": "Installazione, riparazione, sostituzione, rinnovamento e/o messa a norma",
+   "categoria": "Manutenzione ordinaria"
+  },
+  {
+   "n": 25,
+   "elemento": "Punto di ricarica per veicoli elettrici",
+   "opere": "Installazione, riparazione, sostituzione, rinnovamento e/o messa a norma",
+   "categoria": "Manutenzione ordinaria"
+  },
+  {
+   "n": 26,
+   "elemento": "Pompa di calore aria-aria",
+   "opere": "Installazione, riparazione, sostituzione, rinnovamento e/o messa a norma",
+   "categoria": "Pompe di calore sotto 12 kW",
+   "oggi": "La lettera a-bis) dell'art. 6 è abrogata: oggi le pompe di calore sono in attività libera per il d.lgs. 190/2024, Allegato A, sezione I, lettera n), senza limite di potenza."
+  },
+  {
+   "n": 27,
+   "elemento": "Deposito di gas di petrolio liquefatti",
+   "opere": "Installazione, riparazione, sostituzione, rinnovamento e/o messa a norma",
+   "categoria": "Depositi GPL fino a 13 mc"
+  },
+  {
+   "n": 28,
+   "elemento": "Ascensore, montacarichi",
+   "opere": "Installazione, riparazione, sostituzione, rinnovamento, messa a norma, purché non incida sulla struttura portante",
+   "categoria": "Eliminazione delle barriere architettoniche"
+  },
+  {
+   "n": 29,
+   "elemento": "Servoscala e assimilabili",
+   "opere": "Installazione, riparazione, sostituzione, rinnovamento, messa a norma",
+   "categoria": "Eliminazione delle barriere architettoniche"
+  },
+  {
+   "n": 30,
+   "elemento": "Rampa",
+   "opere": "Installazione, riparazione, sostituzione, rinnovamento",
+   "categoria": "Eliminazione delle barriere architettoniche"
+  },
+  {
+   "n": 31,
+   "elemento": "Apparecchio sanitario e impianto igienico e idro-sanitario",
+   "opere": "Installazione, riparazione, sostituzione, rinnovamento",
+   "categoria": "Eliminazione delle barriere architettoniche"
+  },
+  {
+   "n": 32,
+   "elemento": "Dispositivi sensoriali",
+   "opere": "Installazione, riparazione, sostituzione, rinnovamento",
+   "categoria": "Eliminazione delle barriere architettoniche"
+  },
+  {
+   "n": 33,
+   "elemento": "Opere strumentali all'attività di ricerca nel sottosuolo attraverso carotaggi, perforazioni e altre metodologie",
+   "opere": "Installazione, riparazione, sostituzione, rinnovamento",
+   "categoria": "Ricerca nel sottosuolo"
+  },
+  {
+   "n": 34,
+   "elemento": "Terreno agricolo e pastorale",
+   "opere": "Manutenzione, gestione e livellamento",
+   "categoria": "Movimenti di terra agricoli"
+  },
+  {
+   "n": 35,
+   "elemento": "Vegetazione spontanea",
+   "opere": "Manutenzione e gestione",
+   "categoria": "Movimenti di terra agricoli"
+  },
+  {
+   "n": 36,
+   "elemento": "Impianti di irrigazione e di drenaggio, finalizzati alla regimazione ed uso dell'acqua in agricoltura",
+   "opere": "Manutenzione e gestione",
+   "categoria": "Movimenti di terra agricoli"
+  },
+  {
+   "n": 37,
+   "elemento": "Serra compresi elementi di appoggio e/o ancoraggio",
+   "opere": "Installazione, riparazione, sostituzione, rinnovamento",
+   "categoria": "Serre mobili stagionali"
+  },
+  {
+   "n": 38,
+   "elemento": "Intercapedine",
+   "opere": "Realizzazione, riparazione, sostituzione, rifacimento",
+   "categoria": "Pavimentazione di aree pertinenziali"
+  },
+  {
+   "n": 39,
+   "elemento": "Locale tombato",
+   "opere": "Realizzazione, riparazione, sostituzione, rifacimento",
+   "categoria": "Pavimentazione di aree pertinenziali"
+  },
+  {
+   "n": 40,
+   "elemento": "Pavimentazione esterna, comprese le opere correlate, quali guaine e sottofondi",
+   "opere": "Realizzazione, riparazione, sostituzione, rifacimento",
+   "categoria": "Pavimentazione di aree pertinenziali"
+  },
+  {
+   "n": 41,
+   "elemento": "Vasca di raccolta delle acque",
+   "opere": "Realizzazione, riparazione, sostituzione, rifacimento",
+   "categoria": "Pavimentazione di aree pertinenziali"
+  },
+  {
+   "n": 42,
+   "elemento": "Pannello solare, fotovoltaico e generatore microeolico",
+   "opere": "Installazione, riparazione, sostituzione, rinnovamento",
+   "categoria": "Pannelli fotovoltaici fuori dalla zona A",
+   "oggi": "La lettera e-quater) dell'art. 6 è abrogata: oggi valgono il d.lgs. 190/2024, art. 7 e Allegato A (anche nelle zone A se i pannelli sono integrati nel tetto con la stessa inclinazione)."
+  },
+  {
+   "n": 43,
+   "elemento": "Opera per arredo da giardino (es. barbecue in muratura/fontana/muretto/scultura/fioriera, panca) e assimilate",
+   "opere": "Installazione, riparazione, sostituzione, rinnovamento",
+   "categoria": "Aree ludiche ed elementi di arredo"
+  },
+  {
+   "n": 44,
+   "elemento": "Gazebo, di limitate dimensioni e non stabilmente infisso al suolo",
+   "opere": "Installazione, riparazione, sostituzione, rinnovamento",
+   "categoria": "Aree ludiche ed elementi di arredo"
+  },
+  {
+   "n": 45,
+   "elemento": "Gioco per bambini e spazio di gioco in genere, compresa la relativa recinzione",
+   "opere": "Installazione, riparazione, sostituzione, rinnovamento",
+   "categoria": "Aree ludiche ed elementi di arredo"
+  },
+  {
+   "n": 46,
+   "elemento": "Pergolato, di limitate dimensioni e non stabilmente infisso al suolo",
+   "opere": "Installazione, riparazione, sostituzione, rinnovamento",
+   "categoria": "Aree ludiche ed elementi di arredo"
+  },
+  {
+   "n": 47,
+   "elemento": "Ricovero per animali domestici e da cortile, voliera e assimilata, con relativa recinzione",
+   "opere": "Installazione, riparazione, sostituzione, rinnovamento",
+   "categoria": "Aree ludiche ed elementi di arredo"
+  },
+  {
+   "n": 48,
+   "elemento": "Ripostiglio per attrezzi, manufatto accessorio di limitate dimensioni e non stabilmente infisso al suolo",
+   "opere": "Installazione, riparazione, sostituzione, rinnovamento",
+   "categoria": "Aree ludiche ed elementi di arredo"
+  },
+  {
+   "n": 49,
+   "elemento": "Sbarra, separatore, dissuasore e simili, stallo biciclette",
+   "opere": "Installazione, riparazione, sostituzione, rinnovamento",
+   "categoria": "Aree ludiche ed elementi di arredo"
+  },
+  {
+   "n": 50,
+   "elemento": "Tenda, Tenda a Pergola, Pergotenda, Copertura leggera di arredo",
+   "opere": "Installazione, riparazione, sostituzione, rinnovamento",
+   "categoria": "Aree ludiche ed elementi di arredo",
+   "oggi": "Dal d.l. 69/2024 tende, pergotende e pergole bioclimatiche sono anche nell'art. 6, c. 1, lett. b-ter), se non creano uno spazio stabilmente chiuso."
+  },
+  {
+   "n": 51,
+   "elemento": "Elemento divisorio verticale non in muratura, anche di tipo ornamentale e similare",
+   "opere": "Installazione, riparazione, sostituzione, rinnovamento",
+   "categoria": "Aree ludiche ed elementi di arredo"
+  },
+  {
+   "n": 52,
+   "elemento": "Manufatti leggeri in strutture ricettive all'aperto (roulottes, campers, case mobili, imbarcazioni) e assimilati",
+   "opere": "Installazione, riparazione e rimozione",
+   "categoria": "Manufatti leggeri in strutture ricettive"
+  },
+  {
+   "n": 53,
+   "elemento": "Gazebo",
+   "opere": "Installazione, previa Comunicazione Avvio Lavori, nonché manutenzione, riparazione e rimozione",
+   "categoria": "Opere contingenti temporanee",
+   "oggi": "Il termine per rimuoverle è oggi di 180 giorni (art. 6, c. 1, lett. e-bis); il glossario del 2018 diceva 90."
+  },
+  {
+   "n": 54,
+   "elemento": "Stand fieristico",
+   "opere": "Installazione, previa Comunicazione Avvio Lavori, nonché manutenzione, riparazione e rimozione",
+   "categoria": "Opere contingenti temporanee",
+   "oggi": "Termine oggi di 180 giorni (art. 6, c. 1, lett. e-bis)."
+  },
+  {
+   "n": 55,
+   "elemento": "Servizi igienici mobili",
+   "opere": "Installazione, previa Comunicazione Avvio Lavori, nonché manutenzione, riparazione e rimozione",
+   "categoria": "Opere contingenti temporanee",
+   "oggi": "Termine oggi di 180 giorni (art. 6, c. 1, lett. e-bis)."
+  },
+  {
+   "n": 56,
+   "elemento": "Tensostrutture, pressostrutture e assimilabili",
+   "opere": "Installazione, previa Comunicazione Avvio Lavori, nonché manutenzione, riparazione e rimozione",
+   "categoria": "Opere contingenti temporanee",
+   "oggi": "Termine oggi di 180 giorni (art. 6, c. 1, lett. e-bis)."
+  },
+  {
+   "n": 57,
+   "elemento": "Elementi espositivi vari",
+   "opere": "Installazione, previa Comunicazione Avvio Lavori, nonché manutenzione, riparazione e rimozione",
+   "categoria": "Opere contingenti temporanee",
+   "oggi": "Termine oggi di 180 giorni (art. 6, c. 1, lett. e-bis)."
+  },
+  {
+   "n": 58,
+   "elemento": "Aree di parcheggio provvisorio, nel rispetto dell'orografia dei luoghi e della vegetazione ivi presente",
+   "opere": "Installazione, previa Comunicazione Avvio Lavori, nonché manutenzione, riparazione e rimozione",
+   "categoria": "Opere contingenti temporanee",
+   "oggi": "Termine oggi di 180 giorni (art. 6, c. 1, lett. e-bis)."
+  }
+ ]
+}

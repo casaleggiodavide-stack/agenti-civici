@@ -12,7 +12,7 @@ export default {
   strumento: 'eredita',
   nome: 'Un\'eredità: cosa fare e entro quando',
   chiave: 'eredita-v1',
-  parole: ['eredita', 'successione', 'rinuncia all\'eredita', 'rinunciare all\'eredita', 'beneficio d\'inventario', 'testamento', ' erede ', ' eredi ', 'e morto', 'e morta', 'morto mio', 'morta mia', 'e mancato', 'e mancata', 'venuto a mancare', 'venuta a mancare', 'decesso', 'deceduto', 'deceduta', 'defunto', 'defunta', 'funerale', ' lutto', 'voltura'],
+  parole: ['ha lasciato un testamento', 'lasciato un testamento', 'lasciato il testamento', 'eredita', 'successione', 'rinuncia all\'eredita', 'rinunciare all\'eredita', 'beneficio d\'inventario', 'testamento', ' erede ', ' eredi ', 'e morto', 'e morta', 'morto mio', 'morta mia', 'e mancato', 'e mancata', 'venuto a mancare', 'venuta a mancare', 'decesso', 'deceduto', 'deceduta', 'defunto', 'defunta', 'funerale', ' lutto', 'voltura'],
 
   leggi(x, L, c) {
     const r = {}, g = [];

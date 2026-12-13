@@ -376,7 +376,7 @@ function votoComunale(c, extra, oggi) {
 /** Un riquadro che non si può calcolare non deve rompere la scheda. */
 const prova = (f) => { try { return f() || null; } catch { return null; } };
 
-const ORDINE_EXTRA = ['tasse', 'imu', 'fondi-ue', 'scuole', 'rischi', 'eletti'];
+const ORDINE_EXTRA = ['tasse', 'imu', 'tari', 'fondi-ue', 'scuole', 'rischi', 'eletti', 'documenti', 'patrocinio'];
 
 const MASCHILI = new Set(['Veneto', 'Lazio', 'Piemonte', 'Molise', 'Friuli Venezia Giulia', 'Trentino-Alto Adige']);
 /** «del Veneto», «della Lombardia», «dell'Umbria», «delle Marche», «della Provincia autonoma di Trento». */

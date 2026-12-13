@@ -16,7 +16,7 @@
   "www.regione.molise.it": "consentito (Allow: /)",
   "finanze.regione.emilia-romagna.it": "consentito",
   "www.unrae.it": "consentito",
-  "www.regione.calabria.it": "VIETATO a ClaudeBot, anthropic-ai, Claude-Web: non usato",
+  "www.regione.calabria.it": "VIETATO agli assistenti AI nel robots.txt: non usato",
   "www.regione.liguria.it": "VIETATO (Disallow: / per tutti, ammessi solo alcuni motori di ricerca): non usato",
   "www.regione.marche.it": "BLOCCATO da anti-bot Radware (redirect a validate.perfdrive.com); robots.txt non leggibile: non usato",
   "www.consiglioregionale.calabria.it": "consentito ma con Request-rate 1/30 e Visit-time 06:00-08:45 UTC: non usato"
@@ -213,7 +213,7 @@
    "stato": "da_verificare",
    "fonte": null,
    "fonte_titolo": null,
-   "robots": "vietato: www.regione.calabria.it/robots.txt vieta ClaudeBot, anthropic-ai e Claude-Web; non usato. Calabria non è convenzionata con ACI (nessun tariffario su aci.gov.it)",
+   "robots": "vietato: www.regione.calabria.it/robots.txt vieta la lettura agli assistenti AI; non usato. Calabria non è convenzionata con ACI (nessun tariffario su aci.gov.it)",
    "note": "Solo fonti non ufficiali: L'Automobile (rivista ACI, 21/01/2026, https://www.lautomobile.aci.it/attualita/bollo-auto-2026-scadenze-tariffe-ed-esenzioni-la-guida-completa/) indica per Calabria 3,30 €/kW Euro 0 e 2,84 €/kW Euro 4-6 (cioè +10%); UNRAE (Documento bollo e incentivi 2026/06, https://www.unrae.it/files/Documento%20bollo%20e%20incentivi%20-%20edizione%202026_6_6a2fbca5285bc.pdf) dice tariffario 'in vigore dal 2009', elettriche 5 anni poi 1/4, ultratrentennali circolazione 30 €, ventennali con CRS -50%, nessun incentivo previsto"
   },
   "campania": {

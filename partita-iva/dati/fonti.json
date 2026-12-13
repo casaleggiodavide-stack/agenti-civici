@@ -1,0 +1,340 @@
+{
+ "verificato_il": "2026-12-13",
+ "nota": "Ogni norma e circolare usata da partita-iva/src/regole.js, con le frasi ritrovate nel testo letto (Normattiva, testo vigente al 13/12/2026; INPS; ISTAT). Il sito dell'Agenzia delle Entrate blocca i programmi e non è stato letto.",
+ "fonti": {
+  "l190_54": {
+   "titolo": "Legge 190/2014, art. 1, commi 54-56: forfettario per chi nell'anno prima ha ricavi o compensi, riportati ad anno, fino a 85.000 euro e spese per dipendenti e collaboratori fino a 20.000 euro; chi apre lo sceglie nella dichiarazione di inizio attività",
+   "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:2014-12-23;190~art1-com54!vig=2026-12-13",
+   "letto_il": "2026-12-13",
+   "frasi_ritrovate": [
+    "ragguagliati ad anno, non superiori a euro 85.000",
+    "non superiore ad euro 20.000 lordi",
+    "di presumere la sussistenza dei requisiti di cui al comma 54"
+   ],
+   "nota": ""
+  },
+  "l190_57": {
+   "titolo": "Legge 190/2014, art. 1, comma 57: non può usare il forfettario chi partecipa a società di persone, associazioni o imprese familiari o controlla una srl con attività simile (lett. d), chi lavora soprattutto per il datore di lavoro attuale o dei due anni prima (lett. d-bis), chi nell'anno prima ha avuto più di 30.000 euro di redditi di lavoro dipendente o assimilati, salvo rapporto cessato (lett. d-ter); esclusi anche regimi speciali IVA, non residenti e chi vende soprattutto immobili o mezzi di trasporto nuovi",
+   "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:2014-12-23;190~art1-com57!vig=2026-12-13",
+   "letto_il": "2026-12-13",
+   "frasi_ritrovate": [
+    "ovvero che controllano direttamente o indirettamente società a responsabilità limitata",
+    "nei due precedenti periodi d'imposta",
+    "eccedenti l'importo di 30.000 euro; la verifica di tale soglia è irrilevante se il rapporto di lavoro è cessato",
+    "periodo di pratica obbligatoria"
+   ],
+   "nota": ""
+  },
+  "l207_12": {
+   "titolo": "Legge 207/2024, art. 1, comma 12, come modificato dalla legge 199/2025: per gli anni 2025 e 2026 il limite dei redditi di lavoro dipendente sale a 35.000 euro",
+   "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:2024-12-30;207~art1-com12!vig=2026-12-13",
+   "letto_il": "2026-12-13",
+   "frasi_ritrovate": [
+    "come modificata dalla L. 30 dicembre 2025, n. 199 , ha disposto (con l'art. 1, comma 12) che \"Per gli anni 2025 e 2026, il limite di cui all' articolo 1, comma 57, lettera d-ter), della legge 23 dicembre 2014, n. 190 , e' elevato a 35.000 euro\""
+   ],
+   "nota": "Modifica non testuale: letta nelle note di aggiornamento (95) all'art. 1 della legge 190/2014 su Normattiva e nel testo della legge 207/2024, art. 1, comma 12. Lo strumento usa 35.000 euro per chi applica il forfettario nel 2025 o nel 2026 e 30.000 euro dal 2027 (testo vigente e d.lgs. 117/2026, art. 233, lett. f), salvo modifiche della legge di bilancio 2027 in approvazione."
+  },
+  "l190_64": {
+   "titolo": "Legge 190/2014, art. 1, comma 64: reddito = ricavi o compensi incassati per il coefficiente di redditività; imposta sostitutiva del 15% al posto di IRPEF, addizionali e IRAP; i contributi previdenziali versati si deducono dal reddito",
+   "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:2014-12-23;190~art1-com64!vig=2026-12-13",
+   "letto_il": "2026-12-13",
+   "frasi_ritrovate": [
+    "il coefficiente di redditività nella misura indicata nell'allegato n. 4",
+    "delle addizionali regionali e comunali e dell'imposta regionale sulle attività produttive",
+    "pari al 15 per cento",
+    "si deducono dal reddito determinato ai sensi del presente comma"
+   ],
+   "nota": ""
+  },
+  "l190_65": {
+   "titolo": "Legge 190/2014, art. 1, comma 65: 5% per l'anno di inizio e i quattro successivi, se nei tre anni prima non hai avuto attività d'impresa, arte o professione, se non è la prosecuzione del lavoro di prima (salvo la pratica obbligatoria) e, se rilevi un'attività, se questa aveva ricavi fino a 85.000 euro",
+   "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:2014-12-23;190~art1-com65!vig=2026-12-13",
+   "letto_il": "2026-12-13",
+   "frasi_ritrovate": [
+    "per il periodo d'imposta in cui l'attività è iniziata e per i quattro successivi, l'aliquota di cui al comma 64 è stabilita nella misura del 5 per cento",
+    "nei tre anni precedenti l'inizio dell'attività",
+    "mera prosecuzione di altra attività"
+   ],
+   "nota": ""
+  },
+  "l190_67": {
+   "titolo": "Legge 190/2014, art. 1, comma 67: sui compensi del forfettario non si applica la ritenuta d'acconto; lo dichiari al cliente",
+   "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:2014-12-23;190~art1-com67!vig=2026-12-13",
+   "letto_il": "2026-12-13",
+   "frasi_ritrovate": [
+    "non sono assoggettati a ritenuta d'acconto da parte del sostituto d'imposta"
+   ],
+   "nota": ""
+  },
+  "l190_58": {
+   "titolo": "Legge 190/2014, art. 1, commi 58 e 59: nel forfettario non addebiti l'IVA ai clienti e non la versi; resta l'obbligo di numerare e conservare le fatture",
+   "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:2014-12-23;190~art1-com58!vig=2026-12-13",
+   "letto_il": "2026-12-13",
+   "frasi_ritrovate": [
+    "non esercitano la rivalsa dell'imposta",
+    "sono esonerati dal versamento dell'imposta sul valore aggiunto"
+   ],
+   "nota": ""
+  },
+  "l190_71": {
+   "titolo": "Legge 190/2014, art. 1, comma 71: il forfettario finisce dall'anno dopo quello in cui manca un requisito; finisce nell'anno stesso se i ricavi o compensi superano 100.000 euro, con l'IVA dall'operazione che fa superare il limite",
+   "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:2014-12-23;190~art1-com71!vig=2026-12-13",
+   "letto_il": "2026-12-13",
+   "frasi_ritrovate": [
+    "cessa di avere applicazione a partire dall'anno successivo",
+    "superiori a 100.000 euro",
+    "a partire dalle operazioni effettuate che comportano il superamento del predetto limite"
+   ],
+   "nota": ""
+  },
+  "l190_all4": {
+   "titolo": "Legge 190/2014, allegato 4: coefficienti di redditività per gruppo di attività (codici ATECO 2007): 40%, 54%, 62%, 67%, 78%, 86%",
+   "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:2014-12-23;190!vig=2026-12-13",
+   "letto_il": "2026-12-13",
+   "frasi_ritrovate": [
+    "((Commercio ambulante di altri prodotti)) ((47.82 - 47.89)) ((54% ))",
+    "((Costruzioni e attivita' immobiliari)) (( (41-42-43) - (68) )) ((86%))",
+    "((Intermediari del commercio)) ((46.1)) ((62%))",
+    "(( (64-65-66) - (69-70-71-72-73-74-75) - (85) - (86-87-88) )) ((78%))",
+    "((67%))"
+   ],
+   "nota": ""
+  },
+  "dlgs81": {
+   "titolo": "D.lgs. 81/2025, art. 1: finché non escono i coefficienti per i codici ATECO 2025, il coefficiente si prende dal codice ATECO 2007 corrispondente all'attività",
+   "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2025-06-12;81~art1!vig=2026-12-13",
+   "letto_il": "2026-12-13",
+   "frasi_ritrovate": [
+    "individuato sulla base del codice corrispondente all'attività esercitata secondo la classificazione ATECO 2007"
+   ],
+   "nota": ""
+  },
+  "l190_77": {
+   "titolo": "Legge 190/2014, art. 1, commi 76-84: artigiani e commercianti nel forfettario possono chiedere all'INPS i contributi ridotti del 35%, calcolati sul reddito forfettario; chi apre lo chiede con la comunicazione telematica, chi è già attivo entro il 28 febbraio; chi ne esce non può più rientrare",
+   "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:2014-12-23;190~art1-com77!vig=2026-12-13",
+   "letto_il": "2026-12-13",
+   "frasi_ritrovate": [
+    "ridotta del 35 per cento",
+    "entro il termine di decadenza del 28 febbraio di ciascun anno",
+    "determina l'impossibilità di fruire nuovamente del regime contributivo agevolato",
+    "sono effettuati entro gli stessi termini previsti per il versamento delle somme dovute in base alla dichiarazione dei redditi"
+   ],
+   "nota": ""
+  },
+  "tu117": {
+   "titolo": "D.lgs. 117/2026 (testo unico delle imposte sui redditi), dal 1° gennaio 2027: il forfettario passa agli articoli 232-241 e all'allegato D, con le stesse soglie (85.000 e 100.000 euro), le stesse aliquote (15% e 5%), gli stessi coefficienti e la stessa regola per i codici ATECO 2025 (art. 235, comma 6); l'art. 376 abroga i commi 54-89 della legge 190/2014",
+   "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2026-06-19;117:1~art232!vig=2026-12-13",
+   "letto_il": "2026-12-13",
+   "frasi_ritrovate": [
+    "ART. 232 Requisiti per l'accesso al regime forfetario",
+    "non superiori a euro 85.000",
+    "superiori a euro 100.000",
+    "continuano a determinare il reddito imponibile applicando all'ammontare dei ricavi o dei compensi percepiti il coefficiente di redditivita' previsto nell'allegato D",
+    "qqqq) articolo 1, commi da 54 a 89 e 622, della legge 23 dicembre 2014, n. 190",
+    "ridotta del 35 per cento"
+   ],
+   "nota": ""
+  },
+  "tu117_377": {
+   "titolo": "D.lgs. 117/2026, art. 377: il nuovo testo unico si applica dal 1° gennaio 2027",
+   "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2026-06-19;117:1~art377!vig=2026-12-13",
+   "letto_il": "2026-12-13",
+   "frasi_ritrovate": [
+    "si applicano a decorrere dal 1° gennaio 2027"
+   ],
+   "nota": ""
+  },
+  "inps_gs": {
+   "titolo": "INPS, circolare n. 8 del 3 febbraio 2026: Gestione separata 2026, professionisti 26,07% (25% IVS + 0,72% + 0,35% ISCRO), 24% per chi è già pensionato o assicurato altrove; minimale 18.808 euro (solo per l'accredito dell'anno intero), massimale 122.295 euro; contributi versati alle scadenze delle imposte sui redditi",
+   "url": "https://www.inps.it/it/it/inps-comunica/atti/circolari-messaggi-e-normativa/dettaglio.circolari-e-messaggi.2026.02.circolare-numero-8-del-03-02-2026_15153.html",
+   "letto_il": "2026-12-13",
+   "frasi_ritrovate": [
+    "26,07%",
+    "l’aliquota è confermata al 24%",
+    "è pari a 122.295,00 euro",
+    "è pari a 18.808,00 euro",
+    "alle scadenze fiscali fissate per il pagamento delle imposte sui redditi"
+   ],
+   "nota": ""
+  },
+  "inps_ac": {
+   "titolo": "INPS, circolare n. 14 del 9 febbraio 2026: artigiani 24% e commercianti 24,48% (25% e 25,48% oltre 56.224 euro), reddito minimale 18.808 euro con contributo fisso di 4.521,36 euro (artigiani) o 4.611,64 euro (commercianti) in quattro rate, massimale 122.295 euro per chi ha iniziato a versare dal 1996; il resto si versa alle scadenze delle imposte sui redditi",
+   "url": "https://www.inps.it/it/it/inps-comunica/atti/circolari-messaggi-e-normativa/dettaglio.circolari-e-messaggi.2026.02.circolare-numero-14-del-09-02-2026_15162.html",
+   "letto_il": "2026-12-13",
+   "frasi_ritrovate": [
+    "24,48%",
+    "è pari a 18.808,00 euro",
+    "€ 4.521,36",
+    "€ 4611,64",
+    "56.224,00 euro",
+    "122.295,00 euro",
+    "18 maggio 2026, 20 agosto 2026, 16 novembre 2026 e 16 febbraio 2027",
+    "€ 376,78",
+    "€ 384, 31",
+    "0,40%"
+   ],
+   "nota": "Le date delle rate sul minimale del 2027 non sono ancora uscite: lo strumento le calcola con la stessa regola del 2026 (16 maggio, 20 agosto, 16 novembre, 16 febbraio, spostate al primo giorno lavorativo) e lo dice."
+  },
+  "l662_212": {
+   "titolo": "Legge 662/1996, art. 1, comma 212: i contributi della Gestione separata dei professionisti si versano con due acconti del 40% ciascuno su quelli dell'anno prima e il saldo (date poi allineate a quelle delle imposte sui redditi)",
+   "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:1996-12-23;662~art1-com212!vig=2026-12-13",
+   "letto_il": "2026-12-13",
+   "frasi_ritrovate": [
+    "nella misura corrispondente al 40 per cento dell'importo dovuto sui redditi di lavoro autonomo risultanti dalla dichiarazione dei redditi relativa all'anno precedente",
+    "il saldo del contributo dovuto"
+   ],
+   "nota": ""
+  },
+  "l207_186": {
+   "titolo": "Legge 207/2024, art. 1, comma 186: chi si è iscritto per la prima volta nel 2025 come artigiano o commerciante può chiedere i contributi al 50% per 36 mesi, in alternativa alle altre riduzioni",
+   "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:2024-12-30;207~art1-com186!vig=2026-12-13",
+   "letto_il": "2026-12-13",
+   "frasi_ritrovate": [
+    "che nell'anno 2025 si iscrivono per la prima volta",
+    "riduzione contributiva al 50 per cento",
+    "per trentasei mesi",
+    "alternativa rispetto ad altre misure agevolative"
+   ],
+   "nota": ""
+  },
+  "tuir11": {
+   "titolo": "TUIR, art. 11, comma 1: IRPEF 23% fino a 28.000 euro, 33% fino a 50.000 euro (dal 2026, legge 199/2025), 43% oltre",
+   "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.presidente.repubblica:1986-12-22;917~art11!vig=2026-12-13",
+   "letto_il": "2026-12-13",
+   "frasi_ritrovate": [
+    "a) fino a 28.000 euro, 23 per cento",
+    "((33 per cento))",
+    "c) oltre 50.000 euro, 43 per cento"
+   ],
+   "nota": ""
+  },
+  "tuir13": {
+   "titolo": "TUIR, art. 13, commi 5 e 5-ter: detrazione per redditi di lavoro autonomo e d'impresa minore (1.265 euro fino a 5.500 euro di reddito, poi in calo fino a zero a 50.000 euro; 50 euro in più tra 11.000 e 17.000 euro), non cumulabile con quella per lavoro dipendente o pensione",
+   "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.del.presidente.della.repubblica:1986-12-22;917~art13!vig=2026-12-13",
+   "letto_il": "2026-12-13",
+   "frasi_ritrovate": [
+    "a) 1.265 euro, se il reddito complessivo non supera 5.500 euro",
+    "b) 500 euro, aumentata del prodotto fra 765 euro",
+    "e 22.500 euro",
+    "b-bis) 500 euro, se il reddito complessivo è superiore a 28.000 euro ma non a 50.000 euro",
+    "5-ter. La detrazione spettante ai sensi del comma 5 è aumentata di un importo pari a 50 euro"
+   ],
+   "nota": ""
+  },
+  "dpr435": {
+   "titolo": "DPR 435/2001, art. 17: saldo entro il 30 giugno dell'anno dopo (o entro 30 giorni dopo con lo 0,40% in più); acconto in due rate, in un'unica rata a novembre se la prima non supera 103 euro",
+   "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.del.presidente.della.repubblica:2001-12-07;435~art17!vig=2026-12-13",
+   "letto_il": "2026-12-13",
+   "frasi_ritrovate": [
+    "entro il 30 giugno dell'anno di presentazione della dichiarazione stessa",
+    "dello 0,40 per cento a titolo di interesse corrispettivo",
+    "salvo che il versamento da effettuare alla scadenza della prima rata non superi euro 103",
+    "nel mese di novembre"
+   ],
+   "nota": ""
+  },
+  "dl124_58": {
+   "titolo": "D.l. 124/2019, art. 58: per chi svolge un'attività con gli indici sintetici di affidabilità (ISA) gli acconti si versano in due rate del 50%; secondo l'Agenzia delle Entrate vale anche per i forfettari (prassi non letta)",
+   "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legge:2019-10-26;124~art58!vig=2026-12-13",
+   "letto_il": "2026-12-13",
+   "frasi_ritrovate": [
+    "in due rate ciascuna nella misura del 50 per cento"
+   ],
+   "nota": "La lettura dell'Agenzia delle Entrate (acconti al 50% anche per i forfettari, che sono nel perimetro degli ISA) non è stata letta perché il sito blocca i programmi: da controllare a mano."
+  },
+  "tu33_72": {
+   "titolo": "D.lgs. 33/2025 (testo unico versamenti e riscossione), art. 72, commi 1 e 4, dal 1° gennaio 2027: acconto pari al 100% dell'imposta dell'anno prima, in due rate del 50% per le attività con gli ISA",
+   "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2025-03-24;33~art72!vig=2026-12-13",
+   "letto_il": "2026-12-13",
+   "frasi_ritrovate": [
+    "un importo pari al 100 per cento dell'imposta relativa al periodo precedente",
+    "in due rate ciascuna nella misura del 50 per cento",
+    "si applicano a decorrere dal ((1° gennaio 2027))"
+   ],
+   "nota": ""
+  },
+  "tu33_8": {
+   "titolo": "D.lgs. 33/2025, art. 8: se il termine di versamento scade di sabato o di giorno festivo, il pagamento è in tempo il primo giorno lavorativo dopo; i contributi INPS sul minimale si versano a febbraio, maggio, agosto e novembre",
+   "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2025-03-24;33~art8!vig=2026-12-13",
+   "letto_il": "2026-12-13",
+   "frasi_ritrovate": [
+    "Se il termine scade di sabato o di giorno festivo il versamento e' tempestivo se effettuato il primo giorno lavorativo successivo",
+    "sono effettuati nei mesi di febbraio, maggio, agosto e novembre"
+   ],
+   "nota": ""
+  },
+  "l97_1": {
+   "titolo": "Legge 97/1977, art. 1: l'acconto non è dovuto se l'imposta dell'anno prima non supera 100.000 lire (51,65 euro)",
+   "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:1977-03-23;97~art1!vig=2026-12-13",
+   "letto_il": "2026-12-13",
+   "frasi_ritrovate": [
+    "non superiore a lire centomila per i contribuenti soggetti all'imposta sul reddito delle persone fisiche"
+   ],
+   "nota": ""
+  },
+  "bollo": {
+   "titolo": "DPR 642/1972, tariffa, art. 13, comma 1, e nota 2, lett. a), e art. 6 della tabella B: bollo sulle fatture per somme oltre 150.000 lire (77,47 euro), escluse quelle con IVA; d.l. 43/2013, art. 7-bis, comma 3: bollo fisso di 2,00 euro",
+   "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.del.presidente.della.repubblica:1972-10-26;642!vig=2026-12-13",
+   "letto_il": "2026-12-13",
+   "frasi_ritrovate": [
+    "quando la somma non supera L. 150.000",
+    "Fatture, note, conti e simili documenti, recanti addebitamenti o accreditamenti",
+    "riguardanti il pagamento di corrispettivi di operazioni assoggettate ad imposta sul valore aggiunto",
+    "sono rideterminate, rispettivamente, in euro 2,00 e in euro 16,00"
+   ],
+   "nota": ""
+  },
+  "fattura_el": {
+   "titolo": "D.lgs. 127/2015, art. 1, comma 3, e d.l. 36/2022, art. 18, commi 2 e 3: fattura elettronica tramite il Sistema di Interscambio obbligatoria anche per i forfettari, per tutti dal 1° gennaio 2024",
+   "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2015-08-05;127~art1!vig=2026-12-13",
+   "letto_il": "2026-12-13",
+   "frasi_ritrovate": [
+    "sono emesse esclusivamente fatture elettroniche utilizzando il Sistema di Interscambio",
+    "a partire dal 1° gennaio 2024 per i restanti soggetti"
+   ],
+   "nota": ""
+  },
+  "inizio": {
+   "titolo": "DPR 633/1972, art. 35, comma 1: chi inizia un'attività d'impresa, arte o professione lo dichiara all'Agenzia delle Entrate entro trenta giorni (dal 2027: d.lgs. 10/2026, art. 68, richiamato dal d.lgs. 117/2026, art. 232, comma 3)",
+   "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.del.presidente.della.repubblica:1972-10-26;633~art35!vig=2026-12-13",
+   "letto_il": "2026-12-13",
+   "frasi_ritrovate": [
+    "devono farne dichiarazione entro trenta giorni"
+   ],
+   "nota": ""
+  },
+  "comunica": {
+   "titolo": "D.l. 7/2007, art. 9: per avviare un'impresa si presenta al Registro delle imprese la comunicazione unica, che vale anche per partita IVA e iscrizioni previdenziali e assistenziali",
+   "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legge:2007-01-31;7~art9!vig=2026-12-13",
+   "letto_il": "2026-12-13",
+   "frasi_ritrovate": [
+    "la comunicazione unica per gli adempimenti di cui al presente articolo",
+    "nonché per l'ottenimento del codice fiscale e della partita IVA"
+   ],
+   "nota": ""
+  },
+  "pec": {
+   "titolo": "D.l. 179/2012, art. 5, comma 2: anche l'impresa individuale che si iscrive al Registro delle imprese o all'albo delle imprese artigiane indica il proprio domicilio digitale (PEC)",
+   "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legge:2012-10-18;179~art5!vig=2026-12-13",
+   "letto_il": "2026-12-13",
+   "frasi_ritrovate": [
+    "è esteso alle imprese individuali che presentano domanda di prima iscrizione al registro delle imprese o all'albo delle imprese artigiane"
+   ],
+   "nota": ""
+  },
+  "agenzia": {
+   "titolo": "Agenzia delle Entrate: modello AA9/12 per l'inizio attività delle persone fisiche, istruzioni del modello Redditi (quadro LM) e circolari sul forfettario (prassi; sito non leggibile da programmi)",
+   "url": "https://www.agenziaentrate.gov.it/",
+   "letto_il": null,
+   "frasi_ritrovate": [],
+   "nota": "Non letto: il sito risponde «Access Denied» ai programmi, anche sul robots.txt, e il blocco è stato rispettato. Citato solo per il nome del modello AA9/12 e per la prassi."
+  },
+  "istat": {
+   "titolo": "ISTAT, classificazione ATECO 2025: struttura, tavola di raccordo con ATECO 2022 (aggiornamento 2026) ed elenco alfabetico In.ATECO (licenza CC BY 4.0)",
+   "url": "https://www.istat.it/classificazione/documenti-ateco/",
+   "letto_il": null,
+   "frasi_ritrovate": [],
+   "nota": "File letti il 13/12/2026: StrutturaATECO-2025-IT-EN-1.xlsx, Aggiornamento-2026-Tavola-raccordo-bidirezionale-ATECO-2025-ATECO-2022-italiano.xlsx, In.ATECO_2026_1.xlsx. robots.txt di istat.it senza divieti."
+  }
+ }
+}

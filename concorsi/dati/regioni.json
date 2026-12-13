@@ -1,0 +1,119 @@
+{
+ "aggiornato": "2026-12-13",
+ "fonte": "Portale del reclutamento inPA, Dipartimento della Funzione pubblica",
+ "url": "https://www.inpa.gov.it/bandi-e-avvisi/",
+ "licenza": "CC BY 3.0 IT (note legali del portale inPA)",
+ "scheda": "https://www.inpa.gov.it/bandi-e-avvisi/dettaglio-bando-avviso/?concorso_id=",
+ "scartati": {
+  "chiusi": 6,
+  "senza_data": 0,
+  "non_letti": 0
+ },
+ "regioni": {
+  "Abruzzo": {
+   "file": "abruzzo",
+   "bandi": 44,
+   "posti": 6388
+  },
+  "Basilicata": {
+   "file": "basilicata",
+   "bandi": 14,
+   "posti": 13955
+  },
+  "Calabria": {
+   "file": "calabria",
+   "bandi": 72,
+   "posti": 6644
+  },
+  "Campania": {
+   "file": "campania",
+   "bandi": 113,
+   "posti": 6620
+  },
+  "Emilia-Romagna": {
+   "file": "emilia-romagna",
+   "bandi": 182,
+   "posti": 30347
+  },
+  "Friuli-Venezia Giulia": {
+   "file": "friuli-venezia-giulia",
+   "bandi": 41,
+   "posti": 14964
+  },
+  "Lazio": {
+   "file": "lazio",
+   "bandi": 83,
+   "posti": 6475
+  },
+  "Liguria": {
+   "file": "liguria",
+   "bandi": 52,
+   "posti": 14902
+  },
+  "Lombardia": {
+   "file": "lombardia",
+   "bandi": 305,
+   "posti": 15196
+  },
+  "Marche": {
+   "file": "marche",
+   "bandi": 74,
+   "posti": 6947
+  },
+  "Molise": {
+   "file": "molise",
+   "bandi": 10,
+   "posti": 6209
+  },
+  "Piemonte": {
+   "file": "piemonte",
+   "bandi": 72,
+   "posti": 14571
+  },
+  "Puglia": {
+   "file": "puglia",
+   "bandi": 101,
+   "posti": 6558
+  },
+  "Sardegna": {
+   "file": "sardegna",
+   "bandi": 65,
+   "posti": 14503
+  },
+  "Sicilia": {
+   "file": "sicilia",
+   "bandi": 99,
+   "posti": 6815
+  },
+  "Toscana": {
+   "file": "toscana",
+   "bandi": 98,
+   "posti": 14507
+  },
+  "Trentino-Alto Adige": {
+   "file": "trentino-alto-adige",
+   "bandi": 27,
+   "posti": 39975
+  },
+  "Umbria": {
+   "file": "umbria",
+   "bandi": 43,
+   "posti": 6453
+  },
+  "Valle d'Aosta": {
+   "file": "valle-d-aosta",
+   "bandi": 1,
+   "posti": 300
+  },
+  "Veneto": {
+   "file": "veneto",
+   "bandi": 163,
+   "posti": 14904
+  },
+  "nazionali": {
+   "file": "nazionali",
+   "bandi": 34,
+   "posti": 10126
+  }
+ }
+}
