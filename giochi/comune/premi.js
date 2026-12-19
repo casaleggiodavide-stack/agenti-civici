@@ -198,21 +198,21 @@ export function preparaApertura({ gioco, catalogo, el, bottone }) {
   if (info.length) righe.push(`<p class="vicino">${info.join(' · ')}</p>`);
   righe.push(`<details class="medaglie"><summary>Medaglie: ${prese.filter((m) => catalogo[m]).length} su ${Object.keys(catalogo).length}</summary><ul>${elencoMedaglie(catalogo, prese)}</ul></details>`);
   const t = totale(daBrowser(memoria()).record), p = !sfida && GIOCHI.some((g) => g.id === gioco) ? passaggio(gioco, t) : null;
-  if (p) righe.push(`<p class="vicino">Ottiadi del cittadino: ${t.giocati} ${t.giocati === 1 ? 'gioco' : 'giochi'} su ${t.quanti}. Non ti va questo? <a href="${p.href}">${esc(p.testo)}</a></p>`);
+  if (p) righe.push(`<p class="vicino">Palio del Polpo: ${t.giocati} ${t.giocati === 1 ? 'gioco' : 'giochi'} su ${t.quanti}. Non ti va questo? <a href="${p.href}">${esc(p.testo)}</a></p>`);
   if (el) el.innerHTML = righe.join('');
   mostraPassaggio(gioco, t);
   return sfida;
 }
 
 const ULTIMO = 'polpo-ottiadi-ultimo';
-/** Il gioco appena fatto: la pagina delle Ottiadi riparte da lì. */
+/** Il gioco appena fatto: la pagina del Palio riparte da lì. */
 export function ultimoGioco() { try { return memoria()?.getItem(ULTIMO) || null; } catch { return null; } }
 
 /** Dove porta «Prossimo gioco» da questo gioco: testo e indirizzo. */
 export function passaggio(gioco, t) {
   const p = prossima(t, gioco);
   if (p) return { testo: `${p.giocato ? 'Migliora' : 'Prossimo gioco'}: ${p.nome}`, href: `../${p.id}/` };
-  return { testo: 'Hai finito: la classifica generale', href: '../ottiadi/' };
+  return { testo: 'Hai finito: la classifica generale', href: '../palio/' };
 }
 
 /** Il pulsante per passare al gioco successivo, accanto a «Gioca ancora»; in apertura, il modo di saltare questo. */
@@ -232,12 +232,12 @@ function mostraPassaggio(gioco, t) {
 
 const migliaia = (n) => n.toLocaleString('it-IT', { useGrouping: 'always' });
 
-/** La riga delle Ottiadi a fine partita: quanto vale la prova e quanto fa il totale. */
+/** La riga del Palio a fine partita: quanto vale la prova e quanto fa il totale. */
 export function rigaOttiadi(gioco, punti, prima, adesso) {
   if (!GIOCHI.some((g) => g.id === gioco)) return '';
   const v = voto(gioco, punti), guadagnati = adesso.punti - prima.punti, m = medaglia(v);
   const gara = adesso.completo && !prima.completo ? `<b>Giro completo!</b> Hai provato tutti e ${adesso.quanti} i giochi: ` : '';
-  return `<p class="riga-ottiadi">Ottiadi del cittadino: questa partita vale <b>${v}</b> su 100${m ? ` (${m.nome.toLowerCase()})` : ''}. ${gara}${gara ? 'il' : 'Il'} tuo totale è <b>${migliaia(adesso.punti)}</b> su ${migliaia(adesso.massimo)}${guadagnati > 0 ? `, <b>+${guadagnati}</b> con questa` : ''}. <a href="../ottiadi/">Vedi la classifica generale</a></p>`;
+  return `<p class="riga-ottiadi">Palio del Polpo: questa partita vale <b>${v}</b> su 100${m ? ` (${m.nome.toLowerCase()})` : ''}. ${gara}${gara ? 'il' : 'Il'} tuo totale è <b>${migliaia(adesso.punti)}</b> su ${migliaia(adesso.massimo)}${guadagnati > 0 ? `, <b>+${guadagnati}</b> con questa` : ''}. <a href="../ottiadi/">Vedi la classifica generale</a></p>`;
 }
 
 /**

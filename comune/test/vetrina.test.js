@@ -10,7 +10,8 @@ const DENTRO = new Set(['test', 'src', 'web', 'dati']);
 
 function pagine(rel = '') {
   const out = [];
-  if (existsSync(new URL(rel + 'index.html', radice))) out.push(rel);
+  // le pagine che rimandano soltanto a un'altra non hanno vetrina
+  if (existsSync(new URL(rel + 'index.html', radice)) && !readFileSync(new URL(rel + 'index.html', radice), 'utf8').slice(0, 2000).includes('http-equiv="refresh"')) out.push(rel);
   for (const c of readdirSync(new URL(rel || './', radice))) {
     if (c.startsWith('.') || c.startsWith('_') || DENTRO.has(c) || (!rel && FUORI.has(c))) continue;
     if (statSync(new URL(rel + c, radice)).isDirectory()) out.push(...pagine(`${rel}${c}/`));

@@ -10,7 +10,7 @@ Dal 19/12/2026 il sito ha sette pezzi che non sono strumenti: servono a farlo tr
 | «E adesso?»: in fondo a ogni strumento, cosa serve dopo | `<!--adesso-->` in ogni strumento | `python3 -I -B scripts/adesso.py` |
 | Pagina d'ingresso: «In questi giorni», bentornato, braccia richiudibili | `index.html` | `python3 -I -B scripts/casa-polpo.py` |
 | Una pagina per Comune | `comuni/` (non è nel repository) | `node scripts/comuni.mjs`, lo fa il workflow «Pagine» |
-| Le Ottiadi in classe, Per chi aiuta gli altri | `in-classe/`, `per-chi-aiuta/` | `python3 -I -B scripts/accoglienza.py` |
+| Il Palio del Polpo in classe, Per chi aiuta gli altri | `in-classe/`, `per-chi-aiuta/` | `python3 -I -B scripts/accoglienza.py` |
 
 ## L'ordine
 

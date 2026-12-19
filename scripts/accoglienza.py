@@ -1,5 +1,5 @@
 """Due pagine per chi porta il Polpo ad altre persone:
-- in-classe/: le Ottiadi come lezione di educazione civica, con i temi della legge 92/2019 (letta su Normattiva
+- in-classe/: il Palio del Polpo come lezione di educazione civica, con i temi della legge 92/2019 (letta su Normattiva
   il 19/12/2026: art. 2, comma 3, e art. 3 nel testo in vigore dal 23/5/2026);
 - per-chi-aiuta/: come usarlo a uno sportello (patronato, CAF, URP, biblioteca, associazione) o per un familiare.
 
@@ -141,13 +141,13 @@ def in_classe():
     <h2 id="t-classifica">La classifica della classe</h2>
     <p>Due modi, tutti e due senza dati personali.</p>
     <div class="riquadri">
-      <article class="riquadro"><h3>Con il cartellino</h3><p>Nella pagina delle Ottiadi ogni studente manda il suo cartellino: un link con un nome inventato e i voti, niente altro. Chi lo apre lo trova nella sua classifica. Vale sulla fiducia.</p><div class="mosse"><a class="btn btn-primario" href="../giochi/ottiadi/">Le Ottiadi</a></div></article>
-      <article class="riquadro"><h3>Con carta e penna</h3><p>Una tabella da stampare: una riga per squadra, una colonna per disciplina. In ogni disciplina il massimo è scritto nella pagina delle Ottiadi.</p><div class="mosse"><button type="button" class="btn" id="stampa-scheda">Stampa la scheda</button></div></article>
-      <article class="riquadro"><h3>L'attestato</h3><p>Chi ha provato almeno un gioco scarica dalla pagina delle Ottiadi un attestato con il suo titolo e i suoi punti. Chi li finisce tutti diventa «Cittadino a otto braccia».</p></article>
+      <article class="riquadro"><h3>Con il cartellino</h3><p>Nella pagina del Palio ogni studente manda il suo cartellino: un link con un nome inventato e i voti, niente altro. Chi lo apre lo trova nella sua classifica. Vale sulla fiducia.</p><div class="mosse"><a class="btn btn-primario" href="../giochi/palio/">Il Palio del Polpo</a></div></article>
+      <article class="riquadro"><h3>Con carta e penna</h3><p>Una tabella da stampare: una riga per squadra, una colonna per disciplina. In ogni disciplina il massimo è scritto nella pagina del Palio.</p><div class="mosse"><button type="button" class="btn" id="stampa-scheda">Stampa la scheda</button></div></article>
+      <article class="riquadro"><h3>L'attestato</h3><p>Chi ha provato almeno un gioco scarica dalla pagina del Palio un attestato con il suo titolo e i suoi punti. Chi li finisce tutti diventa «Cittadino a otto braccia».</p></article>
     </div>
   </section>
   <section class="capitolo" id="la-scheda" aria-labelledby="t-scheda">
-    <h2 id="t-scheda">Le Ottiadi della classe</h2>
+    <h2 id="t-scheda">Il Palio della classe</h2>
     <p>Classe ______ · data ____________ · Il Polpo civico</p>
     <div class="scorri"><table class="scheda-classe"><thead><tr><th>Squadra</th>{scheda}<th>Totale</th></tr></thead><tbody>{vuote}</tbody></table></div>
   </section>
@@ -156,9 +156,9 @@ def in_classe():
     <p><a href="{L92}~art2" target="_blank" rel="noopener">Legge 20 agosto 2019, n. 92, art. 2, comma 3</a>: l'orario dell'educazione civica «non può essere inferiore a 33 ore annue». <a href="{L92}~art3" target="_blank" rel="noopener">Art. 3, comma 1</a>: i temi di riferimento, dalla lettera a) alla lettera h-ter). Lette su Normattiva il 19 dicembre 2026. Le fonti di ogni gioco sono nella sua pagina, sotto il gioco.</p>
     <p class="nota">Il Polpo civico non è un ente di formazione e questa pagina non è un materiale ministeriale: è una traccia che ogni insegnante può cambiare.</p>
   </section>'''
-    return cornice('../', 'Le Ottiadi in classe: sedici giochi per l’educazione civica',
+    return cornice('../', 'Il Palio del Polpo in classe: sedici giochi per l’educazione civica',
                    'Una traccia per insegnanti: sedici giochi con regole e dati veri, abbinati ai temi della legge 92/2019 sull’educazione civica, con la lezione in cinque passi, le domande per discutere e la scheda della classe da stampare. Senza iscrizioni.',
-                   'Il Polpo civico · per le scuole', 'Le Ottiadi in classe',
+                   'Il Polpo civico · per le scuole', 'Il Palio del Polpo in classe',
                    'Sedici giochi per fare educazione civica con regole e dati veri: le scadenze, le truffe, i rifiuti, i conti di un Comune, il voto. Senza account e senza nomi.',
                    corpo, css=CSS_CLASSE, script=JS_CLASSE)
 

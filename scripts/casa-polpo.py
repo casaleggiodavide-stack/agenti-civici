@@ -45,7 +45,7 @@ LETTURE = [
 STORIE = ('storie/', 'Le storie del Polpo', 'Quello che il Polpo trova nei dati pubblici: appalti senza gara, bilanci dei Comuni, diritti di chi compra e viaggia.')
 
 # I giochi: cartella, titolo, sommario, braccio. Le pagine le scrive scripts/giochi.py.
-OTTIADI = ('giochi/ottiadi/', 'Le Ottiadi del cittadino', 'Otto discipline, una per braccio del Polpo: la classifica generale di tutti i giochi.')
+OTTIADI = ('giochi/palio/', 'Il Palio del Polpo', 'Otto discipline, una per braccio del Polpo: la classifica generale di tutti i giochi.')
 GIOCHI_CASA = [
     ('giochi/differenzia/', 'Il Polpo differenzia', 'Il gioco della raccolta differenziata: lancia ogni rifiuto nel bidone giusto. Sai dove va il cartone della pizza?', 7),
     ('giochi/truffa/', 'Truffa o no?', 'SMS, WhatsApp, email e telefonate da smistare in pochi secondi: truffa o affidabile? Poi il perché.', 3),
@@ -76,7 +76,7 @@ def giochi_di(k):
 # «Chiedi al Polpo»: le parole che portano a uno strumento (minuscolo, senza accenti).
 # Funziona tutto nel browser: niente viene mandato da nessuna parte.
 PAROLE = [
-    ('giochi/ottiadi/', ['ottiadi', 'olimpiadi del cittadino', 'classifica generale', 'classifica dei giochi', 'tutti i giochi']),
+    ('giochi/palio/', ['palio', 'palio del polpo', 'ottiadi', 'olimpiadi del cittadino', 'classifica generale', 'classifica dei giochi', 'tutti i giochi']),
     ('giochi/sindaco/', ['gioco sindaco', 'fare il sindaco', 'disavanzo', 'pareggio di bilancio', 'fine mandato']),
     ('giochi/sportello-aperto/', ['sportello aperto', 'gioco dello sportello', 'gioco della fila']),
     ('giochi/clausola/', ['clausola', 'clausole', 'vessatori', 'scritto in piccolo', 'postilla']),
@@ -263,7 +263,7 @@ def oggi():
       import('./giochi/comune/ottiadi.js').then((o) => {{
         const t = o.totale(o.daBrowser(localStorage).record);
         if (!t.giocati) return;
-        aggiungi('Ottiadi: ' + t.punti.toLocaleString('it-IT') + ' punti', 'giochi/ottiadi/');
+        aggiungi('Palio: ' + t.punti.toLocaleString('it-IT') + ' punti', 'giochi/palio/');
         const p = o.prossima(t, localStorage.getItem('polpo-ottiadi-ultimo'));
         if (p) aggiungi('Prossima prova: ' + p.nome, 'giochi/' + p.id + '/');
       }}).catch(() => {{ /* niente */ }});
@@ -486,7 +486,7 @@ def blocco():
     <a href="novita/">Cosa è cambiato</a>
     <a href="calendario/">Il calendario del Polpo</a>
     <a href="comuni/">Tutti i Comuni</a>
-    <a href="in-classe/">Le Ottiadi in classe</a>
+    <a href="in-classe/">Il Palio del Polpo in classe</a>
     <a href="per-chi-aiuta/">Per chi aiuta gli altri</a>
     <a href="storie/">Le storie del Polpo</a>
     <a href="legge/">Il Polpo legge per te</a>

@@ -1,5 +1,5 @@
-// Le Ottiadi del cittadino: otto discipline, una per braccio del Polpo, e un punteggio solo per tutti i giochi.
-// Regole pure (niente DOM): le usano i giochi, la pagina giochi/ottiadi/ e il servizio della classifica.
+// Il Palio del Polpo: otto discipline, una per braccio del Polpo, e un punteggio solo per tutti i giochi.
+// Regole pure (niente DOM): le usano i giochi, la pagina giochi/palio/ e il servizio della classifica.
 //
 // Ogni gioco conta da 0 a 100: i punti di un gioco vanno da poche centinaia a qualche migliaio, quindi non si
 // possono sommare così come sono. Il metro comune sono i titoli del gioco: l'ultimo titolo vale 100, quelli in
@@ -175,11 +175,11 @@ export function daBrowser(deposito) {
 export function cartellino(nome, t) {
   return `1_${nome.join('.')}_${t.giochi.map((g) => (g.giocato ? g.voto : 'x')).join('.')}`;
 }
-export const linkCompagnia = (base, nome, t) => `${String(base).split('#')[0]}#ottiadi=${cartellino(nome, t)}`;
+export const linkCompagnia = (base, nome, t) => `${String(base).split('#')[0]}#palio=${cartellino(nome, t)}`;
 
 /** Rilegge un cartellino dall'indirizzo; null se non c'è o non torna. Vale sulla fiducia: i voti non sono controllati. */
 export function leggiCartellino(hash) {
-  const m = /(?:^#?|[&#])ottiadi=1_(\d{1,2})\.(\d{1,2})\.(\d{1,2})_([\dx.]{1,200})(?:&|$)/.exec(String(hash || ''));
+  const m = /(?:^#?|[&#])(?:palio|ottiadi)=1_(\d{1,2})\.(\d{1,2})\.(\d{1,2})_([\dx.]{1,200})(?:&|$)/.exec(String(hash || ''));
   if (!m) return null;
   const voti = m[4].split('.');
   if (voti.length > 60 || !voti.every((v) => v === 'x' || (/^\d{1,3}$/.test(v) && +v <= PER_GIOCO))) return null;
@@ -203,5 +203,5 @@ export function classifica(righe) {
 const migliaia = (n) => n.toLocaleString('it-IT', { useGrouping: 'always' });
 export function testoCondivisione(t) {
   const m = [t.medaglie.oro && `${t.medaglie.oro} 🥇`, t.medaglie.argento && `${t.medaglie.argento} 🥈`, t.medaglie.bronzo && `${t.medaglie.bronzo} 🥉`].filter(Boolean).join(' ');
-  return `Ottiadi del cittadino: ${migliaia(t.punti)} punti su ${migliaia(t.massimo)}, ${t.giocati} ${t.giocati === 1 ? 'gioco' : 'giochi'} su ${t.quanti}${m ? `, ${m}` : ''}. E tu, quante braccia hai?`;
+  return `Palio del Polpo: ${migliaia(t.punti)} punti su ${migliaia(t.massimo)}, ${t.giocati} ${t.giocati === 1 ? 'gioco' : 'giochi'} su ${t.quanti}${m ? `, ${m}` : ''}. E tu, quante braccia hai?`;
 }

@@ -102,13 +102,14 @@ test('dal browser: record vecchi e nuovi, sfide del giorno salvate con le regole
 
 test('il cartellino: solo nome inventato e voti, si rilegge, e i trucchi non passano', () => {
   const t = totale({ truffa: 150, spoglio: 0 });
-  const link = linkCompagnia('https://esempio.it/giochi/ottiadi/#x', [3, 4, 27], t);
-  assert.match(link, /^https:\/\/esempio\.it\/giochi\/ottiadi\/#ottiadi=1_3\.4\.27_x\.50\./);
+  const link = linkCompagnia('https://esempio.it/giochi/palio/#x', [3, 4, 27], t);
+  assert.match(link, /^https:\/\/esempio\.it\/giochi\/palio\/#palio=1_3\.4\.27_x\.50\./);
   const c = leggiCartellino(new URL(link).hash);
   assert.deepEqual(c.nome, [3, 4, 27]);
   const r = totaleDaVoti(c.voti);
   assert.equal(r.punti, 50); assert.equal(r.giocati, 2);
   assert.equal(leggiCartellino('#ottiadi=1_3.4.27_101'), null);
+  assert.deepEqual(leggiCartellino('#palio=1_3.4.27_10.20'), leggiCartellino('#ottiadi=1_3.4.27_10.20'), 'i cartellini con il nome vecchio si leggono ancora');
   assert.equal(leggiCartellino('#ottiadi=1_3.4.27_<b>'), null);
   assert.equal(leggiCartellino('#altro'), null); assert.equal(leggiCartellino(''), null);
   assert.equal(totaleDaVoti(leggiCartellino('#ottiadi=1_3.4.27_10.20').voti).giocati, 2, 'un cartellino fatto quando i giochi erano meno si legge ancora');
@@ -126,7 +127,7 @@ test('posizioni a pari merito e testi', () => {
 
 test('niente parole riservate: il nome è nostro', () => {
   // L'art. 5-bis del DL 16/2020 riserva le espressioni dei Giochi olimpici al CIO e al CONI.
-  for (const f of ['comune/ottiadi.js', 'comune/premi.js', 'comune/classifica.js', 'ottiadi/index.html', 'ottiadi/web/ottiadi.js', 'index.html']) {
+  for (const f of ['comune/ottiadi.js', 'comune/premi.js', 'comune/classifica.js', 'palio/index.html', 'palio/web/ottiadi.js', 'index.html']) {
     if (existsSync(new URL(f, radice))) assert.ok(!/olimpi|olympi/i.test(readFileSync(new URL(f, radice), 'utf8')), f);
   }
 });
@@ -149,6 +150,6 @@ test('il passaggio: gioco nuovo, gioco da migliorare, niente più da fare', () =
   assert.deepEqual(passaggio('contatore', totale({ contatore: 10 })), { testo: 'Prossimo gioco: Entro quando?', href: '../scadenze/' });
   const quasi = totale(tutti((g) => (g.id === 'spoglio' ? 5 : g.soglie.at(-1))));
   assert.deepEqual(passaggio('truffa', quasi), { testo: 'Migliora: Notte di spoglio', href: '../spoglio/' });
-  assert.equal(passaggio('spoglio', quasi).href, '../ottiadi/', 'dal solo gioco da migliorare si va alla classifica');
-  assert.equal(passaggio('truffa', totale(tutti((g) => g.soglie.at(-1)))).href, '../ottiadi/');
+  assert.equal(passaggio('spoglio', quasi).href, '../palio/', 'dal solo gioco da migliorare si va alla classifica');
+  assert.equal(passaggio('truffa', totale(tutti((g) => g.soglie.at(-1)))).href, '../palio/');
 });

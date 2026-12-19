@@ -115,7 +115,8 @@ def pagine():
         rel = os.path.relpath(radice, REPO).replace(os.sep, '/')
         parti = [] if rel == '.' else rel.split('/')
         cartelle[:] = [c for c in cartelle if not c.startswith('.') and not c.startswith('_') and c not in ('test', 'src', 'web', 'dati') and not (not parti and c in FUORI)]
-        if 'index.html' in file:
+        # le pagine che rimandano soltanto a un'altra non hanno vetrina e non entrano nella mappa
+        if 'index.html' in file and 'http-equiv="refresh"' not in open(os.path.join(radice, 'index.html'), encoding='utf-8').read(2000):
             out.append('' if rel == '.' else rel + '/')
     return sorted(out)
 

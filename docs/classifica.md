@@ -2,9 +2,9 @@
 
 I giochi di [Gioca con il Polpo](../giochi/) hanno una classifica comune a tutti i giocatori: **oggi** (la sfida del giorno, la stessa partita per tutti), **di sempre** (il miglior punteggio di ogni giocatore) e **regioni** (media dei migliori punteggi della sfida del giorno negli ultimi 7 giorni, solo per le regioni con almeno tre giocatori).
 
-## Le Ottiadi del cittadino
+## Il Palio del Polpo
 
-[Le Ottiadi](../giochi/ottiadi/) sono la classifica generale: otto discipline, una per braccio del Polpo, e un punteggio solo per tutti i giochi. Le regole stanno in `giochi/comune/ottiadi.js`, uguali per i giochi, la pagina e il servizio.
+[Il Palio del Polpo](../giochi/palio/) è la classifica generale: otto discipline, una per braccio del Polpo, e un punteggio solo per tutti i giochi. Le regole stanno in `giochi/comune/ottiadi.js`, uguali per i giochi, la pagina e il servizio.
 
 - **Ogni gioco vale da 0 a 100.** Il metro comune sono i titoli del gioco (`TITOLI` in `src/regole.js`): l'ultimo vale 100, gli altri dividono la scala in parti uguali. Conta la partita migliore. Bronzo da 50, argento da 75, oro a 100.
 - **Il totale** è la somma: con 16 giochi, 1.600. Il giro è completo quando li hai finiti tutti, anche a zero punti.
@@ -15,7 +15,7 @@ I giochi di [Gioca con il Polpo](../giochi/) hanno una classifica comune a tutti
 
 **Un gioco nuovo** va aggiunto in fondo a `GIOCHI` in `giochi/comune/ottiadi.js`, con il suo braccio e le soglie dei titoli (l'ordine è quello dei link della compagnia): il massimo, la pagina e il servizio si adeguano. L'ultimo titolo dev'essere alla portata di chi gioca bene, altrimenti i 100 punti non li prende nessuno. Un test controlla soglie, nomi e braccia.
 
-**Il nome.** «Ottiadi» viene dalle otto braccia. Non usare «Olimpiadi», anelli, fiamme o motto: l'art. 5-bis del DL 16/2020 riserva le espressioni dei Giochi olimpici al CIO, al CONI e a chi è autorizzato per iscritto.
+**Il nome.** Dal 19/12/2026 si chiama «Il Palio del Polpo»: una gara fra le otto braccia, con una parola che in Italia tutti conoscono. Per qualche ora si è chiamato «Le Ottiadi del cittadino»: nel codice restano i nomi vecchi (`ottiadi.js`, le chiavi `polpo-ottiadi-…` nel browser), così i punti già fatti non si perdono, e i cartellini con `#ottiadi=` si leggono ancora. Il vecchio indirizzo `giochi/ottiadi/` rimanda a `giochi/palio/`. Prima di stampare il nome fuori dal sito va fatta la stessa verifica dei marchi prevista per «il Polpo civico». Non usare «Olimpiadi», anelli, fiamme o motto: l'art. 5-bis del DL 16/2020 riserva le espressioni dei Giochi olimpici al CIO, al CONI e a chi è autorizzato per iscritto.
 
 ## Cosa si manda e cosa no
 

@@ -14,7 +14,7 @@ CREATE INDEX IF NOT EXISTS giornate_classifica ON giornate (gioco, giorno, punti
 CREATE INDEX IF NOT EXISTS migliori_classifica ON migliori (gioco, punti DESC);
 CREATE INDEX IF NOT EXISTS giornate_giocatore ON giornate (giocatore);
 CREATE INDEX IF NOT EXISTS migliori_giocatore ON migliori (giocatore);
--- Le Ottiadi del cittadino: il totale di tutti i giochi (voti da 0 a 100 l'uno) e quello dell'edizione della settimana.
+-- Il Palio del Polpo: il totale di tutti i giochi (voti da 0 a 100 l'uno) e quello dell'edizione della settimana.
 -- Si ricalcolano da migliori e giornate a ogni partita: il browser non manda mai un totale.
 CREATE TABLE IF NOT EXISTS generale (
   giocatore TEXT NOT NULL PRIMARY KEY,

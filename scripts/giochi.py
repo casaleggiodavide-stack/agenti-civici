@@ -478,19 +478,19 @@ def ingresso():
     .invito-ottiadi:hover b {{ text-decoration: underline; text-decoration-color: #FF6A55; text-decoration-thickness: 3px; text-underline-offset: 6px; }}
     @media (max-width: 620px) {{ .invito-ottiadi {{ grid-template-columns: minmax(0, 1fr); }} }}
   </style>
-  <a class="invito-ottiadi" href="ottiadi/"><span><b>Le Ottiadi del cittadino</b><span class="detto">Tu di braccia ne hai due, il Polpo otto: le altre sei si allenano. Otto discipline, una per braccio, e un punteggio solo per tutti i {len(GIOCHI)} giochi.</span></span><span class="totale-ottiadi"><span id="ottiadi-punti">0</span><small id="ottiadi-stato">punti su {f'{len(GIOCHI) * 100:,}'.replace(',', '.')}: comincia da qui</small></span></a>
+  <a class="invito-ottiadi" href="palio/"><span><b>Il Palio del Polpo</b><span class="detto">Tu di braccia ne hai due, il Polpo otto: le altre sei si allenano. Otto discipline, una per braccio, e un punteggio solo per tutti i {len(GIOCHI)} giochi.</span></span><span class="totale-ottiadi"><span id="ottiadi-punti">0</span><small id="ottiadi-stato">punti su {f'{len(GIOCHI) * 100:,}'.replace(',', '.')}: comincia da qui</small></span></a>
   <ul class="schede-giochi">{schede}</ul>
   <p class="nota" style="margin-top:22px">Giochi brevi per imparare cose che servono. Ogni giorno c'è una sfida nuova, uguale per tutti, e puoi sfidare un amico sulla stessa partita. Nessuna registrazione: record e medaglie restano nel tuo browser. La classifica condivisa è facoltativa e usa un nome inventato, senza dati personali (<a href="https://github.com/casaleggiodavide-stack/agenti-civici/blob/main/docs/classifica.md">come funziona</a>). Ogni regola ha la sua fonte.</p></main>'''
     return cornice('../', 'Gioca con il Polpo', 'I giochi del Polpo civico: imparare giocando la raccolta differenziata e i propri diritti.',
                    'Il Polpo civico · giochi', 'Gioca con il Polpo', 'Partite di pochi minuti per imparare cose che servono, con la fonte di ogni regola.', corpo,
                    script='''<script type="module">
-  // il tuo record, il voto delle Ottiadi e il totale, letti dal browser (niente esce da qui)
+  // il tuo record, il voto del Palio e il totale, letti dal browser (niente esce da qui)
   import { totale, daBrowser } from './comune/ottiadi.js';
   let deposito = null; try { deposito = localStorage; } catch { /* niente */ }
   const t = totale(daBrowser(deposito).record);
   for (const g of t.giochi) {
     const el = document.querySelector(`.record-gioco[data-gioco="${g.id}"]`);
-    if (el && g.giocato) el.textContent = `Il tuo record: ${g.punti} · ${g.voto} su 100 alle Ottiadi${g.medaglia ? ` (${g.medaglia})` : ''}`;
+    if (el && g.giocato) el.textContent = `Il tuo record: ${g.punti} · ${g.voto} su 100 al Palio${g.medaglia ? ` (${g.medaglia})` : ''}`;
   }
   if (t.giocati) {
     document.querySelector('#ottiadi-punti').textContent = t.punti.toLocaleString('it-IT', { useGrouping: 'always' });
@@ -507,4 +507,4 @@ if __name__ == '__main__':
     for g in GENERATORI:
         runpy.run_path(os.path.join(REPO, 'scripts', g), run_name='__main__')
     open(os.path.join(REPO, 'giochi', 'index.html'), 'w', encoding='utf-8').write(ingresso())
-    print(f'giochi scritti: Il Polpo differenzia ({n} rifiuti), Truffa o no?, Il carrello del Black Friday, Indovina il Comune, Più o meno, Il filo del labirinto e gli altri, le Ottiadi')
+    print(f'giochi scritti: Il Polpo differenzia ({n} rifiuti), Truffa o no?, Il carrello del Black Friday, Indovina il Comune, Più o meno, Il filo del labirinto e gli altri, il Palio')

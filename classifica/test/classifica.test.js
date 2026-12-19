@@ -108,7 +108,7 @@ test('i dieci giochi del 19/12 rifanno i conti da sé: mosse inventate o mancant
   }
 });
 
-test('le Ottiadi: il totale si rifà dalle partite controllate, con settimana, regioni e uscita', async () => {
+test('il Palio: il totale si rifà dalle partite controllate, con settimana, regioni e uscita', async () => {
   const db = apri();
   let ora = '2026-12-19T10:00:00Z';
   const g = crea({ db, adesso: () => new Date(ora) });

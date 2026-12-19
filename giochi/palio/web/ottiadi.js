@@ -1,4 +1,4 @@
-// Le Ottiadi del cittadino: la classifica generale. Legge i record che i giochi hanno lasciato nel browser,
+// Il Palio del Polpo: la classifica generale. Legge i record che i giochi hanno lasciato nel browser,
 // accende le braccia del Polpo, tiene la classifica della compagnia e disegna l'attestato. Niente esce da qui,
 // tranne il cartellino che decidi tu di mandare.
 import { totale, daBrowser, prossima, edizione, settimana, voto, puntiPer, medaglia, cartellino, linkCompagnia, leggiCartellino, totaleDaVoti, classifica, testoCondivisione, GIOCHI, DISCIPLINE, SOLO_PRIMO_INVIO } from '../../comune/ottiadi.js';
@@ -98,7 +98,7 @@ function arrivo() {
   const altri = compagnia(), prima = altri.find((x) => idNome(x.nome) === idNome(c.nome)), t = totaleDaVoti(c.voti);
   scrivi(CHIAVE, [...altri.filter((x) => x !== prima), { ...prima, ...c }].slice(-80));
   const chi = prima?.chi ? `${esc(prima.chi)} (${esc(nome(c.nome))})` : esc(nome(c.nome)), d = t.punti - io.punti;
-  $('#ot-arrivo').innerHTML = `<p><b>${chi}</b> ${prima ? 'ha aggiornato il suo cartellino' : 'ti sfida alle Ottiadi'}: ${it(t.punti)} punti, ${t.giocati} ${t.giocati === 1 ? 'gioco' : 'giochi'} su ${t.quanti}.</p>
+  $('#ot-arrivo').innerHTML = `<p><b>${chi}</b> ${prima ? 'ha aggiornato il suo cartellino' : 'ti sfida al Palio del Polpo'}: ${it(t.punti)} punti, ${t.giocati} ${t.giocati === 1 ? 'gioco' : 'giochi'} su ${t.quanti}.</p>
     <p>${!io.giocati ? 'Tu non hai ancora giocato: comincia da una prova qualsiasi, dura pochi minuti.' : d > 0 ? `Ti mancano ${it(d)} punti per raggiungere il suo totale.` : d < 0 ? `Sei avanti di ${it(-d)} punti.` : 'Siete pari.'} <a href="#compagnia">Vedi la classifica della compagnia</a></p>`;
   $('#ot-arrivo').hidden = false;
 }
@@ -131,7 +131,7 @@ $('#ot-cambia').addEventListener('click', () => { mioNome = cambiaNome(); mostra
 $('#ot-manda').addEventListener('click', async () => {
   const url = linkCompagnia(location.href, mioNome, io), b = $('#ot-manda');
   try {
-    if (navigator.share) await navigator.share({ title: 'Le Ottiadi del cittadino', text: testoCondivisione(io), url });
+    if (navigator.share) await navigator.share({ title: 'Il Palio del Polpo', text: testoCondivisione(io), url });
     else { await navigator.clipboard.writeText(`${testoCondivisione(io)} ${url}`); b.textContent = 'Cartellino copiato: incollalo dove vuoi'; }
   } catch (e) { if (e?.name !== 'AbortError') window.prompt('Copia il tuo cartellino:', url); }
 });
@@ -163,7 +163,7 @@ async function attestato() {
   x.fillStyle = rosso; x.beginPath(); x.arc(0, 0, 78, 0, 7); x.fill();
   for (const s of [-28, 28]) { x.beginPath(); x.arc(s, -4, 25, 0, 7); x.fillStyle = crema; x.fill(); x.lineWidth = 6; x.strokeStyle = blu; x.stroke(); x.beginPath(); x.arc(s + 3, -5, 9, 0, 7); x.fillStyle = blu; x.fill(); }
   x.restore();
-  scrivo('Le Ottiadi', 64, 130, 76, 800, crema, titoli); scrivo('del cittadino', 64, 206, 76, 800, crema, titoli);
+  scrivo('Il Palio', 64, 130, 76, 800, crema, titoli); scrivo('del Polpo', 64, 206, 76, 800, crema, titoli);
   scrivo(it(io.punti), 60, 440, 170, 800, rosso, titoli, 'left', 440); scrivo(`punti su ${it(io.massimo)}`, 64, 492, 32, 400, crema);
   scrivo(io.completo ? `Giro completo, ${io.quanti} giochi` : `${io.giocati} giochi su ${io.quanti}`, 64, 590, 32, 600, crema);
   scrivo(nome(mioNome), 64, 740, 34, 600, '#5D6270'); scrivo(io.titolo, 64, 806, 62, 800, blu, titoli, 'left', L - 128);
@@ -178,7 +178,7 @@ async function attestato() {
 }
 $('#ot-attestato').addEventListener('click', async () => {
   const c = await attestato();
-  c.toBlob((b) => { const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'ottiadi-del-cittadino.png'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); }, 'image/png');
+  c.toBlob((b) => { const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'palio-del-polpo.png'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); }, 'image/png');
 });
 
 arrivo(); tuoi(); mostraCompagnia();

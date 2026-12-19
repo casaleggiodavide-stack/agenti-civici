@@ -1,7 +1,7 @@
 // La classifica condivisa: le regole del servizio, uguali su Cloudflare (worker.js) e su Node (server.js).
 //   GET    /classifica/<gioco>?giocatore=<codice>   le classifiche di oggi, di sempre, delle regioni
 //   POST   /classifica/<gioco>                      una partita: { giocatore, nome: [c, a, n], regione, seme, giorno, partita }
-//   GET    /classifica/generale?giocatore=<codice>  le Ottiadi: il totale di tutti i giochi, l'edizione della settimana, le regioni
+//   GET    /classifica/generale?giocatore=<codice>  il Palio: il totale di tutti i giochi, l'edizione della settimana, le regioni
 //   DELETE /classifica/giocatore/<codice>           toglie il giocatore da tutte le classifiche
 // db: { esegui(sql, parametri), tutte(sql, parametri) }, entrambe asincrone.
 import { punteggio, eRifiutata, GIOCHI, SOLO_PRIMO_INVIO } from './verifica.js';
@@ -54,7 +54,7 @@ export function crea({ db, adesso = () => new Date() }) {
     return r;
   }
 
-  /** Rifà i totali delle Ottiadi di un giocatore dalle sue partite già controllate. */
+  /** Rifà i totali del Palio di un giocatore dalle sue partite già controllate. */
   async function aggiornaOttiadi(giocatore, nome, regione, lun, quando) {
     const scrivi = (tab, chiavi, valori, punti, giochi) => db.esegui(`INSERT INTO ${tab} (${chiavi.join(', ')}, nome, regione, punti, giochi, quando) VALUES (${chiavi.map(() => '?').join(', ')}, ?, ?, ?, ?, ?)
       ON CONFLICT (${chiavi.join(', ')}) DO UPDATE SET quando = CASE WHEN excluded.punti > punti THEN excluded.quando ELSE quando END, punti = excluded.punti, giochi = excluded.giochi`, [...valori, nome, regione, punti, giochi, quando]);

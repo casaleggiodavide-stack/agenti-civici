@@ -70,7 +70,7 @@ export function cambiaNome() { const x = profilo(); x.nome = codiceCasuale(); sc
 
 const data = (g) => { const [, m, d] = g.split('-'); return `${+d}/${+m}`; };
 
-/** Le Ottiadi fra tutti i giocatori: generale, edizione della settimana, regioni. Senza servizio il riquadro non compare. */
+/** Il Palio fra tutti i giocatori: generale, edizione della settimana, regioni. Senza servizio il riquadro non compare. */
 export async function classificaOttiadi(el) {
   if (!el || !indirizzo()) return false;
   const p = leggi(), io = p.partecipa === true ? p.giocatore : '', mio = io ? nome(p.nome) : null;

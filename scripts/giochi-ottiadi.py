@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Le Ottiadi del cittadino: giochi/ottiadi/index.html. Otto discipline, una per braccio, e la classifica generale.
+"""Il Palio del Polpo: giochi/palio/index.html. Otto discipline, una per braccio, e la classifica generale.
 
 Discipline, soglie e voti stanno in giochi/comune/ottiadi.js (li usano anche i giochi e il servizio della
 classifica): qui si leggono da lì, così la pagina e i conti non possono dire cose diverse.
@@ -17,7 +17,7 @@ _giochi = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(_giochi)
 cornice, tabella, casa, esc, GIOCHI = _giochi.cornice, _giochi.tabella, _giochi.casa, _giochi.esc, _giochi.GIOCHI
 
-CARTELLA = os.path.join(REPO, 'giochi', 'ottiadi')
+CARTELLA = os.path.join(REPO, 'giochi', 'palio')
 # Dopo il gioco, la vita vera: gli strumenti del braccio più vicini a quello che si è appena imparato.
 VITA = [['bollette/', 'busta-paga/', 'mi-spetta/'], ['cartelle/', 'faccio-ricorso/', 'disdette/'], ['navigatore/', 'documenti/', 'residenza/'], ['truffe/', 'garanzia/', 'affitto/'],
         ['bilancio-comune/', 'tasse/', 'progetti-comune/'], ['appalti/'], ['voto/', 'raccolte-firme/', 'eletti/'], ['raccolta/', 'rischi/', 'segnalazioni/']]
@@ -151,7 +151,7 @@ def pagina():
   <section class="ot-storia" aria-label="Perché otto braccia">
     <p>Davanti agli uffici, una volta, sedeva lo scrivano: leggeva le carte e scriveva le lettere per chi non sapeva farlo. Il Polpo fa lo stesso mestiere, con otto braccia.</p>
     <p><b>Tu di braccia ne hai due. Le altre sei si allenano.</b></p>
-    <p>Le Ottiadi sono questo: otto discipline, una per ogni braccio del Polpo, e {n} prove di pochi minuti. Contare, rispondere in tempo, trovare lo sportello, difendersi, leggere un bilancio, farsi un'idea di un prezzo, contare un voto, curare un posto. Chi finisce il giro sa cavarsela anche senza il Polpo. È lo scopo.</p>
+    <p>Il Palio del Polpo è questo: otto discipline, una per ogni braccio del Polpo, e {n} prove di pochi minuti. Contare, rispondere in tempo, trovare lo sportello, difendersi, leggere un bilancio, farsi un'idea di un prezzo, contare un voto, curare un posto. Chi finisce il giro sa cavarsela anche senza il Polpo. È lo scopo.</p>
   </section>
 
   <section class="ot-sez" aria-labelledby="t-discipline">
@@ -185,11 +185,11 @@ def pagina():
     <p>L'ultimo titolo si prende con {min(x[2] for x in r['per'].values())} punti in un gioco e con {f"{max(x[2] for x in r['per'].values()):,}".replace(',', '.')} in un altro: sommarli così non sarebbe una gara. Il metro comune sono i titoli di ogni gioco. L'ultimo titolo vale 100, gli altri dividono la scala in parti uguali, e fra un titolo e l'altro si sale in proporzione. Qui i punti di gioco che servono per le medaglie.</p>
     {regole_t}
     <p style="margin-top:16px">I titoli della classifica generale: {titoli}.</p>
-    <p class="nota">Tocca i titoli delle colonne per ordinare. Nessuna registrazione: punti, nome e compagnia restano in questo browser, e se cancelli i dati del sito spariscono. Le Ottiadi sono un gioco del Polpo civico, senza legami con competizioni sportive.</p>
+    <p class="nota">Tocca i titoli delle colonne per ordinare. Nessuna registrazione: punti, nome e compagnia restano in questo browser, e se cancelli i dati del sito spariscono. Il Palio del Polpo è un gioco del Polpo civico, senza legami con competizioni sportive.</p>
   </section>
   </main>'''
-    return cornice('../../', 'Le Ottiadi del cittadino', f'Otto discipline, una per braccio del Polpo, {n} giochi e un punteggio solo: la classifica generale dei giochi del Polpo civico.',
-                   'Gioca con il Polpo · la classifica generale', 'Le Ottiadi del cittadino',
+    return cornice('../../', 'Il Palio del Polpo', f'Otto discipline, una per braccio del Polpo, {n} giochi e un punteggio solo: la classifica generale dei giochi del Polpo civico.',
+                   'Gioca con il Polpo · la classifica generale', 'Il Palio del Polpo',
                    f'Il Polpo ha otto braccia, tu ne hai due: le altre sei si allenano. Otto discipline, {n} giochi, un punteggio solo.', corpo, script='<script type="module" src="web/ottiadi.js"></script>')
 
 
@@ -197,4 +197,12 @@ if __name__ == '__main__':
     testo = pagina()
     os.makedirs(CARTELLA, exist_ok=True)
     open(os.path.join(CARTELLA, 'index.html'), 'w', encoding='utf-8').write(testo)
-    print('giochi/ottiadi/index.html scritto')
+    # Il vecchio indirizzo (il gioco si è chiamato «Le Ottiadi» per qualche ora): porta al nuovo, con il cartellino se c'è.
+    vecchia = os.path.join(REPO, 'giochi', 'ottiadi')
+    os.makedirs(vecchia, exist_ok=True)
+    with open(os.path.join(vecchia, 'index.html'), 'w', encoding='utf-8') as f:
+        f.write('<!doctype html>\n<html lang="it">\n<head>\n<meta charset="utf-8">\n<meta name="robots" content="noindex">\n'
+                '<meta http-equiv="refresh" content="0; url=../palio/">\n<link rel="canonical" href="../palio/">\n<title>Il Palio del Polpo</title>\n'
+                '<script>location.replace(\'../palio/\' + location.hash.replace(\'#ottiadi=\', \'#palio=\'));</script>\n</head>\n'
+                '<body><p>Questa pagina si è spostata: <a href="../palio/">Il Palio del Polpo</a>.</p></body>\n</html>\n')
+    print('giochi/palio/index.html scritto')
