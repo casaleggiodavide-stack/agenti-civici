@@ -1,838 +1,2564 @@
 {
-  "_nota": "Sintesi letta a mano dai documenti in ~/dati-civici/manovra/documenti. Struttura documentata in testa a scripts/legge-manovra.py. Ogni rimando è [id della fonte, punto del documento]. Anche ogni tema ha i suoi rimandi (per i numeri dell'introduzione).",
-  "aggiornato": "2 novembre 2026",
-  "atto": {
-    "titolo": "Bilancio di previsione dello Stato per l'anno finanziario 2027 e bilancio pluriennale per il triennio 2027-2029",
-    "approvato_cdm": "28 ottobre 2026",
-    "camera": null,
-    "senato": null,
-    "stato": "Il Consiglio dei ministri ha approvato il disegno di legge il 28 ottobre 2026. Al 2 novembre il testo non risulta ancora presentato alle Camere: nei dati aperti di Camera e Senato (aggiornati al 29 ottobre) non c'è, e l'ordine del giorno della Commissione Bilancio della Camera per il 3 e il 4 novembre non lo prevede. Per questo, oggi, articoli e relazione tecnica non sono ancora leggibili.",
-    "rimandi": [
-      [
-        "cdm",
-        "apertura del comunicato"
-      ],
-      [
-        "conv3",
-        "convocazione del 3 novembre"
-      ],
-      [
-        "conv4",
-        "convocazione del 4 novembre"
-      ]
-    ],
-    "verifiche": [
-      {
-        "cosa": "Ultimo atto Camera nei dati aperti",
-        "esito": "C. 3172, presentato il 29 ottobre 2026 (non riguarda il bilancio); la scheda C. 3173 risulta «documento non disponibile» il 2 novembre",
-        "dove": "dati.camera.it (SPARQL) e camera.it/leg19/126"
-      },
-      {
-        "cosa": "Ultimi disegni di legge nei dati aperti del Senato",
-        "esito": "S. 2080-2082, presentati il 29 ottobre 2026 (non riguardano il bilancio)",
-        "dove": "dati.senato.it (SPARQL)"
-      },
-      {
-        "cosa": "Ordine del giorno della Commissione Bilancio della Camera, 3 e 4 novembre",
-        "esito": "nessun punto sul disegno di legge di bilancio 2027",
-        "dove": "camera.it/leg19/1099"
-      },
-      {
-        "cosa": "Sito del Senato (senato.it)",
-        "esito": "bloccato da un controllo anti-robot (AWS WAF): non consultato",
-        "dove": "senato.it/robots.txt"
-      }
-    ]
+ "aggiornato": "19 dicembre 2026",
+ "fonti": [
+  {
+   "id": "cdm",
+   "titolo": "Presidenza del Consiglio dei ministri, Comunicato stampa del Consiglio dei ministri n. 195, 28 ottobre 2026 (sezione «DDL Bilancio 2027»)",
+   "url": "https://www.governo.it/it/articolo/comunicato-stampa-del-consiglio-dei-ministri-n-195/32973",
+   "file": "documenti/CdM-195_comunicato.html"
   },
-  "fonti": [
+  {
+   "id": "dpb",
+   "titolo": "Ministero dell'economia e delle finanze, Documento programmatico di bilancio 2027, deliberato dal Consiglio dei ministri il 13 ottobre 2026 e pubblicato dalla Commissione europea (44 pagine)",
+   "url": "https://economy-finance.ec.europa.eu/document/download/6c907ef0-f7b2-47d3-97ca-ea92be524b5a_it?filename=2027_dbp_it_it.pdf&prefLang=en",
+   "file": "documenti/DPB-2027_Italia.pdf"
+  },
+  {
+   "id": "dpfp",
+   "titolo": "Camera dei deputati, Doc. CCXLIV n. 2: Documento programmatico di finanza pubblica 2026, trasmesso il 2 ottobre 2026 (156 pagine)",
+   "url": "https://documenti.camera.it/_dati/leg19/lavori/documentiparlamentari/IndiceETesti/244/002/INTERO.pdf",
+   "file": "documenti/DPFP-2026_Doc-CCXLIV-2.pdf"
+  },
+  {
+   "id": "ddl",
+   "titolo": "Camera dei deputati, Disegno di legge di bilancio 2027, C. 3174-bis, Tomo I: il testo dei 157 articoli",
+   "url": "https://documenti.camera.it/apps/commonServices/getDocumento.ashx?sezione=lavori&tipoDoc=testo_pdl_pdf&idlegislatura=19&codice=leg.19.pdl.camera.3174-bis.19PDL0221760",
+   "file": ""
+  },
+  {
+   "id": "d1",
+   "titolo": "Servizi studi di Camera e Senato, Legge di bilancio 2027, dossier volume I, articoli 1-75 (9 novembre 2026)",
+   "url": "http://documenti.camera.it/leg19/dossier/Pdf/ID0016vol1.pdf",
+   "file": ""
+  },
+  {
+   "id": "d2",
+   "titolo": "Servizi studi di Camera e Senato, Legge di bilancio 2027, dossier volume II, articoli 76-157 (9 novembre 2026)",
+   "url": "http://documenti.camera.it/leg19/dossier/Pdf/ID0016vol2.pdf",
+   "file": ""
+  },
+  {
+   "id": "ds",
+   "titolo": "Camera dei deputati, Servizio studi, Il disegno di legge di bilancio 2027, dossier di sintesi (9 novembre 2026)",
+   "url": "http://documenti.camera.it/leg19/dossier/Pdf/ID0016b.pdf",
+   "file": ""
+  },
+  {
+   "id": "vq2",
+   "titolo": "Camera dei deputati, Servizio Bilancio, Verifica delle quantificazioni n. 558, emendamenti del Governo (7 dicembre 2026)",
+   "url": "http://documenti.camera.it/leg19/dossier/Pdf/VQ3174BIS2.pdf",
+   "file": ""
+  },
+  {
+   "id": "vq4",
+   "titolo": "Camera dei deputati, Servizio Bilancio, Verifica delle quantificazioni n. 570, emendamenti del Governo (18 dicembre 2026)",
+   "url": "http://documenti.camera.it/leg19/dossier/Pdf/VQ3174BIS4.pdf",
+   "file": ""
+  },
+  {
+   "id": "upb",
+   "titolo": "Ufficio parlamentare di bilancio, memoria sul disegno di legge di bilancio 2027 (12 novembre 2026)",
+   "url": "https://documenti.camera.it/leg19/documentiAcquisiti/COM05/Audizioni/leg19.com05.Audizioni.Memoria.PUBBLICO.ideGes.106121.12-11-2026-15-42-59.732.pdf",
+   "file": ""
+  },
+  {
+   "id": "bdi",
+   "titolo": "Banca d'Italia, memoria sul disegno di legge di bilancio 2027 (12 novembre 2026)",
+   "url": "https://documenti.camera.it/leg19/documentiAcquisiti/COM05/Audizioni/leg19.com05.Audizioni.Memoria.PUBBLICO.ideGes.106117.12-11-2026-15-42-15.003.pdf",
+   "file": ""
+  },
+  {
+   "id": "istat",
+   "titolo": "Istat, memoria sul disegno di legge di bilancio 2027 (11 novembre 2026)",
+   "url": "https://documenti.camera.it/leg19/documentiAcquisiti/COM05/Audizioni/leg19.com05.Audizioni.Memoria.PUBBLICO.ideGes.106097.12-11-2026-13-20-32.970.pdf",
+   "file": ""
+  },
+  {
+   "id": "cdc",
+   "titolo": "Corte dei conti, memoria sul disegno di legge di bilancio 2027 (09 novembre 2026)",
+   "url": "https://documenti.camera.it/leg19/documentiAcquisiti/COM05/Audizioni/leg19.com05.Audizioni.Memoria.PUBBLICO.ideGes.106014.09-11-2026-18-38-29.376.pdf",
+   "file": ""
+  },
+  {
+   "id": "cnel",
+   "titolo": "CNEL, memoria sul disegno di legge di bilancio 2027 (12 novembre 2026)",
+   "url": "https://documenti.camera.it/leg19/documentiAcquisiti/COM05/Audizioni/leg19.com05.Audizioni.Memoria.PUBBLICO.ideGes.106113.12-11-2026-13-34-59.390.pdf",
+   "file": ""
+  },
+  {
+   "id": "inps",
+   "titolo": "INPS, memoria sul disegno di legge di bilancio 2027 (10 novembre 2026)",
+   "url": "https://documenti.camera.it/leg19/documentiAcquisiti/COM05/Audizioni/leg19.com05.Audizioni.Memoria.PUBBLICO.ideGes.106072.10-11-2026-09-54-11.639.pdf",
+   "file": ""
+  },
+  {
+   "id": "cgil",
+   "titolo": "CGIL, memoria sul disegno di legge di bilancio 2027 (10 novembre 2026)",
+   "url": "https://documenti.camera.it/leg19/documentiAcquisiti/COM05/Audizioni/leg19.com05.Audizioni.Memoria.PUBBLICO.ideGes.106089.10-11-2026-15-15-15.182.pdf",
+   "file": ""
+  },
+  {
+   "id": "cisl",
+   "titolo": "CISL, memoria sul disegno di legge di bilancio 2027 (10 novembre 2026)",
+   "url": "https://documenti.camera.it/leg19/documentiAcquisiti/COM05/Audizioni/leg19.com05.Audizioni.Memoria.PUBBLICO.ideGes.106089.10-11-2026-15-15-15.241.pdf",
+   "file": ""
+  },
+  {
+   "id": "uil",
+   "titolo": "UIL, memoria sul disegno di legge di bilancio 2027 (10 novembre 2026)",
+   "url": "https://documenti.camera.it/leg19/documentiAcquisiti/COM05/Audizioni/leg19.com05.Audizioni.Memoria.PUBBLICO.ideGes.106089.11-11-2026-11-09-01.998.pdf",
+   "file": ""
+  },
+  {
+   "id": "confind",
+   "titolo": "Confindustria, memoria sul disegno di legge di bilancio 2027 (11 novembre 2026)",
+   "url": "https://documenti.camera.it/leg19/documentiAcquisiti/COM05/Audizioni/leg19.com05.Audizioni.Memoria.PUBBLICO.ideGes.106101.17-11-2026-12-43-01.937.pdf",
+   "file": ""
+  },
+  {
+   "id": "confcom",
+   "titolo": "Confcommercio, memoria sul disegno di legge di bilancio 2027 (10 novembre 2026)",
+   "url": "https://documenti.camera.it/leg19/documentiAcquisiti/COM05/Audizioni/leg19.com05.Audizioni.Memoria.PUBBLICO.ideGes.106085.17-11-2026-19-13-25.342.pdf",
+   "file": ""
+  },
+  {
+   "id": "confes",
+   "titolo": "Confesercenti, memoria sul disegno di legge di bilancio 2027 (10 novembre 2026)",
+   "url": "https://documenti.camera.it/leg19/documentiAcquisiti/COM05/Audizioni/leg19.com05.Audizioni.Memoria.PUBBLICO.ideGes.106085.10-11-2026-11-52-19.990.pdf",
+   "file": ""
+  },
+  {
+   "id": "ance",
+   "titolo": "ANCE, memoria sul disegno di legge di bilancio 2027 (09 novembre 2026)",
+   "url": "https://documenti.camera.it/leg19/documentiAcquisiti/COM05/Audizioni/leg19.com05.Audizioni.Memoria.PUBBLICO.ideGes.106060.10-11-2026-17-59-02.307.pdf",
+   "file": ""
+  },
+  {
+   "id": "anci",
+   "titolo": "ANCI, memoria sul disegno di legge di bilancio 2027 (11 novembre 2026)",
+   "url": "https://documenti.camera.it/leg19/documentiAcquisiti/COM05/Audizioni/leg19.com05.Audizioni.Memoria.PUBBLICO.ideGes.106105.11-11-2026-15-45-38.599.pdf",
+   "file": ""
+  },
+  {
+   "id": "caritas",
+   "titolo": "Caritas Italiana, memoria sul disegno di legge di bilancio 2027 (09 novembre 2026)",
+   "url": "https://documenti.camera.it/leg19/documentiAcquisiti/COM05/Audizioni/leg19.com05.Audizioni.Memoria.PUBBLICO.ideGes.106002.09-11-2026-16-14-19.623.pdf",
+   "file": ""
+  },
+  {
+   "id": "stc",
+   "titolo": "Save the Children, memoria sul disegno di legge di bilancio 2027 (09 novembre 2026)",
+   "url": "https://documenti.camera.it/leg19/documentiAcquisiti/COM05/Audizioni/leg19.com05.Audizioni.Memoria.PUBBLICO.ideGes.106002.16-11-2026-18-02-04.947.pdf",
+   "file": ""
+  },
+  {
+   "id": "fnomceo",
+   "titolo": "FNOMCeO (Ordini dei medici), memoria sul disegno di legge di bilancio 2027 (09 novembre 2026)",
+   "url": "https://documenti.camera.it/leg19/documentiAcquisiti/COM05/Audizioni/leg19.com05.Audizioni.Memoria.PUBBLICO.ideGes.106048.09-11-2026-18-15-18.908.pdf",
+   "file": ""
+  },
+  {
+   "id": "confed",
+   "titolo": "Confedilizia, memoria sul disegno di legge di bilancio 2027 (09 novembre 2026)",
+   "url": "https://documenti.camera.it/leg19/documentiAcquisiti/COM05/Audizioni/leg19.com05.Audizioni.Memoria.PUBBLICO.ideGes.106018.11-11-2026-15-19-58.787.pdf",
+   "file": ""
+  },
+  {
+   "id": "em4.047",
+   "titolo": "Camera dei deputati, emendamento 4.047 del Governo: banche, scuola, trasporto locale e altro",
+   "url": "https://documenti.camera.it/apps/emendamenti/getPropostaEmendativa.aspx?contenitorePortante=leg.19.eme.ac.3174-bis&tipoSeduta=1&sedeEsame=referente&urnTestoRiferimento=urn:leg:19:3174:bis:null:com:05:referente&dataSeduta=null&idPropostaEmendativa=4.047.&position=20261216",
+   "file": ""
+  },
+  {
+   "id": "em4.67",
+   "titolo": "Camera dei deputati, emendamento 4.67 del Governo: bonus casa, addizionali, frontalieri",
+   "url": "https://documenti.camera.it/apps/emendamenti/getPropostaEmendativa.aspx?contenitorePortante=leg.19.eme.ac.3174-bis&tipoSeduta=1&sedeEsame=referente&urnTestoRiferimento=urn:leg:19:3174:bis:null:com:05:referente&dataSeduta=null&idPropostaEmendativa=4.67.&position=20261216",
+   "file": ""
+  },
+  {
+   "id": "em37.43",
+   "titolo": "Camera dei deputati, emendamento 37.43 del Governo: crediti del Superbonus",
+   "url": "https://documenti.camera.it/apps/emendamenti/getPropostaEmendativa.aspx?contenitorePortante=leg.19.eme.ac.3174-bis&tipoSeduta=1&sedeEsame=referente&urnTestoRiferimento=urn:leg:19:3174:bis:null:com:05:referente&dataSeduta=null&idPropostaEmendativa=37.43.&position=20261217",
+   "file": ""
+  },
+  {
+   "id": "em53.33",
+   "titolo": "Camera dei deputati, emendamento 53.33 del Governo: contributo «Salute 75+»",
+   "url": "https://documenti.camera.it/apps/emendamenti/getPropostaEmendativa.aspx?contenitorePortante=leg.19.eme.ac.3174-bis&tipoSeduta=1&sedeEsame=referente&urnTestoRiferimento=urn:leg:19:3174:bis:null:com:05:referente&dataSeduta=null&idPropostaEmendativa=53.33.&position=20261216",
+   "file": ""
+  },
+  {
+   "id": "em51.11",
+   "titolo": "Camera dei deputati, emendamento 51.11 del Governo: Ape sociale",
+   "url": "https://documenti.camera.it/apps/emendamenti/getPropostaEmendativa.aspx?contenitorePortante=leg.19.eme.ac.3174-bis&tipoSeduta=1&sedeEsame=referente&urnTestoRiferimento=urn:leg:19:3174:bis:null:com:05:referente&dataSeduta=null&idPropostaEmendativa=51.11.&position=20261209",
+   "file": ""
+  },
+  {
+   "id": "em52.073",
+   "titolo": "Camera dei deputati, emendamento 52.073 del Governo: difesa e sicurezza",
+   "url": "https://documenti.camera.it/apps/emendamenti/getPropostaEmendativa.aspx?contenitorePortante=leg.19.eme.ac.3174-bis&tipoSeduta=1&sedeEsame=referente&urnTestoRiferimento=urn:leg:19:3174:bis:null:com:05:referente&dataSeduta=null&idPropostaEmendativa=52.073.&position=20261217",
+   "file": ""
+  },
+  {
+   "id": "em78.24",
+   "titolo": "Camera dei deputati, emendamento 78.24 dei relatori: impianti idroelettrici",
+   "url": "https://documenti.camera.it/apps/emendamenti/getPropostaEmendativa.aspx?contenitorePortante=leg.19.eme.ac.3174-bis&tipoSeduta=1&sedeEsame=referente&urnTestoRiferimento=urn:leg:19:3174:bis:null:com:05:referente&dataSeduta=null&idPropostaEmendativa=78.24.&position=20261217",
+   "file": ""
+  },
+  {
+   "id": "em119.050",
+   "titolo": "Camera dei deputati, emendamento 119.050 dei relatori: domande di condono pendenti",
+   "url": "https://documenti.camera.it/apps/emendamenti/getPropostaEmendativa.aspx?contenitorePortante=leg.19.eme.ac.3174-bis&tipoSeduta=1&sedeEsame=referente&urnTestoRiferimento=urn:leg:19:3174:bis:null:com:05:referente&dataSeduta=null&idPropostaEmendativa=119.050.&position=20261217",
+   "file": ""
+  },
+  {
+   "id": "em69.0312",
+   "titolo": "Camera dei deputati, emendamento 69.0312 dei relatori: stabilizzazioni nella sanità",
+   "url": "https://documenti.camera.it/apps/emendamenti/getPropostaEmendativa.aspx?contenitorePortante=leg.19.eme.ac.3174-bis&tipoSeduta=1&sedeEsame=referente&urnTestoRiferimento=urn:leg:19:3174:bis:null:com:05:referente&dataSeduta=null&idPropostaEmendativa=69.0312.&position=20261216",
+   "file": ""
+  },
+  {
+   "id": "em38.013",
+   "titolo": "Camera dei deputati, emendamento 38.013 dei relatori: superbollo",
+   "url": "https://documenti.camera.it/apps/emendamenti/getPropostaEmendativa.aspx?contenitorePortante=leg.19.eme.ac.3174-bis&tipoSeduta=1&sedeEsame=referente&urnTestoRiferimento=urn:leg:19:3174:bis:null:com:05:referente&dataSeduta=null&idPropostaEmendativa=38.013.&position=20261216",
+   "file": ""
+  },
+  {
+   "id": "em41.061",
+   "titolo": "Camera dei deputati, emendamento 41.061 dei relatori: IMU precompilata",
+   "url": "https://documenti.camera.it/apps/emendamenti/getPropostaEmendativa.aspx?contenitorePortante=leg.19.eme.ac.3174-bis&tipoSeduta=1&sedeEsame=referente&urnTestoRiferimento=urn:leg:19:3174:bis:null:com:05:referente&dataSeduta=null&idPropostaEmendativa=41.061.&position=20261216",
+   "file": ""
+  },
+  {
+   "id": "em86.0114",
+   "titolo": "Camera dei deputati, emendamento 86.0114 del Governo: Fondo di garanzia per le PMI",
+   "url": "https://documenti.camera.it/apps/emendamenti/getPropostaEmendativa.aspx?contenitorePortante=leg.19.eme.ac.3174-bis&tipoSeduta=1&sedeEsame=referente&urnTestoRiferimento=urn:leg:19:3174:bis:null:com:05:referente&dataSeduta=null&idPropostaEmendativa=86.0114.&position=20261209",
+   "file": ""
+  },
+  {
+   "id": "b23",
+   "titolo": "Camera dei deputati, Bollettino delle Commissioni, V Commissione Bilancio, 23 novembre 2026",
+   "url": "https://documenti.camera.it/apps/commonServices/getDocumento.ashx?idLegislatura=19&sezione=bollettini&tipoDoc=comunicato&anno=2026&mese=11&giorno=23&idCommissione=05",
+   "file": ""
+  },
+  {
+   "id": "b15",
+   "titolo": "Camera dei deputati, Bollettino delle Commissioni, V Commissione Bilancio, 15 dicembre 2026",
+   "url": "https://documenti.camera.it/apps/commonServices/getDocumento.ashx?idLegislatura=19&sezione=bollettini&tipoDoc=comunicato&anno=2026&mese=12&giorno=15&idCommissione=05",
+   "file": ""
+  },
+  {
+   "id": "b17",
+   "titolo": "Camera dei deputati, Bollettino delle Commissioni, V Commissione Bilancio, 17 dicembre 2026",
+   "url": "https://documenti.camera.it/apps/commonServices/getDocumento.ashx?idLegislatura=19&sezione=bollettini&tipoDoc=comunicato&anno=2026&mese=12&giorno=17&idCommissione=05",
+   "file": ""
+  },
+  {
+   "id": "arch",
+   "titolo": "Camera dei deputati, archivio delle proposte emendative al C. 3174-bis in Commissione Bilancio",
+   "url": "https://documenti.camera.it/apps/emendamenti/getProposteEmendative.aspx?contenitorePortante=leg.19.eme.ac.3174-bis&tipoSeduta=1&sedeEsame=referente&urnTestoRiferimento=urn:leg:19:3174:bis:null:com:05:referente&tipoListaEmendamenti=1",
+   "file": ""
+  },
+  {
+   "id": "sky19",
+   "titolo": "Sky TG24, Manovra, via libera in commissione Bilancio (19 dicembre 2026): notizia di stampa",
+   "url": "https://tg24.sky.it/economia/2026/12/19/manovra-2027-novita-emendamenti-commissione-bilancio",
+   "file": ""
+  },
+  {
+   "id": "sky15",
+   "titolo": "Sky TG24, Manovra 2027, emendamenti del governo (15 dicembre 2026): notizia di stampa",
+   "url": "https://tg24.sky.it/economia/2026/12/15/manovra-2027-emendamenti-governo-legge-di-bilancio",
+   "file": ""
+  }
+ ],
+ "temi": [
+  {
+   "id": "fisco",
+   "titolo": "Tasse sui redditi",
+   "intro": "Il taglio più noto, quello dell'IRPEF, vale per il solo 2027. Sono invece permanenti l'esenzione dal bollo auto e il regime forfettario più largo.",
+   "rimandi": [
+    [
+     "upb",
+     "p. 55 del PDF"
+    ]
+   ],
+   "misure": [
     {
-      "id": "cdm",
-      "titolo": "Presidenza del Consiglio dei ministri, Comunicato stampa del Consiglio dei ministri n. 195, 28 ottobre 2026 (sezione «DDL Bilancio 2027»)",
-      "url": "https://www.governo.it/it/articolo/comunicato-stampa-del-consiglio-dei-ministri-n-195/32973",
-      "file": "documenti/CdM-195_comunicato.html"
+     "misura": "IRPEF al 33% fino a 55.000 euro",
+     "cosa_cambia": "Nel 2027 la parte di reddito fra 50.000 e 55.000 euro paga il 33% invece del 43%. Il risparmio massimo è di 500 euro. Chi guadagna fino a 50.000 euro non ha vantaggi.",
+     "per_chi": "Contribuenti con più di 50.000 euro",
+     "euro": {
+      "2027": 1166000000,
+      "2028": 495700000
+     },
+     "segno": "costa",
+     "valore_testo": "",
+     "articolo": "9 c. 1",
+     "cambia": "Il Governo propone di dare a Regioni e Comuni tempo fino al 15 febbraio 2027 per adeguare le addizionali.",
+     "rimandi_cambia": [
+      [
+       "em4.67",
+       "testo"
+      ]
+     ],
+     "rimandi": [
+      [
+       "ddl",
+       "art. 9, p. 24 del PDF"
+      ],
+      [
+       "d1",
+       "articolo 9, p. 51 del PDF"
+      ],
+      [
+       "upb",
+       "p. 60 del PDF"
+      ]
+     ]
     },
     {
-      "id": "dpb",
-      "titolo": "Ministero dell'economia e delle finanze, Documento programmatico di bilancio 2027, deliberato dal Consiglio dei ministri il 13 ottobre 2026 e pubblicato dalla Commissione europea (44 pagine)",
-      "url": "https://economy-finance.ec.europa.eu/document/download/6c907ef0-f7b2-47d3-97ca-ea92be524b5a_it?filename=2027_dbp_it_it.pdf&prefLang=en",
-      "file": "documenti/DPB-2027_Italia.pdf"
+     "misura": "Imposta del 5% sugli aumenti da rinnovo del contratto",
+     "cosa_cambia": "Nel 2027 gli aumenti che arrivano dai contratti nazionali firmati fra il 2024 e il 2027 pagano il 5% invece dell'IRPEF. Vale per chi nel 2026 non ha superato 33.000 euro di reddito da lavoro.",
+     "per_chi": "Dipendenti privati",
+     "euro": {
+      "2027": 873300000,
+      "2028": 120100000
+     },
+     "segno": "costa",
+     "valore_testo": "",
+     "articolo": "6",
+     "cambia": "",
+     "rimandi_cambia": [],
+     "rimandi": [
+      [
+       "ddl",
+       "art. 6, p. 21 del PDF"
+      ],
+      [
+       "d1",
+       "articolo 6, p. 45 del PDF"
+      ]
+     ]
     },
     {
-      "id": "dpfp",
-      "titolo": "Camera dei deputati, Doc. CCXLIV n. 2: Documento programmatico di finanza pubblica 2026, trasmesso il 2 ottobre 2026 (156 pagine)",
-      "url": "https://documenti.camera.it/_dati/leg19/lavori/documentiparlamentari/IndiceETesti/244/002/INTERO.pdf",
-      "file": "documenti/DPFP-2026_Doc-CCXLIV-2.pdf"
+     "misura": "Imposta del 15% su notti, festivi e turni",
+     "cosa_cambia": "Prorogata al 2027, fino a 1.500 euro di indennità, per chi nell'anno precedente non ha superato 40.000 euro.",
+     "per_chi": "Dipendenti privati",
+     "euro": {
+      "2027": 259200000,
+      "2028": 45200000
+     },
+     "segno": "costa",
+     "valore_testo": "",
+     "articolo": "7",
+     "cambia": "",
+     "rimandi_cambia": [],
+     "rimandi": [
+      [
+       "ddl",
+       "art. 7, p. 22 del PDF"
+      ],
+      [
+       "d1",
+       "articolo 7, p. 47 del PDF"
+      ]
+     ]
     },
     {
-      "id": "conv3",
-      "titolo": "Camera dei deputati, convocazione della V Commissione Bilancio, martedì 3 novembre 2026",
-      "url": "https://www.camera.it/leg19/1099?submit1=invia&slAnnoMese=202611&slGiorno=3&shadow_organo_parlamentare=3505",
-      "file": "pagine/conv_V_3.html"
+     "misura": "Imposta del 15% sul salario accessorio pubblico",
+     "cosa_cambia": "Prorogata al 2027, fino a 800 euro, per chi non supera 50.000 euro. Esclusi i dirigenti.",
+     "per_chi": "Dipendenti pubblici",
+     "euro": {
+      "2027": 358500000,
+      "2028": 60200000
+     },
+     "segno": "costa",
+     "valore_testo": "",
+     "articolo": "65",
+     "cambia": "",
+     "rimandi_cambia": [],
+     "rimandi": [
+      [
+       "ddl",
+       "art. 65, p. 108 del PDF"
+      ],
+      [
+       "d1",
+       "articolo 65, p. 309 del PDF"
+      ]
+     ]
     },
     {
-      "id": "conv4",
-      "titolo": "Camera dei deputati, convocazione della V Commissione Bilancio, mercoledì 4 novembre 2026",
-      "url": "https://www.camera.it/leg19/1099?submit1=invia&slAnnoMese=202611&slGiorno=4&shadow_organo_parlamentare=3505",
-      "file": "pagine/conv_V_4.html"
+     "misura": "Regime forfettario fino a 100.000 euro",
+     "cosa_cambia": "La soglia di ricavi sale da 85.000 a 100.000 euro per le imposte sui redditi, in modo permanente. Per l'IVA resta a 85.000. Nel 2027 può usarlo anche chi ha uno stipendio fino a 35.000 euro.",
+     "per_chi": "Partite IVA individuali",
+     "euro": {
+      "2027": 340300000,
+      "2028": 467300000
+     },
+     "segno": "costa",
+     "valore_testo": "",
+     "articolo": "9 c. 2",
+     "cambia": "",
+     "rimandi_cambia": [],
+     "rimandi": [
+      [
+       "ddl",
+       "art. 9, p. 24 del PDF"
+      ],
+      [
+       "d1",
+       "articolo 9, p. 51 del PDF"
+      ]
+     ]
     },
     {
-      "id": "docacq",
-      "titolo": "Camera dei deputati, V Commissione Bilancio: documenti acquisiti nelle audizioni",
-      "url": "https://www.camera.it/leg19/1347?shadow_organo_parlamentare=3505&id_tipografico=05",
-      "file": "pagine/comm_V_1347.html"
+     "misura": "Bollo auto: esenzione per un veicolo",
+     "cosa_cambia": "Dal 2027 non si paga per una sola auto a persona, fino a 80 kW; chi non ha l'auto agevolata può usare l'esenzione per una moto. Il 2027 era già coperto da un decreto-legge: questa legge la rende permanente dal 2028.",
+     "per_chi": "Chi possiede un'auto fino a 80 kW o una moto",
+     "euro": {
+      "2028": 2385300000,
+      "2029": 2408700000
+     },
+     "segno": "costa",
+     "valore_testo": "2.385 milioni nel 2028",
+     "articolo": "3 c. 1",
+     "cambia": "I relatori propongono di alleggerire per il 2027 il superbollo: si pagherebbe sopra i 200 kW.",
+     "rimandi_cambia": [
+      [
+       "em38.013",
+       "testo"
+      ]
+     ],
+     "rimandi": [
+      [
+       "ddl",
+       "art. 3, p. 6 del PDF"
+      ],
+      [
+       "d1",
+       "articolo 3, commi 1-9, p. 20 del PDF"
+      ]
+     ]
+    },
+    {
+     "misura": "Contributo per il bollo alle famiglie numerose",
+     "cosa_cambia": "Fino a 385,71 euro l'anno per un'auto da sei a nove posti, se i figli sono più di tre e almeno uno è minorenne.",
+     "per_chi": "Famiglie con più di tre figli",
+     "euro": {
+      "2027": 18342000
+     },
+     "segno": "costa",
+     "valore_testo": "",
+     "articolo": "3 c. 10",
+     "cambia": "",
+     "rimandi_cambia": [],
+     "rimandi": [
+      [
+       "ddl",
+       "art. 3, p. 6 del PDF"
+      ],
+      [
+       "d1",
+       "articolo 3, commi 10-14, p. 29 del PDF"
+      ]
+     ]
     }
+   ]
+  },
+  {
+   "id": "lavoro",
+   "titolo": "Lavoro e giovani",
+   "intro": "Sconti per chi assume e imposte più basse per chi ha meno di trent'anni. Quasi tutto vale per un anno.",
+   "rimandi": [
+    [
+     "cdc",
+     "p. 140 del PDF"
+    ]
+   ],
+   "misure": [
+    {
+     "misura": "Imposta dell'1% sugli aumenti dei giovani",
+     "cosa_cambia": "Nel 2027 chi è nato dopo il 1997 e non supera 28.000 euro paga l'1% sulla parte di stipendio in più rispetto all'anno prima, fino a 2.500 euro.",
+     "per_chi": "Dipendenti privati sotto i 30 anni",
+     "euro": {
+      "2027": 378200000,
+      "2028": 74300000
+     },
+     "segno": "costa",
+     "valore_testo": "",
+     "articolo": "44",
+     "cambia": "",
+     "rimandi_cambia": [],
+     "rimandi": [
+      [
+       "ddl",
+       "art. 44, p. 79 del PDF"
+      ],
+      [
+       "d1",
+       "articolo 44, p. 231 del PDF"
+      ]
+     ]
+    },
+    {
+     "misura": "Buoni e rimborsi esentasse fino a 2.000 euro",
+     "cosa_cambia": "I beni e servizi che il datore di lavoro dà oltre allo stipendio restano esenti fino a 2.000 euro anche per chi ha meno di 31 anni. Finora serviva avere figli a carico.",
+     "per_chi": "Dipendenti sotto i 31 anni",
+     "euro": {},
+     "segno": "costa",
+     "valore_testo": "36,5 milioni nel 2027, fra tasse (16,5) e contributi (20)",
+     "articolo": "45",
+     "cambia": "",
+     "rimandi_cambia": [],
+     "rimandi": [
+      [
+       "ddl",
+       "art. 45, p. 82 del PDF"
+      ],
+      [
+       "d1",
+       "articolo 45, p. 237 del PDF"
+      ]
+     ]
+    },
+    {
+     "misura": "Sconti sui contributi per chi assume",
+     "cosa_cambia": "Prorogati a tutto il 2027 per le assunzioni stabili di donne svantaggiate, giovani sotto i 35 anni e lavoratori del Mezzogiorno (ZES).",
+     "per_chi": "Imprese che assumono",
+     "euro": {},
+     "segno": "costa",
+     "valore_testo": "circa 216 milioni nel 2027 (somma delle quattro voci)",
+     "articolo": "42",
+     "cambia": "",
+     "rimandi_cambia": [],
+     "rimandi": [
+      [
+       "ddl",
+       "art. 42, p. 77 del PDF"
+      ],
+      [
+       "d1",
+       "articolo 42, p. 222 del PDF"
+      ]
+     ]
+    },
+    {
+     "misura": "Costo del lavoro più deducibile",
+     "cosa_cambia": "Nel 2027 l'impresa deduce dalle tasse l'80% in più del costo di una madre assunta stabilmente e il 40% in più per chi ha meno di 36 anni. Il costo per lo Stato arriva nel 2028.",
+     "per_chi": "Imprese che assumono",
+     "euro": {
+      "2028": 410000000
+     },
+     "segno": "costa",
+     "valore_testo": "410 milioni nel 2028",
+     "articolo": "43",
+     "cambia": "",
+     "rimandi_cambia": [],
+     "rimandi": [
+      [
+       "ddl",
+       "art. 43, p. 79 del PDF"
+      ],
+      [
+       "d1",
+       "articolo 43, p. 229 del PDF"
+      ]
+     ]
+    },
+    {
+     "misura": "Cassa integrazione per i pescatori",
+     "cosa_cambia": "Dal 2027 nasce un sostegno stabile pari all'80% della paga, fino a 90 giorni l'anno.",
+     "per_chi": "Lavoratori della pesca",
+     "euro": {},
+     "segno": "costa",
+     "valore_testo": "",
+     "articolo": "49",
+     "cambia": "",
+     "rimandi_cambia": [],
+     "rimandi": [
+      [
+       "ddl",
+       "art. 49, p. 90 del PDF"
+      ],
+      [
+       "d1",
+       "articolo 49, p. 258 del PDF"
+      ]
+     ]
+    },
+    {
+     "misura": "TFR all'INPS anche dalle imprese più piccole",
+     "cosa_cambia": "Il disegno di legge non ne parlava.",
+     "per_chi": "Dipendenti e imprese da 30 addetti in su",
+     "euro": {},
+     "segno": null,
+     "valore_testo": "non era nel testo iniziale",
+     "articolo": "nuovo",
+     "cambia": "Il Governo propone di estendere, dal 2032, il versamento del TFR al fondo INPS alle imprese con almeno 30 addetti.",
+     "rimandi_cambia": [
+      [
+       "em4.047",
+       "testo"
+      ]
+     ],
+     "rimandi": [
+      [
+       "em4.047",
+       "lettera i)"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "casa",
+   "titolo": "Casa",
+   "intro": "Affitti, lavori e prima casa.",
+   "rimandi": [],
+   "misure": [
+    {
+     "misura": "Affitti a canone concordato: cedolare al 5%",
+     "cosa_cambia": "Per i contratti firmati nel 2027 l'imposta scende dal 10% al 5%, e all'1% se l'inquilino ha meno di 36 anni. Vale per gli affitti incassati fino al 2031.",
+     "per_chi": "Proprietari che affittano a canone concordato",
+     "euro": {
+      "2027": 367600000,
+      "2028": 195600000
+     },
+     "segno": "costa",
+     "valore_testo": "",
+     "articolo": "5",
+     "cambia": "",
+     "rimandi_cambia": [],
+     "rimandi": [
+      [
+       "ddl",
+       "art. 5, p. 20 del PDF"
+      ],
+      [
+       "d1",
+       "articolo 5, p. 41 del PDF"
+      ]
+     ]
+    },
+    {
+     "misura": "Negozi: torna la cedolare secca",
+     "cosa_cambia": "Per i contratti nuovi del 2027 su negozi fino a 200 metri quadri: 21%, o 10% nei capoluoghi delle città metropolitane. Il costo è compreso nella riga precedente.",
+     "per_chi": "Proprietari di negozi (categoria C/1)",
+     "euro": {},
+     "segno": "costa",
+     "valore_testo": "compreso nella riga precedente",
+     "articolo": "5",
+     "cambia": "",
+     "rimandi_cambia": [],
+     "rimandi": [
+      [
+       "ddl",
+       "art. 5, p. 20 del PDF"
+      ],
+      [
+       "d1",
+       "articolo 5, p. 41 del PDF"
+      ]
+     ]
+    },
+    {
+     "misura": "Bonus ristrutturazioni e mobili",
+     "cosa_cambia": "Nel 2027 la detrazione resta al 50% per la prima casa e al 36% per le altre. Senza proroga scenderebbe al 36% e al 30%. Confermato il bonus mobili fino a 5.000 euro di spesa.",
+     "per_chi": "Chi ristruttura casa",
+     "euro": {
+      "2028": 614800000,
+      "2029": 946200000
+     },
+     "segno": "costa",
+     "valore_testo": "615 milioni nel 2028",
+     "articolo": "4 c. 1",
+     "cambia": "Il Governo propone di aggiungere all'elenco la sostituzione del riscaldamento con pompe di calore e impianti geotermici.",
+     "rimandi_cambia": [
+      [
+       "em4.67",
+       "testo"
+      ]
+     ],
+     "rimandi": [
+      [
+       "ddl",
+       "art. 4, p. 9 del PDF"
+      ],
+      [
+       "d1",
+       "articolo 4, comma 1, p. 32 del PDF"
+      ]
+     ]
+    },
+    {
+     "misura": "Contributo per gli elettrodomestici",
+     "cosa_cambia": "Rifinanziato per chi compra grandi elettrodomestici efficienti. Le regole arriveranno con un decreto.",
+     "per_chi": "Famiglie",
+     "euro": {
+      "2027": 50000000
+     },
+     "segno": "costa",
+     "valore_testo": "",
+     "articolo": "4 c. 2",
+     "cambia": "",
+     "rimandi_cambia": [],
+     "rimandi": [
+      [
+       "ddl",
+       "art. 4, p. 9 del PDF"
+      ],
+      [
+       "d1",
+       "articolo 4, comma 2, p. 39 del PDF"
+      ]
+     ]
+    },
+    {
+     "misura": "Prima casa: più tempo",
+     "cosa_cambia": "Due anni, invece di diciotto mesi, per trasferire la residenza. Due anni, invece di uno, per ricomprare dopo aver venduto.",
+     "per_chi": "Chi compra la prima casa",
+     "euro": {},
+     "segno": null,
+     "valore_testo": "",
+     "articolo": "41",
+     "cambia": "",
+     "rimandi_cambia": [],
+     "rimandi": [
+      [
+       "ddl",
+       "art. 41, p. 76 del PDF"
+      ],
+      [
+       "d1",
+       "articolo 41, p. 219 del PDF"
+      ]
+     ]
+    },
+    {
+     "misura": "Mutui prima casa: garanzia dello Stato",
+     "cosa_cambia": "La garanzia fino all'80% per giovani, famiglie numerose e redditi bassi è prorogata dal 2027 a fine 2029.",
+     "per_chi": "Chi chiede un mutuo",
+     "euro": {
+      "2028": 200000000,
+      "2029": 200000000
+     },
+     "segno": "costa",
+     "valore_testo": "200 milioni nel 2028",
+     "articolo": "2",
+     "cambia": "",
+     "rimandi_cambia": [],
+     "rimandi": [
+      [
+       "ddl",
+       "art. 2, p. 5 del PDF"
+      ],
+      [
+       "d1",
+       "articolo 2, p. 14 del PDF"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "famiglie",
+   "titolo": "Famiglie e figli",
+   "intro": "Alcune misure diventano stabili, come il bonus per le madri e il congedo più lungo.",
+   "rimandi": [],
+   "misure": [
+    {
+     "misura": "Bonus mamme: 100 euro al mese",
+     "cosa_cambia": "Diventa stabile dal 2027 per le madri con almeno due figli e un reddito da lavoro fino a 40.000 euro, anche autonome. Dura fino ai 10 anni del secondo figlio, o ai 18 del più piccolo se i figli sono tre o più. Va chiesto all'INPS. Escluso il lavoro domestico.",
+     "per_chi": "Madri lavoratrici con almeno due figli",
+     "euro": {
+      "2027": 1069700000
+     },
+     "segno": "costa",
+     "valore_testo": "",
+     "articolo": "57",
+     "cambia": "",
+     "rimandi_cambia": [],
+     "rimandi": [
+      [
+       "ddl",
+       "art. 57, p. 101 del PDF"
+      ],
+      [
+       "d1",
+       "articolo 57, p. 283 del PDF"
+      ]
+     ]
+    },
+    {
+     "misura": "Conto di risparmio per i nuovi nati",
+     "cosa_cambia": "Lo Stato versa 100 euro l'anno fino ai 18 anni su un conto INPS. La famiglia può aggiungere soldi e detrarre il 19% fino a 1.000 euro. A 18 anni la somma passa a un fondo pensione.",
+     "per_chi": "Nati dal 1° gennaio 2027",
+     "euro": {
+      "2027": 35600000,
+      "2028": 71200000
+     },
+     "segno": "costa",
+     "valore_testo": "",
+     "articolo": "58",
+     "cambia": "",
+     "rimandi_cambia": [],
+     "rimandi": [
+      [
+       "ddl",
+       "art. 58, p. 102 del PDF"
+      ],
+      [
+       "d1",
+       "articolo 58, p. 286 del PDF"
+      ]
+     ]
+    },
+    {
+     "misura": "Congedo parentale più lungo all'80%",
+     "cosa_cambia": "Si passa da 3 a 4 mesi per il primo figlio, 5 per il secondo, 6 dal terzo. Da usare entro i 6 anni, per congedi di maternità o paternità finiti dopo il 31 dicembre 2026.",
+     "per_chi": "Genitori dipendenti",
+     "euro": {
+      "2027": 88000000,
+      "2028": 259000000
+     },
+     "segno": "costa",
+     "valore_testo": "",
+     "articolo": "59",
+     "cambia": "",
+     "rimandi_cambia": [],
+     "rimandi": [
+      [
+       "ddl",
+       "art. 59, p. 103 del PDF"
+      ],
+      [
+       "d1",
+       "articolo 59, p. 290 del PDF"
+      ]
+     ]
+    },
+    {
+     "misura": "Voucher per nido e baby-sitter",
+     "cosa_cambia": "Fino a 500 euro al mese per tre mesi, al posto del congedo, in prova dal 2027 al 2029.",
+     "per_chi": "Genitori lavoratori autonomi",
+     "euro": {
+      "2027": 15000000,
+      "2028": 15000000
+     },
+     "segno": "costa",
+     "valore_testo": "",
+     "articolo": "60",
+     "cambia": "",
+     "rimandi_cambia": [],
+     "rimandi": [
+      [
+       "ddl",
+       "art. 60, p. 104 del PDF"
+      ],
+      [
+       "d1",
+       "articolo 60, p. 294 del PDF"
+      ]
+     ]
+    },
+    {
+     "misura": "Minori allontanati dalla famiglia",
+     "cosa_cambia": "Più soldi ai Comuni che pagano l'assistenza decisa dal giudice.",
+     "per_chi": "Comuni e minori",
+     "euro": {
+      "2027": 200000000
+     },
+     "segno": "costa",
+     "valore_testo": "",
+     "articolo": "120",
+     "cambia": "",
+     "rimandi_cambia": [],
+     "rimandi": [
+      [
+       "ddl",
+       "art. 120, p. 191 del PDF"
+      ],
+      [
+       "d2",
+       "articolo 120, p. 241 del PDF"
+      ]
+     ]
+    },
+    {
+     "misura": "Buono per le scuole paritarie",
+     "cosa_cambia": "Prorogato al 2027 il contributo fino a 1.500 euro per medie e primo biennio delle superiori, con ISEE fino a 30.000 euro.",
+     "per_chi": "Famiglie con figli alle paritarie",
+     "euro": {
+      "2027": 20000000
+     },
+     "segno": "costa",
+     "valore_testo": "",
+     "articolo": "104",
+     "cambia": "",
+     "rimandi_cambia": [],
+     "rimandi": [
+      [
+       "ddl",
+       "art. 104, p. 169 del PDF"
+      ],
+      [
+       "d2",
+       "articolo 104, p. 138 del PDF"
+      ]
+     ]
+    },
+    {
+     "misura": "Assegno di inclusione: 100 milioni in meno",
+     "cosa_cambia": "Lo stanziamento scende di 100 milioni l'anno. Secondo la relazione tecnica la riduzione non tocca le prestazioni già previste.",
+     "per_chi": "Famiglie povere",
+     "euro": {
+      "2027": 100000000,
+      "2028": 100000000
+     },
+     "segno": "porta",
+     "valore_testo": "",
+     "articolo": "135 c. 4",
+     "cambia": "",
+     "rimandi_cambia": [],
+     "rimandi": [
+      [
+       "ddl",
+       "art. 135, p. 211 del PDF"
+      ],
+      [
+       "d2",
+       "articolo 135, comma 4, p. 326 del PDF"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "anziani",
+   "titolo": "Pensioni e anziani",
+   "intro": "Le pensioni oltre quattro volte il minimo crescono meno dell'inflazione. Arrivano aiuti per chi ha più di 75 anni.",
+   "rimandi": [],
+   "misure": [
+    {
+     "misura": "Pensioni: rivalutazione ridotta sopra quattro volte il minimo",
+     "cosa_cambia": "Nel 2027 l'aumento per l'inflazione resta pieno fino a circa 31.800 euro lordi l'anno. Oltre, si applica una sola percentuale a tutta la pensione: 85%, poi 53%, 47%, 37% e 32% al crescere dell'importo. L'effetto resta anche negli anni dopo.",
+     "per_chi": "Pensionati sopra quattro volte il minimo",
+     "euro": {
+      "2027": 885000000,
+      "2028": 885000000
+     },
+     "segno": "porta",
+     "valore_testo": "",
+     "articolo": "55",
+     "cambia": "",
+     "rimandi_cambia": [],
+     "rimandi": [
+      [
+       "ddl",
+       "art. 55, p. 98 del PDF"
+      ],
+      [
+       "d1",
+       "articolo 55, p. 278 del PDF"
+      ],
+      [
+       "upb",
+       "p. 67 del PDF"
+      ]
+     ]
+    },
+    {
+     "misura": "300 euro per la salute agli over 75",
+     "cosa_cambia": "Per chi ha compiuto 75 anni entro il 2026 e nel 2025 ha avuto pensioni fino a 28.000 euro. Il testo iniziale prevedeva una carta.",
+     "per_chi": "Pensionati con almeno 75 anni",
+     "euro": {
+      "2027": 1645000000
+     },
+     "segno": "costa",
+     "valore_testo": "",
+     "articolo": "53 c. 1",
+     "cambia": "Il Governo propone un contributo accreditato sulla pensione al posto della carta: domanda all'INPS entro il 31 maggio 2027, spese tracciate entro fine anno, recupero di quanto non speso.",
+     "rimandi_cambia": [
+      [
+       "em53.33",
+       "testo"
+      ],
+      [
+       "vq4",
+       "p. 8 del PDF"
+      ]
+     ],
+     "rimandi": [
+      [
+       "ddl",
+       "art. 53, p. 96 del PDF"
+      ],
+      [
+       "d1",
+       "articolo 53, commi 1 e 2, p. 270 del PDF"
+      ]
+     ]
+    },
+    {
+     "misura": "Assegno per gli anziani gravemente non autosufficienti",
+     "cosa_cambia": "La prova in corso è prorogata al 31 dicembre 2027 e la soglia ISEE sale da 6.000 a 12.000 euro. A luglio 2026 le domande erano 7.000, accolte nel 61% dei casi.",
+     "per_chi": "Anziani non autosufficienti",
+     "euro": {
+      "2027": 136000000
+     },
+     "segno": "costa",
+     "valore_testo": "",
+     "articolo": "53 c. 3",
+     "cambia": "",
+     "rimandi_cambia": [],
+     "rimandi": [
+      [
+       "ddl",
+       "art. 53, p. 96 del PDF"
+      ],
+      [
+       "d1",
+       "articolo 53, comma 3, p. 273 del PDF"
+      ]
+     ]
+    },
+    {
+     "misura": "Ape sociale",
+     "cosa_cambia": "Prorogata al 2027: a 63 anni e 6 mesi per disoccupati, chi assiste un familiare, invalidi e lavori gravosi.",
+     "per_chi": "Lavoratori in difficoltà",
+     "euro": {
+      "2027": 180000000,
+      "2028": 370000000
+     },
+     "segno": "costa",
+     "valore_testo": "",
+     "articolo": "51",
+     "cambia": "Il Governo propone di aprirla anche a chi ha iniziato a versare dal 1996.",
+     "rimandi_cambia": [
+      [
+       "em51.11",
+       "testo"
+      ]
+     ],
+     "rimandi": [
+      [
+       "ddl",
+       "art. 51, p. 95 del PDF"
+      ],
+      [
+       "d1",
+       "articolo 51, p. 266 del PDF"
+      ]
+     ]
+    },
+    {
+     "misura": "Fondo per uscire prima dal lavoro",
+     "cosa_cambia": "850 milioni l'anno fino al 2029. Il testo non dice come saranno usati: rinvia a un'altra legge.",
+     "per_chi": "Lavoratori vicini alla pensione",
+     "euro": {
+      "2027": 850000000,
+      "2028": 850000000
+     },
+     "segno": "costa",
+     "valore_testo": "",
+     "articolo": "52",
+     "cambia": "",
+     "rimandi_cambia": [],
+     "rimandi": [
+      [
+       "ddl",
+       "art. 52, p. 96 del PDF"
+      ],
+      [
+       "d1",
+       "articolo 52, p. 269 del PDF"
+      ]
+     ]
+    },
+    {
+     "misura": "Liquidazione dei dipendenti pubblici",
+     "cosa_cambia": "Chi va in pensione per età la riceverà dopo 9 mesi nel 2027, 6 nel 2028, 3 nel 2029 e subito dal 2030. Le rate spariscono dal 2035.",
+     "per_chi": "Dipendenti pubblici",
+     "euro": {
+      "2028": 337000000,
+      "2029": 701000000
+     },
+     "segno": "costa",
+     "valore_testo": "337 milioni nel 2028",
+     "articolo": "50",
+     "cambia": "",
+     "rimandi_cambia": [],
+     "rimandi": [
+      [
+       "ddl",
+       "art. 50, p. 94 del PDF"
+      ],
+      [
+       "d1",
+       "articolo 50, p. 261 del PDF"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sanita",
+   "titolo": "Sanità",
+   "intro": "Il Fondo sanitario passa da 142,9 a 146,3 miliardi: 3,4 in più. Di questi, 2,4 vengono da questa legge; il resto era già stato deciso negli anni scorsi.",
+   "rimandi": [
+    [
+     "upb",
+     "p. 134 del PDF"
+    ],
+    [
+     "cdm",
+     "sezione «Sanità e previdenza»"
+    ]
+   ],
+   "misure": [
+    {
+     "misura": "Più soldi al Servizio sanitario",
+     "cosa_cambia": "L'aumento finanzia fra l'altro le tariffe dei ricoveri, l'indennità di pronto soccorso e le ore in più contro le liste d'attesa.",
+     "per_chi": "Servizio sanitario e Regioni",
+     "euro": {
+      "2027": 2365000000,
+      "2028": 2352000000
+     },
+     "segno": "costa",
+     "valore_testo": "",
+     "articolo": "69 c. 1",
+     "cambia": "I relatori propongono di prorogare a fine 2027 l'assunzione stabile dei precari della sanità.",
+     "rimandi_cambia": [
+      [
+       "em69.0312",
+       "testo"
+      ]
+     ],
+     "rimandi": [
+      [
+       "ddl",
+       "art. 69, p. 114 del PDF"
+      ],
+      [
+       "d1",
+       "articolo 69, commi 1 e 7, p. 342 del PDF"
+      ]
+     ]
+    },
+    {
+     "misura": "Ore aggiuntive contro le liste d'attesa",
+     "cosa_cambia": "Le Regioni possono pagare più ore a medici e personale: 213 milioni per i medici, 87 per gli altri. Sono compresi nell'aumento del Fondo.",
+     "per_chi": "Pazienti in lista e personale",
+     "euro": {
+      "2027": 300000000
+     },
+     "segno": "costa",
+     "valore_testo": "",
+     "articolo": "69 c. 4",
+     "cambia": "",
+     "rimandi_cambia": [],
+     "rimandi": [
+      [
+       "ddl",
+       "art. 69, p. 114 del PDF"
+      ],
+      [
+       "d1",
+       "articolo 69, comma 4, p. 353 del PDF"
+      ]
+     ]
+    },
+    {
+     "misura": "Tariffe dei ricoveri",
+     "cosa_cambia": "Aumentano i rimborsi agli ospedali per i ricoveri. Sono compresi nell'aumento del Fondo.",
+     "per_chi": "Ospedali pubblici e privati accreditati",
+     "euro": {
+      "2027": 500000000
+     },
+     "segno": "costa",
+     "valore_testo": "",
+     "articolo": "69 c. 2",
+     "cambia": "",
+     "rimandi_cambia": [],
+     "rimandi": [
+      [
+       "ddl",
+       "art. 69, p. 114 del PDF"
+      ],
+      [
+       "d1",
+       "articolo 69, comma 2, p. 348 del PDF"
+      ]
+     ]
+    },
+    {
+     "misura": "Alzheimer e altre demenze",
+     "cosa_cambia": "Una quota dell'aumento è riservata a queste cure per il 2027.",
+     "per_chi": "Malati e famiglie",
+     "euro": {
+      "2027": 100000000
+     },
+     "segno": "costa",
+     "valore_testo": "",
+     "articolo": "69 c. 3",
+     "cambia": "",
+     "rimandi_cambia": [],
+     "rimandi": [
+      [
+       "ddl",
+       "art. 69, p. 114 del PDF"
+      ],
+      [
+       "d1",
+       "articolo 69, comma 3, p. 351 del PDF"
+      ]
+     ]
+    },
+    {
+     "misura": "Farmaci nuovi prima del rimborso",
+     "cosa_cambia": "In prova fino al 2029: fino a 70 milioni l'anno per avere medicinali non ancora rimborsabili.",
+     "per_chi": "Pazienti senza alternative",
+     "euro": {},
+     "segno": null,
+     "valore_testo": "fino a 70 milioni l'anno, già nel Fondo farmaci innovativi",
+     "articolo": "72",
+     "cambia": "",
+     "rimandi_cambia": [],
+     "rimandi": [
+      [
+       "ddl",
+       "art. 72, p. 120 del PDF"
+      ],
+      [
+       "d1",
+       "articolo 72, p. 371 del PDF"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "imprese",
+   "titolo": "Imprese ed energia",
+   "intro": "Gran parte degli aiuti per l'energia usa lo spazio di deficit in più concesso dalle regole europee.",
+   "rimandi": [
+    [
+     "ds",
+     "p. 13 del PDF"
+    ]
+   ],
+   "misure": [
+    {
+     "misura": "Investimenti nel Mezzogiorno",
+     "cosa_cambia": "Più soldi al credito d'imposta della Zona economica speciale: il totale arriva a 2,4 miliardi nel 2027.",
+     "per_chi": "Imprese che investono nel Sud",
+     "euro": {
+      "2027": 1400000000,
+      "2028": 500000000
+     },
+     "segno": "costa",
+     "valore_testo": "",
+     "articolo": "85",
+     "cambia": "",
+     "rimandi_cambia": [],
+     "rimandi": [
+      [
+       "ddl",
+       "art. 85, p. 140 del PDF"
+      ],
+      [
+       "d2",
+       "articolo 85, p. 69 del PDF"
+      ]
+     ]
+    },
+    {
+     "misura": "Elettricità per le piccole e medie imprese",
+     "cosa_cambia": "Un contributo fino a metà del prezzo all'ingrosso, per al massimo metà dei consumi. L'impresa deve reinvestirlo tutto in energia pulita o efficienza. Serve il sì della Commissione europea.",
+     "per_chi": "Piccole e medie imprese",
+     "euro": {
+      "2027": 1000000000,
+      "2028": 1430000000
+     },
+     "segno": "costa",
+     "valore_testo": "",
+     "articolo": "83",
+     "cambia": "",
+     "rimandi_cambia": [],
+     "rimandi": [
+      [
+       "ddl",
+       "art. 83, p. 134 del PDF"
+      ],
+      [
+       "d2",
+       "articolo 83, p. 58 del PDF"
+      ]
+     ]
+    },
+    {
+     "misura": "Dighe e centrali idroelettriche",
+     "cosa_cambia": "Contributi per le manutenzioni dal 2028 al 2030, in cambio di una parte dell'energia a prezzo regolato.",
+     "per_chi": "Gestori e utenti elettrici",
+     "euro": {},
+     "segno": "costa",
+     "valore_testo": "800 milioni fra 2028 e 2030",
+     "articolo": "78",
+     "cambia": "I relatori propongono di riscrivere l'articolo: per le concessioni in corso la quota di energia a prezzo regolato sarebbe fra il 15 e il 25%.",
+     "rimandi_cambia": [
+      [
+       "em78.24",
+       "testo"
+      ]
+     ],
+     "rimandi": [
+      [
+       "ddl",
+       "art. 78, p. 127 del PDF"
+      ],
+      [
+       "d2",
+       "articolo 78, p. 25 del PDF"
+      ]
+     ]
+    },
+    {
+     "misura": "Tasse su plastica e bibite zuccherate",
+     "cosa_cambia": "Rinviate di altri sei mesi, al 1° luglio 2027.",
+     "per_chi": "Produttori di imballaggi e bevande",
+     "euro": {},
+     "segno": "costa",
+     "valore_testo": "146,1 milioni per la plastica e 170,1 per le bibite nel 2027",
+     "articolo": "40",
+     "cambia": "",
+     "rimandi_cambia": [],
+     "rimandi": [
+      [
+       "ddl",
+       "art. 40, p. 75 del PDF"
+      ],
+      [
+       "d1",
+       "articolo 40, p. 216 del PDF"
+      ]
+     ]
+    },
+    {
+     "misura": "Fondo di garanzia per le PMI",
+     "cosa_cambia": "Il disegno di legge non ne parlava.",
+     "per_chi": "Piccole imprese e Terzo settore",
+     "euro": {},
+     "segno": null,
+     "valore_testo": "non era nel testo iniziale",
+     "articolo": "nuovo",
+     "cambia": "Il Governo propone di rendere permanenti le regole transitorie, con garanzie fino a 5 milioni per impresa.",
+     "rimandi_cambia": [
+      [
+       "em86.0114",
+       "testo"
+      ],
+      [
+       "vq2",
+       "articolo 86-bis"
+      ]
+     ],
+     "rimandi": [
+      [
+       "em86.0114",
+       "testo"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "stato",
+   "titolo": "Treni, scuola, sicurezza e difesa",
+   "intro": "Ferrovie e difesa sono le voci di spesa più grandi di questo tema.",
+   "rimandi": [
+    [
+     "ds",
+     "p. 10 del PDF"
+    ]
+   ],
+   "misure": [
+    {
+     "misura": "Ferrovie",
+     "cosa_cambia": "Finanziamento dei contratti con Rete ferroviaria italiana per manutenzione, sicurezza e nuove opere.",
+     "per_chi": "Chi viaggia in treno",
+     "euro": {},
+     "segno": "costa",
+     "valore_testo": "2.790 milioni nel 2027",
+     "articolo": "77",
+     "cambia": "",
+     "rimandi_cambia": [],
+     "rimandi": [
+      [
+       "ddl",
+       "art. 77, p. 125 del PDF"
+      ],
+      [
+       "d2",
+       "articolo 77, p. 19 del PDF"
+      ],
+      [
+       "ds",
+       "p. 10 del PDF"
+      ]
+     ]
+    },
+    {
+     "misura": "Scuola: meno posti dal 2027/28",
+     "cosa_cambia": "Il testo iniziale toglie 4.925 posti di docente e 2.049 di personale ATA.",
+     "per_chi": "Scuole statali",
+     "euro": {
+      "2027": 83900000,
+      "2028": 251700000
+     },
+     "segno": "porta",
+     "valore_testo": "",
+     "articolo": "66 c. 5 lett. a",
+     "cambia": "Il Governo propone di cancellare il taglio.",
+     "rimandi_cambia": [
+      [
+       "em4.047",
+       "testo"
+      ]
+     ],
+     "rimandi": [
+      [
+       "ddl",
+       "art. 66, p. 109 del PDF"
+      ],
+      [
+       "d1",
+       "articolo 66, comma 5, lettera a), p. 319 del PDF"
+      ]
+     ]
+    },
+    {
+     "misura": "Meno assunzioni negli uffici pubblici",
+     "cosa_cambia": "Nel 2027 gli uffici statali possono spendere per nuove assunzioni il 75% del costo di chi è uscito, invece del 100%.",
+     "per_chi": "Amministrazioni dello Stato",
+     "euro": {
+      "2027": 130500000
+     },
+     "segno": "porta",
+     "valore_testo": "",
+     "articolo": "66 c. 1",
+     "cambia": "",
+     "rimandi_cambia": [],
+     "rimandi": [
+      [
+       "ddl",
+       "art. 66, p. 109 del PDF"
+      ],
+      [
+       "d1",
+       "articolo 66, comma 1, p. 311 del PDF"
+      ]
+     ]
+    },
+    {
+     "misura": "Polizia locale",
+     "cosa_cambia": "I Comuni possono assumere a tempo indeterminato.",
+     "per_chi": "Comuni",
+     "euro": {
+      "2027": 45000000
+     },
+     "segno": "costa",
+     "valore_testo": "",
+     "articolo": "102",
+     "cambia": "",
+     "rimandi_cambia": [],
+     "rimandi": [
+      [
+       "ddl",
+       "art. 102, p. 168 del PDF"
+      ],
+      [
+       "d2",
+       "articolo 102, p. 133 del PDF"
+      ]
+     ]
+    },
+    {
+     "misura": "Difesa",
+     "cosa_cambia": "Nuovo fondo, missioni all'estero, carabinieri ausiliari. Con i rifinanziamenti della seconda parte della legge la spesa del Ministero sale di 4.525 milioni nel 2027.",
+     "per_chi": "Forze armate",
+     "euro": {},
+     "segno": "costa",
+     "valore_testo": "4.525 milioni in più al Ministero nel 2027",
+     "articolo": "92",
+     "cambia": "Il Governo propone di portare gli organici da 160.377 a 164.185 unità e un fondo per le pensioni di militari, polizia e vigili del fuoco dal 2030.",
+     "rimandi_cambia": [
+      [
+       "em52.073",
+       "testo"
+      ]
+     ],
+     "rimandi": [
+      [
+       "ddl",
+       "art. 92, p. 147 del PDF"
+      ],
+      [
+       "d2",
+       "articolo 92, p. 102 del PDF"
+      ],
+      [
+       "ds",
+       "p. 11 del PDF"
+      ]
+     ]
+    },
+    {
+     "misura": "Cause perse dallo Stato",
+     "cosa_cambia": "Rifinanziato il fondo per pagare le sentenze italiane ed europee.",
+     "per_chi": "Conti dello Stato",
+     "euro": {
+      "2027": 1900000000
+     },
+     "segno": "costa",
+     "valore_testo": "",
+     "articolo": "137 c. 2",
+     "cambia": "Il Governo propone 60 milioni in più.",
+     "rimandi_cambia": [
+      [
+       "em4.047",
+       "testo"
+      ]
+     ],
+     "rimandi": [
+      [
+       "ddl",
+       "art. 137, p. 216 del PDF"
+      ],
+      [
+       "d2",
+       "articolo 137, comma 2, p. 343 del PDF"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "coperture",
+   "titolo": "Chi paga",
+   "intro": "Le risorse valgono circa 12,9 miliardi nel 2027, contro 26,8 di interventi. Il resto è deficit in più. La Corte dei conti nota che solo il 30% circa delle entrate del 2027 è permanente: il 45% è gettito anticipato.",
+   "rimandi": [
+    [
+     "upb",
+     "tab. 2.5, p. 27 del PDF"
+    ],
+    [
+     "cdc",
+     "p. 140 del PDF"
+    ]
+   ],
+   "misure": [
+    {
+     "misura": "Banche e assicurazioni: 3 punti di IRES in più",
+     "cosa_cambia": "Per il 2027 e il 2028, secondo il testo iniziale.",
+     "per_chi": "Banche e assicurazioni",
+     "euro": {
+      "2027": 783700000,
+      "2028": 694600000
+     },
+     "segno": "porta",
+     "valore_testo": "",
+     "articolo": "18",
+     "cambia": "Il Governo propone di cancellare l'articolo.",
+     "rimandi_cambia": [
+      [
+       "em4.047",
+       "testo"
+      ]
+     ],
+     "rimandi": [
+      [
+       "ddl",
+       "art. 18, p. 37 del PDF"
+      ],
+      [
+       "d1",
+       "articolo 18, p. 96 del PDF"
+      ]
+     ]
+    },
+    {
+     "misura": "Banche e assicurazioni: meno spese deducibili",
+     "cosa_cambia": "Secondo il testo iniziale ai fini IRAP si deduce il 30% di alcune spese, invece del 90%.",
+     "per_chi": "Banche e assicurazioni",
+     "euro": {
+      "2027": 1329400000,
+      "2028": 1545300000
+     },
+     "segno": "porta",
+     "valore_testo": "",
+     "articolo": "19",
+     "cambia": "Il Governo propone una regola diversa: il 23% delle spese sopra una franchigia si deduce in sette anni.",
+     "rimandi_cambia": [
+      [
+       "em4.047",
+       "testo"
+      ]
+     ],
+     "rimandi": [
+      [
+       "ddl",
+       "art. 19, p. 38 del PDF"
+      ],
+      [
+       "d1",
+       "articolo 19, p. 109 del PDF"
+      ]
+     ]
+    },
+    {
+     "misura": "Banche: deduzioni rinviate",
+     "cosa_cambia": "Una parte delle deduzioni del 2027 slitta al 2028 e 2029. È un anticipo: negli anni dopo le entrate calano.",
+     "per_chi": "Banche e assicurazioni",
+     "euro": {
+      "2027": 2073000000
+     },
+     "segno": "porta",
+     "valore_testo": "",
+     "articolo": "20",
+     "cambia": "",
+     "rimandi_cambia": [],
+     "rimandi": [
+      [
+       "ddl",
+       "art. 20, p. 40 del PDF"
+      ],
+      [
+       "d1",
+       "articolo 20, p. 119 del PDF"
+      ]
+     ]
+    },
+    {
+     "misura": "Tassa sulle transazioni finanziarie",
+     "cosa_cambia": "L'aliquota raddoppia, dallo 0,4% allo 0,8%.",
+     "per_chi": "Chi compra azioni",
+     "euro": {
+      "2027": 1380000000
+     },
+     "segno": "porta",
+     "valore_testo": "",
+     "articolo": "15",
+     "cambia": "",
+     "rimandi_cambia": [],
+     "rimandi": [
+      [
+       "ddl",
+       "art. 15, p. 33 del PDF"
+      ],
+      [
+       "d1",
+       "articolo 15, p. 85 del PDF"
+      ]
+     ]
+    },
+    {
+     "misura": "Imprese dell'energia: più IRAP",
+     "cosa_cambia": "L'aliquota sale all'8,9% nel 2027 e al 6,9% nel 2028 e 2029.",
+     "per_chi": "Imprese energetiche",
+     "euro": {
+      "2027": 734200000,
+      "2028": 873800000
+     },
+     "segno": "porta",
+     "valore_testo": "",
+     "articolo": "21",
+     "cambia": "",
+     "rimandi_cambia": [],
+     "rimandi": [
+      [
+       "ddl",
+       "art. 21, p. 40 del PDF"
+      ],
+      [
+       "d1",
+       "articolo 21, p. 131 del PDF"
+      ]
+     ]
+    },
+    {
+     "misura": "Slot: si può giocare di più",
+     "cosa_cambia": "Nelle slot la giocata massima raddoppia, da 1 a 2 euro, e la vincita massima arriva a 200 euro. Cambia anche il prelievo dello Stato.",
+     "per_chi": "Operatori del gioco e giocatori",
+     "euro": {
+      "2027": 334000000,
+      "2028": 365000000
+     },
+     "segno": "porta",
+     "valore_testo": "",
+     "articolo": "23",
+     "cambia": "",
+     "rimandi_cambia": [],
+     "rimandi": [
+      [
+       "ddl",
+       "art. 23, p. 42 del PDF"
+      ],
+      [
+       "d1",
+       "articolo 23, p. 139 del PDF"
+      ]
+     ]
+    },
+    {
+     "misura": "Sigarette e prodotti da fumo",
+     "cosa_cambia": "Gli aumenti previsti dal 2028 partono sei mesi prima.",
+     "per_chi": "Fumatori",
+     "euro": {},
+     "segno": "porta",
+     "valore_testo": "",
+     "articolo": "33",
+     "cambia": "",
+     "rimandi_cambia": [],
+     "rimandi": [
+      [
+       "ddl",
+       "art. 33, p. 56 del PDF"
+      ],
+      [
+       "d1",
+       "articolo 33, p. 173 del PDF"
+      ]
+     ]
+    },
+    {
+     "misura": "Ritenuta sui pagamenti fra imprese",
+     "cosa_cambia": "Sale all'1% nel 2028 e al 2% dal 2029. È un acconto sulle imposte.",
+     "per_chi": "Imprese",
+     "euro": {
+      "2028": 734500000
+     },
+     "segno": "porta",
+     "valore_testo": "734,5 milioni nel 2028",
+     "articolo": "35",
+     "cambia": "Il Governo propone di salire ancora, fino al 3% dal 2032.",
+     "rimandi_cambia": [
+      [
+       "em4.047",
+       "testo"
+      ]
+     ],
+     "rimandi": [
+      [
+       "ddl",
+       "art. 35, p. 69 del PDF"
+      ],
+      [
+       "d1",
+       "articolo 35, p. 189 del PDF"
+      ]
+     ]
+    },
+    {
+     "misura": "Crediti del Superbonus in dieci anni",
+     "cosa_cambia": "Secondo il testo iniziale la quota 2027 dei crediti del 2023 si usa in dieci rate. Non cambia il deficit, ma nel 2027 riduce di 18,5 miliardi i soldi che lo Stato deve trovare.",
+     "per_chi": "Banche e imprese con crediti edilizi",
+     "euro": {},
+     "segno": null,
+     "valore_testo": "18.483 milioni spostati negli anni",
+     "articolo": "37 c. 1",
+     "cambia": "Il Governo propone di cancellare la norma.",
+     "rimandi_cambia": [
+      [
+       "em37.43",
+       "testo"
+      ],
+      [
+       "b17",
+       "seduta del 17 dicembre"
+      ]
+     ],
+     "rimandi": [
+      [
+       "ddl",
+       "art. 37, p. 69 del PDF"
+      ],
+      [
+       "d1",
+       "articolo 37, p. 193 del PDF"
+      ]
+     ]
+    },
+    {
+     "misura": "Tagli ai Ministeri",
+     "cosa_cambia": "Meno spese correnti dal 2027. Altri 1.627,1 milioni di investimenti sono rinviati dal 2027 agli anni 2030-2032.",
+     "per_chi": "Ministeri",
+     "euro": {
+      "2027": 234100000,
+      "2028": 241500000
+     },
+     "segno": "porta",
+     "valore_testo": "",
+     "articolo": "135 c. 2",
+     "cambia": "",
+     "rimandi_cambia": [],
+     "rimandi": [
+      [
+       "ddl",
+       "art. 135, p. 211 del PDF"
+      ],
+      [
+       "d2",
+       "articolo 135, comma 2, p. 320 del PDF"
+      ]
+     ]
+    },
+    {
+     "misura": "Pacchi dall'estero: via i 2 euro",
+     "cosa_cambia": "Cancellato il contributo sulle spedizioni sotto i 150 euro, perché arrivano nuove regole europee.",
+     "per_chi": "Chi compra online fuori dall'Europa",
+     "euro": {
+      "2027": 245000000
+     },
+     "segno": "costa",
+     "valore_testo": "",
+     "articolo": "30",
+     "cambia": "",
+     "rimandi_cambia": [],
+     "rimandi": [
+      [
+       "ddl",
+       "art. 30, p. 53 del PDF"
+      ],
+      [
+       "d1",
+       "articolo 30, p. 164 del PDF"
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "atto": {
+  "titolo": "Bilancio di previsione dello Stato per l'anno finanziario 2027 e bilancio pluriennale per il triennio 2027-2029",
+  "approvato_cdm": "28 ottobre 2026",
+  "camera": "3174-bis",
+  "senato": null,
+  "stato": "Non è ancora legge. Il testo è alla Camera (C. 3174-bis). La Commissione Bilancio ha finito l'esame nella notte fra il 18 e il 19 dicembre, secondo la stampa; l'Aula comincia il 20 dicembre, poi tocca al Senato. Va approvata entro il 31 dicembre. Qui trovi il testo di partenza e le modifiche proposte da Governo e relatori. <b>Il testo uscito dalla Commissione non è ancora pubblicato</b>: lo leggeremo appena c'è.",
+  "rimandi": [
+   [
+    "ddl",
+    "frontespizio"
+   ],
+   [
+    "sky19",
+    "articolo"
+   ],
+   [
+    "b17",
+    "ultimo resoconto pubblicato"
+   ]
   ],
-  "in_breve": [
-    {
-      "testo": "La manovra vale <b>circa 26 miliardi di euro nel 2027</b> e 27 miliardi nel 2028, secondo il Governo. Per pagarla il Governo indica in prevalenza «l'attivazione delle clausole» (gli spazi di flessibilità delle regole europee), più entrate da settore finanziario, giochi ed energia e un contributo dei Ministeri.",
-      "rimandi": [
-        [
-          "cdm",
-          "sezione «DDL Bilancio 2027», terzo e quarto paragrafo"
-        ]
-      ]
-    },
-    {
-      "testo": "Il deficit (quanto le spese pubbliche superano le entrate) è programmato al <b>3,4% del PIL nel 2027</b>: senza la manovra sarebbe al 2,9%. Il debito pubblico arriva al 138,5% del PIL nel 2027 e poi scende.",
-      "rimandi": [
-        [
-          "dpfp",
-          "Tavola di sintesi, p. X"
-        ],
-        [
-          "dpb",
-          "p. 9 e p. 12"
-        ]
-      ]
-    },
-    {
-      "testo": "Per <b>difesa ed energia</b> il Governo usa la «clausola di salvaguardia nazionale», una regola europea che permette di spendere di più senza violare i limiti concordati: fino a 0,3 punti di PIL per la difesa e 0,3 per l'energia, nel 2027 e nel 2028.",
-      "rimandi": [
-        [
-          "dpb",
-          "p. 8"
-        ],
-        [
-          "dpfp",
-          "p. 59"
-        ]
-      ]
-    },
-    {
-      "testo": "Il <b>Fondo sanitario nazionale</b> cresce di 3,4 miliardi e arriva a 146,3 miliardi nel 2027. Per chi ha più di 75 anni e una pensione fino a 28.000 euro è previsto un buono da 300 euro per spese sanitarie.",
-      "rimandi": [
-        [
-          "cdm",
-          "sezione «Sanità e previdenza»"
-        ]
-      ]
-    },
-    {
-      "testo": "Tra gli interventi del 2027, le più grandi sono <b>famiglia e spesa sociale</b> (0,21% del PIL) e <b>difesa</b> (0,19%). Tra le coperture, la più grande è a carico del <b>settore finanziario</b> (0,21% del PIL).",
-      "rimandi": [
-        [
-          "dpb",
-          "Tabella I.6-1, p. 11"
-        ]
-      ]
-    },
-    {
-      "testo": "Al 2 novembre il testo <b>non risulta ancora presentato alle Camere</b>: articoli, relazione tecnica e cifre misura per misura arriveranno con il disegno di legge. Audizioni ed emendamenti seguiranno.",
-      "rimandi": [
-        [
-          "conv3",
-          "ordine del giorno"
-        ],
-        [
-          "conv4",
-          "ordine del giorno"
-        ]
-      ]
-    }
+  "verifiche": [
+   {
+    "cosa": "Testo approvato dalla Commissione (C. 3174-bis-A)",
+    "esito": "non ancora pubblicato il 19 dicembre",
+    "dove": "scheda del C. 3174-bis su camera.it"
+   },
+   {
+    "cosa": "Resoconto con i voti del 18 e 19 dicembre",
+    "esito": "non ancora pubblicato; l'ultimo è del 17 dicembre",
+    "dove": "bollettino della V Commissione"
+   },
+   {
+    "cosa": "Emendamenti registrati come approvati",
+    "esito": "1 (il 3.5): gli esiti degli altri mancano ancora",
+    "dove": "archivio delle proposte emendative"
+   },
+   {
+    "cosa": "Sito del Senato",
+    "esito": "non consultato: ha un controllo anti-robot",
+    "dove": "senato.it"
+   }
+  ]
+ },
+ "in_breve": [
+  {
+   "testo": "Nel 2027 gli interventi valgono <b>26,8 miliardi</b> e le coperture 12,9. La differenza è deficit, che sale al <b>3,4% del PIL</b>: senza manovra sarebbe al 2,9%.",
+   "rimandi": [
+    [
+     "upb",
+     "tab. 2.5, p. 27 del PDF"
+    ],
+    [
+     "dpfp",
+     "Tavola di sintesi, p. X"
+    ]
+   ]
+  },
+  {
+   "testo": "Fra le somme più grandi del 2027 ci sono quelle per <b>difesa</b> (4,5 miliardi in più al Ministero), <b>ferrovie</b> (2,8) e <b>sanità</b> (2,4).",
+   "rimandi": [
+    [
+     "ds",
+     "p. 10 e 11 del PDF"
+    ]
+   ]
+  },
+  {
+   "testo": "Il taglio dell'IRPEF aiuta chi guadagna <b>più di 50.000 euro</b>, circa l'8% dei contribuenti, e vale per un anno. Resta invece per sempre l'esenzione dal bollo per un'auto fino a 80 kW.",
+   "rimandi": [
+    [
+     "upb",
+     "p. 55 del PDF"
+    ]
+   ]
+  },
+  {
+   "testo": "Le pensioni sopra circa <b>31.800 euro lordi l'anno</b> crescono meno dell'inflazione. Secondo l'Istat riguarda poco più di 3,5 milioni di persone.",
+   "rimandi": [
+    [
+     "upb",
+     "p. 67 del PDF"
+    ],
+    [
+     "istat",
+     "p. 12 del PDF"
+    ]
+   ]
+  },
+  {
+   "testo": "In Parlamento il Governo ha proposto di <b>cancellare</b> il taglio dei posti a scuola, la rateizzazione dei crediti del Superbonus e l'IRES in più per le banche.",
+   "rimandi": [
+    [
+     "em4.047",
+     "testo"
+    ],
+    [
+     "em37.43",
+     "testo"
+    ]
+   ]
+  },
+  {
+   "testo": "Molte misure durano un anno. Per la Corte dei conti toccherà al prossimo Parlamento decidere se rinnovarle.",
+   "rimandi": [
+    [
+     "cdc",
+     "p. 140 del PDF"
+    ]
+   ]
+  }
+ ],
+ "audizioni": {
+  "documenti": 90,
+  "illeggibili": [
+   "SIGEA n. 1 (12/11/2026)",
+   "Sumai nazionale (10/11/2026)",
+   "ANIA",
+   "Assoholding",
+   "UPI"
   ],
   "temi": [
-    {
-      "id": "conti",
-      "titolo": "I conti pubblici",
-      "intro": "La manovra cambia i conti rispetto a come andrebbero «a legislazione vigente», cioè senza nuove leggi. Il Governo usa più spazio per difesa ed energia; il deficit sale nel 2027 e nel 2028 e poi torna a scendere.",
-      "misure": [
-        {
-          "misura": "Dimensione della manovra",
-          "cosa_cambia": "Interventi per circa 26 miliardi nel 2027 e 27 miliardi nel 2028.",
-          "per_chi": "Tutti",
-          "euro": {
-            "2027": 26000000000,
-            "2028": 27000000000
-          },
-          "valore_testo": "",
-          "articolo": null,
-          "rimandi": [
-            [
-              "cdm",
-              "sezione «DDL Bilancio 2027», terzo paragrafo"
-            ]
-          ]
-        },
-        {
-          "misura": "Deficit programmato",
-          "cosa_cambia": "Il deficit sale al 3,4% del PIL nel 2027 e al 3,2% nel 2028 (senza manovra: 2,9% e 2,7%), poi scende al 2,3% nel 2029.",
-          "per_chi": "Conti dello Stato",
-          "euro": {},
-          "valore_testo": "+0,5 punti di PIL nel 2027",
-          "articolo": null,
-          "rimandi": [
-            [
-              "dpb",
-              "p. 9"
-            ],
-            [
-              "dpfp",
-              "Tavola di sintesi, p. X"
-            ]
-          ]
-        },
-        {
-          "misura": "Clausola di salvaguardia nazionale",
-          "cosa_cambia": "Fino a 0,3 punti di PIL l'anno per la difesa e 0,3 per l'energia nel 2027 e 2028 non contano nel limite di crescita della spesa concordato con l'Unione europea.",
-          "per_chi": "Difesa ed energia",
-          "euro": {},
-          "valore_testo": "fino a 0,6 punti di PIL l'anno",
-          "articolo": null,
-          "rimandi": [
-            [
-              "dpb",
-              "p. 8"
-            ],
-            [
-              "dpfp",
-              "p. 59"
-            ]
-          ]
-        }
-      ],
+   {
+    "tema": "I conti",
+    "voci": [
+     {
+      "chi": "Corte dei conti",
+      "cosa": "Manovra «nel complesso, prudente», ma con entrate in gran parte temporanee o anticipate.",
       "rimandi": [
-        [
-          "dpfp",
-          "Tavola di sintesi, p. X"
-        ],
-        [
-          "dpb",
-          "p. 8-9"
-        ]
+       [
+        "cdc",
+        "p. 139 del PDF"
+       ],
+       [
+        "cdc",
+        "p. 140 del PDF"
+       ]
       ]
-    },
-    {
-      "id": "fisco",
-      "titolo": "Fisco e redditi",
-      "intro": "Le misure fiscali pesano lo 0,09% del PIL nel 2027 e lo 0,21% nel 2028. La principale riguarda l'IRPEF, l'imposta sul reddito delle persone.",
-      "misure": [
-        {
-          "misura": "IRPEF al 33% fino a 55.000 euro",
-          "cosa_cambia": "L'aliquota IRPEF del 33% si estende ai redditi fino a 55.000 euro: una fascia più ampia di reddito paga il 33% invece dell'aliquota più alta.",
-          "per_chi": "Contribuenti IRPEF (la soglia di partenza sarà nel testo)",
-          "euro": {},
-          "valore_testo": "",
-          "articolo": null,
-          "rimandi": [
-            [
-              "cdm",
-              "sezione «Fisco e lavoro»"
-            ]
-          ]
-        },
-        {
-          "misura": "Imposta del 5% sugli aumenti da rinnovo dei contratti",
-          "cosa_cambia": "Confermata: gli aumenti di stipendio che arrivano dai rinnovi dei contratti nel settore privato pagano un'imposta fissa del 5% al posto dell'IRPEF.",
-          "per_chi": "Dipendenti del settore privato",
-          "euro": {},
-          "valore_testo": "",
-          "articolo": null,
-          "rimandi": [
-            [
-              "cdm",
-              "sezione «Fisco e lavoro»"
-            ]
-          ]
-        },
-        {
-          "misura": "Regime forfettario fino a 100.000 euro",
-          "cosa_cambia": "Il regime forfettario (un'imposta semplificata per le piccole partite IVA) si potrà usare fino a 100.000 euro di ricavi invece di 85.000, per le imposte sui redditi. Per l'IVA la soglia resta a 85.000 euro in attesa dell'autorizzazione europea.",
-          "per_chi": "Lavoratori autonomi e piccole imprese individuali",
-          "euro": {},
-          "valore_testo": "",
-          "articolo": null,
-          "rimandi": [
-            [
-              "cdm",
-              "sezione «Fisco e lavoro»"
-            ]
-          ]
-        },
-        {
-          "misura": "Detrazioni per le ristrutturazioni",
-          "cosa_cambia": "Confermate per il 2027 le detrazioni per i lavori di ristrutturazione edilizia.",
-          "per_chi": "Proprietari che ristrutturano casa",
-          "euro": {},
-          "valore_testo": "",
-          "articolo": null,
-          "rimandi": [
-            [
-              "cdm",
-              "sezione «Fisco e lavoro»"
-            ]
-          ]
-        },
-        {
-          "misura": "Bollo auto",
-          "cosa_cambia": "Diventa stabile l'esenzione dalla tassa automobilistica per i veicoli fino a 80 kW e per i motocicli.",
-          "per_chi": "Proprietari di veicoli fino a 80 kW e moto",
-          "euro": {},
-          "valore_testo": "",
-          "articolo": null,
-          "rimandi": [
-            [
-              "cdm",
-              "sezione «Fisco e lavoro»"
-            ]
-          ]
-        }
-      ],
+     },
+     {
+      "chi": "Ufficio parlamentare di bilancio",
+      "cosa": "Lo spazio di bilancio fino al 2029 sarebbe usato tutto: ogni nuova misura dovrà trovare nuove risorse.",
       "rimandi": [
-        [
-          "dpb",
-          "Tabella I.6-1, p. 11"
-        ]
+       [
+        "upb",
+        "p. 52 del PDF"
+       ]
       ]
-    },
-    {
-      "id": "lavoro",
-      "titolo": "Lavoro e giovani",
-      "intro": "Diverse misure riguardano i lavoratori giovani e le lavoratrici madri, e le imprese che assumono.",
-      "misure": [
-        {
-          "misura": "Imposta dell'1% sugli aumenti di reddito dei giovani",
-          "cosa_cambia": "Per il 2027, gli aumenti del reddito da lavoro dipendente dei giovani pagano un'imposta dell'1%, entro limiti di reddito e di importo.",
-          "per_chi": "Giovani lavoratori dipendenti",
-          "euro": {},
-          "valore_testo": "",
-          "articolo": null,
-          "rimandi": [
-            [
-              "cdm",
-              "sezione «Fisco e lavoro»"
-            ]
-          ]
-        },
-        {
-          "misura": "Sconti contributivi per chi assume",
-          "cosa_cambia": "Prorogati al 31 dicembre 2027 gli esoneri dai contributi per le assunzioni a tempo indeterminato di donne, giovani e lavoratori nelle Zone economiche speciali (ZES).",
-          "per_chi": "Imprese che assumono donne, giovani, lavoratori nelle ZES",
-          "euro": {},
-          "valore_testo": "",
-          "articolo": null,
-          "rimandi": [
-            [
-              "cdm",
-              "sezione «Fisco e lavoro»"
-            ]
-          ]
-        },
-        {
-          "misura": "Deduzione maggiorata per nuove assunzioni",
-          "cosa_cambia": "Nel 2027 l'impresa che assume può dedurre dalle tasse più del costo del nuovo dipendente: +80% per le lavoratrici madri, +40% per i giovani sotto i 36 anni.",
-          "per_chi": "Imprese che assumono",
-          "euro": {},
-          "valore_testo": "",
-          "articolo": null,
-          "rimandi": [
-            [
-              "cdm",
-              "sezione «Fisco e lavoro»"
-            ]
-          ]
-        },
-        {
-          "misura": "Fringe benefit fino a 2.000 euro per gli under 30",
-          "cosa_cambia": "I beni e servizi dati dal datore di lavoro oltre allo stipendio (fringe benefit) sono esenti fino a 2.000 euro per chi ha fino a 30 anni.",
-          "per_chi": "Lavoratori fino a 30 anni",
-          "euro": {},
-          "valore_testo": "",
-          "articolo": null,
-          "rimandi": [
-            [
-              "cdm",
-              "sezione «Fisco e lavoro»"
-            ]
-          ]
-        }
-      ],
+     },
+     {
+      "chi": "Banca d'Italia",
+      "cosa": "Le famiglie ne guadagnano poco, un po' di più quelle con reddito medio-basso. Il sistema delle tasse diventa più complicato.",
       "rimandi": [
-        [
-          "cdm",
-          "sezione «Fisco e lavoro»"
-        ]
+       [
+        "bdi",
+        "p. 21 del PDF"
+       ]
       ]
-    },
-    {
-      "id": "casa",
-      "titolo": "Casa e affitti",
-      "intro": "Le novità sulla casa riguardano la cedolare secca, l'imposta fissa sugli affitti che sostituisce l'IRPEF.",
-      "misure": [
-        {
-          "misura": "Cedolare secca sul canone concordato al 5%",
-          "cosa_cambia": "Per gli affitti a canone concordato (con prezzo fissato da accordi locali tra proprietari e inquilini) l'aliquota scende dal 10% al 5%, e all'1% se l'inquilino ha fino a 35 anni.",
-          "per_chi": "Proprietari che affittano a canone concordato",
-          "euro": {},
-          "valore_testo": "",
-          "articolo": null,
-          "rimandi": [
-            [
-              "cdm",
-              "sezione «Casa»"
-            ]
-          ]
-        },
-        {
-          "misura": "Cedolare secca sui negozi",
-          "cosa_cambia": "La cedolare secca si estende agli immobili commerciali.",
-          "per_chi": "Proprietari di immobili commerciali",
-          "euro": {},
-          "valore_testo": "",
-          "articolo": null,
-          "rimandi": [
-            [
-              "cdm",
-              "sezione «Casa»"
-            ]
-          ]
-        }
-      ],
+     },
+     {
+      "chi": "CNEL",
+      "cosa": "Prudente nei saldi. Troppe misure durano un anno e sono di importo piccolo.",
       "rimandi": [
-        [
-          "cdm",
-          "sezione «Casa»"
-        ]
+       [
+        "cnel",
+        "p. 9 del PDF"
+       ],
+       [
+        "cnel",
+        "p. 10 del PDF"
+       ]
       ]
-    },
-    {
-      "id": "famiglie",
-      "titolo": "Famiglie e figli",
-      "intro": "La voce «politiche per la famiglia e spesa sociale» è la più grande tra gli interventi del 2027: 0,21% del PIL.",
-      "misure": [
-        {
-          "misura": "Bonus mamme stabile",
-          "cosa_cambia": "Il bonus per le madri lavoratrici con almeno due figli e reddito da lavoro fino a 40.000 euro diventa stabile e più alto; vale anche per autonome e lavoratrici a tempo determinato.",
-          "per_chi": "Madri lavoratrici con almeno due figli",
-          "euro": {},
-          "valore_testo": "",
-          "articolo": null,
-          "rimandi": [
-            [
-              "cdm",
-              "sezione «Famiglia e natalità»"
-            ]
-          ]
-        },
-        {
-          "misura": "Fondo per la natalità",
-          "cosa_cambia": "Per ogni nato dal 2027 lo Stato apre un conto di risparmio e versa 100 euro l'anno fino alla maggiore età. Le famiglie possono aggiungere soldi, con una detrazione fiscale.",
-          "per_chi": "Nati dal 2027",
-          "euro": {},
-          "valore_testo": "100 euro l'anno per bambino",
-          "articolo": null,
-          "rimandi": [
-            [
-              "cdm",
-              "sezione «Famiglia e natalità»"
-            ]
-          ]
-        },
-        {
-          "misura": "Congedo parentale più lungo",
-          "cosa_cambia": "Il congedo pagato all'80%, da usare entro i 6 anni del bambino, passa da 3 a 4 mesi; 5 mesi per il secondo figlio e 6 dal terzo.",
-          "per_chi": "Genitori lavoratori dipendenti",
-          "euro": {},
-          "valore_testo": "",
-          "articolo": null,
-          "rimandi": [
-            [
-              "cdm",
-              "sezione «Famiglia e natalità»"
-            ]
-          ]
-        },
-        {
-          "misura": "Voucher baby-sitting per gli autonomi",
-          "cosa_cambia": "Un buono fino a 500 euro al mese, per al massimo 3 mesi, per baby-sitter e servizi per l'infanzia.",
-          "per_chi": "Genitori lavoratori autonomi",
-          "euro": {},
-          "valore_testo": "fino a 500 euro al mese per 3 mesi",
-          "articolo": null,
-          "rimandi": [
-            [
-              "cdm",
-              "sezione «Famiglia e natalità»"
-            ]
-          ]
-        }
-      ],
+     }
+    ]
+   },
+   {
+    "tema": "IRPEF",
+    "voci": [
+     {
+      "chi": "Ufficio parlamentare di bilancio",
+      "cosa": "Riguarda circa l'8% dei contribuenti, con un beneficio medio di 446 euro. Ne gode l'89% dei dirigenti, il 12% degli impiegati e l'1% degli operai.",
       "rimandi": [
-        [
-          "dpb",
-          "Tabella I.6-1, p. 11"
-        ]
+       [
+        "upb",
+        "p. 60 del PDF"
+       ],
+       [
+        "upb",
+        "p. 61 del PDF"
+       ]
       ]
-    },
-    {
-      "id": "sanita",
-      "titolo": "Sanità",
-      "intro": "Il Fondo sanitario nazionale è la somma che lo Stato dà alle Regioni per il Servizio sanitario. Nella tabella del Governo la sanità pesa lo 0,10% del PIL nel 2027.",
-      "misure": [
-        {
-          "misura": "Fondo sanitario nazionale +3,4 miliardi",
-          "cosa_cambia": "Il Fondo sale a 146,3 miliardi nel 2027. Le risorse vanno ad alzare i tetti del payback (il meccanismo per cui le aziende di farmaci e dispositivi restituiscono parte della spesa oltre i tetti), ad aggiornare le tariffe degli ospedali, a interventi per Alzheimer e demenze e all'indennità di pronto soccorso.",
-          "per_chi": "Servizio sanitario, Regioni, personale di pronto soccorso",
-          "euro": {
-            "2027": 3400000000
-          },
-          "valore_testo": "",
-          "articolo": null,
-          "rimandi": [
-            [
-              "cdm",
-              "sezione «Sanità e previdenza»"
-            ]
-          ]
-        },
-        {
-          "misura": "Buono salute per gli over 75",
-          "cosa_cambia": "Un buono di 300 euro per le spese sanitarie non coperte dal Servizio sanitario.",
-          "per_chi": "Persone sopra i 75 anni con pensione fino a 28.000 euro l'anno",
-          "euro": {},
-          "valore_testo": "300 euro a persona",
-          "articolo": null,
-          "rimandi": [
-            [
-              "cdm",
-              "sezione «Sanità e previdenza»"
-            ]
-          ]
-        }
-      ],
+     },
+     {
+      "chi": "Istat",
+      "cosa": "Circa 3,7 milioni di contribuenti, in media 450 euro.",
       "rimandi": [
-        [
-          "dpb",
-          "Tabella I.6-1, p. 11"
-        ]
+       [
+        "istat",
+        "p. 11 del PDF"
+       ]
       ]
-    },
-    {
-      "id": "pensioni",
-      "titolo": "Pensioni",
-      "intro": "Una sola misura annunciata sulle pensioni.",
-      "misure": [
-        {
-          "misura": "Fondo per l'uscita flessibile",
-          "cosa_cambia": "Nasce un fondo di 850 milioni per rendere più flessibile l'uscita dal lavoro di chi va in pensione con il sistema contributivo (quello calcolato sui contributi versati). Il comunicato non dice in quanti anni.",
-          "per_chi": "Lavoratori nel sistema contributivo",
-          "euro": {},
-          "valore_testo": "850 milioni (anni non indicati)",
-          "articolo": null,
-          "rimandi": [
-            [
-              "cdm",
-              "sezione «Sanità e previdenza»"
-            ]
-          ]
-        }
-      ],
+     },
+     {
+      "chi": "Confcommercio",
+      "cosa": "Accoglie con favore il taglio per il ceto medio.",
       "rimandi": [
-        [
-          "cdm",
-          "sezione «Sanità e previdenza»"
-        ]
+       [
+        "confcom",
+        "p. 4 del PDF"
+       ]
       ]
-    },
-    {
-      "id": "imprese",
-      "titolo": "Imprese, energia e Mezzogiorno",
-      "intro": "Il sostegno alle imprese pesa lo 0,14% del PIL nel 2027 e lo 0,18% nel 2028.",
-      "misure": [
-        {
-          "misura": "Credito d'imposta ZES unica",
-          "cosa_cambia": "Più risorse per lo sconto fiscale a chi investe nella Zona economica speciale unica del Mezzogiorno.",
-          "per_chi": "Imprese che investono nel Sud",
-          "euro": {
-            "2027": 2400000000,
-            "2028": 1250000000
-          },
-          "valore_testo": "",
-          "articolo": null,
-          "rimandi": [
-            [
-              "cdm",
-              "sezione «Imprese, energia e Mezzogiorno»"
-            ]
-          ]
-        },
-        {
-          "misura": "Energia per le imprese",
-          "cosa_cambia": "Sostegno al prezzo dell'elettricità per una parte dei consumi e più contributi per fotovoltaico, biometano e riconversione degli impianti a biogas.",
-          "per_chi": "Imprese",
-          "euro": {},
-          "valore_testo": "",
-          "articolo": null,
-          "rimandi": [
-            [
-              "dpb",
-              "p. 11"
-            ]
-          ]
-        },
-        {
-          "misura": "Plastic tax e sugar tax rinviate",
-          "cosa_cambia": "La sospensione delle imposte sulla plastica monouso e sulle bevande zuccherate è prorogata al 1° luglio 2027.",
-          "per_chi": "Produttori di imballaggi e bevande",
-          "euro": {},
-          "valore_testo": "",
-          "articolo": null,
-          "rimandi": [
-            [
-              "cdm",
-              "sezione «Imprese, energia e Mezzogiorno»"
-            ]
-          ]
-        },
-        {
-          "misura": "Cloud, agricoltura, pesca, turismo",
-          "cosa_cambia": "Finanziamenti per il cloud computing e misure per agricoltura, pesca e turismo. Il comunicato non indica le cifre.",
-          "per_chi": "Imprese dei settori indicati",
-          "euro": {},
-          "valore_testo": "",
-          "articolo": null,
-          "rimandi": [
-            [
-              "cdm",
-              "sezione «Imprese, energia e Mezzogiorno»"
-            ]
-          ]
-        }
-      ],
+     }
+    ]
+   },
+   {
+    "tema": "Pensioni",
+    "voci": [
+     {
+      "chi": "Istat",
+      "cosa": "Poco più di 3,5 milioni di pensionati riceverebbero nel 2027 in media 510 euro lordi in meno, 290 al netto delle tasse.",
       "rimandi": [
-        [
-          "dpb",
-          "Tabella I.6-1, p. 11"
-        ]
+       [
+        "istat",
+        "p. 12 del PDF"
+       ]
       ]
-    },
-    {
-      "id": "investimenti",
-      "titolo": "Investimenti, scuole e ospedali",
-      "intro": "Le infrastrutture pesano lo 0,13% del PIL nel 2027 e lo 0,15% nel 2028. Una parte passa dalla clausola per l'energia.",
-      "misure": [
-        {
-          "misura": "Ferrovie e strade",
-          "cosa_cambia": "Risorse per la rete ferroviaria e la rete stradale nazionale: potenziamento, manutenzione, sicurezza.",
-          "per_chi": "Chi viaggia, gestori delle reti",
-          "euro": {},
-          "valore_testo": "",
-          "articolo": null,
-          "rimandi": [
-            [
-              "cdm",
-              "sezione «Investimenti pubblici»"
-            ],
-            [
-              "dpb",
-              "p. 10"
-            ]
-          ]
-        },
-        {
-          "misura": "Efficienza energetica degli edifici pubblici",
-          "cosa_cambia": "Lavori per consumare meno energia in ospedali, scuole, università, enti di ricerca e impianti sportivi; il documento europeo cita anche i bacini idroelettrici.",
-          "per_chi": "Enti pubblici, scuole, ospedali",
-          "euro": {},
-          "valore_testo": "",
-          "articolo": null,
-          "rimandi": [
-            [
-              "cdm",
-              "sezione «Investimenti pubblici»"
-            ],
-            [
-              "dpb",
-              "p. 11"
-            ]
-          ]
-        }
-      ],
+     },
+     {
+      "chi": "Ufficio parlamentare di bilancio",
+      "cosa": "In proporzione al reddito perdono di più le pensioni fra 40.000 e 50.000 euro.",
       "rimandi": [
-        [
-          "dpb",
-          "Tabella I.6-1, p. 11"
-        ],
-        [
-          "cdm",
-          "sezione «Investimenti pubblici»"
-        ]
+       [
+        "upb",
+        "p. 69 del PDF"
+       ]
       ]
-    },
-    {
-      "id": "difesa",
-      "titolo": "Difesa",
-      "intro": "Il comunicato del Governo non descrive le misure per la difesa; il documento inviato a Bruxelles le quantifica.",
-      "misure": [
-        {
-          "misura": "Più spesa per la difesa",
-          "cosa_cambia": "La voce «difesa» vale lo 0,19% del PIL nel 2027 e lo 0,20% nel 2028, finanziata con la clausola di salvaguardia nazionale.",
-          "per_chi": "Forze armate",
-          "euro": {},
-          "valore_testo": "0,19% del PIL nel 2027",
-          "articolo": null,
-          "rimandi": [
-            [
-              "dpb",
-              "Tabella I.6-1, p. 11; p. 8"
-            ]
-          ]
-        }
-      ],
+     },
+     {
+      "chi": "CISL",
+      "cosa": "Chiede di cancellare del tutto la modifica.",
       "rimandi": [
-        [
-          "dpb",
-          "Tabella I.6-1, p. 11"
-        ]
+       [
+        "cisl",
+        "p. 4 del PDF"
+       ]
       ]
-    },
-    {
-      "id": "coperture",
-      "titolo": "Chi paga: le coperture",
-      "intro": "Le coperture sono le entrate in più e le spese in meno che finanziano la manovra. Sommando le voci della tabella del Governo valgono lo 0,43% del PIL nel 2027, contro 0,98% di interventi: la differenza, circa mezzo punto, è deficit in più.",
-      "misure": [
-        {
-          "misura": "Settore finanziario",
-          "cosa_cambia": "Misure a carico del settore finanziario (banche e altri operatori finanziari): la copertura più grande del 2027.",
-          "per_chi": "Banche e altri operatori finanziari",
-          "euro": {},
-          "valore_testo": "0,21% del PIL nel 2027",
-          "articolo": null,
-          "rimandi": [
-            [
-              "dpb",
-              "Tabella I.6-1, p. 11"
-            ],
-            [
-              "cdm",
-              "quarto paragrafo"
-            ]
-          ]
-        },
-        {
-          "misura": "Revisione della spesa dei Ministeri",
-          "cosa_cambia": "I Ministeri spendono meno; il comunicato cita anche un contributo della Presidenza del Consiglio.",
-          "per_chi": "Ministeri",
-          "euro": {},
-          "valore_testo": "0,05% del PIL nel 2027",
-          "articolo": null,
-          "rimandi": [
-            [
-              "dpb",
-              "Tabella I.6-1, p. 11"
-            ],
-            [
-              "cdm",
-              "quarto paragrafo"
-            ]
-          ]
-        },
-        {
-          "misura": "Giochi",
-          "cosa_cambia": "Maggiori entrate dal settore dei giochi.",
-          "per_chi": "Operatori del gioco",
-          "euro": {},
-          "valore_testo": "0,03% del PIL nel 2027",
-          "articolo": null,
-          "rimandi": [
-            [
-              "dpb",
-              "Tabella I.6-1, p. 11"
-            ],
-            [
-              "cdm",
-              "quarto paragrafo"
-            ]
-          ]
-        }
-      ],
+     },
+     {
+      "chi": "UIL",
+      "cosa": "Giudizio contrario: penalizza il potere d'acquisto.",
       "rimandi": [
-        [
-          "dpb",
-          "Tabella I.6-1, p. 11"
-        ]
+       [
+        "uil",
+        "p. 2 del PDF"
+       ]
       ]
-    }
+     },
+     {
+      "chi": "CGIL",
+      "cosa": "Contraria: colpisce circa 3,5 milioni di pensionati.",
+      "rimandi": [
+       [
+        "cgil",
+        "p. 3 del PDF"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "tema": "Partite IVA",
+    "voci": [
+     {
+      "chi": "Ufficio parlamentare di bilancio",
+      "cosa": "Circa 41.000 nuovi aderenti, con un vantaggio medio di 7.900 euro l'anno. Cresce la distanza fra chi guadagna lo stesso e paga in modo diverso.",
+      "rimandi": [
+       [
+        "upb",
+        "p. 56 del PDF"
+       ]
+      ]
+     },
+     {
+      "chi": "Banca d'Italia",
+      "cosa": "La soglia può frenare la crescita delle imprese.",
+      "rimandi": [
+       [
+        "bdi",
+        "p. 11 del PDF"
+       ]
+      ]
+     },
+     {
+      "chi": "CISL",
+      "cosa": "Chiede di cancellare l'aumento della soglia.",
+      "rimandi": [
+       [
+        "cisl",
+        "p. 5 del PDF"
+       ]
+      ]
+     },
+     {
+      "chi": "UIL",
+      "cosa": "Contraria all'estensione.",
+      "rimandi": [
+       [
+        "uil",
+        "p. 2 del PDF"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "tema": "Sanità e anziani",
+    "voci": [
+     {
+      "chi": "Ufficio parlamentare di bilancio",
+      "cosa": "Il finanziamento scende dal 6,1% al 5,8% del PIL nel triennio. I 300 euro guardano solo alla pensione, non agli altri redditi né allo stato di salute.",
+      "rimandi": [
+       [
+        "upb",
+        "p. 134 del PDF"
+       ],
+       [
+        "upb",
+        "p. 140 del PDF"
+       ]
+      ]
+     },
+     {
+      "chi": "FNOMCeO (Ordini dei medici)",
+      "cosa": "Bene l'attenzione agli anziani, ma quei soldi renderebbero di più se usati per garantire visite ed esami pubblici.",
+      "rimandi": [
+       [
+        "fnomceo",
+        "p. 11 del PDF"
+       ]
+      ]
+     },
+     {
+      "chi": "UIL",
+      "cosa": "Aumento positivo ma non sufficiente.",
+      "rimandi": [
+       [
+        "uil",
+        "p. 6 del PDF"
+       ]
+      ]
+     },
+     {
+      "chi": "INPS",
+      "cosa": "Chiedeva di chiarire chi gestisce la carta e di farla digitale.",
+      "rimandi": [
+       [
+        "inps",
+        "p. 12 del PDF"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "tema": "Famiglie e povertà",
+    "voci": [
+     {
+      "chi": "Caritas",
+      "cosa": "Chiede di togliere il taglio di 100 milioni all'Assegno di inclusione e di reinvestirli.",
+      "rimandi": [
+       [
+        "caritas",
+        "p. 5 del PDF"
+       ]
+      ]
+     },
+     {
+      "chi": "Banca d'Italia",
+      "cosa": "Il bonus mamme esclude chi ha un solo figlio, anche se molte lasciano il lavoro già alla prima nascita.",
+      "rimandi": [
+       [
+        "bdi",
+        "p. 13 del PDF"
+       ]
+      ]
+     },
+     {
+      "chi": "CISL",
+      "cosa": "Chiede di includere le lavoratrici domestiche.",
+      "rimandi": [
+       [
+        "cisl",
+        "p. 7 del PDF"
+       ]
+      ]
+     },
+     {
+      "chi": "Save the Children",
+      "cosa": "Bene il congedo più lungo; chiede misure più forti per dividere la cura fra madri e padri.",
+      "rimandi": [
+       [
+        "stc",
+        "p. 3 del PDF"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "tema": "Scuola",
+    "voci": [
+     {
+      "chi": "UIL",
+      "cosa": "Chiede di cancellare il taglio dei posti.",
+      "rimandi": [
+       [
+        "uil",
+        "p. 22 del PDF"
+       ]
+      ]
+     },
+     {
+      "chi": "CGIL",
+      "cosa": "Contraria alla riduzione di docenti e ATA.",
+      "rimandi": [
+       [
+        "cgil",
+        "p. 36 del PDF"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "tema": "Casa e Superbonus",
+    "voci": [
+     {
+      "chi": "Confedilizia",
+      "cosa": "Giudizio positivo su cedolare per i negozi, canone concordato e bonus edilizi.",
+      "rimandi": [
+       [
+        "confed",
+        "p. 2 del PDF"
+       ]
+      ]
+     },
+     {
+      "chi": "Confesercenti",
+      "cosa": "Bene la cedolare sui negozi, se si trattano anche affitti più bassi.",
+      "rimandi": [
+       [
+        "confes",
+        "p. 5 del PDF"
+       ]
+      ]
+     },
+     {
+      "chi": "ANCE",
+      "cosa": "La rateizzazione dei crediti mette in difficoltà le imprese che hanno fatto lo sconto in fattura.",
+      "rimandi": [
+       [
+        "ance",
+        "p. 4 del PDF"
+       ]
+      ]
+     },
+     {
+      "chi": "Confindustria",
+      "cosa": "Cambiare le regole dei crediti già comprati crea un problema di certezza del diritto.",
+      "rimandi": [
+       [
+        "confind",
+        "p. 10 del PDF"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "tema": "Comuni",
+    "voci": [
+     {
+      "chi": "ANCI",
+      "cosa": "Bene i 400 milioni per gli enti in crisi, ma arrivano solo dal 2028. Restano preoccupazioni sui bilanci.",
+      "rimandi": [
+       [
+        "anci",
+        "p. 2 del PDF"
+       ],
+       [
+        "anci",
+        "p. 3 del PDF"
+       ]
+      ]
+     }
+    ]
+   }
   ],
-  "audizioni": {
-    "stato": "in arrivo",
-    "quando": "Previste tra il 5 e il 12 novembre 2026, dopo la presentazione del testo (date da confermare con il calendario della Commissione).",
-    "chi": "Di solito, nell'«attività conoscitiva preliminare» sul disegno di legge di bilancio, le Commissioni Bilancio di Camera e Senato ascoltano insieme Istat, Banca d'Italia, Corte dei conti, Ufficio parlamentare di bilancio, CNEL, sindacati, associazioni d'impresa, enti locali e altre associazioni. Ognuno lascia una memoria scritta.",
-    "come": "Quando saranno pubblicate, il Polpo le scarica tutte dalla pagina dei documenti acquisiti della Commissione Bilancio della Camera, ne estrae il testo e mette in fila, tema per tema, cosa chiede ciascuno.",
-    "pagine": [
-      [
-        "Documenti acquisiti (memorie) della Commissione Bilancio",
-        "https://www.camera.it/leg19/1347?shadow_organo_parlamentare=3505&id_tipografico=05"
-      ],
-      [
-        "Altra documentazione (contributi scritti)",
-        "https://www.camera.it/leg19/1425?shadow_organo_parlamentare=3505&id_tipografico=05"
-      ],
-      [
-        "Audizioni formali",
-        "https://www.camera.it/leg19/1103?shadow_organo_parlamentare=3505&id_tipografico=05"
-      ],
-      [
-        "Audizioni e incontri informali",
-        "https://www.camera.it/leg19/1104?shadow_organo_parlamentare=3505&id_tipografico=05"
-      ],
-      [
-        "Convocazioni della Commissione (ordine del giorno)",
-        "https://www.camera.it/leg19/1099?shadow_organo_parlamentare=3505&id_tipografico=05"
-      ],
-      [
-        "Calendario settimanale delle Commissioni",
-        "https://www.camera.it/leg19/76?active_tab_3806=3811"
-      ]
-    ],
-    "gia_online": "Sono già online le memorie lasciate il 12 ottobre 2026 alle Commissioni Bilancio riunite sul Documento programmatico di finanza pubblica 2026, il documento che fissa la cornice dei conti in cui si muove la manovra.",
+  "pagine": [
+   [
+    "Documenti acquisiti (memorie) della Commissione Bilancio",
+    "https://www.camera.it/leg19/1347?shadow_organo_parlamentare=3505&id_tipografico=05"
+   ],
+   [
+    "Altra documentazione (contributi scritti)",
+    "https://www.camera.it/leg19/1425?shadow_organo_parlamentare=3505&id_tipografico=05"
+   ]
+  ]
+ },
+ "emendamenti": {
+  "presentati": 6558,
+  "inammissibili": 1690,
+  "approvati_registrati": [
+   "3.5"
+  ],
+  "per_articolo": [
+   {
+    "articolo": 69,
+    "tema": "Sanità",
+    "numero": 531
+   },
+   {
+    "articolo": 66,
+    "tema": "Assunzioni e organici pubblici",
+    "numero": 238
+   },
+   {
+    "articolo": 88,
+    "tema": "Agricoltura e pesca",
+    "numero": 235
+   },
+   {
+    "articolo": 77,
+    "tema": "Ferrovie",
+    "numero": 223
+   },
+   {
+    "articolo": 84,
+    "tema": "Piano sociale per il clima",
+    "numero": 158
+   },
+   {
+    "articolo": 62,
+    "tema": "Terzo settore",
+    "numero": 155
+   },
+   {
+    "articolo": 14,
+    "tema": "Immobili d'impresa",
+    "numero": 149
+   },
+   {
+    "articolo": 106,
+    "tema": "Povertà educativa",
+    "numero": 132
+   },
+   {
+    "articolo": 86,
+    "tema": "Incentivi alle imprese",
+    "numero": 123
+   },
+   {
+    "articolo": 108,
+    "tema": "Università",
+    "numero": 122
+   }
+  ],
+  "governo": 36,
+  "relatori": 35,
+  "principali": [
+   {
+    "tema": "Scuola",
+    "cosa": "Il taglio di 4.925 docenti e 2.049 ATA verrebbe cancellato.",
     "rimandi": [
-      [
-        "docacq",
-        "elenco delle audizioni sui disegni di legge di bilancio dal 2022 al 2025"
-      ]
+     [
+      "em4.047",
+      "lettera l)"
+     ]
     ]
-  },
-  "emendamenti": {
-    "stato": "in arrivo",
-    "quando": "Termine per gli emendamenti in Commissione previsto il 17-18 novembre 2026 (da confermare). La legge di bilancio va approvata da entrambe le Camere entro il 31 dicembre.",
-    "come": "Gli emendamenti (le proposte di modifica al testo) presentati in Commissione Bilancio sono pubblicati negli allegati al Bollettino delle Giunte e delle Commissioni. Il Polpo li scaricherà, li conterà per articolo e per tipo di presentatore, e seguirà quali entrano nel testo approvato.",
-    "pagine": [
-      [
-        "Resoconti e bollettini della Commissione Bilancio",
-        "https://www.camera.it/leg19/1105?shadow_organo_parlamentare=3505&id_tipografico=05"
-      ],
-      [
-        "Bollettino del giorno (esempio di indirizzo)",
-        "https://documenti.camera.it/apps/commonServices/getDocumento.ashx?idLegislatura=19&sezione=bollettini&tipoDoc=comunicato&anno=2026&mese=11&giorno=17&idCommissione=05"
-      ],
-      [
-        "Motore di ricerca delle proposte emendative",
-        "https://www.camera.it/ricerca-emendamenti/"
-      ],
-      [
-        "Scheda del disegno di legge (quando avrà un numero)",
-        "https://www.camera.it/leg19/126?tab=&leg=19&idDocumento=NUMERO"
-      ]
+   },
+   {
+    "tema": "Superbonus",
+    "cosa": "I crediti non verrebbero più spalmati su dieci anni.",
+    "rimandi": [
+     [
+      "em37.43",
+      "testo"
+     ]
     ]
-  }
+   },
+   {
+    "tema": "Banche",
+    "cosa": "Sparirebbero i 3 punti di IRES in più e cambierebbero le regole sulle spese deducibili.",
+    "rimandi": [
+     [
+      "em4.047",
+      "lettere d) ed e)"
+     ]
+    ]
+   },
+   {
+    "tema": "Over 75",
+    "cosa": "I 300 euro arriverebbero sulla pensione, facendo domanda, invece che su una carta.",
+    "rimandi": [
+     [
+      "em53.33",
+      "testo"
+     ],
+     [
+      "vq4",
+      "p. 8 del PDF"
+     ]
+    ]
+   },
+   {
+    "tema": "Condoni",
+    "cosa": "Chi ha una domanda ancora aperta dei condoni del 1985, 1994 e 2003 potrebbe chiedere di chiuderla entro fine 2027. Se il Comune non rispondesse in 12 o 24 mesi il permesso si considererebbe dato, con eccezioni: vincoli assoluti, rischio idrogeologico, documenti mancanti, somme non pagate. I relatori dicono che non è un nuovo condono; le opposizioni lo contestano.",
+    "rimandi": [
+     [
+      "em119.050",
+      "commi 1-6"
+     ],
+     [
+      "b15",
+      "seduta del 15 dicembre"
+     ]
+    ]
+   },
+   {
+    "tema": "Dighe",
+    "cosa": "Verrebbe riscritto l'articolo sulle centrali idroelettriche.",
+    "rimandi": [
+     [
+      "em78.24",
+      "testo"
+     ]
+    ]
+   },
+   {
+    "tema": "Difesa",
+    "cosa": "Più militari in organico e un fondo pensionistico per militari, polizia e vigili del fuoco.",
+    "rimandi": [
+     [
+      "em52.073",
+      "testo"
+     ]
+    ]
+   },
+   {
+    "tema": "Trasporto locale",
+    "cosa": "Avrebbe 105 milioni in più nel 2027 e 94 l'anno nel 2028 e 2029.",
+    "rimandi": [
+     [
+      "em4.047",
+      "lettera q)"
+     ]
+    ]
+   },
+   {
+    "tema": "Giustizia",
+    "cosa": "Il Ministero potrebbe assumere 1.250 funzionari per gli uffici giudiziari.",
+    "rimandi": [
+     [
+      "em4.047",
+      "lettera m)"
+     ]
+    ]
+   },
+   {
+    "tema": "IMU precompilata",
+    "cosa": "Dal 2028 i Comuni sopra i 10.000 abitanti manderebbero il modello già compilato.",
+    "rimandi": [
+     [
+      "em41.061",
+      "testo"
+     ]
+    ]
+   }
+  ],
+  "stampa": [
+   {
+    "tema": "Uscita a 64 anni («Quota 64»)",
+    "cosa": "Solo per il 2027, dal 1° maggio, con 39 anni di contributi per gli uomini e 38 per le donne, e calcolo tutto contributivo.",
+    "rimandi": [
+     [
+      "sky19",
+      "articolo"
+     ]
+    ]
+   },
+   {
+    "tema": "Sanità",
+    "cosa": "Altri 510 milioni nel 2027 e nel 2028.",
+    "rimandi": [
+     [
+      "sky15",
+      "articolo"
+     ]
+    ]
+   },
+   {
+    "tema": "Stipendi",
+    "cosa": "Accredito solo su un conto intestato al lavoratore.",
+    "rimandi": [
+     [
+      "sky19",
+      "articolo"
+     ]
+    ]
+   }
+  ],
+  "pagine": [
+   [
+    "Archivio degli emendamenti in Commissione Bilancio",
+    "https://documenti.camera.it/apps/emendamenti/getProposteEmendative.aspx?contenitorePortante=leg.19.eme.ac.3174-bis&tipoSeduta=1&sedeEsame=referente&urnTestoRiferimento=urn:leg:19:3174:bis:null:com:05:referente&tipoListaEmendamenti=1"
+   ],
+   [
+    "Scheda del disegno di legge",
+    "https://www.camera.it/leg19/126?tab=&leg=19&idDocumento=3174-bis"
+   ]
+  ]
+ }
 }

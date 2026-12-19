@@ -1,8 +1,203 @@
 {
- "aggiornato": "2026-11-02",
- "camera": null,
- "senato": null,
- "testi": [],
- "dossier": [],
+ "aggiornato": "2026-12-19",
+ "camera": {
+  "numero": "3174-bis",
+  "data": "20261102",
+  "titolo": "",
+  "nota": "numero passato con --atto",
+  "scheda": "https://www.camera.it/leg19/126?tab=&leg=19&idDocumento=3174-bis"
+ },
+ "senato": {
+  "numero": "3174",
+  "data": "2026-10-30",
+  "titolo": "Bilancio di previsione dello Stato per l'anno finanziario 2027 e bilancio pluriennale per il triennio 2027-2029",
+  "nota": "senato.it è dietro un controllo anti-robot: i testi si leggono dalla Camera"
+ },
+ "testi": [
+  {
+   "titolo": "class=\"testo\">C. 3174-bis TOMO I Disegno di legge stralciato il 4 novembre 2026 HTML",
+   "url": "https://documenti.camera.it/apps/commonServices/getDocumento.ashx?sezione=lavori&tipoDoc=testo_pdl_pdf&idlegislatura=19&codice=leg.19.pdl.camera.3174-bis.19PDL0221760",
+   "file": "ddl/leg.19.pdl.camera.3174_1.pdf",
+   "pagine": 424,
+   "caratteri": 1414513
+  },
+  {
+   "titolo": "\" target=\"_blank\">ePUB C. 3174-bis TOMO I Errata corrige HTML",
+   "url": "https://documenti.camera.it/apps/commonServices/getDocumento.ashx?sezione=lavori&tipoDoc=testo_pdl_pdf&idlegislatura=19&codice=leg.19.pdl.camera.3174-bis.19PDL0223480",
+   "file": "ddl/leg.19.pdl.camera.3174_2.pdf",
+   "pagine": 2,
+   "caratteri": 2082
+  },
+  {
+   "titolo": "ge\" class=\"epub\"> ePUB C. 3174-bis TOMO II Disegno di legge stralciato il 4 novembre 2026",
+   "url": "https://documenti.camera.it/apps/commonServices/getDocumento.ashx?sezione=lavori&tipoDoc=testo_pdl_pdf&idlegislatura=19&codice=leg.19.pdl.camera.3174-bis.19PDL0221780",
+   "file": "ddl/leg.19.pdl.camera.3174_3.pdf",
+   "pagine": 854,
+   "caratteri": 5881019
+  }
+ ],
+ "dossier": [
+  {
+   "titolo": "e\"> PDF 17 dicembre 2026 Servizio Bilancio dello Stato Legge di bilancio 2027 - Emendamento del Governo 37.43",
+   "url": "http://documenti.camera.it/leg19/dossier/Pdf/VQ3174BIS4.pdf",
+   "file": "ddl/VQ3174BIS4.pdf",
+   "pagine": 15,
+   "caratteri": 33444
+  },
+  {
+   "titolo": "PDF 17 dicembre 2026 Servizio Bilancio dello Stato Legge di bilancio 2027 - Emendamenti del Governo 47.48, 53.33, 82.05, 130.03",
+   "url": "http://documenti.camera.it/leg19/dossier/Pdf/VQ3174BIS3.pdf",
+   "file": "ddl/VQ3174BIS3.pdf",
+   "pagine": 17,
+   "caratteri": 38943
+  },
+  {
+   "titolo": "iv class=\"dossier\"> PDF 15 dicembre 2026 Servizio Bilancio dello Stato Legge di bilancio 2027 - Emendamenti del Governo 12.30, 86.0116, 86.0117, 152.2",
+   "url": "http://documenti.camera.it/leg19/dossier/Pdf/VQ3174BIS2.pdf",
+   "file": "ddl/VQ3174BIS2.pdf",
+   "pagine": 64,
+   "caratteri": 191147
+  },
+  {
+   "titolo": "o 2027 - Emendamenti del Governo 51.11, 66.103, 66.104, 66.105, 66.0160, 69.0310, 71.022, 77.0190, 84.0156, 86.0113, 86.0114, 86.0115, 94.5, 95.034, 102.035, 109.073, 109.074, 114.012, 118.024, 137.26",
+   "url": "http://documenti.camera.it/leg19/dossier/Pdf/VQ3174BIS1.pdf",
+   "file": "ddl/VQ3174BIS1.pdf",
+   "pagine": 12,
+   "caratteri": 34167
+  },
+  {
+   "titolo": "\"note\"> PDF 2 dicembre 2026 Servizio Bilancio dello Stato Legge di bilancio 2027 - Emendamento del Governo 85.0100",
+   "url": "http://documenti.camera.it/leg19/dossier/Pdf/ID0016vol3.pdf",
+   "file": "ddl/ID0016vol3.pdf",
+   "pagine": 197,
+   "caratteri": 651826
+  },
+  {
+   "titolo": "idDossier\"> PDF 12 novembre 2026 Dipartimento Bilancio Legge di bilancio 2027 - Volume III - Stati di previsione dei Ministeri A.C. 3174-bis - Stati di previsione dei Ministeri",
+   "url": "http://documenti.camera.it/leg19/dossier/Pdf/VQ3174_2.pdf",
+   "file": "ddl/VQ3174_2.pdf",
+   "pagine": 237,
+   "caratteri": 699623
+  },
+  {
+   "titolo": "dei Ministeri PDF 12 novembre 2026 Servizio Bilancio dello Stato Legge di bilancio 2027 - Profili finanziari_Vol. 2",
+   "url": "http://documenti.camera.it/leg19/dossier/Pdf/VQ3174_1.pdf",
+   "file": "ddl/VQ3174_1.pdf",
+   "pagine": 398,
+   "caratteri": 1126448
+  },
+  {
+   "titolo": "class=\"note\"> PDF 12 novembre 2026 Servizio Bilancio dello Stato Legge di bilancio 2027 - Profili finanziari_Vol. 1",
+   "url": "http://documenti.camera.it/leg19/dossier/Pdf/AC0555.pdf",
+   "file": "ddl/AC0555.pdf",
+   "pagine": 103,
+   "caratteri": 255690
+  },
+  {
+   "titolo": "> PDF 10 novembre 2026 Dipartimento Istituzioni Legge di bilancio 2027 - Profili di interesse della I Commissione Affari Costituzionali Profili di interesse della I Commissione Affari Costituzionali",
+   "url": "http://documenti.camera.it/leg19/dossier/Pdf/FI0187.pdf",
+   "file": "ddl/FI0187.pdf",
+   "pagine": 6,
+   "caratteri": 23816
+  },
+  {
+   "titolo": "ossier\"> PDF 10 novembre 2026 Dipartimento Finanze Legge di bilancio 2027 - Stati di previsione dei Ministeri - Profili di competenza della VI Commissione Finanze Schede di lettura",
+   "url": "http://documenti.camera.it/leg19/dossier/Pdf/gi0119.pdf",
+   "file": "ddl/gi0119.pdf",
+   "pagine": 47,
+   "caratteri": 96993
+  },
+  {
+   "titolo": "ossier\"> PDF 9 novembre 2026 Dipartimento Giustizia Legge di bilancio 2027 - Profili di interesse della II Commissione Giustizia Profili di interesse della II Commissione Giustizia",
+   "url": "http://documenti.camera.it/leg19/dossier/Pdf/ES0347.pdf",
+   "file": "ddl/ES0347.pdf",
+   "pagine": 43,
+   "caratteri": 77893
+  },
+  {
+   "titolo": "class=\"pdf\"> PDF 9 novembre 2026 Dipartimento Affari Esteri Legge di bilancio 2027 - Profili di interesse della III Commissione Affari esteri Profili di interesse della III Commissione Affari esteri",
+   "url": "http://documenti.camera.it/leg19/dossier/Pdf/DI0218.pdf",
+   "file": "ddl/DI0218.pdf",
+   "pagine": 65,
+   "caratteri": 126268
+  },
+  {
+   "titolo": "lass=\"idDossier\"> PDF 9 novembre 2026 Dipartimento Difesa Legge di bilancio 2027 - Profili di interesse della IV Commissione Difesa Profili di interesse della IV Commissione Difesa",
+   "url": "http://documenti.camera.it/leg19/dossier/Pdf/CU0220.pdf",
+   "file": "ddl/CU0220.pdf",
+   "pagine": 97,
+   "caratteri": 223072
+  },
+  {
+   "titolo": "\"idDossier\"> PDF 9 novembre 2026 Dipartimento Cultura Legge di bilancio 2027 - Profili di interesse della VII Commissione Cultura Profili di interesse della VII Commissione Cultura",
+   "url": "http://documenti.camera.it/leg19/dossier/Pdf/Am0147.pdf",
+   "file": "ddl/Am0147.pdf",
+   "pagine": 107,
+   "caratteri": 248942
+  },
+  {
+   "titolo": "ossier\"> PDF 9 novembre 2026 Dipartimento Ambiente Legge di bilancio 2027 - Profili di interesse dell'VIII Commissione Ambiente Profili di interesse della VIII Commissione Ambiente",
+   "url": "http://documenti.camera.it/leg19/dossier/Pdf/LA0244.pdf",
+   "file": "ddl/LA0244.pdf",
+   "pagine": 127,
+   "caratteri": 295681
+  },
+  {
+   "titolo": "span class=\"idDossier\"> PDF 9 novembre 2026 Dipartimento Lavoro Legge di bilancio 2027 - Profili di interesse XI Commissione Lavoro Profili di interesse della XI Commissione Lavoro",
+   "url": "http://documenti.camera.it/leg19/dossier/Pdf/AS0545.pdf",
+   "file": "ddl/AS0545.pdf",
+   "pagine": 94,
+   "caratteri": 213048
+  },
+  {
+   "titolo": "ss=\"pdf\"> PDF 9 novembre 2026 Dipartimento Affari Sociali Legge di bilancio 2027 - Profili di interesse della XII Commissione Affari sociali Profili di interesse della XII Commissione Affari sociali",
+   "url": "http://documenti.camera.it/leg19/dossier/Pdf/AG0059.pdf",
+   "file": "ddl/AG0059.pdf",
+   "pagine": 32,
+   "caratteri": 54197
+  },
+  {
+   "titolo": "pan class=\"pdf\"> PDF 9 novembre 2026 Dipartimento Agricoltura Legge di bilancio 2027 - Profili di interesse della XIII Commissione Agricoltura Profili di interesse della XIII Commissione Agricoltura",
+   "url": "http://documenti.camera.it/leg19/dossier/Pdf/ID0016a.pdf",
+   "file": "ddl/ID0016a.pdf",
+   "pagine": 11,
+   "caratteri": 57310
+  },
+  {
+   "titolo": "\"idDossier\"> PDF 9 novembre 2026 Dipartimento Bilancio Legge di bilancio 2027 - A.C. 3174-bis - Le principali misure per politiche pubbliche A.C. 3174-bis - Le politiche pubbliche",
+   "url": "http://documenti.camera.it/leg19/dossier/Pdf/ID0016b.pdf",
+   "file": "ddl/ID0016b.pdf",
+   "pagine": 16,
+   "caratteri": 60176
+  },
+  {
+   "titolo": "PDF 9 novembre 2026 Dipartimento Bilancio Legge di bilancio 2027 - Sintesi degli interventi A.C. 3174-bis- Sintesi degli interventi",
+   "url": "http://documenti.camera.it/leg19/dossier/Pdf/ID0016vol1.pdf",
+   "file": "ddl/ID0016vol1.pdf",
+   "pagine": 391,
+   "caratteri": 1013678
+  },
+  {
+   "titolo": "an> PDF 9 novembre 2026 Dipartimento Bilancio Legge di bilancio 2027 - Volume I - Articoli 1-75 A.C. 3174-bis - Artt. 1-75",
+   "url": "http://documenti.camera.it/leg19/dossier/Pdf/ID0016vol2.pdf",
+   "file": "ddl/ID0016vol2.pdf",
+   "pagine": 423,
+   "caratteri": 1099202
+  },
+  {
+   "titolo": "v> PDF 9 novembre 2026 Dipartimento Bilancio Legge di bilancio 2027 - Volume II - Articoli 76-157 A.C. 3174-bis - Articoli 76-157",
+   "url": "http://documenti.camera.it/leg19/dossier/Pdf/TR0265.pdf",
+   "file": "ddl/TR0265.pdf",
+   "pagine": 73,
+   "caratteri": 182469
+  },
+  {
+   "titolo": "class=\"dossier\"> PDF 6 novembre 2026 Dipartimento Trasporti Legge di bilancio 2027 - Profili di interesse della IX Commissione Trasporti Schede di lettura",
+   "url": "http://documenti.camera.it/leg19/dossier/Pdf/AP0243.pdf",
+   "file": "ddl/AP0243.pdf",
+   "pagine": 158,
+   "caratteri": 416738
+  }
+ ],
  "problemi": []
 }

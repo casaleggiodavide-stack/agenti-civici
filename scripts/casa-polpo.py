@@ -37,7 +37,7 @@ LATI = {'burocrazia': 'Davanti alla burocrazia', 'vita': 'Dentro la vita pubblic
 # Le letture del Polpo: i dossier di «Il Polpo legge per te» (cartella, titolo, sommario, braccio accanto a cui stanno).
 # È la fonte unica: scripts/dossier.py la usa per la sua pagina d'ingresso.
 LETTURE = [
-    ('legge/manovra/', 'La manovra letta dal Polpo', 'Circa 26 miliardi nel 2027: 31 misure lette una per una, con quanto valgono e la fonte. Poi le audizioni e gli emendamenti, appena escono.', 4),
+    ('legge/manovra/', 'La manovra letta dal Polpo', '59 misure lette una per una: per chi sono, quanto valgono, cosa può ancora cambiare in Parlamento e chi è favorevole o contrario.', 4),
     ('legge/interrogazioni/', 'Le domande senza risposta', '25.821 interrogazioni di questa legislatura: tolto il question time, il Governo ha risposto a meno di una su quattro. Ministero per Ministero, tema per tema.', 5),
     ('legge/antitrust/', 'Le trappole sanzionate', '157 decisioni e 198 milioni di multe dal 2024, lette nei testi integrali: quindici trucchi che tornano sempre e come riconoscerli, prima del Black Friday.', 3),
     ('legge/accessi/', 'Cosa chiedono gli italiani alla PA', '9.821 richieste a 17 enti: il 39% delle richieste FOIA è respinto o accolto solo in parte. Cosa si chiede e perché si dice no.', 1),

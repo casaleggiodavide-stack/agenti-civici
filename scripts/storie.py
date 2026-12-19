@@ -352,7 +352,7 @@ STORIE += [
         fonte='Registri degli accessi di 17 amministrazioni, letti il 2 novembre 2026',
     ),
     dict(
-        slug='manovra-in-31-misure', braccio=4, data='2 novembre 2026', foto='bilancio-comune', strumento=('legge/manovra', 'Le 31 misure'),
+        slug='manovra-in-31-misure', braccio=4, data='2 novembre 2026', foto='bilancio-comune', strumento=('legge/manovra', 'La manovra, misura per misura'),
         titolo='La manovra in 31 misure: dove vanno i 26 miliardi del 2027',
         breve='La manovra in 31 misure: dove vanno i 26 miliardi',
         sommario='La legge di bilancio 2027 vale circa 26 miliardi. Le voci più grandi sono famiglia e spesa sociale e difesa; la copertura più grande è a carico del settore finanziario. Il deficit programmato è al 3,4% del PIL.',
@@ -360,7 +360,7 @@ STORIE += [
 <p>Il Consiglio dei ministri ha approvato la manovra il 28 ottobre; il testo non è ancora arrivato in Parlamento. Nel frattempo il Governo ha mandato a Bruxelles il documento programmatico di bilancio, con la tabella di dove vanno i soldi.</p>
 <figure class="dato"><figcaption>Interventi della manovra nel 2027, in percentuale del PIL</figcaption>{barre([(v, x, it(x, 2) + '%') for v, x in MANOVRA_IMPIEGHI])}<p class="nota">Gli interventi valgono lo 0,98% del PIL, le coperture lo 0,43%: la manovra peggiora il deficit dello 0,54%, che sale al 3,4% contro il 2,9% senza manovra.</p></figure>
 <p>Tra le misure: l'aliquota IRPEF del 33% si estende fino a 55.000 euro di reddito; il regime forfettario sale da 85.000 a 100.000 euro; la cedolare secca sugli affitti a canone concordato scende al 5% (1% per gli inquilini fino a 35 anni); il Fondo sanitario cresce di 3,4 miliardi; un buono di 300 euro per chi ha più di 75 anni e una pensione fino a 28.000 euro.</p>
-<p>Il dossier del Polpo segue la manovra fino al voto: il testo, le audizioni dal 5 novembre, gli emendamenti, cosa entra davvero.</p>""",
+<p><b>Aggiornamento del 19 dicembre.</b> Il testo è arrivato in Parlamento: ha 157 articoli. Nel dossier trovi 59 misure con l'articolo, le modifiche proposte da Governo e relatori e cosa ne dicono gli auditi.</p>""",
         metodo='Misure dal comunicato del Consiglio dei ministri n. 195; tabella degli interventi e delle coperture dal Documento programmatico di bilancio 2027 (tabella I.6-1); saldi dal DPFP 2026.',
         fonte='Governo, comunicato n. 195 del 28 ottobre 2026; Documento programmatico di bilancio 2027; DPFP 2026',
     ),

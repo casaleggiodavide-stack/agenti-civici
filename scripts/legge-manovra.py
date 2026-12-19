@@ -27,17 +27,15 @@ Dove stanno i dati
     memorie.json      --memorie: soggetto, seduta, link, pagine di ogni memoria (pronto per la sintesi)
     emendamenti.json  --emendamenti: allegati, emendamenti contati per articolo (pronto per la sintesi)
 
-Struttura di sintesi.json
-  aggiornato      data della lettura, in parole
-  atto            {titolo, approvato_cdm, camera, senato, stato, rimandi, verifiche: [{cosa, esito, dove}]}
-  fonti           [{id, titolo, url, file}]   l'ordine dà il numero della citazione [n]; file è relativo a ~/dati-civici/manovra
-  in_breve        [{testo, rimandi}]           testo può contenere <b>
-  temi            [{id, titolo, intro, rimandi, misure: [{misura, cosa_cambia, per_chi, euro: {"2027": n, ...},
-                    valore_testo, articolo, rimandi}]}]
-                  euro: solo cifre scritte nei documenti, in euro; null o assente se il documento non la dà
-  audizioni       {stato, quando, chi, come, rimandi, pagine: [[titolo, url]], gia_online}
-  emendamenti     {stato, quando, come, pagine: [[titolo, url]]}
-  Un rimando è [id della fonte, punto del documento], per esempio ["dpb", "Tabella I.6-1, p. 11"].
+Struttura di sintesi.json (dal 19 dicembre 2026)
+  aggiornato, atto {stato, rimandi, verifiche}, fonti [{id, titolo, url, file}], in_breve [{testo, rimandi}]
+  temi            [{id, titolo, intro, rimandi, misure: [{misura, cosa_cambia, per_chi, euro: {"2027": n, ...}, segno: costa|porta|null,
+                    valore_testo, articolo, cambia, rimandi, rimandi_cambia}]}]
+                  euro: solo cifre scritte nei documenti, in euro; segno: dal punto di vista dei conti dello Stato
+                  cambia: la modifica proposta da Governo o relatori, se c'e'
+  audizioni       {documenti, illeggibili, temi: [{tema, voci: [{chi, cosa, rimandi}]}]}
+  emendamenti     {presentati, inammissibili, per_articolo, principali, stampa, pagine}; mai conteggi per partito o per persona
+  Un rimando è [id della fonte, punto del documento], per esempio ["upb", "tab. 2.5, p. 27 del PDF"].
 
 Da dove arriveranno audizioni ed emendamenti (verificato il 2 novembre 2026)
   - Memorie: pagina «Documenti acquisiti» della V Commissione Bilancio della Camera,
@@ -156,6 +154,7 @@ def _richiesta(url, dati=None):
     attesa = 1.0 - (time.time() - _ultimo[0])
     if attesa > 0:
         time.sleep(attesa)
+    url = urllib.parse.quote(url, safe="%/:?&=+,;@#()!$'*~[]")   # alcuni nomi di file della Camera hanno spazi e accenti
     req = urllib.request.Request(url, data=dati, headers={'User-Agent': UA})
     try:
         with urllib.request.urlopen(req, timeout=90) as r:
@@ -303,9 +302,12 @@ def cerca_ddl():
     return trovati
 
 
-def modo_ddl():
+def modo_ddl(numero=None):
     print('Cerco il disegno di legge di bilancio 2027 negli open data...')
     t = cerca_ddl()
+    if numero and not t['camera']:   # gli open data possono essere in ritardo o irraggiungibili: numero letto sui dossier
+        t['camera'] = {'numero': numero, 'data': '20261102', 'titolo': '', 'nota': 'numero passato con --atto',
+                       'scheda': f'https://www.camera.it/leg19/126?tab=&leg=19&idDocumento={numero}'}
     esito = {'aggiornato': OGGI.isoformat(), 'camera': t['camera'], 'senato': t['senato'], 'testi': [], 'dossier': [], 'problemi': []}
     if not t['camera']:
         print('  Non ancora presentato alla Camera.' + (f" Al Senato: S. {t['senato']['numero']}." if t['senato'] else ''))
@@ -327,6 +329,8 @@ def modo_ddl():
                 else:
                     continue
                 visti.add(u)
+                if tipo == 'testi':   # i tomi hanno lo stesso codice: il nome prende un numero progressivo
+                    nome = f"{nome[:-4]}_{len(esito['testi']) + 1}.pdf"
                 # il titolo è nel testo che precede il link (es. «C. 2112 TOMO I Disegno di legge presentato il ...»)
                 prima = pulito(scheda[max(0, m.start() - 600):m.start()])[-200:]
                 dest = os.path.join(cart, nome)
@@ -442,11 +446,11 @@ def url_bollettino(g):
 
 
 def conta_emendamenti(testo):
-    ids = {(int(a), int(b)) for a, b in RE_EMENDAMENTO.findall(testo)}
+    ids = {(int(a), b) for a, b in RE_EMENDAMENTO.findall(testo)}   # b resta testo: 12.3 e 12.03 sono diversi
     per_articolo = {}
     for a, b in ids:
         per_articolo[str(a)] = per_articolo.get(str(a), 0) + 1
-    return len(ids), dict(sorted(per_articolo.items(), key=lambda x: int(x[0])))
+    return len(ids), dict(sorted(per_articolo.items(), key=lambda x: int(x[0]))), ids
 
 
 def modo_emendamenti(numero=None):
@@ -463,7 +467,7 @@ def modo_emendamenti(numero=None):
         return
     d = camera.get('data', '')
     inizio = datetime.date(int(d[:4]), int(d[4:6]), int(d[6:8])) if re.fullmatch(r'\d{8}', d) else datetime.date(2026, 11, 1)
-    cart = os.path.join(GREZZI, 'emendamenti')
+    cart, distinti = os.path.join(GREZZI, 'emendamenti'), set()
     rif = re.compile(rf'\bC\.\s*{re.escape(numero)}\b')
     g = inizio
     while g <= min(OGGI, datetime.date(2026, 12, 31)):
@@ -495,7 +499,8 @@ def modo_emendamenti(numero=None):
                     t, pagine = estrai(f)
                     if not rif.search(t) and not re.search(r'emendament', t, re.I):
                         continue
-                    n, per = conta_emendamenti(t)
+                    n, per, ids = conta_emendamenti(t)
+                    distinti |= ids
                     inv['allegati'].append({'data': g.isoformat(), 'titolo': testo_link, 'url': u, 'file': os.path.relpath(f, GREZZI),
                                             'pagine': pagine, 'emendamenti_stimati': n, 'per_articolo': per})
                     print(f'   {g} allegato: {testo_link[:60]} ({n} emendamenti stimati)')
@@ -505,13 +510,15 @@ def modo_emendamenti(numero=None):
             testo = estrai(dest)[0]
             for sez in re.split(r'\n\s*ALLEGATO\b', testo)[1:]:
                 if rif.search(sez[:3000]) and re.search(r'emendament|proposte emendative', sez[:3000], re.I):
-                    n, per = conta_emendamenti(sez)
+                    n, per, ids = conta_emendamenti(sez)
+                    distinti |= ids
                     inv['allegati'].append({'data': g.isoformat(), 'titolo': pulito(sez[:160]), 'url': url_bollettino(g),
                                             'file': os.path.relpath(dest, GREZZI), 'pagine': None, 'emendamenti_stimati': n,
                                             'per_articolo': per})
                     print(f'   {g} allegato nel bollettino ({n} emendamenti stimati)')
         g += datetime.timedelta(days=1)
-    inv['totale_stimato'] = sum(a['emendamenti_stimati'] for a in inv['allegati'])
+    inv['totale_stimato'] = len(distinti)   # distinti: lo stesso emendamento torna in più bollettini
+    inv['per_articolo'] = {str(a): sum(1 for x in distinti if x[0] == a) for a in sorted({x[0] for x in distinti})}
     scrivi_json('emendamenti.json', inv)
     scrivi_json('inventario.json', inv, cart)
     print(f"  {len(inv['allegati'])} allegati, {inv['totale_stimato']} emendamenti stimati: legge/manovra/dati/emendamenti.json")
@@ -603,7 +610,7 @@ def misure_piatte(sintesi):
         for m in t['misure']:
             righe.append({'tema': t['titolo'], 'misura': m['misura'], 'per_chi': m['per_chi'],
                           'euro_2027': (m.get('euro') or {}).get('2027'), 'euro_2028': (m.get('euro') or {}).get('2028'),
-                          'euro_2029': (m.get('euro') or {}).get('2029'), 'valore_testo': m.get('valore_testo') or '',
+                          'euro_2029': (m.get('euro') or {}).get('2029'), 'segno': m.get('segno'), 'modifica_proposta': m.get('cambia') or '', 'valore_testo': m.get('valore_testo') or '',
                           'articolo': m.get('articolo'), 'rimandi': m['rimandi']})
     scrivi_json('misure.json', {'_nota': 'Ricavato da sintesi.json: una riga per misura.', 'misure': righe})
     return righe
@@ -622,6 +629,9 @@ CSS_EXTRA = '''
   .dossier .misure { list-style: none; padding: 0; display: grid; gap: 12px; }
   .dossier .misure b { color: var(--inchiostro); }
   .dossier .misure .chi { display: block; font-size: var(--s-1); color: var(--inchiostro-3); margin-top: 2px; }
+  .dossier .misure .cambia { display: block; margin-top: 8px; padding: 10px 12px; background: var(--carta); border: 1px solid var(--riga); border-radius: 4px; }
+  .dossier .tutte { margin-top: 24px; }
+  .dossier .tutte summary { cursor: pointer; font-weight: 600; color: var(--inchiostro); min-height: 44px; display: flex; align-items: center; }
   .dossier .stato { margin-top: 22px; }
   .dossier .stato p { margin: 0; }
   .dossier .in-arrivo p { margin: 0 0 8px; }
@@ -637,133 +647,118 @@ def pagina(sintesi, numeri, memorie, emendamenti, ddl):
     def rim(rimandi):
         return ''.join(cit(indice[f], next(x['url'] for x in fonti_ if x['id'] == f), dove) for f, dove in rimandi)
 
-    atto = sintesi['atto']
-    numero_c = ((ddl or {}).get('camera') or {}).get('numero') or atto.get('camera')
-    stato = atto['stato']
-    if numero_c:
-        stato = (f'Il disegno di legge è alla Camera come <b>C. {esc(numero_c)}</b>. ' +
-                 'La sintesi qui sotto è ancora quella fatta prima del testo: articoli e cifre della relazione tecnica arrivano con il prossimo aggiornamento.')
+    atto, em, au = sintesi['atto'], sintesi['emendamenti'], sintesi['audizioni']
+    n_misure = sum(len(t['misure']) for t in sintesi['temi'])
+    cambiate = [m for t in sintesi['temi'] for m in t['misure'] if m.get('cambia')]
 
     # In breve
-    cifre = [('26 mld', 'valore della manovra nel 2027, secondo il Governo'), ('3,4%', 'deficit sul PIL programmato per il 2027 (2,9% senza manovra)'),
-             ('146,3 mld', 'Fondo sanitario nazionale nel 2027 (+3,4 miliardi)'), ('0,6 punti', 'di PIL l\'anno per difesa ed energia che non contano nei limiti di spesa europei, nel 2027 e 2028')]
-    breve = (f'<div class="dato numeri">' + ''.join(f'<div><b>{esc(c)}</b><span>{esc(t)}</span></div>' for c, t in cifre) + '</div>'
+    cifre = [('26,8 mld', 'gli interventi nel 2027'), ('12,9 mld', 'le risorse trovate nel 2027: il resto è deficit in più'),
+             ('3,4%', 'deficit sul PIL nel 2027 (2,9% senza manovra)'), (it(em['presentati']), 'proposte di modifica presentate in Commissione')]
+    breve = ('<div class="dato numeri">' + ''.join(f'<div><b>{esc(c)}</b><span>{esc(t)}</span></div>' for c, t in cifre) + '</div>'
              '<ul class="lista">' + ''.join(f'<li>{p["testo"]}{rim(p["rimandi"])}</li>' for p in sintesi['in_breve']) + '</ul>')
 
-    # Grafico: interventi del 2027 dalla Tabella I.6-1 del DPB
+    # Grafico: dove vanno e da dove vengono i soldi, dalla Tabella I.6-1 del DPB di ottobre
     grafico = ''
     d = (numeri or {}).get('manovra_dpb')
     if d:
-        f_dpb = d and (numeri.get('manovra_dpb_fonte') or ['dpb', 'Tabella I.6-1, p. 11'])
-        righe = []
-        for v in d['impieghi']:
-            x = -v['valori'][0]
-            if x > 0:
-                righe.append((esc(v['voce'] + (' (una tantum)' if v['una_tantum'] else '')), x, it(x, 2) + '%'))
-        righe.sort(key=lambda r: -r[1])
-        cop = sorted(((esc(v['voce'] + (' (una tantum)' if v['una_tantum'] else '')), v['valori'][0], it(v['valori'][0], 2) + '%')
-                      for v in d['risorse'] if v['valori'][0] > 0), key=lambda r: -r[1])
-        m = max([r[1] for r in righe] + [r[1] for r in cop])
-        tot = d.get('impatto_complessivo') or [None]
+        f_dpb = numeri.get('manovra_dpb_fonte') or ['dpb', 'Tabella I.6-1, p. 11']
+        voci = lambda el, segno: sorted(((esc(v['voce'] + (' (una tantum)' if v['una_tantum'] else '')), segno * v['valori'][0], it(segno * v['valori'][0], 2) + '%')
+                                         for v in el if segno * v['valori'][0] > 0), key=lambda r: -r[1])
+        righe, cop = voci(d['impieghi'], -1), voci(d['risorse'], 1)
+        m = max(r[1] for r in righe + cop)
         grafico = (f'<figure class="dato"><figcaption>DOVE VANNO I SOLDI NEL 2027 · IN % DEL PIL</figcaption>'
                    f'{barre(righe, m, evidenzia=lambda i, et, v: i == 0)}'
                    f'<figcaption style="margin-top:18px">CON COSA SI PAGA NEL 2027 · IN % DEL PIL</figcaption>{barre(cop, m)}'
-                   f'<p class="nota">Interventi {it(-d["somma_impieghi"][0], 2)}% e coperture {it(d["somma_risorse"][0], 2)}% del PIL '
-                   f'(somme nostre delle voci); effetto complessivo sul deficit indicato dalla tabella: '
-                   f'{it(tot[0], 2) if tot[0] is not None else "n.d."}% (le piccole differenze vengono dagli arrotondamenti). '
-                   f'Fonte: Documento programmatico di bilancio 2027, {esc(f_dpb[1])}{rim([f_dpb])}. '
-                   f'«Fondo sentenze» è una voce una tantum che la tabella non descrive.</p></figure>')
+                   f'<p class="nota">Dati di ottobre, quando il Governo ha scritto a Bruxelles: le modifiche in Parlamento non ci sono. '
+                   f'Fonte: Documento programmatico di bilancio 2027, {esc(f_dpb[1])}{rim([f_dpb])}. «Fondo sentenze» serve a pagare le cause perse dallo Stato.</p></figure>')
 
-    # Tabella ordinabile di tutte le misure
+    # Quanto vale una misura: «costa» e «porta» sono dal punto di vista dei conti dello Stato
+    def vale(mi):
+        e = (mi.get('euro') or {}).get('2027')
+        v = mi.get('valore_testo')
+        if e:
+            return f'{esc(mi.get("segno") or "")} {euro(e)}'.strip(), (-e if mi.get('segno') == 'costa' else e)
+        return '<span class="piccolo">' + (esc(v) if v else 'cifra non isolata nei documenti') + '</span>', 0
+
     righe_t = []
     for t in sintesi['temi']:
         for mi in t['misure']:
-            e27 = (mi.get('euro') or {}).get('2027')
-            righe_t.append([(esc(t['titolo']), t['titolo']), (esc(mi['misura']) + rim(mi['rimandi']), mi['misura']),
-                            (esc(mi['per_chi']), mi['per_chi']),
-                            (euro(e27) if e27 else '<span class="piccolo">' + (esc(mi.get('valore_testo')) or 'non indicato') + '</span>', e27 or -1),
-                            (esc(mi['articolo']) if mi.get('articolo') else '<span class="piccolo" title="Il testo non è ancora pubblicato">—</span>', mi.get('articolo') or 'zzz')])
-    tab = tabella('t-misure', [('Tema', 't'), ('Misura', 't'), ('Per chi', 't'), ('Euro 2027', 'n'), ('Articolo', 't')], righe_t)
+            testo, ordine = vale(mi)
+            art = str(mi.get('articolo') or '')
+            n = re.match(r'\d+', art)
+            righe_t.append([(esc(t['titolo']), t['titolo']), (esc(mi['misura']) + rim(mi['rimandi'][:1]), mi['misura']), (esc(mi['per_chi']), mi['per_chi']),
+                            (testo, ordine), (('art. ' if n else '') + esc(art), int(n.group()) if n else 999), ('sì' if mi.get('cambia') else '—', 0 if mi.get('cambia') else 1)])
+    tab = tabella('t-misure', [('Tema', 't'), ('Misura', 't'), ('Per chi', 't'), ('Conti 2027', 'n'), ('Articolo', 'n'), ('Modifiche proposte', 'n')], righe_t)
 
-    temi = ''.join(
-        f'<h3 id="{esc(t["id"])}">{esc(t["titolo"])}</h3><p>{t["intro"]}{rim(t.get("rimandi", []))}</p><ul class="misure">' +
-        ''.join(f'<li><b>{esc(mi["misura"])}.</b> {mi["cosa_cambia"]}{rim(mi["rimandi"])}<span class="chi">Per chi: {esc(mi["per_chi"])}'
-                + (f' · Quanto: {esc(" · ".join(f"{euro(v)} nel {a}" for a, v in sorted((mi.get("euro") or {}).items()) if v))}' if any((mi.get("euro") or {}).values()) else '')
-                + '</span></li>' for mi in t['misure']) + '</ul>'
-        for t in sintesi['temi'])
-    n_misure = sum(len(t['misure']) for t in sintesi['temi'])
+    def scheda(mi):
+        testo, _ = vale(mi)
+        art = str(mi.get('articolo') or '')
+        return (f'<li><b>{esc(mi["misura"])}.</b> {mi["cosa_cambia"]}{rim(mi["rimandi"])}'
+                + (f'<span class="cambia"><b>Può cambiare.</b> {esc(mi["cambia"])}{rim(mi["rimandi_cambia"])}</span>' if mi.get('cambia') else '')
+                + f'<span class="chi">Per chi: {esc(mi["per_chi"])} · Nei conti 2027: {testo} · {"Articolo " + esc(art) if art[:1].isdigit() else "Articolo nuovo"}</span></li>')
 
-    # Audizioni
-    a = sintesi['audizioni']
+    temi = ''.join(f'<h3 id="{esc(t["id"])}">{esc(t["titolo"])}</h3><p>{t["intro"]}{rim(t.get("rimandi", []))}</p><ul class="misure">' + ''.join(scheda(mi) for mi in t['misure']) + '</ul>'
+                   for t in sintesi['temi'])
+
+    voce = lambda v: f'<li><b>{esc(v["tema"])}.</b> {esc(v["cosa"])}{rim(v["rimandi"])}</li>'
+    top = [(f'Art. {x["articolo"]} · {esc(x["tema"])}', x['numero'], it(x['numero'])) for x in em['per_articolo']]
+    emend = (f'<p>Deputati, relatori e Governo hanno presentato in Commissione <b>{it(em["presentati"])}</b> proposte di modifica{rim([["b23", "seduta del 23 novembre"]])}. '
+             f'Altre sono arrivate dopo. La presidenza ne ha scartate {it(em["inammissibili"])} come inammissibili: quasi sempre perché mancavano i soldi o perché il tema era estraneo{rim([["arch", "colonna «Esito»"]])}.</p>'
+             '<h3>Le modifiche più importanti di Governo e relatori</h3><p>Sono i testi depositati. Non sappiamo ancora quali siano passati così come sono.</p>'
+             '<ul class="lista">' + ''.join(voce(v) for v in em['principali']) + '</ul>'
+             '<h3>Lo dice la stampa, non ancora i documenti</h3><p>Queste modifiche sono raccontate dai giornali, ma non le abbiamo trovate nei testi di Governo e relatori pubblicati fino al 17 dicembre.</p>'
+             '<ul class="lista">' + ''.join(voce(v) for v in em['stampa']) + '</ul>'
+             f'<figure class="dato"><figcaption>GLI ARTICOLI CON PIÙ PROPOSTE DI MODIFICA</figcaption>{barre(top, max(x[1] for x in top), evidenzia=lambda i, et, v: i == 0)}'
+             f'<p class="nota">Conteggio nostro sull\'archivio della Camera, senza le modifiche alle modifiche{rim([["arch", "elenco"]])}. Comprende gli articoli aggiuntivi proposti dopo ciascun articolo.</p></figure>'
+             '<p class="piccolo">' + ' · '.join(f'<a href="{esc(u)}" target="_blank" rel="noopener">{esc(t)}</a>' for t, u in em['pagine']) + '</p>')
+
+    # Audizioni: chi dice cosa, per tema; poi l'elenco completo delle memorie
     mem = memorie or {}
-    gia = [x for x in mem.get('documenti', []) if x.get('categoria') == 'quadro' and not x.get('problema')]
-    sul_ddl = [x for x in mem.get('documenti', []) if x.get('categoria') == 'ddl' and not x.get('problema')]
+    lista = [x for x in mem.get('documenti', []) if x.get('categoria') == 'ddl' and not x.get('problema')]
+    elenco = '<ul class="lista">' + ''.join(
+        f'<li><a href="{esc(x["url"])}" target="_blank" rel="noopener">{esc(x["tipo"])}: {esc(x["soggetto"])}</a> '
+        f'<span class="piccolo">· {esc(data_it(x["seduta"]))}{" · " + str(x["pagine"]) + " pagine" if x.get("pagine") else ""}</span></li>' for x in lista) + '</ul>'
+    audizioni = ('<p>Prima di votare, il Parlamento ascolta istituzioni, sindacati, imprese e associazioni. Parlano del testo di partenza, non delle modifiche arrivate dopo.</p>'
+                 + ''.join(f'<h3>{esc(t["tema"])}</h3><ul class="lista">' + ''.join(f'<li><b>{esc(v["chi"])}.</b> {esc(v["cosa"])}{rim(v["rimandi"])}</li>' for v in t['voci']) + '</ul>' for t in au['temi'])
+                 + f'<details class="tutte"><summary>Tutti i {len(lista)} documenti lasciati al Parlamento</summary>{elenco}</details>')
 
-    def elenco_memorie(lista):
-        return '<ul class="lista">' + ''.join(
-            f'<li><a href="{esc(x["url"])}" target="_blank" rel="noopener">{esc(x["tipo"])} {esc(x["soggetto"])}</a> '
-            f'<span class="piccolo">· seduta del {esc(data_it(x["seduta"]))}{" · " + str(x["pagine"]) + " pagine" if x.get("pagine") else ""}</span></li>'
-            for x in lista) + '</ul>'
-
-    audizioni = (f'<div class="in-arrivo"><p><b>In arrivo.</b> {esc(a["quando"])}</p><p>{esc(a["chi"])}{rim(a.get("rimandi", []))}</p><p>{esc(a["come"])}</p></div>'
-                 + (f'<h3>Memorie sul disegno di legge già pubblicate: {len(sul_ddl)}</h3>' + elenco_memorie(sul_ddl) if sul_ddl else '')
-                 + (f'<h3>Già online: la cornice dei conti</h3><p>{esc(a["gia_online"])}</p>' + elenco_memorie(gia) if gia else '')
-                 + '<p class="piccolo">Le pagine da cui arriveranno: ' + ' · '.join(
-                     f'<a href="{esc(u)}" target="_blank" rel="noopener">{esc(t)}</a>' for t, u in a['pagine']) + '</p>')
-
-    # Emendamenti
-    e = sintesi['emendamenti']
-    em = emendamenti or {}
-    gia_em = ''
-    if em.get('allegati'):
-        gia_em = (f'<p>Finora il Polpo ha trovato {len(em["allegati"])} allegati con circa {it(em.get("totale_stimato", 0))} '
-                  'proposte di modifica (conteggio automatico, da verificare).</p>')
-    emend = (f'<div class="in-arrivo"><p><b>In arrivo.</b> {esc(e["quando"])}</p><p>{esc(e["come"])}</p></div>{gia_em}'
-             '<p class="piccolo">Le pagine da cui arriveranno: ' + ' · '.join(
-                 f'<a href="{esc(u)}" target="_blank" rel="noopener">{esc(t)}</a>' for t, u in e['pagine'] if 'NUMERO' not in u) + '</p>')
-
-    # Metodo
-    letti = ('Il comunicato del Consiglio dei ministri del 28 ottobre 2026 sulla legge di bilancio; il Documento programmatico di bilancio 2027 '
-             'inviato alla Commissione europea (44 pagine); il Documento programmatico di finanza pubblica 2026 (156 pagine); '
-             'le pagine della Commissione Bilancio della Camera e i dati aperti di Camera e Senato per sapere a che punto è il testo.'
-             + (f' In più {len(mem.get("documenti", []))} memorie delle audizioni, elencate qui sopra.' if mem.get('documenti') else ''))
-    come = (f'Abbiamo letto i documenti per intero e messo in fila {n_misure} misure in {len(sintesi["temi"])} temi: cosa cambia, per chi, '
-            'quanto vale. Le cifre sono solo quelle scritte nei documenti: dove il documento non dà un numero, non lo stimiamo. '
-            'I numeri del grafico sono letti in automatico dalla tabella del Documento programmatico di bilancio. '
-            'I dati sono scaricabili: <a href="dati/sintesi.json">sintesi.json</a>, <a href="dati/misure.json">misure.json</a>, '
-            '<a href="dati/numeri.json">numeri.json</a>.')
-    limiti = ('Il testo del disegno di legge, con articoli, relazione tecnica e prospetto degli effetti finanziari, non era ancora '
-              'pubblicato quando abbiamo scritto: le misure vengono dal comunicato del Governo e possono cambiare nel testo depositato. '
-              'Il sito del Senato non è leggibile da programmi automatici (ha un controllo anti-robot) e non lo abbiamo usato. '
-              'Una misura annunciata non è ancora legge: il Parlamento può cambiarla.')
+    chi = {v['chi'] for t in au['temi'] for v in t['voci']}
+    letti = (f'Il testo del disegno di legge (157 articoli), i due volumi di schede dei Servizi studi di Camera e Senato (oltre 800 pagine), il dossier di sintesi, '
+             f'le proposte di modifica di Governo e relatori e i resoconti della Commissione Bilancio fino al 17 dicembre. Delle audizioni abbiamo scaricato {len(lista)} documenti. '
+             'Non abbiamo letto ogni pagina: delle schede e delle memorie abbiamo usato le parti sulle misure scelte.')
+    come = (f'Abbiamo scelto le {n_misure} misure che toccano più persone o più soldi: non sono tutte quelle della legge. Le cifre sono quelle della relazione tecnica, riportate nelle schede dei Servizi studi; '
+            'un programma ha controllato che gli importi «costa» e «porta» compaiano nella scheda dell\'articolo citato; quelli scritti per esteso, come le somme, sono stati verificati a parte. «Costa» e «porta» sono dal punto di vista dei conti dello Stato. '
+            'I dati sono scaricabili: <a href="dati/sintesi.json">sintesi.json</a>, <a href="dati/misure.json">misure.json</a>, <a href="dati/numeri.json">numeri.json</a>.')
+    limiti = ('Non è il testo definitivo: il Parlamento può ancora cambiarlo, e il testo uscito dalla Commissione non è ancora pubblicato. Le cifre sono quelle di partenza e non tengono conto delle modifiche. '
+              f'Nella sintesi delle audizioni citiamo {len(chi)} soggetti; gli altri documenti sono nell\'elenco. '
+              + (f'{len(au["illeggibili"])} documenti sono immagini senza testo e non li abbiamo letti: {esc(", ".join(au["illeggibili"]))}. ' if au.get('illeggibili') else '')
+              + 'Il sito del Senato blocca i programmi automatici e non lo abbiamo usato.')
     verifiche = '<ul class="lista piccolo">' + ''.join(f'<li>{esc(v["cosa"])}: {esc(v["esito"])} ({esc(v["dove"])}).</li>' for v in atto['verifiche']) + '</ul>'
 
-    corpo = f'''    <div class="in-arrivo stato"><p><b>A che punto è.</b> {stato}{rim(atto["rimandi"])}</p></div>
+    corpo = f"""    <div class="in-arrivo stato"><p><b>A che punto è.</b> {atto["stato"]}{rim(atto["rimandi"])}</p></div>
     <section id="in-breve"><h2>In breve</h2>
       {breve}</section>
     <section id="temi"><h2>La manovra misura per misura</h2>
-      <p>Le misure annunciate, divise in {len(sintesi["temi"])} temi. Il Governo ha diviso la manovra in grandi voci, in percentuale del PIL (il valore di tutto ciò che il Paese produce in un anno): il grafico le mette in fila.</p>
+      <p>{n_misure} misure in {len(sintesi["temi"])} temi. Per {len(cambiate)} c'è già una proposta di modifica del Governo o dei relatori: la trovi sotto «Può cambiare».</p>
       {grafico}
-      <p>Tutte le misure in una tabella: clicca sul titolo di una colonna per ordinarla. Gli articoli arriveranno con il testo.</p>
+      <p>Tutte le misure in una tabella: tocca il titolo di una colonna per ordinarla.</p>
       {tab}
       {temi}</section>
-    <section id="audizioni"><h2>Le audizioni</h2>
-      <p>Prima di votare, il Parlamento ascolta istituzioni, sindacati, imprese e associazioni: sono le audizioni.</p>
-      {audizioni}</section>
-    <section id="emendamenti"><h2>Gli emendamenti</h2>
-      <p>Gli emendamenti sono le proposte di modifica al testo, presentate da deputati, relatori o Governo.</p>
+    <section id="emendamenti"><h2>Cosa sta cambiando</h2>
       {emend}</section>
+    <section id="audizioni"><h2>Chi dice cosa</h2>
+      {audizioni}</section>
     <section id="metodo"><h2>Come l'abbiamo letto</h2>
       {dossier.metodo(letti, come, limiti, sintesi["aggiornato"])}
-      <h3>Le verifiche sullo stato del testo</h3>
+      <h3>Cosa manca ancora</h3>
       {verifiche}</section>
     <section id="fonti"><h2>Fonti</h2>
-      {dossier.fonti([(f["titolo"], f["url"]) for f in fonti_])}</section>'''
+      {dossier.fonti([(f["titolo"], f["url"]) for f in fonti_])}</section>"""
     return dossier.pagina('../../', 'La manovra letta dal Polpo',
-                          'La legge di bilancio 2027 misura per misura: cosa cambia, per chi, quanto vale, con il rimando ai documenti ufficiali. Poi audizioni ed emendamenti.',
+                          f'La legge di bilancio 2027 in {n_misure} misure: cosa cambia, per chi, quanto vale, cosa può ancora cambiare in Parlamento e chi è favorevole o contrario. Con le fonti.',
                           'Il Polpo legge per te · legge di bilancio 2027', 'La manovra letta dal Polpo',
-                          'La legge di bilancio 2027 approvata dal Consiglio dei ministri il 28 ottobre: cosa cambia, per chi e quanto vale, '
-                          'con il rimando al documento da cui viene ogni frase. Poi arriveranno le audizioni e gli emendamenti.',
+                          f'La legge di bilancio 2027 in {n_misure} misure: cosa cambia, per chi, quanto vale e cosa può ancora cambiare prima del voto. '
+                          'Ogni frase rimanda al documento da cui viene.',
                           corpo, braccio=4, css_extra=CSS_EXTRA)
 
 
@@ -780,12 +775,12 @@ def scrivi_pagina():
 
 
 def main(argv):
+    n = argv[argv.index('--atto') + 1] if '--atto' in argv else None
     if '--ddl' in argv:
-        modo_ddl()
+        modo_ddl(n)
     if '--memorie' in argv:
         modo_memorie()
     if '--emendamenti' in argv:
-        n = argv[argv.index('--atto') + 1] if '--atto' in argv else None
         modo_emendamenti(n)
     if _bloccati:
         print('Siti bloccati (nessun aggiramento):', '; '.join(f'{h}: {m}' for h, m in _bloccati.items()))

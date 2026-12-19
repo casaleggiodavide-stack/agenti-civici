@@ -2,526 +2,1308 @@
  "_nota": "Ricavato da sintesi.json: una riga per misura.",
  "misure": [
   {
-   "tema": "I conti pubblici",
-   "misura": "Dimensione della manovra",
-   "per_chi": "Tutti",
-   "euro_2027": 26000000000,
-   "euro_2028": 27000000000,
-   "euro_2029": null,
-   "valore_testo": "",
-   "articolo": null,
-   "rimandi": [
-    [
-     "cdm",
-     "sezione «DDL Bilancio 2027», terzo paragrafo"
-    ]
-   ]
-  },
-  {
-   "tema": "I conti pubblici",
-   "misura": "Deficit programmato",
-   "per_chi": "Conti dello Stato",
-   "euro_2027": null,
-   "euro_2028": null,
-   "euro_2029": null,
-   "valore_testo": "+0,5 punti di PIL nel 2027",
-   "articolo": null,
-   "rimandi": [
-    [
-     "dpb",
-     "p. 9"
-    ],
-    [
-     "dpfp",
-     "Tavola di sintesi, p. X"
-    ]
-   ]
-  },
-  {
-   "tema": "I conti pubblici",
-   "misura": "Clausola di salvaguardia nazionale",
-   "per_chi": "Difesa ed energia",
-   "euro_2027": null,
-   "euro_2028": null,
-   "euro_2029": null,
-   "valore_testo": "fino a 0,6 punti di PIL l'anno",
-   "articolo": null,
-   "rimandi": [
-    [
-     "dpb",
-     "p. 8"
-    ],
-    [
-     "dpfp",
-     "p. 59"
-    ]
-   ]
-  },
-  {
-   "tema": "Fisco e redditi",
+   "tema": "Tasse sui redditi",
    "misura": "IRPEF al 33% fino a 55.000 euro",
-   "per_chi": "Contribuenti IRPEF (la soglia di partenza sarà nel testo)",
-   "euro_2027": null,
-   "euro_2028": null,
+   "per_chi": "Contribuenti con più di 50.000 euro",
+   "euro_2027": 1166000000,
+   "euro_2028": 495700000,
    "euro_2029": null,
+   "segno": "costa",
+   "modifica_proposta": "Il Governo propone di dare a Regioni e Comuni tempo fino al 15 febbraio 2027 per adeguare le addizionali.",
    "valore_testo": "",
-   "articolo": null,
+   "articolo": "9 c. 1",
    "rimandi": [
     [
-     "cdm",
-     "sezione «Fisco e lavoro»"
+     "ddl",
+     "art. 9, p. 24 del PDF"
+    ],
+    [
+     "d1",
+     "articolo 9, p. 51 del PDF"
+    ],
+    [
+     "upb",
+     "p. 60 del PDF"
     ]
    ]
   },
   {
-   "tema": "Fisco e redditi",
-   "misura": "Imposta del 5% sugli aumenti da rinnovo dei contratti",
-   "per_chi": "Dipendenti del settore privato",
-   "euro_2027": null,
-   "euro_2028": null,
+   "tema": "Tasse sui redditi",
+   "misura": "Imposta del 5% sugli aumenti da rinnovo del contratto",
+   "per_chi": "Dipendenti privati",
+   "euro_2027": 873300000,
+   "euro_2028": 120100000,
    "euro_2029": null,
+   "segno": "costa",
+   "modifica_proposta": "",
    "valore_testo": "",
-   "articolo": null,
+   "articolo": "6",
    "rimandi": [
     [
-     "cdm",
-     "sezione «Fisco e lavoro»"
+     "ddl",
+     "art. 6, p. 21 del PDF"
+    ],
+    [
+     "d1",
+     "articolo 6, p. 45 del PDF"
     ]
    ]
   },
   {
-   "tema": "Fisco e redditi",
+   "tema": "Tasse sui redditi",
+   "misura": "Imposta del 15% su notti, festivi e turni",
+   "per_chi": "Dipendenti privati",
+   "euro_2027": 259200000,
+   "euro_2028": 45200000,
+   "euro_2029": null,
+   "segno": "costa",
+   "modifica_proposta": "",
+   "valore_testo": "",
+   "articolo": "7",
+   "rimandi": [
+    [
+     "ddl",
+     "art. 7, p. 22 del PDF"
+    ],
+    [
+     "d1",
+     "articolo 7, p. 47 del PDF"
+    ]
+   ]
+  },
+  {
+   "tema": "Tasse sui redditi",
+   "misura": "Imposta del 15% sul salario accessorio pubblico",
+   "per_chi": "Dipendenti pubblici",
+   "euro_2027": 358500000,
+   "euro_2028": 60200000,
+   "euro_2029": null,
+   "segno": "costa",
+   "modifica_proposta": "",
+   "valore_testo": "",
+   "articolo": "65",
+   "rimandi": [
+    [
+     "ddl",
+     "art. 65, p. 108 del PDF"
+    ],
+    [
+     "d1",
+     "articolo 65, p. 309 del PDF"
+    ]
+   ]
+  },
+  {
+   "tema": "Tasse sui redditi",
    "misura": "Regime forfettario fino a 100.000 euro",
-   "per_chi": "Lavoratori autonomi e piccole imprese individuali",
-   "euro_2027": null,
-   "euro_2028": null,
+   "per_chi": "Partite IVA individuali",
+   "euro_2027": 340300000,
+   "euro_2028": 467300000,
    "euro_2029": null,
+   "segno": "costa",
+   "modifica_proposta": "",
    "valore_testo": "",
-   "articolo": null,
+   "articolo": "9 c. 2",
    "rimandi": [
     [
-     "cdm",
-     "sezione «Fisco e lavoro»"
+     "ddl",
+     "art. 9, p. 24 del PDF"
+    ],
+    [
+     "d1",
+     "articolo 9, p. 51 del PDF"
     ]
    ]
   },
   {
-   "tema": "Fisco e redditi",
-   "misura": "Detrazioni per le ristrutturazioni",
-   "per_chi": "Proprietari che ristrutturano casa",
+   "tema": "Tasse sui redditi",
+   "misura": "Bollo auto: esenzione per un veicolo",
+   "per_chi": "Chi possiede un'auto fino a 80 kW o una moto",
    "euro_2027": null,
-   "euro_2028": null,
-   "euro_2029": null,
-   "valore_testo": "",
-   "articolo": null,
+   "euro_2028": 2385300000,
+   "euro_2029": 2408700000,
+   "segno": "costa",
+   "modifica_proposta": "I relatori propongono di alleggerire per il 2027 il superbollo: si pagherebbe sopra i 200 kW.",
+   "valore_testo": "2.385 milioni nel 2028",
+   "articolo": "3 c. 1",
    "rimandi": [
     [
-     "cdm",
-     "sezione «Fisco e lavoro»"
+     "ddl",
+     "art. 3, p. 6 del PDF"
+    ],
+    [
+     "d1",
+     "articolo 3, commi 1-9, p. 20 del PDF"
     ]
    ]
   },
   {
-   "tema": "Fisco e redditi",
-   "misura": "Bollo auto",
-   "per_chi": "Proprietari di veicoli fino a 80 kW e moto",
-   "euro_2027": null,
+   "tema": "Tasse sui redditi",
+   "misura": "Contributo per il bollo alle famiglie numerose",
+   "per_chi": "Famiglie con più di tre figli",
+   "euro_2027": 18342000,
    "euro_2028": null,
    "euro_2029": null,
+   "segno": "costa",
+   "modifica_proposta": "",
    "valore_testo": "",
-   "articolo": null,
+   "articolo": "3 c. 10",
    "rimandi": [
     [
-     "cdm",
-     "sezione «Fisco e lavoro»"
-    ]
-   ]
-  },
-  {
-   "tema": "Lavoro e giovani",
-   "misura": "Imposta dell'1% sugli aumenti di reddito dei giovani",
-   "per_chi": "Giovani lavoratori dipendenti",
-   "euro_2027": null,
-   "euro_2028": null,
-   "euro_2029": null,
-   "valore_testo": "",
-   "articolo": null,
-   "rimandi": [
+     "ddl",
+     "art. 3, p. 6 del PDF"
+    ],
     [
-     "cdm",
-     "sezione «Fisco e lavoro»"
-    ]
-   ]
-  },
-  {
-   "tema": "Lavoro e giovani",
-   "misura": "Sconti contributivi per chi assume",
-   "per_chi": "Imprese che assumono donne, giovani, lavoratori nelle ZES",
-   "euro_2027": null,
-   "euro_2028": null,
-   "euro_2029": null,
-   "valore_testo": "",
-   "articolo": null,
-   "rimandi": [
-    [
-     "cdm",
-     "sezione «Fisco e lavoro»"
+     "d1",
+     "articolo 3, commi 10-14, p. 29 del PDF"
     ]
    ]
   },
   {
    "tema": "Lavoro e giovani",
-   "misura": "Deduzione maggiorata per nuove assunzioni",
+   "misura": "Imposta dell'1% sugli aumenti dei giovani",
+   "per_chi": "Dipendenti privati sotto i 30 anni",
+   "euro_2027": 378200000,
+   "euro_2028": 74300000,
+   "euro_2029": null,
+   "segno": "costa",
+   "modifica_proposta": "",
+   "valore_testo": "",
+   "articolo": "44",
+   "rimandi": [
+    [
+     "ddl",
+     "art. 44, p. 79 del PDF"
+    ],
+    [
+     "d1",
+     "articolo 44, p. 231 del PDF"
+    ]
+   ]
+  },
+  {
+   "tema": "Lavoro e giovani",
+   "misura": "Buoni e rimborsi esentasse fino a 2.000 euro",
+   "per_chi": "Dipendenti sotto i 31 anni",
+   "euro_2027": null,
+   "euro_2028": null,
+   "euro_2029": null,
+   "segno": "costa",
+   "modifica_proposta": "",
+   "valore_testo": "36,5 milioni nel 2027, fra tasse (16,5) e contributi (20)",
+   "articolo": "45",
+   "rimandi": [
+    [
+     "ddl",
+     "art. 45, p. 82 del PDF"
+    ],
+    [
+     "d1",
+     "articolo 45, p. 237 del PDF"
+    ]
+   ]
+  },
+  {
+   "tema": "Lavoro e giovani",
+   "misura": "Sconti sui contributi per chi assume",
    "per_chi": "Imprese che assumono",
    "euro_2027": null,
    "euro_2028": null,
    "euro_2029": null,
-   "valore_testo": "",
-   "articolo": null,
+   "segno": "costa",
+   "modifica_proposta": "",
+   "valore_testo": "circa 216 milioni nel 2027 (somma delle quattro voci)",
+   "articolo": "42",
    "rimandi": [
     [
-     "cdm",
-     "sezione «Fisco e lavoro»"
+     "ddl",
+     "art. 42, p. 77 del PDF"
+    ],
+    [
+     "d1",
+     "articolo 42, p. 222 del PDF"
     ]
    ]
   },
   {
    "tema": "Lavoro e giovani",
-   "misura": "Fringe benefit fino a 2.000 euro per gli under 30",
-   "per_chi": "Lavoratori fino a 30 anni",
+   "misura": "Costo del lavoro più deducibile",
+   "per_chi": "Imprese che assumono",
    "euro_2027": null,
-   "euro_2028": null,
+   "euro_2028": 410000000,
    "euro_2029": null,
-   "valore_testo": "",
-   "articolo": null,
+   "segno": "costa",
+   "modifica_proposta": "",
+   "valore_testo": "410 milioni nel 2028",
+   "articolo": "43",
    "rimandi": [
     [
-     "cdm",
-     "sezione «Fisco e lavoro»"
+     "ddl",
+     "art. 43, p. 79 del PDF"
+    ],
+    [
+     "d1",
+     "articolo 43, p. 229 del PDF"
     ]
    ]
   },
   {
-   "tema": "Casa e affitti",
-   "misura": "Cedolare secca sul canone concordato al 5%",
+   "tema": "Lavoro e giovani",
+   "misura": "Cassa integrazione per i pescatori",
+   "per_chi": "Lavoratori della pesca",
+   "euro_2027": null,
+   "euro_2028": null,
+   "euro_2029": null,
+   "segno": "costa",
+   "modifica_proposta": "",
+   "valore_testo": "",
+   "articolo": "49",
+   "rimandi": [
+    [
+     "ddl",
+     "art. 49, p. 90 del PDF"
+    ],
+    [
+     "d1",
+     "articolo 49, p. 258 del PDF"
+    ]
+   ]
+  },
+  {
+   "tema": "Lavoro e giovani",
+   "misura": "TFR all'INPS anche dalle imprese più piccole",
+   "per_chi": "Dipendenti e imprese da 30 addetti in su",
+   "euro_2027": null,
+   "euro_2028": null,
+   "euro_2029": null,
+   "segno": null,
+   "modifica_proposta": "Il Governo propone di estendere, dal 2032, il versamento del TFR al fondo INPS alle imprese con almeno 30 addetti.",
+   "valore_testo": "non era nel testo iniziale",
+   "articolo": "nuovo",
+   "rimandi": [
+    [
+     "em4.047",
+     "lettera i)"
+    ]
+   ]
+  },
+  {
+   "tema": "Casa",
+   "misura": "Affitti a canone concordato: cedolare al 5%",
    "per_chi": "Proprietari che affittano a canone concordato",
-   "euro_2027": null,
-   "euro_2028": null,
+   "euro_2027": 367600000,
+   "euro_2028": 195600000,
    "euro_2029": null,
+   "segno": "costa",
+   "modifica_proposta": "",
    "valore_testo": "",
-   "articolo": null,
+   "articolo": "5",
    "rimandi": [
     [
-     "cdm",
-     "sezione «Casa»"
+     "ddl",
+     "art. 5, p. 20 del PDF"
+    ],
+    [
+     "d1",
+     "articolo 5, p. 41 del PDF"
     ]
    ]
   },
   {
-   "tema": "Casa e affitti",
-   "misura": "Cedolare secca sui negozi",
-   "per_chi": "Proprietari di immobili commerciali",
+   "tema": "Casa",
+   "misura": "Negozi: torna la cedolare secca",
+   "per_chi": "Proprietari di negozi (categoria C/1)",
    "euro_2027": null,
    "euro_2028": null,
    "euro_2029": null,
-   "valore_testo": "",
-   "articolo": null,
+   "segno": "costa",
+   "modifica_proposta": "",
+   "valore_testo": "compreso nella riga precedente",
+   "articolo": "5",
    "rimandi": [
     [
-     "cdm",
-     "sezione «Casa»"
+     "ddl",
+     "art. 5, p. 20 del PDF"
+    ],
+    [
+     "d1",
+     "articolo 5, p. 41 del PDF"
+    ]
+   ]
+  },
+  {
+   "tema": "Casa",
+   "misura": "Bonus ristrutturazioni e mobili",
+   "per_chi": "Chi ristruttura casa",
+   "euro_2027": null,
+   "euro_2028": 614800000,
+   "euro_2029": 946200000,
+   "segno": "costa",
+   "modifica_proposta": "Il Governo propone di aggiungere all'elenco la sostituzione del riscaldamento con pompe di calore e impianti geotermici.",
+   "valore_testo": "615 milioni nel 2028",
+   "articolo": "4 c. 1",
+   "rimandi": [
+    [
+     "ddl",
+     "art. 4, p. 9 del PDF"
+    ],
+    [
+     "d1",
+     "articolo 4, comma 1, p. 32 del PDF"
+    ]
+   ]
+  },
+  {
+   "tema": "Casa",
+   "misura": "Contributo per gli elettrodomestici",
+   "per_chi": "Famiglie",
+   "euro_2027": 50000000,
+   "euro_2028": null,
+   "euro_2029": null,
+   "segno": "costa",
+   "modifica_proposta": "",
+   "valore_testo": "",
+   "articolo": "4 c. 2",
+   "rimandi": [
+    [
+     "ddl",
+     "art. 4, p. 9 del PDF"
+    ],
+    [
+     "d1",
+     "articolo 4, comma 2, p. 39 del PDF"
+    ]
+   ]
+  },
+  {
+   "tema": "Casa",
+   "misura": "Prima casa: più tempo",
+   "per_chi": "Chi compra la prima casa",
+   "euro_2027": null,
+   "euro_2028": null,
+   "euro_2029": null,
+   "segno": null,
+   "modifica_proposta": "",
+   "valore_testo": "",
+   "articolo": "41",
+   "rimandi": [
+    [
+     "ddl",
+     "art. 41, p. 76 del PDF"
+    ],
+    [
+     "d1",
+     "articolo 41, p. 219 del PDF"
+    ]
+   ]
+  },
+  {
+   "tema": "Casa",
+   "misura": "Mutui prima casa: garanzia dello Stato",
+   "per_chi": "Chi chiede un mutuo",
+   "euro_2027": null,
+   "euro_2028": 200000000,
+   "euro_2029": 200000000,
+   "segno": "costa",
+   "modifica_proposta": "",
+   "valore_testo": "200 milioni nel 2028",
+   "articolo": "2",
+   "rimandi": [
+    [
+     "ddl",
+     "art. 2, p. 5 del PDF"
+    ],
+    [
+     "d1",
+     "articolo 2, p. 14 del PDF"
     ]
    ]
   },
   {
    "tema": "Famiglie e figli",
-   "misura": "Bonus mamme stabile",
+   "misura": "Bonus mamme: 100 euro al mese",
    "per_chi": "Madri lavoratrici con almeno due figli",
-   "euro_2027": null,
+   "euro_2027": 1069700000,
    "euro_2028": null,
    "euro_2029": null,
+   "segno": "costa",
+   "modifica_proposta": "",
    "valore_testo": "",
-   "articolo": null,
+   "articolo": "57",
    "rimandi": [
     [
-     "cdm",
-     "sezione «Famiglia e natalità»"
+     "ddl",
+     "art. 57, p. 101 del PDF"
+    ],
+    [
+     "d1",
+     "articolo 57, p. 283 del PDF"
     ]
    ]
   },
   {
    "tema": "Famiglie e figli",
-   "misura": "Fondo per la natalità",
-   "per_chi": "Nati dal 2027",
-   "euro_2027": null,
-   "euro_2028": null,
+   "misura": "Conto di risparmio per i nuovi nati",
+   "per_chi": "Nati dal 1° gennaio 2027",
+   "euro_2027": 35600000,
+   "euro_2028": 71200000,
    "euro_2029": null,
-   "valore_testo": "100 euro l'anno per bambino",
-   "articolo": null,
-   "rimandi": [
-    [
-     "cdm",
-     "sezione «Famiglia e natalità»"
-    ]
-   ]
-  },
-  {
-   "tema": "Famiglie e figli",
-   "misura": "Congedo parentale più lungo",
-   "per_chi": "Genitori lavoratori dipendenti",
-   "euro_2027": null,
-   "euro_2028": null,
-   "euro_2029": null,
+   "segno": "costa",
+   "modifica_proposta": "",
    "valore_testo": "",
-   "articolo": null,
+   "articolo": "58",
    "rimandi": [
     [
-     "cdm",
-     "sezione «Famiglia e natalità»"
+     "ddl",
+     "art. 58, p. 102 del PDF"
+    ],
+    [
+     "d1",
+     "articolo 58, p. 286 del PDF"
     ]
    ]
   },
   {
    "tema": "Famiglie e figli",
-   "misura": "Voucher baby-sitting per gli autonomi",
+   "misura": "Congedo parentale più lungo all'80%",
+   "per_chi": "Genitori dipendenti",
+   "euro_2027": 88000000,
+   "euro_2028": 259000000,
+   "euro_2029": null,
+   "segno": "costa",
+   "modifica_proposta": "",
+   "valore_testo": "",
+   "articolo": "59",
+   "rimandi": [
+    [
+     "ddl",
+     "art. 59, p. 103 del PDF"
+    ],
+    [
+     "d1",
+     "articolo 59, p. 290 del PDF"
+    ]
+   ]
+  },
+  {
+   "tema": "Famiglie e figli",
+   "misura": "Voucher per nido e baby-sitter",
    "per_chi": "Genitori lavoratori autonomi",
-   "euro_2027": null,
-   "euro_2028": null,
+   "euro_2027": 15000000,
+   "euro_2028": 15000000,
    "euro_2029": null,
-   "valore_testo": "fino a 500 euro al mese per 3 mesi",
-   "articolo": null,
-   "rimandi": [
-    [
-     "cdm",
-     "sezione «Famiglia e natalità»"
-    ]
-   ]
-  },
-  {
-   "tema": "Sanità",
-   "misura": "Fondo sanitario nazionale +3,4 miliardi",
-   "per_chi": "Servizio sanitario, Regioni, personale di pronto soccorso",
-   "euro_2027": 3400000000,
-   "euro_2028": null,
-   "euro_2029": null,
+   "segno": "costa",
+   "modifica_proposta": "",
    "valore_testo": "",
-   "articolo": null,
+   "articolo": "60",
    "rimandi": [
     [
-     "cdm",
-     "sezione «Sanità e previdenza»"
+     "ddl",
+     "art. 60, p. 104 del PDF"
+    ],
+    [
+     "d1",
+     "articolo 60, p. 294 del PDF"
+    ]
+   ]
+  },
+  {
+   "tema": "Famiglie e figli",
+   "misura": "Minori allontanati dalla famiglia",
+   "per_chi": "Comuni e minori",
+   "euro_2027": 200000000,
+   "euro_2028": null,
+   "euro_2029": null,
+   "segno": "costa",
+   "modifica_proposta": "",
+   "valore_testo": "",
+   "articolo": "120",
+   "rimandi": [
+    [
+     "ddl",
+     "art. 120, p. 191 del PDF"
+    ],
+    [
+     "d2",
+     "articolo 120, p. 241 del PDF"
+    ]
+   ]
+  },
+  {
+   "tema": "Famiglie e figli",
+   "misura": "Buono per le scuole paritarie",
+   "per_chi": "Famiglie con figli alle paritarie",
+   "euro_2027": 20000000,
+   "euro_2028": null,
+   "euro_2029": null,
+   "segno": "costa",
+   "modifica_proposta": "",
+   "valore_testo": "",
+   "articolo": "104",
+   "rimandi": [
+    [
+     "ddl",
+     "art. 104, p. 169 del PDF"
+    ],
+    [
+     "d2",
+     "articolo 104, p. 138 del PDF"
+    ]
+   ]
+  },
+  {
+   "tema": "Famiglie e figli",
+   "misura": "Assegno di inclusione: 100 milioni in meno",
+   "per_chi": "Famiglie povere",
+   "euro_2027": 100000000,
+   "euro_2028": 100000000,
+   "euro_2029": null,
+   "segno": "porta",
+   "modifica_proposta": "",
+   "valore_testo": "",
+   "articolo": "135 c. 4",
+   "rimandi": [
+    [
+     "ddl",
+     "art. 135, p. 211 del PDF"
+    ],
+    [
+     "d2",
+     "articolo 135, comma 4, p. 326 del PDF"
+    ]
+   ]
+  },
+  {
+   "tema": "Pensioni e anziani",
+   "misura": "Pensioni: rivalutazione ridotta sopra quattro volte il minimo",
+   "per_chi": "Pensionati sopra quattro volte il minimo",
+   "euro_2027": 885000000,
+   "euro_2028": 885000000,
+   "euro_2029": null,
+   "segno": "porta",
+   "modifica_proposta": "",
+   "valore_testo": "",
+   "articolo": "55",
+   "rimandi": [
+    [
+     "ddl",
+     "art. 55, p. 98 del PDF"
+    ],
+    [
+     "d1",
+     "articolo 55, p. 278 del PDF"
+    ],
+    [
+     "upb",
+     "p. 67 del PDF"
+    ]
+   ]
+  },
+  {
+   "tema": "Pensioni e anziani",
+   "misura": "300 euro per la salute agli over 75",
+   "per_chi": "Pensionati con almeno 75 anni",
+   "euro_2027": 1645000000,
+   "euro_2028": null,
+   "euro_2029": null,
+   "segno": "costa",
+   "modifica_proposta": "Il Governo propone un contributo accreditato sulla pensione al posto della carta: domanda all'INPS entro il 31 maggio 2027, spese tracciate entro fine anno, recupero di quanto non speso.",
+   "valore_testo": "",
+   "articolo": "53 c. 1",
+   "rimandi": [
+    [
+     "ddl",
+     "art. 53, p. 96 del PDF"
+    ],
+    [
+     "d1",
+     "articolo 53, commi 1 e 2, p. 270 del PDF"
+    ]
+   ]
+  },
+  {
+   "tema": "Pensioni e anziani",
+   "misura": "Assegno per gli anziani gravemente non autosufficienti",
+   "per_chi": "Anziani non autosufficienti",
+   "euro_2027": 136000000,
+   "euro_2028": null,
+   "euro_2029": null,
+   "segno": "costa",
+   "modifica_proposta": "",
+   "valore_testo": "",
+   "articolo": "53 c. 3",
+   "rimandi": [
+    [
+     "ddl",
+     "art. 53, p. 96 del PDF"
+    ],
+    [
+     "d1",
+     "articolo 53, comma 3, p. 273 del PDF"
+    ]
+   ]
+  },
+  {
+   "tema": "Pensioni e anziani",
+   "misura": "Ape sociale",
+   "per_chi": "Lavoratori in difficoltà",
+   "euro_2027": 180000000,
+   "euro_2028": 370000000,
+   "euro_2029": null,
+   "segno": "costa",
+   "modifica_proposta": "Il Governo propone di aprirla anche a chi ha iniziato a versare dal 1996.",
+   "valore_testo": "",
+   "articolo": "51",
+   "rimandi": [
+    [
+     "ddl",
+     "art. 51, p. 95 del PDF"
+    ],
+    [
+     "d1",
+     "articolo 51, p. 266 del PDF"
+    ]
+   ]
+  },
+  {
+   "tema": "Pensioni e anziani",
+   "misura": "Fondo per uscire prima dal lavoro",
+   "per_chi": "Lavoratori vicini alla pensione",
+   "euro_2027": 850000000,
+   "euro_2028": 850000000,
+   "euro_2029": null,
+   "segno": "costa",
+   "modifica_proposta": "",
+   "valore_testo": "",
+   "articolo": "52",
+   "rimandi": [
+    [
+     "ddl",
+     "art. 52, p. 96 del PDF"
+    ],
+    [
+     "d1",
+     "articolo 52, p. 269 del PDF"
+    ]
+   ]
+  },
+  {
+   "tema": "Pensioni e anziani",
+   "misura": "Liquidazione dei dipendenti pubblici",
+   "per_chi": "Dipendenti pubblici",
+   "euro_2027": null,
+   "euro_2028": 337000000,
+   "euro_2029": 701000000,
+   "segno": "costa",
+   "modifica_proposta": "",
+   "valore_testo": "337 milioni nel 2028",
+   "articolo": "50",
+   "rimandi": [
+    [
+     "ddl",
+     "art. 50, p. 94 del PDF"
+    ],
+    [
+     "d1",
+     "articolo 50, p. 261 del PDF"
     ]
    ]
   },
   {
    "tema": "Sanità",
-   "misura": "Buono salute per gli over 75",
-   "per_chi": "Persone sopra i 75 anni con pensione fino a 28.000 euro l'anno",
-   "euro_2027": null,
-   "euro_2028": null,
+   "misura": "Più soldi al Servizio sanitario",
+   "per_chi": "Servizio sanitario e Regioni",
+   "euro_2027": 2365000000,
+   "euro_2028": 2352000000,
    "euro_2029": null,
-   "valore_testo": "300 euro a persona",
-   "articolo": null,
+   "segno": "costa",
+   "modifica_proposta": "I relatori propongono di prorogare a fine 2027 l'assunzione stabile dei precari della sanità.",
+   "valore_testo": "",
+   "articolo": "69 c. 1",
    "rimandi": [
     [
-     "cdm",
-     "sezione «Sanità e previdenza»"
+     "ddl",
+     "art. 69, p. 114 del PDF"
+    ],
+    [
+     "d1",
+     "articolo 69, commi 1 e 7, p. 342 del PDF"
     ]
    ]
   },
   {
-   "tema": "Pensioni",
-   "misura": "Fondo per l'uscita flessibile",
-   "per_chi": "Lavoratori nel sistema contributivo",
-   "euro_2027": null,
+   "tema": "Sanità",
+   "misura": "Ore aggiuntive contro le liste d'attesa",
+   "per_chi": "Pazienti in lista e personale",
+   "euro_2027": 300000000,
    "euro_2028": null,
    "euro_2029": null,
-   "valore_testo": "850 milioni (anni non indicati)",
-   "articolo": null,
+   "segno": "costa",
+   "modifica_proposta": "",
+   "valore_testo": "",
+   "articolo": "69 c. 4",
    "rimandi": [
     [
-     "cdm",
-     "sezione «Sanità e previdenza»"
+     "ddl",
+     "art. 69, p. 114 del PDF"
+    ],
+    [
+     "d1",
+     "articolo 69, comma 4, p. 353 del PDF"
     ]
    ]
   },
   {
-   "tema": "Imprese, energia e Mezzogiorno",
-   "misura": "Credito d'imposta ZES unica",
+   "tema": "Sanità",
+   "misura": "Tariffe dei ricoveri",
+   "per_chi": "Ospedali pubblici e privati accreditati",
+   "euro_2027": 500000000,
+   "euro_2028": null,
+   "euro_2029": null,
+   "segno": "costa",
+   "modifica_proposta": "",
+   "valore_testo": "",
+   "articolo": "69 c. 2",
+   "rimandi": [
+    [
+     "ddl",
+     "art. 69, p. 114 del PDF"
+    ],
+    [
+     "d1",
+     "articolo 69, comma 2, p. 348 del PDF"
+    ]
+   ]
+  },
+  {
+   "tema": "Sanità",
+   "misura": "Alzheimer e altre demenze",
+   "per_chi": "Malati e famiglie",
+   "euro_2027": 100000000,
+   "euro_2028": null,
+   "euro_2029": null,
+   "segno": "costa",
+   "modifica_proposta": "",
+   "valore_testo": "",
+   "articolo": "69 c. 3",
+   "rimandi": [
+    [
+     "ddl",
+     "art. 69, p. 114 del PDF"
+    ],
+    [
+     "d1",
+     "articolo 69, comma 3, p. 351 del PDF"
+    ]
+   ]
+  },
+  {
+   "tema": "Sanità",
+   "misura": "Farmaci nuovi prima del rimborso",
+   "per_chi": "Pazienti senza alternative",
+   "euro_2027": null,
+   "euro_2028": null,
+   "euro_2029": null,
+   "segno": null,
+   "modifica_proposta": "",
+   "valore_testo": "fino a 70 milioni l'anno, già nel Fondo farmaci innovativi",
+   "articolo": "72",
+   "rimandi": [
+    [
+     "ddl",
+     "art. 72, p. 120 del PDF"
+    ],
+    [
+     "d1",
+     "articolo 72, p. 371 del PDF"
+    ]
+   ]
+  },
+  {
+   "tema": "Imprese ed energia",
+   "misura": "Investimenti nel Mezzogiorno",
    "per_chi": "Imprese che investono nel Sud",
-   "euro_2027": 2400000000,
-   "euro_2028": 1250000000,
+   "euro_2027": 1400000000,
+   "euro_2028": 500000000,
    "euro_2029": null,
+   "segno": "costa",
+   "modifica_proposta": "",
    "valore_testo": "",
-   "articolo": null,
+   "articolo": "85",
    "rimandi": [
     [
-     "cdm",
-     "sezione «Imprese, energia e Mezzogiorno»"
+     "ddl",
+     "art. 85, p. 140 del PDF"
+    ],
+    [
+     "d2",
+     "articolo 85, p. 69 del PDF"
     ]
    ]
   },
   {
-   "tema": "Imprese, energia e Mezzogiorno",
-   "misura": "Energia per le imprese",
-   "per_chi": "Imprese",
+   "tema": "Imprese ed energia",
+   "misura": "Elettricità per le piccole e medie imprese",
+   "per_chi": "Piccole e medie imprese",
+   "euro_2027": 1000000000,
+   "euro_2028": 1430000000,
+   "euro_2029": null,
+   "segno": "costa",
+   "modifica_proposta": "",
+   "valore_testo": "",
+   "articolo": "83",
+   "rimandi": [
+    [
+     "ddl",
+     "art. 83, p. 134 del PDF"
+    ],
+    [
+     "d2",
+     "articolo 83, p. 58 del PDF"
+    ]
+   ]
+  },
+  {
+   "tema": "Imprese ed energia",
+   "misura": "Dighe e centrali idroelettriche",
+   "per_chi": "Gestori e utenti elettrici",
    "euro_2027": null,
    "euro_2028": null,
    "euro_2029": null,
-   "valore_testo": "",
-   "articolo": null,
+   "segno": "costa",
+   "modifica_proposta": "I relatori propongono di riscrivere l'articolo: per le concessioni in corso la quota di energia a prezzo regolato sarebbe fra il 15 e il 25%.",
+   "valore_testo": "800 milioni fra 2028 e 2030",
+   "articolo": "78",
    "rimandi": [
     [
-     "dpb",
-     "p. 11"
+     "ddl",
+     "art. 78, p. 127 del PDF"
+    ],
+    [
+     "d2",
+     "articolo 78, p. 25 del PDF"
     ]
    ]
   },
   {
-   "tema": "Imprese, energia e Mezzogiorno",
-   "misura": "Plastic tax e sugar tax rinviate",
+   "tema": "Imprese ed energia",
+   "misura": "Tasse su plastica e bibite zuccherate",
    "per_chi": "Produttori di imballaggi e bevande",
    "euro_2027": null,
    "euro_2028": null,
    "euro_2029": null,
-   "valore_testo": "",
-   "articolo": null,
+   "segno": "costa",
+   "modifica_proposta": "",
+   "valore_testo": "146,1 milioni per la plastica e 170,1 per le bibite nel 2027",
+   "articolo": "40",
    "rimandi": [
     [
-     "cdm",
-     "sezione «Imprese, energia e Mezzogiorno»"
-    ]
-   ]
-  },
-  {
-   "tema": "Imprese, energia e Mezzogiorno",
-   "misura": "Cloud, agricoltura, pesca, turismo",
-   "per_chi": "Imprese dei settori indicati",
-   "euro_2027": null,
-   "euro_2028": null,
-   "euro_2029": null,
-   "valore_testo": "",
-   "articolo": null,
-   "rimandi": [
-    [
-     "cdm",
-     "sezione «Imprese, energia e Mezzogiorno»"
-    ]
-   ]
-  },
-  {
-   "tema": "Investimenti, scuole e ospedali",
-   "misura": "Ferrovie e strade",
-   "per_chi": "Chi viaggia, gestori delle reti",
-   "euro_2027": null,
-   "euro_2028": null,
-   "euro_2029": null,
-   "valore_testo": "",
-   "articolo": null,
-   "rimandi": [
-    [
-     "cdm",
-     "sezione «Investimenti pubblici»"
+     "ddl",
+     "art. 40, p. 75 del PDF"
     ],
     [
-     "dpb",
-     "p. 10"
+     "d1",
+     "articolo 40, p. 216 del PDF"
     ]
    ]
   },
   {
-   "tema": "Investimenti, scuole e ospedali",
-   "misura": "Efficienza energetica degli edifici pubblici",
-   "per_chi": "Enti pubblici, scuole, ospedali",
+   "tema": "Imprese ed energia",
+   "misura": "Fondo di garanzia per le PMI",
+   "per_chi": "Piccole imprese e Terzo settore",
    "euro_2027": null,
    "euro_2028": null,
    "euro_2029": null,
-   "valore_testo": "",
-   "articolo": null,
+   "segno": null,
+   "modifica_proposta": "Il Governo propone di rendere permanenti le regole transitorie, con garanzie fino a 5 milioni per impresa.",
+   "valore_testo": "non era nel testo iniziale",
+   "articolo": "nuovo",
    "rimandi": [
     [
-     "cdm",
-     "sezione «Investimenti pubblici»"
-    ],
-    [
-     "dpb",
-     "p. 11"
+     "em86.0114",
+     "testo"
     ]
    ]
   },
   {
-   "tema": "Difesa",
-   "misura": "Più spesa per la difesa",
+   "tema": "Treni, scuola, sicurezza e difesa",
+   "misura": "Ferrovie",
+   "per_chi": "Chi viaggia in treno",
+   "euro_2027": null,
+   "euro_2028": null,
+   "euro_2029": null,
+   "segno": "costa",
+   "modifica_proposta": "",
+   "valore_testo": "2.790 milioni nel 2027",
+   "articolo": "77",
+   "rimandi": [
+    [
+     "ddl",
+     "art. 77, p. 125 del PDF"
+    ],
+    [
+     "d2",
+     "articolo 77, p. 19 del PDF"
+    ],
+    [
+     "ds",
+     "p. 10 del PDF"
+    ]
+   ]
+  },
+  {
+   "tema": "Treni, scuola, sicurezza e difesa",
+   "misura": "Scuola: meno posti dal 2027/28",
+   "per_chi": "Scuole statali",
+   "euro_2027": 83900000,
+   "euro_2028": 251700000,
+   "euro_2029": null,
+   "segno": "porta",
+   "modifica_proposta": "Il Governo propone di cancellare il taglio.",
+   "valore_testo": "",
+   "articolo": "66 c. 5 lett. a",
+   "rimandi": [
+    [
+     "ddl",
+     "art. 66, p. 109 del PDF"
+    ],
+    [
+     "d1",
+     "articolo 66, comma 5, lettera a), p. 319 del PDF"
+    ]
+   ]
+  },
+  {
+   "tema": "Treni, scuola, sicurezza e difesa",
+   "misura": "Meno assunzioni negli uffici pubblici",
+   "per_chi": "Amministrazioni dello Stato",
+   "euro_2027": 130500000,
+   "euro_2028": null,
+   "euro_2029": null,
+   "segno": "porta",
+   "modifica_proposta": "",
+   "valore_testo": "",
+   "articolo": "66 c. 1",
+   "rimandi": [
+    [
+     "ddl",
+     "art. 66, p. 109 del PDF"
+    ],
+    [
+     "d1",
+     "articolo 66, comma 1, p. 311 del PDF"
+    ]
+   ]
+  },
+  {
+   "tema": "Treni, scuola, sicurezza e difesa",
+   "misura": "Polizia locale",
+   "per_chi": "Comuni",
+   "euro_2027": 45000000,
+   "euro_2028": null,
+   "euro_2029": null,
+   "segno": "costa",
+   "modifica_proposta": "",
+   "valore_testo": "",
+   "articolo": "102",
+   "rimandi": [
+    [
+     "ddl",
+     "art. 102, p. 168 del PDF"
+    ],
+    [
+     "d2",
+     "articolo 102, p. 133 del PDF"
+    ]
+   ]
+  },
+  {
+   "tema": "Treni, scuola, sicurezza e difesa",
+   "misura": "Difesa",
    "per_chi": "Forze armate",
    "euro_2027": null,
    "euro_2028": null,
    "euro_2029": null,
-   "valore_testo": "0,19% del PIL nel 2027",
-   "articolo": null,
+   "segno": "costa",
+   "modifica_proposta": "Il Governo propone di portare gli organici da 160.377 a 164.185 unità e un fondo per le pensioni di militari, polizia e vigili del fuoco dal 2030.",
+   "valore_testo": "4.525 milioni in più al Ministero nel 2027",
+   "articolo": "92",
    "rimandi": [
     [
-     "dpb",
-     "Tabella I.6-1, p. 11; p. 8"
+     "ddl",
+     "art. 92, p. 147 del PDF"
+    ],
+    [
+     "d2",
+     "articolo 92, p. 102 del PDF"
+    ],
+    [
+     "ds",
+     "p. 11 del PDF"
     ]
    ]
   },
   {
-   "tema": "Chi paga: le coperture",
-   "misura": "Settore finanziario",
-   "per_chi": "Banche e altri operatori finanziari",
+   "tema": "Treni, scuola, sicurezza e difesa",
+   "misura": "Cause perse dallo Stato",
+   "per_chi": "Conti dello Stato",
+   "euro_2027": 1900000000,
+   "euro_2028": null,
+   "euro_2029": null,
+   "segno": "costa",
+   "modifica_proposta": "Il Governo propone 60 milioni in più.",
+   "valore_testo": "",
+   "articolo": "137 c. 2",
+   "rimandi": [
+    [
+     "ddl",
+     "art. 137, p. 216 del PDF"
+    ],
+    [
+     "d2",
+     "articolo 137, comma 2, p. 343 del PDF"
+    ]
+   ]
+  },
+  {
+   "tema": "Chi paga",
+   "misura": "Banche e assicurazioni: 3 punti di IRES in più",
+   "per_chi": "Banche e assicurazioni",
+   "euro_2027": 783700000,
+   "euro_2028": 694600000,
+   "euro_2029": null,
+   "segno": "porta",
+   "modifica_proposta": "Il Governo propone di cancellare l'articolo.",
+   "valore_testo": "",
+   "articolo": "18",
+   "rimandi": [
+    [
+     "ddl",
+     "art. 18, p. 37 del PDF"
+    ],
+    [
+     "d1",
+     "articolo 18, p. 96 del PDF"
+    ]
+   ]
+  },
+  {
+   "tema": "Chi paga",
+   "misura": "Banche e assicurazioni: meno spese deducibili",
+   "per_chi": "Banche e assicurazioni",
+   "euro_2027": 1329400000,
+   "euro_2028": 1545300000,
+   "euro_2029": null,
+   "segno": "porta",
+   "modifica_proposta": "Il Governo propone una regola diversa: il 23% delle spese sopra una franchigia si deduce in sette anni.",
+   "valore_testo": "",
+   "articolo": "19",
+   "rimandi": [
+    [
+     "ddl",
+     "art. 19, p. 38 del PDF"
+    ],
+    [
+     "d1",
+     "articolo 19, p. 109 del PDF"
+    ]
+   ]
+  },
+  {
+   "tema": "Chi paga",
+   "misura": "Banche: deduzioni rinviate",
+   "per_chi": "Banche e assicurazioni",
+   "euro_2027": 2073000000,
+   "euro_2028": null,
+   "euro_2029": null,
+   "segno": "porta",
+   "modifica_proposta": "",
+   "valore_testo": "",
+   "articolo": "20",
+   "rimandi": [
+    [
+     "ddl",
+     "art. 20, p. 40 del PDF"
+    ],
+    [
+     "d1",
+     "articolo 20, p. 119 del PDF"
+    ]
+   ]
+  },
+  {
+   "tema": "Chi paga",
+   "misura": "Tassa sulle transazioni finanziarie",
+   "per_chi": "Chi compra azioni",
+   "euro_2027": 1380000000,
+   "euro_2028": null,
+   "euro_2029": null,
+   "segno": "porta",
+   "modifica_proposta": "",
+   "valore_testo": "",
+   "articolo": "15",
+   "rimandi": [
+    [
+     "ddl",
+     "art. 15, p. 33 del PDF"
+    ],
+    [
+     "d1",
+     "articolo 15, p. 85 del PDF"
+    ]
+   ]
+  },
+  {
+   "tema": "Chi paga",
+   "misura": "Imprese dell'energia: più IRAP",
+   "per_chi": "Imprese energetiche",
+   "euro_2027": 734200000,
+   "euro_2028": 873800000,
+   "euro_2029": null,
+   "segno": "porta",
+   "modifica_proposta": "",
+   "valore_testo": "",
+   "articolo": "21",
+   "rimandi": [
+    [
+     "ddl",
+     "art. 21, p. 40 del PDF"
+    ],
+    [
+     "d1",
+     "articolo 21, p. 131 del PDF"
+    ]
+   ]
+  },
+  {
+   "tema": "Chi paga",
+   "misura": "Slot: si può giocare di più",
+   "per_chi": "Operatori del gioco e giocatori",
+   "euro_2027": 334000000,
+   "euro_2028": 365000000,
+   "euro_2029": null,
+   "segno": "porta",
+   "modifica_proposta": "",
+   "valore_testo": "",
+   "articolo": "23",
+   "rimandi": [
+    [
+     "ddl",
+     "art. 23, p. 42 del PDF"
+    ],
+    [
+     "d1",
+     "articolo 23, p. 139 del PDF"
+    ]
+   ]
+  },
+  {
+   "tema": "Chi paga",
+   "misura": "Sigarette e prodotti da fumo",
+   "per_chi": "Fumatori",
    "euro_2027": null,
    "euro_2028": null,
    "euro_2029": null,
-   "valore_testo": "0,21% del PIL nel 2027",
-   "articolo": null,
+   "segno": "porta",
+   "modifica_proposta": "",
+   "valore_testo": "",
+   "articolo": "33",
    "rimandi": [
     [
-     "dpb",
-     "Tabella I.6-1, p. 11"
+     "ddl",
+     "art. 33, p. 56 del PDF"
     ],
     [
-     "cdm",
-     "quarto paragrafo"
+     "d1",
+     "articolo 33, p. 173 del PDF"
     ]
    ]
   },
   {
-   "tema": "Chi paga: le coperture",
-   "misura": "Revisione della spesa dei Ministeri",
+   "tema": "Chi paga",
+   "misura": "Ritenuta sui pagamenti fra imprese",
+   "per_chi": "Imprese",
+   "euro_2027": null,
+   "euro_2028": 734500000,
+   "euro_2029": null,
+   "segno": "porta",
+   "modifica_proposta": "Il Governo propone di salire ancora, fino al 3% dal 2032.",
+   "valore_testo": "734,5 milioni nel 2028",
+   "articolo": "35",
+   "rimandi": [
+    [
+     "ddl",
+     "art. 35, p. 69 del PDF"
+    ],
+    [
+     "d1",
+     "articolo 35, p. 189 del PDF"
+    ]
+   ]
+  },
+  {
+   "tema": "Chi paga",
+   "misura": "Crediti del Superbonus in dieci anni",
+   "per_chi": "Banche e imprese con crediti edilizi",
+   "euro_2027": null,
+   "euro_2028": null,
+   "euro_2029": null,
+   "segno": null,
+   "modifica_proposta": "Il Governo propone di cancellare la norma.",
+   "valore_testo": "18.483 milioni spostati negli anni",
+   "articolo": "37 c. 1",
+   "rimandi": [
+    [
+     "ddl",
+     "art. 37, p. 69 del PDF"
+    ],
+    [
+     "d1",
+     "articolo 37, p. 193 del PDF"
+    ]
+   ]
+  },
+  {
+   "tema": "Chi paga",
+   "misura": "Tagli ai Ministeri",
    "per_chi": "Ministeri",
-   "euro_2027": null,
-   "euro_2028": null,
+   "euro_2027": 234100000,
+   "euro_2028": 241500000,
    "euro_2029": null,
-   "valore_testo": "0,05% del PIL nel 2027",
-   "articolo": null,
+   "segno": "porta",
+   "modifica_proposta": "",
+   "valore_testo": "",
+   "articolo": "135 c. 2",
    "rimandi": [
     [
-     "dpb",
-     "Tabella I.6-1, p. 11"
+     "ddl",
+     "art. 135, p. 211 del PDF"
     ],
     [
-     "cdm",
-     "quarto paragrafo"
+     "d2",
+     "articolo 135, comma 2, p. 320 del PDF"
     ]
    ]
   },
   {
-   "tema": "Chi paga: le coperture",
-   "misura": "Giochi",
-   "per_chi": "Operatori del gioco",
-   "euro_2027": null,
+   "tema": "Chi paga",
+   "misura": "Pacchi dall'estero: via i 2 euro",
+   "per_chi": "Chi compra online fuori dall'Europa",
+   "euro_2027": 245000000,
    "euro_2028": null,
    "euro_2029": null,
-   "valore_testo": "0,03% del PIL nel 2027",
-   "articolo": null,
+   "segno": "costa",
+   "modifica_proposta": "",
+   "valore_testo": "",
+   "articolo": "30",
    "rimandi": [
     [
-     "dpb",
-     "Tabella I.6-1, p. 11"
+     "ddl",
+     "art. 30, p. 53 del PDF"
     ],
     [
-     "cdm",
-     "quarto paragrafo"
+     "d1",
+     "articolo 30, p. 164 del PDF"
     ]
    ]
   }
