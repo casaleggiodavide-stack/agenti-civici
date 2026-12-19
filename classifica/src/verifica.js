@@ -24,9 +24,10 @@ import { punteggio as controcorrente } from '../../giochi/controcorrente/src/reg
 import { punteggio as spoglio } from '../../giochi/spoglio/src/regole.js';
 import { punteggio as contatore } from '../../giochi/contatore/src/regole.js';
 
-export const GIOCHI = ['differenzia', 'truffa', 'carrello', 'indovina-comune', 'labirinto', 'piu-o-meno', 'sindaco', 'sportello-aperto', 'clausola', 'scadenze', 'cento-euro', 'grafico-bugiardo', 'allerta', 'controcorrente', 'spoglio', 'contatore'];
-/** Giochi in cui chi rigioca la sfida del giorno conosce già le risposte: nella classifica «oggi» conta solo il primo invio. */
-export const SOLO_PRIMO_INVIO = new Set(['indovina-comune', 'labirinto', 'piu-o-meno', 'sindaco', 'sportello-aperto', 'clausola', 'scadenze', 'cento-euro', 'grafico-bugiardo', 'allerta', 'spoglio', 'contatore']);
+import { GIOCHI as IN_GARA, SOLO_PRIMO_INVIO } from '../../giochi/comune/ottiadi.js';
+
+export const GIOCHI = IN_GARA.map((g) => g.id);
+export { SOLO_PRIMO_INVIO };
 
 class Rifiutata extends Error {}
 const no = (perche) => { throw new Rifiutata(perche); };

@@ -45,6 +45,7 @@ LETTURE = [
 STORIE = ('storie/', 'Le storie del Polpo', 'Quello che il Polpo trova nei dati pubblici: appalti senza gara, bilanci dei Comuni, diritti di chi compra e viaggia.')
 
 # I giochi: cartella, titolo, sommario, braccio. Le pagine le scrive scripts/giochi.py.
+OTTIADI = ('giochi/ottiadi/', 'Le Ottiadi del cittadino', 'Otto discipline, una per braccio del Polpo: la classifica generale di tutti i giochi.')
 GIOCHI_CASA = [
     ('giochi/differenzia/', 'Il Polpo differenzia', 'Il gioco della raccolta differenziata: lancia ogni rifiuto nel bidone giusto. Sai dove va il cartone della pizza?', 7),
     ('giochi/truffa/', 'Truffa o no?', 'SMS, WhatsApp, email e telefonate da smistare in pochi secondi: truffa o affidabile? Poi il perché.', 3),
@@ -75,6 +76,7 @@ def giochi_di(k):
 # «Chiedi al Polpo»: le parole che portano a uno strumento (minuscolo, senza accenti).
 # Funziona tutto nel browser: niente viene mandato da nessuna parte.
 PAROLE = [
+    ('giochi/ottiadi/', ['ottiadi', 'olimpiadi del cittadino', 'classifica generale', 'classifica dei giochi', 'tutti i giochi']),
     ('giochi/sindaco/', ['gioco sindaco', 'fare il sindaco', 'disavanzo', 'pareggio di bilancio', 'fine mandato']),
     ('giochi/sportello-aperto/', ['sportello aperto', 'gioco dello sportello', 'gioco della fila']),
     ('giochi/clausola/', ['clausola', 'clausole', 'vessatori', 'scritto in piccolo', 'postilla']),
@@ -210,7 +212,7 @@ def letture():
     <div class="sez-testa"><h2 id="t-letture">Il Polpo legge per te</h2><p>Migliaia di documenti pubblici che nessuno legge per intero, riassunti con le fonti: ogni frase rimanda al documento da cui viene.</p></div>
     <ul class="letture-righe">{righe}</ul>
     <p class="letture-coda"><a href="legge/">Tutti i dossier</a></p>
-    <p class="giochi-riga"><b>E per imparare giocando</b>{giochi}</p>
+    <p class="giochi-riga"><b>E per imparare giocando</b><span class="ottiadi-riga">Tu di braccia ne hai due. Le altre sei si allenano: {link(OTTIADI[1], OTTIADI[0])}, otto discipline e un punteggio solo per tutti i giochi.</span>{giochi}</p>
   </section>'''
 
 
@@ -224,7 +226,7 @@ def sportello_dati():
         for _, h in b[4]:
             if not h.startswith('http'):
                 braccia.setdefault(h.strip('/'), [k, b[1]])
-    letture = [[t, h, ps] for h, ps in PAROLE for (hh, t, _, _b) in LETTURE + GIOCHI_CASA if hh == h]
+    letture = [[t, h, ps] for h, ps in PAROLE for (hh, t, _, _b) in LETTURE + [(*OTTIADI, None)] + GIOCHI_CASA if hh == h]
     return json.dumps({'braccia': braccia, 'letture': letture, 'segnaposto': SEGNAPOSTO}, ensure_ascii=False).replace('</', '<\\/')
 
 
@@ -582,6 +584,8 @@ CSS = '''/*casa*/
   .letture-righe a:hover b, .letture-righe a:focus-visible b { text-decoration: underline; text-decoration-color: var(--rosso); text-decoration-thickness: 4px; text-underline-offset: 4px; }
   .letture-coda { margin: 16px 0 0; }
   .giochi-riga { margin: clamp(28px, 4vw, 44px) 0 0; display: flex; flex-wrap: wrap; gap: 4px 20px; align-items: baseline; }
+  .ottiadi-riga { flex: 0 0 100%; font-size: 18px; margin-bottom: 6px; }
+  .giochi-riga .ottiadi-riga a { font-size: inherit; font-weight: 700; text-decoration-color: var(--rosso); text-decoration-thickness: 3px; }
   .giochi-riga b { font: 800 20px/1.2 var(--titoli); letter-spacing: -0.02em; flex-basis: 100%; margin-bottom: 4px; }
   .altro { display: flex; flex-wrap: wrap; gap: 6px 26px; margin: clamp(64px, 9vw, 120px) 0 0; padding-top: 20px; border-top: 2.5px solid var(--inchiostro); }
   .principi { margin-top: 40px; border-top: 1px solid var(--riga); font-size: 16px; }

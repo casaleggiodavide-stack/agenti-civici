@@ -4,6 +4,7 @@
 //   - piccole sorprese: coriandoli, suoni brevi (spegnibili), annunci
 // Niente server e niente dati personali: record e medaglie restano nel browser; il link di sfida contiene
 // solo i punti da battere e il seme della partita.
+import { voto, totale, daBrowser, medaglia, GIOCHI, SOLO_PRIMO_INVIO } from './ottiadi.js';
 
 /** Generatore pseudocasuale ripetibile (mulberry32) a partire da una parola. */
 export function caso(seme) {
@@ -80,7 +81,11 @@ export function archivio(gioco, deposito = memoria()) {
       const prima = x.record || 0, partite = (x.partite || 0) + 1;
       const fila = x.ultimo === oggi ? (x.fila || 1) : x.ultimo === giornoPrima(oggi) ? (x.fila || 1) + 1 : 1;
       const giorno = delGiorno ? { data: oggi, record: Math.max(x.giorno?.data === oggi ? x.giorno.record : 0, punti) } : x.giorno;
-      scrivi({ ...x, record: Math.max(prima, punti), partite, ultimo: oggi, fila, giorno });
+      // per l'edizione della settimana (ottiadi.js): le sfide del giorno delle ultime tre settimane, con le stesse regole della classifica
+      const giorni = { ...(x.giorni || {}) };
+      if (delGiorno) giorni[oggi] = oggi in giorni ? (SOLO_PRIMO_INVIO.has(gioco) ? giorni[oggi] : Math.max(giorni[oggi], punti)) : punti;
+      for (const g of Object.keys(giorni).sort().slice(0, -21)) delete giorni[g];
+      scrivi({ ...x, record: Math.max(prima, punti), partite, ultimo: oggi, fila, giorno, ...(Object.keys(giorni).length ? { giorni } : {}) });
       return { record: Math.max(prima, punti), prima, nuovoRecord: punti > prima && prima > 0, partite, fila, migliorOggi: giorno?.data === oggi ? giorno.record : null };
     },
     /** Sblocca le medaglie guadagnate: restituisce solo quelle nuove. */
@@ -196,16 +201,26 @@ export function preparaApertura({ gioco, catalogo, el, bottone }) {
   return sfida;
 }
 
+const migliaia = (n) => n.toLocaleString('it-IT', { useGrouping: 'always' });
+
+/** La riga delle Ottiadi a fine partita: quanto vale la prova e quanto fa il totale. */
+export function rigaOttiadi(gioco, punti, prima, adesso) {
+  if (!GIOCHI.some((g) => g.id === gioco)) return '';
+  const v = voto(gioco, punti), guadagnati = adesso.punti - prima.punti, m = medaglia(v);
+  const gara = adesso.completo && !prima.completo ? `<b>Giro completo!</b> Hai provato tutti e ${adesso.quanti} i giochi: ` : '';
+  return `<p class="riga-ottiadi">Ottiadi del cittadino: questa partita vale <b>${v}</b> su 100${m ? ` (${m.nome.toLowerCase()})` : ''}. ${gara}${gara ? 'il' : 'Il'} tuo totale è <b>${migliaia(adesso.punti)}</b> su ${migliaia(adesso.massimo)}${guadagnati > 0 ? `, <b>+${guadagnati}</b> con questa` : ''}. <a href="../ottiadi/">Vedi la classifica generale</a></p>`;
+}
+
 /**
  * Chiude la partita: registra punti e medaglie, scrive il riquadro finale, festeggia record e medaglie.
  * Restituisce { record, nuovoRecord, medaglieNuove }.
  */
 export function chiudiPartita({ gioco, punti, delGiorno, sfida, catalogo, guadagnate, soglie, el, palco }) {
-  const a = archivio(gioco);
+  const a = archivio(gioco), prima = totale(daBrowser(memoria()).record);
   const r = a.partita(punti, semeDelGiorno(), delGiorno);
   const medaglieNuove = a.medaglie(guadagnate.filter((m) => catalogo[m]));
   if (el) el.innerHTML = riquadroFine({ titoloOttenuto: titolo(punti, soglie), record: r.prima, nuovoRecord: r.nuovoRecord, medaglieNuove, catalogo, sfida, punti,
-    mancano: r.prima - punti, fila: r.fila, migliorOggi: delGiorno ? r.migliorOggi : null });
+    mancano: r.prima - punti, fila: r.fila, migliorOggi: delGiorno ? r.migliorOggi : null }) + rigaOttiadi(gioco, punti, prima, totale(daBrowser(memoria()).record));
   const vinta = sfida && punti > sfida.punti;
   if (r.nuovoRecord || medaglieNuove.length || vinta) {
     suona('premio');

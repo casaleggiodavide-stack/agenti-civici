@@ -14,3 +14,17 @@ CREATE INDEX IF NOT EXISTS giornate_classifica ON giornate (gioco, giorno, punti
 CREATE INDEX IF NOT EXISTS migliori_classifica ON migliori (gioco, punti DESC);
 CREATE INDEX IF NOT EXISTS giornate_giocatore ON giornate (giocatore);
 CREATE INDEX IF NOT EXISTS migliori_giocatore ON migliori (giocatore);
+-- Le Ottiadi del cittadino: il totale di tutti i giochi (voti da 0 a 100 l'uno) e quello dell'edizione della settimana.
+-- Si ricalcolano da migliori e giornate a ogni partita: il browser non manda mai un totale.
+CREATE TABLE IF NOT EXISTS generale (
+  giocatore TEXT NOT NULL PRIMARY KEY,
+  nome TEXT NOT NULL, regione TEXT NOT NULL DEFAULT '', punti INTEGER NOT NULL, giochi INTEGER NOT NULL, quando TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS settimane (
+  settimana TEXT NOT NULL, giocatore TEXT NOT NULL,
+  nome TEXT NOT NULL, regione TEXT NOT NULL DEFAULT '', punti INTEGER NOT NULL, giochi INTEGER NOT NULL, quando TEXT NOT NULL,
+  PRIMARY KEY (settimana, giocatore)
+);
+CREATE INDEX IF NOT EXISTS generale_classifica ON generale (punti DESC);
+CREATE INDEX IF NOT EXISTS settimane_classifica ON settimane (settimana, punti DESC);
+CREATE INDEX IF NOT EXISTS settimane_giocatore ON settimane (giocatore);

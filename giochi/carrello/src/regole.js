@@ -94,7 +94,7 @@ export function medaglieGuadagnate(negozi) {
   return m;
 }
 
-export const TITOLI = [[0, 'Cliente distratto'], [60, 'Cliente attento'], [130, 'Occhio al carrello'], [190, 'Difensore dei consumatori'], [240, 'Ispettore dell\'Antitrust']];
+export const TITOLI = [[0, 'Cliente distratto'], [60, 'Cliente attento'], [130, 'Occhio al carrello'], [190, 'Difensore dei consumatori'], [220, 'Ispettore dell\'Antitrust']];
 
 export function testoCondivisione(viste, totali, inPiu) {
   const euro = inPiu.toLocaleString('it-IT', { minimumFractionDigits: 2, maximumFractionDigits: 2 });

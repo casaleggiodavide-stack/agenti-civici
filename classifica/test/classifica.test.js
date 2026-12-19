@@ -107,3 +107,39 @@ test('i dieci giochi del 19/12 rifanno i conti da sé: mosse inventate o mancant
     }
   }
 });
+
+test('le Ottiadi: il totale si rifà dalle partite controllate, con settimana, regioni e uscita', async () => {
+  const db = apri();
+  let ora = '2026-12-19T10:00:00Z';
+  const g = crea({ db, adesso: () => new Date(ora) });
+  const manda = (i, gioco, partita, seme, giorno, regione = 'Puglia') => chiama(g, 'POST', `/classifica/${gioco}`, { giocatore: gioc(i), nome: [1, 1, i], regione, seme, giorno, partita }, `5.5.5.${i}`);
+  const oggi = '2026-12-19';
+  assert.equal((await manda(1, 'truffa', truffaPerfetta(oggi), oggi, true))[0], 200);
+  ora = '2026-12-19T10:01:00Z';
+  assert.equal((await manda(1, 'carrello', carrelloPerfetto(), 'abc', false))[0], 200);
+  let [s, r] = await chiama(g, 'GET', `/classifica/generale?giocatore=${gioc(1)}`);
+  assert.equal(s, 200);
+  assert.deepEqual(r.generale[0], { posizione: 1, nome: 'Seppia Saggia 1', regione: 'Puglia', punti: 200, giochi: 2 });
+  assert.equal(r.settimana[0].punti, 100, 'la partita libera non entra nella settimana');
+  assert.equal(r.edizione.numero, 1); assert.equal(r.massimo, 1600);
+  assert.deepEqual(r.tu.generale, { punti: 200, giochi: 2, posizione: 1 });
+  // rigiocare peggio non abbassa il totale; gli altri si ordinano sotto, a pari merito quando serve
+  ora = '2026-12-19T10:02:00Z';
+  await manda(1, 'differenzia', giusti(1), 'zz', false);
+  for (const i of [2, 3]) await manda(i, 'truffa', truffaPerfetta(oggi), oggi, true);
+  [, r] = await chiama(g, 'GET', '/classifica/generale');
+  assert.ok(r.generale[0].punti > 200 && r.generale[0].giochi === 3);
+  assert.deepEqual(r.generale.slice(1).map((x) => [x.posizione, x.punti]), [[2, 100], [2, 100]]);
+  assert.equal(r.regioni[0].giocatori, 3);
+  assert.equal(r.tu, null);
+  assert.ok(!JSON.stringify(r).includes(gioc(1)), 'il codice del giocatore non esce mai');
+  // la settimana dopo: edizione nuova, podio di quella passata
+  ora = '2026-12-22T10:00:00Z';
+  [, r] = await chiama(g, 'GET', '/classifica/generale');
+  assert.equal(r.edizione.numero, 2); assert.equal(r.settimana.length, 0); assert.equal(r.scorsa.podio.length, 3);
+  // chi esce sparisce da tutto
+  await chiama(g, 'DELETE', `/classifica/giocatore/${gioc(1)}`);
+  [, r] = await chiama(g, 'GET', '/classifica/generale');
+  assert.equal(r.giocatori.generale, 2); assert.equal(r.scorsa.podio.length, 2);
+  assert.equal((await chiama(g, 'POST', '/classifica/generale', { punti: 1600 }))[0], 405, 'un totale non si può mandare');
+});

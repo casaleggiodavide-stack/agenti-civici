@@ -303,7 +303,7 @@ export function punteggio(partita, seme) {
 
 // ---------------------------------------------------------------- premi
 
-export const TITOLI = [[0, 'Turista per caso'], [60, 'Viaggiatore attento'], [120, 'Conoscitore dei Comuni'], [170, 'Geografo civico'], [250, 'Atlante vivente']];
+export const TITOLI = [[0, 'Turista per caso'], [60, 'Viaggiatore attento'], [120, 'Conoscitore dei Comuni'], [170, 'Geografo civico'], [200, 'Atlante vivente']];
 
 export const MEDAGLIE = {
   prima: { icona: '🗺️', nome: 'Primo Comune', come: 'Indovina il tuo primo Comune' },

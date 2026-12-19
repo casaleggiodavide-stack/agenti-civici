@@ -34,6 +34,10 @@ Sono l'indice della pagina d'ingresso, sotto il banco: ogni braccio con il suo m
 
 Le carte del potere (le nomine pubbliche) restano fuori dalle braccia: vedi «La piovra» qui sotto. In ogni strumento il Polpo segna anche le scadenze in calendario.
 
+### Le Ottiadi: anche tu hai otto braccia
+
+I giochi raccontano la stessa storia dal lato di chi legge. Il Polpo ha otto braccia perché i mestieri del cittadino sono otto; chi gioca ne ha due, «le altre sei si allenano». Ogni braccio è una disciplina, ogni gioco una prova, e nella pagina delle [Ottiadi](../giochi/ottiadi/) le braccia del Polpo si accendono con i punti. Dopo ogni disciplina ci sono gli strumenti per la vita vera. La morale: chi finisce il giro sa cavarsela anche senza il Polpo, ed è lo scopo. Le regole sono in [classifica.md](classifica.md).
+
 ## Come appare
 
 ![Il logo: il Polpo visto dall'alto, un asterisco rosso con otto braccia e gli occhialini](../comune/marchio.svg)

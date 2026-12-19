@@ -1,13 +1,16 @@
 // La classifica condivisa: le regole del servizio, uguali su Cloudflare (worker.js) e su Node (server.js).
 //   GET    /classifica/<gioco>?giocatore=<codice>   le classifiche di oggi, di sempre, delle regioni
 //   POST   /classifica/<gioco>                      una partita: { giocatore, nome: [c, a, n], regione, seme, giorno, partita }
+//   GET    /classifica/generale?giocatore=<codice>  le Ottiadi: il totale di tutti i giochi, l'edizione della settimana, le regioni
 //   DELETE /classifica/giocatore/<codice>           toglie il giocatore da tutte le classifiche
 // db: { esegui(sql, parametri), tutte(sql, parametri) }, entrambe asincrone.
 import { punteggio, eRifiutata, GIOCHI, SOLO_PRIMO_INVIO } from './verifica.js';
 import { nome as nomeDa, regioneValida } from '../../giochi/comune/nomi.js';
 import { semeDelGiorno, giornoPrima } from '../../giochi/comune/premi.js';
+import { totale, settimana, edizione, lunedi, GIOCHI as IN_GARA, MASSIMO, MASSIMO_SETTIMANA } from '../../giochi/comune/ottiadi.js';
 
 const QUANTI = 10;
+const QUANTI_GENERALE = 20;
 const GIORNI_TENUTI = 60;
 const CODICE = /^[a-f0-9]{16,32}$/;
 
@@ -51,6 +54,45 @@ export function crea({ db, adesso = () => new Date() }) {
     return r;
   }
 
+  /** Rifà i totali delle Ottiadi di un giocatore dalle sue partite già controllate. */
+  async function aggiornaOttiadi(giocatore, nome, regione, lun, quando) {
+    const scrivi = (tab, chiavi, valori, punti, giochi) => db.esegui(`INSERT INTO ${tab} (${chiavi.join(', ')}, nome, regione, punti, giochi, quando) VALUES (${chiavi.map(() => '?').join(', ')}, ?, ?, ?, ?, ?)
+      ON CONFLICT (${chiavi.join(', ')}) DO UPDATE SET quando = CASE WHEN excluded.punti > punti THEN excluded.quando ELSE quando END, punti = excluded.punti, giochi = excluded.giochi`, [...valori, nome, regione, punti, giochi, quando]);
+    const t = totale(Object.fromEntries((await db.tutte('SELECT gioco, punti FROM migliori WHERE giocatore = ?', [giocatore])).map((r) => [r.gioco, r.punti])));
+    await scrivi('generale', ['giocatore'], [giocatore], t.punti, t.giocati);
+    if (lun) {
+      const s = settimana(await db.tutte('SELECT gioco, giorno, punti FROM giornate WHERE giocatore = ? AND giorno >= ?', [giocatore, lun]), lun);
+      await scrivi('settimane', ['settimana', 'giocatore'], [lun, giocatore], s.punti, s.discipline);
+    }
+    for (const tab of ['generale', 'settimane']) await db.esegui(`UPDATE ${tab} SET nome = ?, regione = ? WHERE giocatore = ?`, [nome, regione, giocatore]);
+  }
+
+  async function ottiadi(giocatore, oggi) {
+    const ed = edizione(oggi), scorsa = giorniPrima(ed.da, 7);
+    const elenco = (righe) => {
+      const out = [];
+      for (const r of righe) out.push({ posizione: out.length && out[out.length - 1].punti === r.punti ? out[out.length - 1].posizione : out.length + 1, nome: r.nome, regione: r.regione, punti: r.punti, giochi: r.giochi });
+      return out;
+    };
+    const [gen, sett, podio, regioni, conti] = await Promise.all([
+      db.tutte('SELECT nome, regione, punti, giochi FROM generale ORDER BY punti DESC, giochi DESC, quando ASC LIMIT ?', [QUANTI_GENERALE]),
+      db.tutte('SELECT nome, regione, punti, giochi FROM settimane WHERE settimana = ? ORDER BY punti DESC, giochi DESC, quando ASC LIMIT ?', [ed.da, QUANTI_GENERALE]),
+      db.tutte('SELECT nome, regione, punti, giochi FROM settimane WHERE settimana = ? ORDER BY punti DESC, giochi DESC, quando ASC LIMIT 3', [scorsa]),
+      db.tutte(`SELECT regione, COUNT(*) AS giocatori, CAST(ROUND(AVG(punti)) AS INTEGER) AS media FROM generale
+        WHERE regione <> '' GROUP BY regione HAVING COUNT(*) >= 3 ORDER BY media DESC`, []),
+      db.tutte('SELECT (SELECT COUNT(*) FROM generale) AS generale, (SELECT COUNT(*) FROM settimane WHERE settimana = ?) AS settimana, (SELECT COUNT(*) FROM generale WHERE giochi >= ?) AS completi', [ed.da, IN_GARA.length]),
+    ]);
+    const r = { edizione: ed, massimo: MASSIMO, massimoSettimana: MASSIMO_SETTIMANA, quantiGiochi: IN_GARA.length,
+      generale: elenco(gen), settimana: elenco(sett), scorsa: { da: scorsa, podio: elenco(podio) }, regioni, giocatori: { ...conti[0] }, tu: null };
+    if (giocatore) {
+      const posto = async (tab, extra, p) => (await db.tutte(`SELECT COUNT(*) + 1 AS p FROM ${tab} WHERE ${extra} punti > ?`, p))[0].p;
+      const [g] = await db.tutte('SELECT punti, giochi FROM generale WHERE giocatore = ?', [giocatore]);
+      const [s] = await db.tutte('SELECT punti, giochi FROM settimane WHERE settimana = ? AND giocatore = ?', [ed.da, giocatore]);
+      r.tu = { generale: g ? { ...g, posizione: await posto('generale', '', [g.punti]) } : null, settimana: s ? { ...s, posizione: await posto('settimane', 'settimana = ? AND', [ed.da, s.punti]) } : null };
+    }
+    return r;
+  }
+
   async function invia(gioco, b, ora) {
     if (!b || typeof b !== 'object') return [400, { errore: 'richiesta non valida' }];
     if (!CODICE.test(String(b.giocatore || ''))) return [400, { errore: 'codice giocatore non valido' }];
@@ -80,7 +122,11 @@ export function crea({ db, adesso = () => new Date() }) {
     // il nome e la regione valgono per tutte le classifiche del giocatore
     await db.esegui('UPDATE giornate SET nome = ?, regione = ? WHERE giocatore = ?', [nome, regione, b.giocatore]);
     await db.esegui('UPDATE migliori SET nome = ?, regione = ? WHERE giocatore = ?', [nome, regione, b.giocatore]);
-    if (Math.random() < 0.02) await db.esegui('DELETE FROM giornate WHERE giorno < ?', [giorniPrima(oggi, GIORNI_TENUTI)]);
+    await aggiornaOttiadi(b.giocatore, nome, regione, delGiorno ? lunedi(seme) : null, quando);
+    if (Math.random() < 0.02) {
+      await db.esegui('DELETE FROM giornate WHERE giorno < ?', [giorniPrima(oggi, GIORNI_TENUTI)]);
+      await db.esegui('DELETE FROM settimane WHERE settimana < ?', [giorniPrima(oggi, GIORNI_TENUTI)]);
+    }
     return [200, { ok: true, punti, delGiorno, ...(await classifiche(gioco, b.giocatore, delGiorno ? seme : oggi)) }];
   }
 
@@ -92,11 +138,16 @@ export function crea({ db, adesso = () => new Date() }) {
     if (pezzi[0] !== 'classifica') return [404, { errore: 'non trovato' }];
     if (metodo === 'DELETE' && pezzi[1] === 'giocatore' && CODICE.test(pezzi[2] || '')) {
       if (troppiInvii(ip, ora)) return [429, { errore: 'troppe richieste' }];
-      await db.esegui('DELETE FROM giornate WHERE giocatore = ?', [pezzi[2]]);
-      await db.esegui('DELETE FROM migliori WHERE giocatore = ?', [pezzi[2]]);
+      for (const tab of ['giornate', 'migliori', 'generale', 'settimane']) await db.esegui(`DELETE FROM ${tab} WHERE giocatore = ?`, [pezzi[2]]);
       return [200, { ok: true }];
     }
     const gioco = pezzi[1];
+    if (gioco === 'generale' && pezzi.length === 2) {
+      if (metodo !== 'GET') return [405, { errore: 'metodo non consentito' }];
+      if (troppeLetture(ip, ora)) return [429, { errore: 'troppe richieste' }];
+      const g = query.get('giocatore') || '';
+      return [200, await ottiadi(CODICE.test(g) ? g : null, semeDelGiorno(adesso()))];
+    }
     if (!GIOCHI.includes(gioco) || pezzi.length !== 2) return [404, { errore: 'gioco sconosciuto' }];
     if (metodo === 'GET') {
       if (troppeLetture(ip, ora)) return [429, { errore: 'troppe richieste' }];

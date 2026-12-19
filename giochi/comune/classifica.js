@@ -20,7 +20,8 @@ function indirizzo() {
 
 function leggi() { try { return JSON.parse(localStorage.getItem(CHIAVE) || '{}') || {}; } catch { return {}; } }
 function scrivi(p) { try { localStorage.setItem(CHIAVE, JSON.stringify(p)); } catch { /* niente */ } }
-function profilo() {
+/** Il nome inventato e il codice di questo browser (creati al primo uso, mai mandati se non partecipi). */
+export function profilo() {
   const p = leggi();
   if (!/^[a-f0-9]{16,32}$/.test(p.giocatore || '')) {
     const b = new Uint8Array(12); crypto.getRandomValues(b);
@@ -62,6 +63,33 @@ function tabella(d, mio, iniziale = 'oggi') {
     <div data-pannello="oggi" ${iniziale === 'oggi' ? '' : 'hidden'}>${righe(d.oggi, mio)}${dove(tu.oggi, d.giocatori?.oggi, 'oggi')}<p class="vicino">Conta solo la sfida del giorno: la stessa partita per tutti.</p></div>
     <div data-pannello="sempre" ${iniziale === 'sempre' ? '' : 'hidden'}>${righe(d.sempre, mio)}${dove(tu.sempre, d.giocatori?.sempre, 'di sempre')}</div>
     <div data-pannello="regioni" hidden>${regioni}</div>`;
+}
+
+/** Cambia il nome inventato: vale per tutti i giochi. */
+export function cambiaNome() { const x = profilo(); x.nome = codiceCasuale(); scrivi(x); return x.nome; }
+
+const data = (g) => { const [, m, d] = g.split('-'); return `${+d}/${+m}`; };
+
+/** Le Ottiadi fra tutti i giocatori: generale, edizione della settimana, regioni. Senza servizio il riquadro non compare. */
+export async function classificaOttiadi(el) {
+  if (!el || !indirizzo()) return false;
+  const p = leggi(), io = p.partecipa === true ? p.giocatore : '', mio = io ? nome(p.nome) : null;
+  const d = await chiama(`/classifica/generale${io ? `?giocatore=${io}` : ''}`);
+  if (!d || d.errore) return false;
+  const elenco = (x, su) => (x.length
+    ? `<ol class="podio">${x.map((r) => `<li class="${mio && r.nome === mio ? 'mio' : ''}"><span class="pos">${posto(r.posizione)}</span><span class="chi">${esc(r.nome)} <small>${[r.regione && esc(r.regione), su(r.giochi)].filter(Boolean).join(' · ')}</small></span><b>${r.punti}</b></li>`).join('')}</ol>`
+    : '<p class="vicino">Ancora nessuno: il primo posto è libero.</p>');
+  const tu = (x, quanti) => (x ? `<p class="vicino">Tu: <b>${posto(x.posizione)}</b> su ${quanti}, con ${x.punti} punti.</p>` : '');
+  const scorsa = d.scorsa.podio.length ? `<p class="vicino">Podio dell'edizione passata: ${d.scorsa.podio.map((r) => `${posto(r.posizione)} <b>${esc(r.nome)}</b> (${r.punti})`).join(', ')}.</p>` : '';
+  el.innerHTML = `<div class="schede-classifica" role="tablist">
+      ${[['generale', 'Generale'], ['settimana', `Edizione n. ${d.edizione.numero}`], ['regioni', 'Regioni']].map(([k, t], i) => `<button type="button" role="tab" aria-selected="${!i}" data-scheda="${k}">${t}</button>`).join('')}
+    </div>
+    <div data-pannello="generale">${elenco(d.generale, (n) => `${n} ${n === 1 ? 'gioco' : 'giochi'} su ${d.quantiGiochi}`)}${tu(d.tu?.generale, d.giocatori.generale)}<p class="vicino">Contano le partite mandate in classifica, da quando hai scelto di partecipare.${d.giocatori.completi ? ` Hanno finito il giro: ${d.giocatori.completi}.` : ''}</p></div>
+    <div data-pannello="settimana" hidden>${elenco(d.settimana, (n) => `${n} ${n === 1 ? 'disciplina' : 'discipline'} su 8`)}${tu(d.tu?.settimana, d.giocatori.settimana)}<p class="vicino">Da lunedì ${data(d.edizione.da)} a domenica ${data(d.edizione.a)}. Contano solo le sfide del giorno.</p>${scorsa}</div>
+    <div data-pannello="regioni" hidden>${d.regioni.length ? `<ol class="podio">${d.regioni.map((r, i) => `<li><span class="pos">${posto(i + 1)}</span><span class="chi">${esc(r.regione)} <small>${r.giocatori} giocatori</small></span><b>${r.media}</b></li>`).join('')}</ol><p class="vicino">Media del totale dei giocatori. Compaiono le regioni con almeno tre giocatori.</p>` : '<p class="vicino">Le regioni compaiono quando hanno almeno tre giocatori in classifica.</p>'}</div>
+    ${io ? '' : '<p class="vicino">Per entrare, scegli «Metti i miei punti in classifica» alla fine di una partita.</p>'}`;
+  attivaSchede(el);
+  return true;
 }
 
 function attivaSchede(el) {

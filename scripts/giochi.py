@@ -39,7 +39,7 @@ GIOCHI = [  # cartella, titolo, sommario, braccio
     ('contatore', 'Non far saltare il contatore', 'Una casa, un contatore da 3 kW e una giornata che corre: accendi, sposta e spegni prima che salti la luce. Alla fine, la bolletta.', 0),
 ]
 # Le pagine dei giochi nuovi le scrivono i loro generatori (scripts/giochi-<cartella>.py), che importano questo file.
-GENERATORI = ['giochi-indovina-comune.py', 'giochi-piu-o-meno.py', 'giochi-labirinto.py', 'giochi-sindaco.py', 'giochi-sportello-aperto.py', 'giochi-clausola.py', 'giochi-scadenze.py', 'giochi-cento-euro.py', 'giochi-grafico-bugiardo.py', 'giochi-allerta.py', 'giochi-controcorrente.py', 'giochi-spoglio.py', 'giochi-contatore.py']
+GENERATORI = ['giochi-indovina-comune.py', 'giochi-piu-o-meno.py', 'giochi-labirinto.py', 'giochi-sindaco.py', 'giochi-sportello-aperto.py', 'giochi-clausola.py', 'giochi-scadenze.py', 'giochi-cento-euro.py', 'giochi-grafico-bugiardo.py', 'giochi-allerta.py', 'giochi-controcorrente.py', 'giochi-spoglio.py', 'giochi-contatore.py', 'giochi-ottiadi.py']
 
 CSS = '''
   .storie-testa { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 20px; align-items: center; margin: 28px 0 8px; }
@@ -175,6 +175,8 @@ CSS = '''
   #esito-lista li[data-esito="caduto"] .segno { color: var(--accento); }
   #esito-lista small { color: var(--inchiostro-3); }
   /* premi, sfide e sorprese (giochi/comune/premi.js) */
+  .riga-ottiadi { margin: 12px 0; padding: 10px 14px; border: 1px solid var(--riga); border-radius: 8px; background: var(--carta); font-size: 15px !important; }
+  .riga-ottiadi b { color: var(--inchiostro); }
   .barra-gioco .suono { all: unset; cursor: pointer; font-size: 12px; color: var(--inchiostro-3); padding: 2px 6px; border: 1px solid var(--riga); border-radius: 999px; }
   .barra-gioco .suono:focus-visible { outline: 2px solid var(--accento); }
   #fase { color: var(--forse); }
@@ -465,19 +467,34 @@ def carrello():
 
 def ingresso():
     schede = ''.join(f'<li><a href="{d}/">{casa.polpo_mini(b, classe="st-polpo")}<div><b>{esc(t)}</b><span>{esc(s)}</span><span class="record-gioco" data-gioco="{d}"></span></div></a></li>' for d, t, s, b in GIOCHI)
-    corpo = f'''  <main class="gioco"><ul class="schede-giochi">{schede}</ul>
+    corpo = f'''  <main class="gioco">
+  <style>
+    .invito-ottiadi {{ display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 14px 32px; align-items: center; margin: 26px 0 0; padding: clamp(18px, 3vw, 30px); border-radius: 6px; background: #17202E; color: #F5F1E8; text-decoration: none; border: 1px solid var(--riga); }}
+    .invito-ottiadi b {{ display: block; font-family: var(--titoli); font-size: clamp(28px, 4.4vw, 46px); line-height: 1; letter-spacing: -0.03em; }}
+    .invito-ottiadi .detto {{ display: block; margin-top: 10px; max-width: 56ch; color: #C9CED8; }}
+    .invito-ottiadi .totale-ottiadi {{ font-family: var(--titoli); font-weight: 800; font-size: clamp(34px, 5vw, 56px); line-height: 1; color: #FF6A55; white-space: nowrap; }}
+    .invito-ottiadi .totale-ottiadi small {{ display: block; font-family: var(--testo); font-weight: 400; font-size: 15px; color: #C9CED8; margin-top: 4px; }}
+    .invito-ottiadi:hover b {{ text-decoration: underline; text-decoration-color: #FF6A55; text-decoration-thickness: 3px; text-underline-offset: 6px; }}
+    @media (max-width: 620px) {{ .invito-ottiadi {{ grid-template-columns: minmax(0, 1fr); }} }}
+  </style>
+  <a class="invito-ottiadi" href="ottiadi/"><span><b>Le Ottiadi del cittadino</b><span class="detto">Tu di braccia ne hai due, il Polpo otto: le altre sei si allenano. Otto discipline, una per braccio, e un punteggio solo per tutti i {len(GIOCHI)} giochi.</span></span><span class="totale-ottiadi"><span id="ottiadi-punti">0</span><small id="ottiadi-stato">punti su {f'{len(GIOCHI) * 100:,}'.replace(',', '.')}: comincia da qui</small></span></a>
+  <ul class="schede-giochi">{schede}</ul>
   <p class="nota" style="margin-top:22px">Giochi brevi per imparare cose che servono. Ogni giorno c'è una sfida nuova, uguale per tutti, e puoi sfidare un amico sulla stessa partita. Nessuna registrazione: record e medaglie restano nel tuo browser. La classifica condivisa è facoltativa e usa un nome inventato, senza dati personali (<a href="https://github.com/casaleggiodavide-stack/agenti-civici/blob/main/docs/classifica.md">come funziona</a>). Ogni regola ha la sua fonte.</p></main>'''
     return cornice('../', 'Gioca con il Polpo', 'I giochi del Polpo civico: imparare giocando la raccolta differenziata e i propri diritti.',
                    'Il Polpo civico · giochi', 'Gioca con il Polpo', 'Partite di pochi minuti per imparare cose che servono, con la fonte di ogni regola.', corpo,
-                   script='''<script>
-  // il tuo record e le medaglie di ogni gioco, letti dal browser (niente esce da qui)
-  document.querySelectorAll('.record-gioco').forEach((el) => {
-    try {
-      const x = JSON.parse(localStorage.getItem('polpo-gioco-' + el.dataset.gioco) || '{}');
-      const r = x.record || +(localStorage.getItem('polpo-' + el.dataset.gioco + '-record') || 0);
-      if (r) el.textContent = 'Il tuo record: ' + r + (x.medaglie && x.medaglie.length ? ' · medaglie: ' + x.medaglie.length : '');
-    } catch (e) { /* niente */ }
-  });
+                   script='''<script type="module">
+  // il tuo record, il voto delle Ottiadi e il totale, letti dal browser (niente esce da qui)
+  import { totale, daBrowser } from './comune/ottiadi.js';
+  let deposito = null; try { deposito = localStorage; } catch { /* niente */ }
+  const t = totale(daBrowser(deposito).record);
+  for (const g of t.giochi) {
+    const el = document.querySelector(`.record-gioco[data-gioco="${g.id}"]`);
+    if (el && g.giocato) el.textContent = `Il tuo record: ${g.punti} · ${g.voto} su 100 alle Ottiadi${g.medaglia ? ` (${g.medaglia})` : ''}`;
+  }
+  if (t.giocati) {
+    document.querySelector('#ottiadi-punti').textContent = t.punti.toLocaleString('it-IT', { useGrouping: 'always' });
+    document.querySelector('#ottiadi-stato').textContent = t.completo ? `${t.titolo}: giro completo` : `${t.titolo}: ${t.giocati} giochi su ${t.quanti}`;
+  }
 </script>''')
 
 
@@ -489,4 +506,4 @@ if __name__ == '__main__':
     for g in GENERATORI:
         runpy.run_path(os.path.join(REPO, 'scripts', g), run_name='__main__')
     open(os.path.join(REPO, 'giochi', 'index.html'), 'w', encoding='utf-8').write(ingresso())
-    print(f'giochi scritti: Il Polpo differenzia ({n} rifiuti), Truffa o no?, Il carrello del Black Friday, Indovina il Comune, Più o meno, Il filo del labirinto')
+    print(f'giochi scritti: Il Polpo differenzia ({n} rifiuti), Truffa o no?, Il carrello del Black Friday, Indovina il Comune, Più o meno, Il filo del labirinto e gli altri, le Ottiadi')

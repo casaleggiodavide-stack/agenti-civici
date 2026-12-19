@@ -1,0 +1,132 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readdirSync, existsSync, readFileSync } from 'node:fs';
+import { GIOCHI, DISCIPLINE, SOLO_PRIMO_INVIO, MASSIMO, voto, puntiPer, medaglia, totale, prossima, lunedi, edizione, settimana, daBrowser, cartellino, linkCompagnia, leggiCartellino,
+  totaleDaVoti, classifica, titoloGenerale, TITOLI as GENERALI, testoCondivisione } from '../ottiadi.js';
+import { archivio, rigaOttiadi } from '../premi.js';
+
+const radice = new URL('../../', import.meta.url);
+const finto = () => { const m = new Map(); return { getItem: (k) => (m.has(k) ? m.get(k) : null), setItem: (k, v) => m.set(k, String(v)), removeItem: (k) => m.delete(k) }; };
+const tutti = (f) => Object.fromEntries(GIOCHI.map((g, i) => [g.id, f(g, i)]));
+
+test('tutti i giochi del sito sono in gara, con le soglie dei loro titoli, e ogni braccio ha almeno un gioco', async () => {
+  const cartelle = readdirSync(radice).filter((d) => existsSync(new URL(`${d}/src/regole.js`, radice)));
+  assert.deepEqual(GIOCHI.map((g) => g.id).sort(), cartelle.sort());
+  for (const g of GIOCHI) {
+    const { TITOLI } = await import(`../../${g.id}/src/regole.js`);
+    assert.deepEqual(g.soglie, TITOLI.map(([p]) => p), g.id);
+  }
+  assert.deepEqual([...new Set(GIOCHI.map((g) => g.braccio))].sort(), DISCIPLINE.map((_, i) => i));
+  const py = readFileSync(new URL('../scripts/giochi.py', radice), 'utf8'), casa = readFileSync(new URL('../scripts/casa-polpo.py', radice), 'utf8');
+  for (const g of GIOCHI) {
+    assert.match(py, new RegExp(`\\('${g.id}', '${g.nome.replace(/[?]/g, '\\?')}', .*, ${g.braccio}\\),`), g.id);
+    assert.ok(casa.includes(`('giochi/${g.id}/', '${g.nome}'`), g.id);
+  }
+  DISCIPLINE.forEach((d) => assert.ok(casa.includes(`'${d.mestiere}'`), d.mestiere));
+  assert.ok([...SOLO_PRIMO_INVIO].every((id) => GIOCHI.some((g) => g.id === id)));
+});
+
+test('il voto: zero, metà, cento, sempre crescente e mai oltre', () => {
+  assert.equal(voto('truffa', 0), 0);
+  assert.equal(voto('truffa', 1), 1);
+  assert.equal(voto('truffa', 80), 25);
+  assert.equal(voto('truffa', 150), 50);
+  assert.equal(voto('truffa', 259), 99);
+  assert.equal(voto('truffa', 260), 100);
+  assert.equal(voto('contatore', 99999), 100);
+  assert.equal(voto('sconosciuto', 500), 0);
+  assert.equal(voto('truffa', NaN), 0);
+  for (const g of GIOCHI) {
+    let prima = 0;
+    for (let p = 0; p <= g.soglie.at(-1) + 5; p++) { const v = voto(g.id, p); assert.ok(Number.isInteger(v) && v >= prima && v <= 100); prima = v; }
+    assert.equal(prima, 100);
+    for (const v of [50, 75, 100]) { const p = puntiPer(g.id, v); assert.ok(voto(g.id, p) >= v && voto(g.id, p - 1) < v, `${g.id} ${v}`); }
+  }
+  assert.equal(medaglia(49), null); assert.equal(medaglia(50).id, 'bronzo'); assert.equal(medaglia(75).id, 'argento'); assert.equal(medaglia(99).id, 'argento'); assert.equal(medaglia(100).id, 'oro');
+});
+
+test('il totale: somma dei voti, giro completo, medaglie, discipline', () => {
+  const vuoto = totale({});
+  assert.equal(vuoto.punti, 0); assert.equal(vuoto.giocati, 0); assert.equal(vuoto.completo, false); assert.equal(vuoto.titolo, GENERALI[0][1]);
+  const pieno = totale(tutti((g) => g.soglie.at(-1)));
+  assert.equal(pieno.punti, MASSIMO); assert.equal(pieno.completo, true); assert.equal(pieno.medaglie.oro, GIOCHI.length); assert.equal(pieno.titolo, GENERALI.at(-1)[1]);
+  assert.equal(pieno.discipline.reduce((n, d) => n + d.massimo, 0), MASSIMO);
+  const uno = totale({ truffa: 150, carrello: 0 });
+  assert.equal(uno.punti, 50); assert.equal(uno.giocati, 2, 'un gioco finito a zero è giocato'); assert.equal(uno.discipline[3].punti, 50);
+  assert.equal(titoloGenerale(MASSIMO - 1), GENERALI.at(-2)[1]);
+});
+
+test('la prossima prova: una disciplina mai toccata, poi i giochi mancanti, poi il più debole', () => {
+  assert.equal(prossima(totale({})).braccio, 0);
+  assert.equal(prossima(totale({ contatore: 10 })).braccio, 1);
+  const unoPerBraccio = totale({ contatore: 1, scadenze: 1, labirinto: 1, truffa: 1, sindaco: 1, 'piu-o-meno': 1, spoglio: 1, allerta: 1 });
+  assert.ok(!unoPerBraccio.giochi.find((g) => g.id === prossima(unoPerBraccio).id).giocato);
+  const t = totale(tutti((g) => (g.id === 'spoglio' ? 5 : g.soglie.at(-1))));
+  assert.equal(prossima(t).id, 'spoglio');
+  assert.equal(prossima(totale(tutti((g) => g.soglie.at(-1)))), null);
+});
+
+test('le edizioni vanno da lunedì a domenica', () => {
+  assert.equal(lunedi('2026-12-14'), '2026-12-14'); assert.equal(lunedi('2026-12-20'), '2026-12-14'); assert.equal(lunedi('2027-01-01'), '2026-12-28');
+  assert.deepEqual(edizione('2026-12-19'), { numero: 1, da: '2026-12-14', a: '2026-12-20', restano: 2 });
+  assert.equal(edizione('2026-12-21').numero, 2); assert.equal(edizione('2027-03-29').numero, 16, 'il cambio dell\'ora non sposta le settimane');
+});
+
+test('la settimana: la migliore sfida del giorno di ogni disciplina', () => {
+  const s = settimana([
+    { gioco: 'truffa', giorno: '2026-12-14', punti: 150 }, { gioco: 'carrello', giorno: '2026-12-16', punti: 190 }, // stessa disciplina: vale la migliore
+    { gioco: 'spoglio', giorno: '2026-12-20', punti: 950 }, { gioco: 'spoglio', giorno: '2026-12-21', punti: 950 }, { gioco: 'contatore', giorno: '2026-12-13', punti: 3800 },
+  ], '2026-12-14');
+  assert.equal(s.punti, 75 + 100); assert.equal(s.discipline, 2); assert.equal(s.prove[3].gioco, 'carrello'); assert.equal(s.massimo, 800);
+});
+
+test('dal browser: record vecchi e nuovi, sfide del giorno salvate con le regole della classifica', () => {
+  const d = finto();
+  d.setItem('polpo-truffa-record', '150');
+  d.setItem('polpo-gioco-carrello', JSON.stringify({ record: 60, partite: 1, giorno: { data: '2026-12-15', record: 60 } }));
+  d.setItem('polpo-gioco-sindaco', 'rotto');
+  const a = archivio('spoglio', d);
+  a.partita(300, '2026-12-16', true); a.partita(900, '2026-12-16', true); a.partita(950, '2026-12-17', false);
+  const b = archivio('differenzia', d);
+  b.partita(100, '2026-12-16', true); b.partita(400, '2026-12-16', true);
+  const x = daBrowser(d);
+  assert.deepEqual(x.record, { truffa: 150, carrello: 60, spoglio: 950, differenzia: 400 });
+  const g = (id) => x.giornate.filter((y) => y.gioco === id);
+  assert.deepEqual(g('carrello'), [{ gioco: 'carrello', giorno: '2026-12-15', punti: 60 }]);
+  assert.deepEqual(g('spoglio').map((y) => y.punti), [300], 'nei giochi a risposte conta la prima partita del giorno');
+  assert.deepEqual(g('differenzia').map((y) => y.punti), [400]);
+  for (let i = 1; i <= 30; i++) b.partita(10, `2027-01-${String(i).padStart(2, '0')}`, true);
+  assert.equal(Object.keys(b.leggi().giorni).length, 21);
+  assert.deepEqual(daBrowser(null), { record: {}, giornate: [] });
+});
+
+test('il cartellino: solo nome inventato e voti, si rilegge, e i trucchi non passano', () => {
+  const t = totale({ truffa: 150, spoglio: 0 });
+  const link = linkCompagnia('https://esempio.it/giochi/ottiadi/#x', [3, 4, 27], t);
+  assert.match(link, /^https:\/\/esempio\.it\/giochi\/ottiadi\/#ottiadi=1_3\.4\.27_x\.50\./);
+  const c = leggiCartellino(new URL(link).hash);
+  assert.deepEqual(c.nome, [3, 4, 27]);
+  const r = totaleDaVoti(c.voti);
+  assert.equal(r.punti, 50); assert.equal(r.giocati, 2);
+  assert.equal(leggiCartellino('#ottiadi=1_3.4.27_101'), null);
+  assert.equal(leggiCartellino('#ottiadi=1_3.4.27_<b>'), null);
+  assert.equal(leggiCartellino('#altro'), null); assert.equal(leggiCartellino(''), null);
+  assert.equal(totaleDaVoti(leggiCartellino('#ottiadi=1_3.4.27_10.20').voti).giocati, 2, 'un cartellino fatto quando i giochi erano meno si legge ancora');
+  assert.ok(cartellino([0, 0, 1], totale(tutti(() => 9999))).length < 120);
+});
+
+test('posizioni a pari merito e testi', () => {
+  assert.deepEqual(classifica([{ punti: 5, giocati: 1 }, { punti: 9, giocati: 1 }, { punti: 9, giocati: 3 }]).map((r) => [r.posizione, r.giocati]), [[1, 3], [1, 1], [3, 1]]);
+  assert.match(testoCondivisione(totale({ truffa: 260 })), /100 punti su 1\.600, 1 gioco su 16, 1 🥇/);
+  const prima = totale({}), dopo = totale({ truffa: 150 });
+  assert.match(rigaOttiadi('truffa', 150, prima, dopo), /vale <b>50<\/b> su 100 \(bronzo\).*<b>50<\/b> su 1\.600, <b>\+50<\/b>/);
+  assert.match(rigaOttiadi('truffa', 150, totale(Object.fromEntries(GIOCHI.slice(1).filter((g) => g.id !== 'truffa').map((g) => [g.id, 0]))), totale(tutti(() => 0))), /./);
+  assert.equal(rigaOttiadi('prova', 10, prima, dopo), '');
+});
+
+test('niente parole riservate: il nome è nostro', () => {
+  // L'art. 5-bis del DL 16/2020 riserva le espressioni dei Giochi olimpici al CIO e al CONI.
+  for (const f of ['comune/ottiadi.js', 'comune/premi.js', 'comune/classifica.js', 'ottiadi/index.html', 'ottiadi/web/ottiadi.js', 'index.html']) {
+    if (existsSync(new URL(f, radice))) assert.ok(!/olimpi|olympi/i.test(readFileSync(new URL(f, radice), 'utf8')), f);
+  }
+});
