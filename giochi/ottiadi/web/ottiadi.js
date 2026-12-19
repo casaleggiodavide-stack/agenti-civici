@@ -2,7 +2,7 @@
 // accende le braccia del Polpo, tiene la classifica della compagnia e disegna l'attestato. Niente esce da qui,
 // tranne il cartellino che decidi tu di mandare.
 import { totale, daBrowser, prossima, edizione, settimana, voto, puntiPer, medaglia, cartellino, linkCompagnia, leggiCartellino, totaleDaVoti, classifica, testoCondivisione, GIOCHI, DISCIPLINE, SOLO_PRIMO_INVIO } from '../../comune/ottiadi.js';
-import { semeDelGiorno, coriandoli } from '../../comune/premi.js';
+import { semeDelGiorno, coriandoli, ultimoGioco } from '../../comune/premi.js';
 import { profilo, cambiaNome, classificaOttiadi } from '../../comune/classifica.js';
 import { nome } from '../../comune/nomi.js';
 
@@ -27,7 +27,7 @@ let io = totale(daBrowser(deposito).record), mioNome = profilo().nome;
 function tuoi() {
   const { record, giornate } = daBrowser(deposito);
   io = totale(record);
-  const p = prossima(io);
+  const p = prossima(io, ultimoGioco());
   $('#ot-titolo').textContent = io.titolo;
   const med = ['oro', 'argento', 'bronzo'].filter((m) => io.medaglie[m]).map((m) => `${io.medaglie[m]} di ${m}`).join(', ');
   if (io.giocati) {

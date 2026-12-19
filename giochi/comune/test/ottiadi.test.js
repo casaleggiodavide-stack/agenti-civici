@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readdirSync, existsSync, readFileSync } from 'node:fs';
 import { GIOCHI, DISCIPLINE, SOLO_PRIMO_INVIO, MASSIMO, voto, puntiPer, medaglia, totale, prossima, lunedi, edizione, settimana, daBrowser, cartellino, linkCompagnia, leggiCartellino,
   totaleDaVoti, classifica, titoloGenerale, TITOLI as GENERALI, testoCondivisione } from '../ottiadi.js';
-import { archivio, rigaOttiadi } from '../premi.js';
+import { archivio, rigaOttiadi, passaggio } from '../premi.js';
 
 const radice = new URL('../../', import.meta.url);
 const finto = () => { const m = new Map(); return { getItem: (k) => (m.has(k) ? m.get(k) : null), setItem: (k, v) => m.set(k, String(v)), removeItem: (k) => m.delete(k) }; };
@@ -129,4 +129,26 @@ test('niente parole riservate: il nome è nostro', () => {
   for (const f of ['comune/ottiadi.js', 'comune/premi.js', 'comune/classifica.js', 'ottiadi/index.html', 'ottiadi/web/ottiadi.js', 'index.html']) {
     if (existsSync(new URL(f, radice))) assert.ok(!/olimpi|olympi/i.test(readFileSync(new URL(f, radice), 'utf8')), f);
   }
+});
+
+test('di prossimo in prossimo si fa il giro di tutti i giochi, prima le otto braccia, senza mai tornare sullo stesso', () => {
+  for (const { id: inizio } of GIOCHI) {
+    const record = {}, visti = [];
+    let qui = inizio;
+    for (let i = 0; i < GIOCHI.length; i++) { record[qui] = 1; visti.push(qui); if (i < GIOCHI.length - 1) qui = prossima(totale(record), qui).id; }
+    assert.equal(new Set(visti).size, GIOCHI.length, `da ${inizio}`);
+    assert.equal(new Set(visti.slice(0, 8).map((x) => GIOCHI.find((g) => g.id === x).braccio)).size, 8, `da ${inizio}: prima una prova per braccio`);
+  }
+  // saltare senza giocare porta comunque avanti, e prima o poi a tutte le braccia
+  let qui = 'contatore'; const saltati = new Set([qui]);
+  for (let i = 0; i < 8; i++) { const p = prossima(totale({}), qui); assert.notEqual(p.id, qui); qui = p.id; saltati.add(qui); }
+  assert.ok(saltati.size >= 8);
+});
+
+test('il passaggio: gioco nuovo, gioco da migliorare, niente più da fare', () => {
+  assert.deepEqual(passaggio('contatore', totale({ contatore: 10 })), { testo: 'Prossimo gioco: Entro quando?', href: '../scadenze/' });
+  const quasi = totale(tutti((g) => (g.id === 'spoglio' ? 5 : g.soglie.at(-1))));
+  assert.deepEqual(passaggio('truffa', quasi), { testo: 'Migliora: Notte di spoglio', href: '../spoglio/' });
+  assert.equal(passaggio('spoglio', quasi).href, '../ottiadi/', 'dal solo gioco da migliorare si va alla classifica');
+  assert.equal(passaggio('truffa', totale(tutti((g) => g.soglie.at(-1)))).href, '../ottiadi/');
 });

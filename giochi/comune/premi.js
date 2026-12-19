@@ -4,7 +4,7 @@
 //   - piccole sorprese: coriandoli, suoni brevi (spegnibili), annunci
 // Niente server e niente dati personali: record e medaglie restano nel browser; il link di sfida contiene
 // solo i punti da battere e il seme della partita.
-import { voto, totale, daBrowser, medaglia, GIOCHI, SOLO_PRIMO_INVIO } from './ottiadi.js';
+import { voto, totale, daBrowser, medaglia, prossima, GIOCHI, SOLO_PRIMO_INVIO } from './ottiadi.js';
 
 /** Generatore pseudocasuale ripetibile (mulberry32) a partire da una parola. */
 export function caso(seme) {
@@ -197,8 +197,37 @@ export function preparaApertura({ gioco, catalogo, el, bottone }) {
   if (x.fila > 1 && (x.ultimo === oggi || x.ultimo === giornoPrima(oggi))) info.push(`🔥 ${x.fila} giorni di fila`);
   if (info.length) righe.push(`<p class="vicino">${info.join(' · ')}</p>`);
   righe.push(`<details class="medaglie"><summary>Medaglie: ${prese.filter((m) => catalogo[m]).length} su ${Object.keys(catalogo).length}</summary><ul>${elencoMedaglie(catalogo, prese)}</ul></details>`);
+  const t = totale(daBrowser(memoria()).record), p = !sfida && GIOCHI.some((g) => g.id === gioco) ? passaggio(gioco, t) : null;
+  if (p) righe.push(`<p class="vicino">Ottiadi del cittadino: ${t.giocati} ${t.giocati === 1 ? 'gioco' : 'giochi'} su ${t.quanti}. Non ti va questo? <a href="${p.href}">${esc(p.testo)}</a></p>`);
   if (el) el.innerHTML = righe.join('');
+  mostraPassaggio(gioco, t);
   return sfida;
+}
+
+const ULTIMO = 'polpo-ottiadi-ultimo';
+/** Il gioco appena fatto: la pagina delle Ottiadi riparte da lì. */
+export function ultimoGioco() { try { return memoria()?.getItem(ULTIMO) || null; } catch { return null; } }
+
+/** Dove porta «Prossimo gioco» da questo gioco: testo e indirizzo. */
+export function passaggio(gioco, t) {
+  const p = prossima(t, gioco);
+  if (p) return { testo: `${p.giocato ? 'Migliora' : 'Prossimo gioco'}: ${p.nome}`, href: `../${p.id}/` };
+  return { testo: 'Hai finito: la classifica generale', href: '../ottiadi/' };
+}
+
+/** Il pulsante per passare al gioco successivo, accanto a «Gioca ancora»; in apertura, il modo di saltare questo. */
+function mostraPassaggio(gioco, t) {
+  if (typeof document === 'undefined' || !GIOCHI.some((g) => g.id === gioco)) return;
+  const { testo, href } = passaggio(gioco, t);
+  let b = document.getElementById('prossimo-gioco');
+  if (!b) {
+    const vicino = document.getElementById('condividi');
+    if (!vicino) return;
+    b = document.createElement('a');
+    b.id = 'prossimo-gioco'; b.className = 'btn';
+    vicino.before(b);
+  }
+  b.href = href; b.textContent = `${testo} →`;
 }
 
 const migliaia = (n) => n.toLocaleString('it-IT', { useGrouping: 'always' });
@@ -221,6 +250,8 @@ export function chiudiPartita({ gioco, punti, delGiorno, sfida, catalogo, guadag
   const medaglieNuove = a.medaglie(guadagnate.filter((m) => catalogo[m]));
   if (el) el.innerHTML = riquadroFine({ titoloOttenuto: titolo(punti, soglie), record: r.prima, nuovoRecord: r.nuovoRecord, medaglieNuove, catalogo, sfida, punti,
     mancano: r.prima - punti, fila: r.fila, migliorOggi: delGiorno ? r.migliorOggi : null }) + rigaOttiadi(gioco, punti, prima, totale(daBrowser(memoria()).record));
+  try { memoria()?.setItem(ULTIMO, gioco); } catch { /* niente */ }
+  mostraPassaggio(gioco, totale(daBrowser(memoria()).record));
   const vinta = sfida && punti > sfida.punti;
   if (r.nuovoRecord || medaglieNuove.length || vinta) {
     suona('premio');

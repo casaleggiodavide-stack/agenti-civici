@@ -101,14 +101,17 @@ function somma(giochi) {
   return { punti, massimo: MASSIMO, giocati, quanti: GIOCHI.length, completo: giocati === GIOCHI.length, titolo: titoloGenerale(punti), medaglie, discipline, giochi };
 }
 
-/** La prossima prova: prima le discipline mai toccate, poi i giochi mai provati, poi quello con più punti da guadagnare. */
-export function prossima(t) {
-  const mai = t.giochi.filter((g) => !g.giocato);
-  if (mai.length) {
-    const vuote = new Set(t.discipline.filter((d) => !d.giocati).map((d) => d.braccio));
-    return mai.filter((g) => vuote.has(g.braccio)).sort((a, b) => a.braccio - b.braccio)[0] || mai[0];
-  }
-  const aperti = t.giochi.filter((g) => g.voto < PER_GIOCO);
+/**
+ * La prossima prova. Si gira intorno al Polpo: il primo braccio mai toccato dopo quello di «dopo» (il gioco appena
+ * fatto), poi i giochi mai provati, poi quello con più punti da guadagnare. Mai lo stesso gioco da cui si arriva.
+ * null quando non c'è più niente da migliorare.
+ */
+export function prossima(t, dopo = null) {
+  const qui = PER_ID[dopo]?.braccio ?? -1, passi = (g) => ((g.braccio - qui + 7) % 8);
+  const altri = t.giochi.filter((g) => g.id !== dopo), primo = (x) => [...x].sort((a, b) => passi(a) - passi(b))[0];
+  const mai = altri.filter((g) => !g.giocato);
+  if (mai.length) return primo(mai.filter((g) => !t.discipline[g.braccio].giocati)) || primo(mai);
+  const aperti = altri.filter((g) => g.voto < PER_GIOCO);
   return aperti.length ? aperti.reduce((a, b) => (b.voto < a.voto ? b : a)) : null;
 }
 

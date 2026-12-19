@@ -8,6 +8,7 @@ I giochi di [Gioca con il Polpo](../giochi/) hanno una classifica comune a tutti
 
 - **Ogni gioco vale da 0 a 100.** Il metro comune sono i titoli del gioco (`TITOLI` in `src/regole.js`): l'ultimo vale 100, gli altri dividono la scala in parti uguali. Conta la partita migliore. Bronzo da 50, argento da 75, oro a 100.
 - **Il totale** è la somma: con 16 giochi, 1.600. Il giro è completo quando li hai finiti tutti, anche a zero punti.
+- **Da un gioco all'altro.** A fine partita, accanto a «Gioca ancora», c'è il gioco successivo: prima una prova per ogni braccio, girando intorno al Polpo, poi i giochi mai provati, poi quello con più punti da guadagnare. Si può saltare un gioco anche dalla sua apertura (`prossima` in `ottiadi.js`).
 - **L'edizione della settimana** riparte ogni lunedì (la prima è del 14/12/2026): per ogni disciplina vale la migliore sfida del giorno, al massimo 800 punti.
 - **La classifica della compagnia** funziona senza servizio: un link porta nome inventato e voti, e chi lo apre ti aggiunge alla sua classifica, nel suo browser. Vale sulla fiducia.
 - **La classifica di tutti** compare quando il servizio è acceso: `GET /classifica/generale`. Il totale lo calcola il servizio dalle partite che ha rigiocato; non si può mandare un totale.
