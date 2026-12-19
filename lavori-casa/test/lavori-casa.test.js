@@ -222,6 +222,6 @@ test('dati: fonti.json coincide con le fonti del codice, tutte su siti ufficiali
   }
   assert.ok(dati.robots['www.agenziaentrate.gov.it'].includes('bloccato'));
   const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
-  assert.match(html, /<title>Lavori in casa: quanto detrai<\/title>/);
+  assert.match(html, /<title>Lavori in casa: quanto detrai · /);
   assert.doesNotMatch(html, /border-left/);
 });

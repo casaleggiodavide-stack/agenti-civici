@@ -1,0 +1,133 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Il Polpo civico//Calendario//IT
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Il Polpo civico · Casa di proprietà
+X-WR-CALDESC:Le scadenze del cittadino\, con la norma e lo strumento per 
+ fare i conti. Promemoria: verifica sempre la data sulla fonte.
+X-WR-TIMEZONE:Europe/Rome
+REFRESH-INTERVAL;VALUE=DURATION:P1D
+X-PUBLISHED-TTL:P1D
+BEGIN:VEVENT
+UID:730-precompilato-2027@polpo-civico
+DTSTAMP:20261219T080000Z
+DTSTART;VALUE=DATE:20270430
+DTEND;VALUE=DATE:20270501
+SUMMARY:730: la dichiarazione precompilata è disponibile
+DESCRIPTION:Entro il 30 aprile l'Agenzia delle Entrate mette a disposizio
+ ne la precompilata. Prima di accettarla controlla le spese che mancano pi
+ ù spesso.\n\nFonte: D.lgs. 141/2026\, art. 66\, commi 1 e 2.\nPer fare i
+  conti: Il 730 senza perdere soldi\, https://casaleggiodavide-stack.githu
+ b.io/agenti-civici/dichiarazione/\n\nPromemoria del Polpo civico\, letto 
+ il 19 dicembre 2026: verifica sempre la data sulla fonte.
+URL:https://casaleggiodavide-stack.github.io/agenti-civici/dichiarazione/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:imu-acconto-2027@polpo-civico
+DTSTAMP:20261219T080000Z
+DTSTART;VALUE=DATE:20270616
+DTEND;VALUE=DATE:20270617
+SUMMARY:IMU: acconto
+DESCRIPTION:L'acconto si calcola con le aliquote dell'anno prima e si pag
+ a con F24. L'abitazione principale non di lusso non paga.\n\nFonte: Legge
+  160/2019\, art. 1\, comma 762.\nPer fare i conti: Quanto pago di IMU?\, 
+ https://casaleggiodavide-stack.github.io/agenti-civici/imu/\n\nPromemoria
+  del Polpo civico\, letto il 19 dicembre 2026: verifica sempre la data su
+ lla fonte.
+URL:https://casaleggiodavide-stack.github.io/agenti-civici/imu/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:imu-dichiarazione-2027@polpo-civico
+DTSTAMP:20261219T080000Z
+DTSTART;VALUE=DATE:20270630
+DTEND;VALUE=DATE:20270701
+SUMMARY:IMU: dichiarazione per quello che è cambiato nel 2026
+DESCRIPTION:Se nel 2026 è cambiato qualcosa che il Comune non può saper
+ e da solo (per esempio l'uso di un immobile)\, la dichiarazione IMU si pr
+ esenta entro il 30 giugno dell'anno dopo.\n\nFonte: Legge 160/2019\, art.
+  1\, comma 768-bis.\nPer fare i conti: Quanto pago di IMU?\, https://casa
+ leggiodavide-stack.github.io/agenti-civici/imu/\n\nPromemoria del Polpo c
+ ivico\, letto il 19 dicembre 2026: verifica sempre la data sulla fonte.
+URL:https://casaleggiodavide-stack.github.io/agenti-civici/imu/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:agosto-termini-2027@polpo-civico
+DTSTAMP:20261219T080000Z
+DTSTART;VALUE=DATE:20270801
+DTEND;VALUE=DATE:20270901
+SUMMARY:Ad agosto i termini dei ricorsi davanti al giudice si fermano
+DESCRIPTION:I termini processuali sono sospesi dal 1° al 31 agosto e rip
+ rendono dopo\; se il termine comincia in agosto\, parte dal 1° settembre
+ . Non tutti i termini sono processuali: controlla nello strumento del tuo
+  caso.\n\nFonte: Legge 742/1969\, art. 1.\nPer fare i conti: Quanto pago 
+ di TARI\, https://casaleggiodavide-stack.github.io/agenti-civici/tari/\n\
+ nPromemoria del Polpo civico\, letto il 19 dicembre 2026: verifica sempre
+  la data sulla fonte.
+URL:https://casaleggiodavide-stack.github.io/agenti-civici/tari/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:730-invio-2027@polpo-civico
+DTSTAMP:20261219T080000Z
+DTSTART;VALUE=DATE:20270930
+DTEND;VALUE=DATE:20271001
+SUMMARY:730: ultimo giorno per presentarlo
+DESCRIPTION:Il 730 si presenta entro il 30 settembre\, da soli con la pre
+ compilata\, al CAF o al sostituto d'imposta.\n\nFonte: D.lgs. 141/2026\, 
+ art. 68\, comma 3.\nPer fare i conti: Il 730 senza perdere soldi\, https:
+ //casaleggiodavide-stack.github.io/agenti-civici/dichiarazione/\n\nPromem
+ oria del Polpo civico\, letto il 19 dicembre 2026: verifica sempre la dat
+ a sulla fonte.
+URL:https://casaleggiodavide-stack.github.io/agenti-civici/dichiarazione/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:730-integrativo-2027@polpo-civico
+DTSTAMP:20261219T080000Z
+DTSTART;VALUE=DATE:20271025
+DTEND;VALUE=DATE:20271026
+SUMMARY:730 integrativo: ultimo giorno per correggere a tuo favore
+DESCRIPTION:Se hai dimenticato una spesa o c'è un errore a tuo favore\, 
+ il 730 integrativo si presenta al CAF entro il 25 ottobre.\n\nFonte: DM 1
+ 64/1999\, art. 14.\nPer fare i conti: Il 730 senza perdere soldi\, https:
+ //casaleggiodavide-stack.github.io/agenti-civici/dichiarazione/\n\nPromem
+ oria del Polpo civico\, letto il 19 dicembre 2026: verifica sempre la dat
+ a sulla fonte.
+URL:https://casaleggiodavide-stack.github.io/agenti-civici/dichiarazione/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:imu-aliquote-2027@polpo-civico
+DTSTAMP:20261219T080000Z
+DTSTART;VALUE=DATE:20271028
+DTEND;VALUE=DATE:20271029
+SUMMARY:IMU: da oggi le aliquote 2027 del tuo Comune sono definitive
+DESCRIPTION:Le aliquote valgono se il Comune le pubblica entro il 28 otto
+ bre\; altrimenti restano quelle dell'anno prima. Da oggi puoi calcolare i
+ l saldo di dicembre.\n\nFonte: Legge 160/2019\, art. 1\, comma 767.\nPer 
+ fare i conti: Quanto pago di IMU?\, https://casaleggiodavide-stack.github
+ .io/agenti-civici/imu/\n\nPromemoria del Polpo civico\, letto il 19 dicem
+ bre 2026: verifica sempre la data sulla fonte.
+URL:https://casaleggiodavide-stack.github.io/agenti-civici/imu/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:imu-saldo-2027@polpo-civico
+DTSTAMP:20261219T080000Z
+DTSTART;VALUE=DATE:20271216
+DTEND;VALUE=DATE:20271217
+SUMMARY:IMU: saldo
+DESCRIPTION:Il saldo si calcola con le aliquote 2027 pubblicate dal Comun
+ e e toglie l'acconto di giugno. Si paga con F24.\n\nFonte: Legge 160/2019
+ \, art. 1\, comma 762.\nPer fare i conti: Quanto pago di IMU?\, https://c
+ asaleggiodavide-stack.github.io/agenti-civici/imu/\n\nPromemoria del Polp
+ o civico\, letto il 19 dicembre 2026: verifica sempre la data sulla fonte
+ .
+URL:https://casaleggiodavide-stack.github.io/agenti-civici/imu/
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

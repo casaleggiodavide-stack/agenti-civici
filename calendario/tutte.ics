@@ -1,0 +1,387 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Il Polpo civico//Calendario//IT
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Il Polpo civico · Tutte le scadenze
+X-WR-CALDESC:Le scadenze del cittadino\, con la norma e lo strumento per 
+ fare i conti. Promemoria: verifica sempre la data sulla fonte.
+X-WR-TIMEZONE:Europe/Rome
+REFRESH-INTERVAL;VALUE=DURATION:P1D
+X-PUBLISHED-TTL:P1D
+BEGIN:VEVENT
+UID:voto-fuori-sede-2027@polpo-civico
+DTSTAMP:20261219T080000Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:Fuori sede: ultimo giorno per chiedere di votare dove studi o lav
+ ori nel 2027
+DESCRIPTION:Chi studia o lavora in un'altra regione\, con una permanenza 
+ prevista di almeno nove mesi\, chiede l'iscrizione nell'elenco degli elet
+ tori fuori sede entro il 31 dicembre\, per i voti dell'anno dopo. Vale pe
+ r politiche\, europee e referendum\, non per comunali e regionali.\n\nFon
+ te: Legge 180/2026\, art. 8\, comma 2.\nPer fare i conti: Come si vota\, 
+ https://casaleggiodavide-stack.github.io/agenti-civici/voto/\n\nPromemori
+ a del Polpo civico\, letto il 19 dicembre 2026: verifica sempre la data s
+ ulla fonte.
+URL:https://casaleggiodavide-stack.github.io/agenti-civici/voto/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:isee-nuovo-2027@polpo-civico
+DTSTAMP:20261219T080000Z
+DTSTART;VALUE=DATE:20270101
+DTEND;VALUE=DATE:20270102
+SUMMARY:ISEE: quello del 2026 non vale più\, ne serve uno nuovo
+DESCRIPTION:Una DSU vale fino al 31 dicembre dell'anno in cui l'hai prese
+ ntata. Per bonus\, nido\, mensa\, università e Assegno unico del 2027 se
+ rve una DSU nuova.\n\nFonte: DPCM 159/2013\, art. 10\, commi 1 e 2.\nPer 
+ fare i conti: Il mio ISEE: stima e cosa cambia\, https://casaleggiodavide
+ -stack.github.io/agenti-civici/isee/\n\nPromemoria del Polpo civico\, let
+ to il 19 dicembre 2026: verifica sempre la data sulla fonte.
+URL:https://casaleggiodavide-stack.github.io/agenti-civici/isee/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:colf-2027-1@polpo-civico
+DTSTAMP:20261219T080000Z
+DTSTART;VALUE=DATE:20270111
+DTEND;VALUE=DATE:20270112
+SUMMARY:Colf e badanti: contributi INPS di ottobre-dicembre 2026
+DESCRIPTION:I contributi si pagano ogni tre mesi\, dal 1° al 10 del mese
+  dopo il trimestre\, con pagoPA dal Portale dei pagamenti INPS. Se il 10 
+ è domenica o festivo si paga il giorno dopo.\n\nFonte: INPS\, Pagamento 
+ dei contributi al lavoratore domestico.\nPer fare i conti: Colf\, badanti
+  e baby sitter\, https://casaleggiodavide-stack.github.io/agenti-civici/c
+ olf-badanti/\n\nPromemoria del Polpo civico\, letto il 19 dicembre 2026: 
+ verifica sempre la data sulla fonte.
+URL:https://casaleggiodavide-stack.github.io/agenti-civici/colf-badanti/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:carta-identita-carta@polpo-civico
+DTSTAMP:20261219T080000Z
+DTSTART;VALUE=DATE:20270131
+DTEND;VALUE=DATE:20270201
+SUMMARY:Carta d'identità di carta: ultimo giorno in cui vale ancora in I
+ talia
+DESCRIPTION:La carta d'identità di carta non scaduta si può usare in It
+ alia fino al 31 gennaio 2027 e solo per alcuni usi (sanità\, previdenza\
+ , uffici pubblici\, posta\, banca). Se hai ancora quella di carta\, preno
+ ta la carta elettronica in Comune.\n\nFonte: D.l. 108/2026\, convertito d
+ alla legge 142/2026\, art. 11\, comma 2.\nPer fare i conti: Carta d'ident
+ ità\, passaporto e patente\, https://casaleggiodavide-stack.github.io/ag
+ enti-civici/documenti/\n\nPromemoria del Polpo civico\, letto il 19 dicem
+ bre 2026: verifica sempre la data sulla fonte.
+URL:https://casaleggiodavide-stack.github.io/agenti-civici/documenti/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:auu-isee-2027@polpo-civico
+DTSTAMP:20261219T080000Z
+DTSTART;VALUE=DATE:20270228
+DTEND;VALUE=DATE:20270301
+SUMMARY:Assegno unico: ISEE nuovo entro febbraio
+DESCRIPTION:Da marzo\, senza un ISEE valido\, l'Assegno unico scende all'
+ importo minimo. È la regola INPS del 2026: per il 2027 va confermata\, c
+ ontrolla nello strumento.\n\nFonte: INPS\, circolare n. 7 del 30/1/2026\,
+  paragrafo 1 (detta per il 2026).\nPer fare i conti: Il mio ISEE: stima e
+  cosa cambia\, https://casaleggiodavide-stack.github.io/agenti-civici/ise
+ e/\n\nPromemoria del Polpo civico\, letto il 19 dicembre 2026: verifica s
+ empre la data sulla fonte.
+URL:https://casaleggiodavide-stack.github.io/agenti-civici/isee/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:forfettario-35-2027@polpo-civico
+DTSTAMP:20261219T080000Z
+DTSTART;VALUE=DATE:20270228
+DTEND;VALUE=DATE:20270301
+SUMMARY:Forfettari artigiani e commercianti: richiesta dei contributi rid
+ otti del 35%
+DESCRIPTION:Chi è già attivo e vuole i contributi INPS ridotti del 35% 
+ lo chiede entro il 28 febbraio dell'anno. Chi poi rinuncia non può più 
+ rientrare. Nel 2027 cade di domenica: muoviti prima.\n\nFonte: Legge 190/
+ 2014\, art. 1\, commi 76-84.\nPer fare i conti: Aprire la partita IVA: qu
+ anto pago\, https://casaleggiodavide-stack.github.io/agenti-civici/partit
+ a-iva/\n\nPromemoria del Polpo civico\, letto il 19 dicembre 2026: verifi
+ ca sempre la data sulla fonte.
+URL:https://casaleggiodavide-stack.github.io/agenti-civici/partita-iva/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:colf-2027-2@polpo-civico
+DTSTAMP:20261219T080000Z
+DTSTART;VALUE=DATE:20270410
+DTEND;VALUE=DATE:20270411
+SUMMARY:Colf e badanti: contributi INPS di gennaio-marzo
+DESCRIPTION:I contributi si pagano ogni tre mesi\, dal 1° al 10 del mese
+  dopo il trimestre\, con pagoPA dal Portale dei pagamenti INPS. Il sabato
+  non sposta la scadenza.\n\nFonte: INPS\, Pagamento dei contributi al lav
+ oratore domestico.\nPer fare i conti: Colf\, badanti e baby sitter\, http
+ s://casaleggiodavide-stack.github.io/agenti-civici/colf-badanti/\n\nProme
+ moria del Polpo civico\, letto il 19 dicembre 2026: verifica sempre la da
+ ta sulla fonte.
+URL:https://casaleggiodavide-stack.github.io/agenti-civici/colf-badanti/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:730-precompilato-2027@polpo-civico
+DTSTAMP:20261219T080000Z
+DTSTART;VALUE=DATE:20270430
+DTEND;VALUE=DATE:20270501
+SUMMARY:730: la dichiarazione precompilata è disponibile
+DESCRIPTION:Entro il 30 aprile l'Agenzia delle Entrate mette a disposizio
+ ne la precompilata. Prima di accettarla controlla le spese che mancano pi
+ ù spesso.\n\nFonte: D.lgs. 141/2026\, art. 66\, commi 1 e 2.\nPer fare i
+  conti: Il 730 senza perdere soldi\, https://casaleggiodavide-stack.githu
+ b.io/agenti-civici/dichiarazione/\n\nPromemoria del Polpo civico\, letto 
+ il 19 dicembre 2026: verifica sempre la data sulla fonte.
+URL:https://casaleggiodavide-stack.github.io/agenti-civici/dichiarazione/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:imu-acconto-2027@polpo-civico
+DTSTAMP:20261219T080000Z
+DTSTART;VALUE=DATE:20270616
+DTEND;VALUE=DATE:20270617
+SUMMARY:IMU: acconto
+DESCRIPTION:L'acconto si calcola con le aliquote dell'anno prima e si pag
+ a con F24. L'abitazione principale non di lusso non paga.\n\nFonte: Legge
+  160/2019\, art. 1\, comma 762.\nPer fare i conti: Quanto pago di IMU?\, 
+ https://casaleggiodavide-stack.github.io/agenti-civici/imu/\n\nPromemoria
+  del Polpo civico\, letto il 19 dicembre 2026: verifica sempre la data su
+ lla fonte.
+URL:https://casaleggiodavide-stack.github.io/agenti-civici/imu/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:auu-arretrati-2027@polpo-civico
+DTSTAMP:20261219T080000Z
+DTSTART;VALUE=DATE:20270630
+DTEND;VALUE=DATE:20270701
+SUMMARY:Assegno unico: ultimo giorno per gli arretrati
+DESCRIPTION:Con la DSU presentata entro il 30 giugno l'INPS ricalcola gli
+  importi da marzo e paga gli arretrati.\n\nFonte: INPS\, circolare n. 7 d
+ el 30/1/2026\, paragrafo 1 (detta per il 2026).\nPer fare i conti: Il mio
+  ISEE: stima e cosa cambia\, https://casaleggiodavide-stack.github.io/age
+ nti-civici/isee/\n\nPromemoria del Polpo civico\, letto il 19 dicembre 20
+ 26: verifica sempre la data sulla fonte.
+URL:https://casaleggiodavide-stack.github.io/agenti-civici/isee/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:forfettario-saldo-2027@polpo-civico
+DTSTAMP:20261219T080000Z
+DTSTART;VALUE=DATE:20270630
+DTEND;VALUE=DATE:20270701
+SUMMARY:Forfettari: saldo 2026 e primo acconto 2027
+DESCRIPTION:Saldo dell'imposta sostitutiva dell'anno prima e primo accont
+ o dell'anno in corso\, con F24. Si può pagare entro 30 giorni dopo con l
+ o 0\,40% in più.\n\nFonte: DPR 435/2001\, art. 17.\nPer fare i conti: Ap
+ rire la partita IVA: quanto pago\, https://casaleggiodavide-stack.github.
+ io/agenti-civici/partita-iva/\n\nPromemoria del Polpo civico\, letto il 1
+ 9 dicembre 2026: verifica sempre la data sulla fonte.
+URL:https://casaleggiodavide-stack.github.io/agenti-civici/partita-iva/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:imu-dichiarazione-2027@polpo-civico
+DTSTAMP:20261219T080000Z
+DTSTART;VALUE=DATE:20270630
+DTEND;VALUE=DATE:20270701
+SUMMARY:IMU: dichiarazione per quello che è cambiato nel 2026
+DESCRIPTION:Se nel 2026 è cambiato qualcosa che il Comune non può saper
+ e da solo (per esempio l'uso di un immobile)\, la dichiarazione IMU si pr
+ esenta entro il 30 giugno dell'anno dopo.\n\nFonte: Legge 160/2019\, art.
+  1\, comma 768-bis.\nPer fare i conti: Quanto pago di IMU?\, https://casa
+ leggiodavide-stack.github.io/agenti-civici/imu/\n\nPromemoria del Polpo c
+ ivico\, letto il 19 dicembre 2026: verifica sempre la data sulla fonte.
+URL:https://casaleggiodavide-stack.github.io/agenti-civici/imu/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:colf-2027-3@polpo-civico
+DTSTAMP:20261219T080000Z
+DTSTART;VALUE=DATE:20270710
+DTEND;VALUE=DATE:20270711
+SUMMARY:Colf e badanti: contributi INPS di aprile-giugno
+DESCRIPTION:I contributi si pagano ogni tre mesi\, dal 1° al 10 del mese
+  dopo il trimestre\, con pagoPA dal Portale dei pagamenti INPS. Il sabato
+  non sposta la scadenza.\n\nFonte: INPS\, Pagamento dei contributi al lav
+ oratore domestico.\nPer fare i conti: Colf\, badanti e baby sitter\, http
+ s://casaleggiodavide-stack.github.io/agenti-civici/colf-badanti/\n\nProme
+ moria del Polpo civico\, letto il 19 dicembre 2026: verifica sempre la da
+ ta sulla fonte.
+URL:https://casaleggiodavide-stack.github.io/agenti-civici/colf-badanti/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:agosto-termini-2027@polpo-civico
+DTSTAMP:20261219T080000Z
+DTSTART;VALUE=DATE:20270801
+DTEND;VALUE=DATE:20270901
+SUMMARY:Ad agosto i termini dei ricorsi davanti al giudice si fermano
+DESCRIPTION:I termini processuali sono sospesi dal 1° al 31 agosto e rip
+ rendono dopo\; se il termine comincia in agosto\, parte dal 1° settembre
+ . Non tutti i termini sono processuali: controlla nello strumento del tuo
+  caso.\n\nFonte: Legge 742/1969\, art. 1.\nPer fare i conti: Quanto pago 
+ di TARI\, https://casaleggiodavide-stack.github.io/agenti-civici/tari/\n\
+ nPromemoria del Polpo civico\, letto il 19 dicembre 2026: verifica sempre
+  la data sulla fonte.
+URL:https://casaleggiodavide-stack.github.io/agenti-civici/tari/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:universita-crediti-2027@polpo-civico
+DTSTAMP:20261219T080000Z
+DTSTART;VALUE=DATE:20270810
+DTEND;VALUE=DATE:20270811
+SUMMARY:Università: data dei crediti per borsa di studio e no tax area
+DESCRIPTION:I crediti per la borsa e per la no tax area del prossimo anno
+  accademico si contano fino al 10 agosto: fai registrare gli esami entro 
+ quella data.\n\nFonte: Legge 232/2016\, art. 1\, commi 255 e 256.\nPer fa
+ re i conti: Università: tasse e borse di studio\, https://casaleggiodavi
+ de-stack.github.io/agenti-civici/universita/\n\nPromemoria del Polpo civi
+ co\, letto il 19 dicembre 2026: verifica sempre la data sulla fonte.
+URL:https://casaleggiodavide-stack.github.io/agenti-civici/universita/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:730-invio-2027@polpo-civico
+DTSTAMP:20261219T080000Z
+DTSTART;VALUE=DATE:20270930
+DTEND;VALUE=DATE:20271001
+SUMMARY:730: ultimo giorno per presentarlo
+DESCRIPTION:Il 730 si presenta entro il 30 settembre\, da soli con la pre
+ compilata\, al CAF o al sostituto d'imposta.\n\nFonte: D.lgs. 141/2026\, 
+ art. 68\, comma 3.\nPer fare i conti: Il 730 senza perdere soldi\, https:
+ //casaleggiodavide-stack.github.io/agenti-civici/dichiarazione/\n\nPromem
+ oria del Polpo civico\, letto il 19 dicembre 2026: verifica sempre la dat
+ a sulla fonte.
+URL:https://casaleggiodavide-stack.github.io/agenti-civici/dichiarazione/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:colf-2027-4@polpo-civico
+DTSTAMP:20261219T080000Z
+DTSTART;VALUE=DATE:20271011
+DTEND;VALUE=DATE:20271012
+SUMMARY:Colf e badanti: contributi INPS di luglio-settembre
+DESCRIPTION:I contributi si pagano ogni tre mesi\, dal 1° al 10 del mese
+  dopo il trimestre\, con pagoPA dal Portale dei pagamenti INPS. Se il 10 
+ è domenica o festivo si paga il giorno dopo.\n\nFonte: INPS\, Pagamento 
+ dei contributi al lavoratore domestico.\nPer fare i conti: Colf\, badanti
+  e baby sitter\, https://casaleggiodavide-stack.github.io/agenti-civici/c
+ olf-badanti/\n\nPromemoria del Polpo civico\, letto il 19 dicembre 2026: 
+ verifica sempre la data sulla fonte.
+URL:https://casaleggiodavide-stack.github.io/agenti-civici/colf-badanti/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:730-integrativo-2027@polpo-civico
+DTSTAMP:20261219T080000Z
+DTSTART;VALUE=DATE:20271025
+DTEND;VALUE=DATE:20271026
+SUMMARY:730 integrativo: ultimo giorno per correggere a tuo favore
+DESCRIPTION:Se hai dimenticato una spesa o c'è un errore a tuo favore\, 
+ il 730 integrativo si presenta al CAF entro il 25 ottobre.\n\nFonte: DM 1
+ 64/1999\, art. 14.\nPer fare i conti: Il 730 senza perdere soldi\, https:
+ //casaleggiodavide-stack.github.io/agenti-civici/dichiarazione/\n\nPromem
+ oria del Polpo civico\, letto il 19 dicembre 2026: verifica sempre la dat
+ a sulla fonte.
+URL:https://casaleggiodavide-stack.github.io/agenti-civici/dichiarazione/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:imu-aliquote-2027@polpo-civico
+DTSTAMP:20261219T080000Z
+DTSTART;VALUE=DATE:20271028
+DTEND;VALUE=DATE:20271029
+SUMMARY:IMU: da oggi le aliquote 2027 del tuo Comune sono definitive
+DESCRIPTION:Le aliquote valgono se il Comune le pubblica entro il 28 otto
+ bre\; altrimenti restano quelle dell'anno prima. Da oggi puoi calcolare i
+ l saldo di dicembre.\n\nFonte: Legge 160/2019\, art. 1\, comma 767.\nPer 
+ fare i conti: Quanto pago di IMU?\, https://casaleggiodavide-stack.github
+ .io/agenti-civici/imu/\n\nPromemoria del Polpo civico\, letto il 19 dicem
+ bre 2026: verifica sempre la data sulla fonte.
+URL:https://casaleggiodavide-stack.github.io/agenti-civici/imu/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:forfettario-acconto-2027@polpo-civico
+DTSTAMP:20261219T080000Z
+DTSTART;VALUE=DATE:20271130
+DTEND;VALUE=DATE:20271201
+SUMMARY:Forfettari: secondo acconto 2027
+DESCRIPTION:L'altra metà dell'acconto dell'imposta sostitutiva\, calcola
+ to sull'imposta dell'anno prima\, con F24. Se la prima rata non superava 
+ 103 euro\, si paga tutto ora.\n\nFonte: DPR 435/2001\, art. 17.\nPer fare
+  i conti: Aprire la partita IVA: quanto pago\, https://casaleggiodavide-s
+ tack.github.io/agenti-civici/partita-iva/\n\nPromemoria del Polpo civico\
+ , letto il 19 dicembre 2026: verifica sempre la data sulla fonte.
+URL:https://casaleggiodavide-stack.github.io/agenti-civici/partita-iva/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:imu-saldo-2027@polpo-civico
+DTSTAMP:20261219T080000Z
+DTSTART;VALUE=DATE:20271216
+DTEND;VALUE=DATE:20271217
+SUMMARY:IMU: saldo
+DESCRIPTION:Il saldo si calcola con le aliquote 2027 pubblicate dal Comun
+ e e toglie l'acconto di giugno. Si paga con F24.\n\nFonte: Legge 160/2019
+ \, art. 1\, comma 762.\nPer fare i conti: Quanto pago di IMU?\, https://c
+ asaleggiodavide-stack.github.io/agenti-civici/imu/\n\nPromemoria del Polp
+ o civico\, letto il 19 dicembre 2026: verifica sempre la data sulla fonte
+ .
+URL:https://casaleggiodavide-stack.github.io/agenti-civici/imu/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:isee-scade-2027@polpo-civico
+DTSTAMP:20261219T080000Z
+DTSTART;VALUE=DATE:20271231
+DTEND;VALUE=DATE:20280101
+SUMMARY:Scade l'ISEE del 2027
+DESCRIPTION:Una DSU presentata nel 2027 vale fino al 31 dicembre 2027: da
+  gennaio ne serve una nuova.\n\nFonte: DPCM 159/2013\, art. 10\, commi 1 
+ e 2.\nPer fare i conti: Il mio ISEE: stima e cosa cambia\, https://casale
+ ggiodavide-stack.github.io/agenti-civici/isee/\n\nPromemoria del Polpo ci
+ vico\, letto il 19 dicembre 2026: verifica sempre la data sulla fonte.
+URL:https://casaleggiodavide-stack.github.io/agenti-civici/isee/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:voto-fuori-sede-2028@polpo-civico
+DTSTAMP:20261219T080000Z
+DTSTART;VALUE=DATE:20271231
+DTEND;VALUE=DATE:20280101
+SUMMARY:Fuori sede: ultimo giorno per chiedere di votare dove studi o lav
+ ori nel 2028
+DESCRIPTION:Chi studia o lavora in un'altra regione\, con una permanenza 
+ prevista di almeno nove mesi\, chiede l'iscrizione nell'elenco degli elet
+ tori fuori sede entro il 31 dicembre\, per i voti dell'anno dopo.\n\nFont
+ e: Legge 180/2026\, art. 8\, comma 2.\nPer fare i conti: Come si vota\, h
+ ttps://casaleggiodavide-stack.github.io/agenti-civici/voto/\n\nPromemoria
+  del Polpo civico\, letto il 19 dicembre 2026: verifica sempre la data su
+ lla fonte.
+URL:https://casaleggiodavide-stack.github.io/agenti-civici/voto/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:colf-2028-1@polpo-civico
+DTSTAMP:20261219T080000Z
+DTSTART;VALUE=DATE:20280110
+DTEND;VALUE=DATE:20280111
+SUMMARY:Colf e badanti: contributi INPS di ottobre-dicembre 2027
+DESCRIPTION:I contributi si pagano ogni tre mesi\, dal 1° al 10 del mese
+  dopo il trimestre\, con pagoPA dal Portale dei pagamenti INPS.\n\nFonte:
+  INPS\, Pagamento dei contributi al lavoratore domestico.\nPer fare i con
+ ti: Colf\, badanti e baby sitter\, https://casaleggiodavide-stack.github.
+ io/agenti-civici/colf-badanti/\n\nPromemoria del Polpo civico\, letto il 
+ 19 dicembre 2026: verifica sempre la data sulla fonte.
+URL:https://casaleggiodavide-stack.github.io/agenti-civici/colf-badanti/
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

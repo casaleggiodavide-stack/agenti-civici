@@ -27,8 +27,9 @@ jobs:
       - name: Prepara il sito
         run: |
           mkdir _sito
-          cp index.html LICENSE _sito/
-          mkdir -p _sito/comune && cp comune/stile.css comune/marchio.svg comune/icona-32.png comune/icona-180.png _sito/comune/ && cp -r comune/foto _sito/comune/
+          cp index.html LICENSE sitemap.xml sitemap-indice.xml robots.txt feed.xml _sito/
+          mkdir -p _sito/comune && cp comune/stile.css comune/marchio.svg comune/icona-32.png comune/icona-180.png _sito/comune/ && cp -r comune/foto comune/vetrina comune/pagine _sito/comune/
+          for d in calendario novita in-classe per-chi-aiuta; do mkdir -p _sito/$d && cp -r $d/. _sito/$d/; done
           mkdir -p _sito/catalogo && cp catalogo/index.html _sito/catalogo/
           mkdir -p _sito/mondo && cp mondo/index.html _sito/mondo/
           mkdir -p _sito/storie && cp storie/index.html _sito/storie/
@@ -43,6 +44,12 @@ jobs:
           done
           # L'assistente importa i motori degli altri strumenti con percorsi ../../: ci sono già.
           find _sito -path '*/test/*' -delete
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Le pagine dei Comuni
+        # Una pagina per Comune dalle stesse schede di «Per te»: non stanno nel repository, si scrivono qui.
+        run: node scripts/comuni.mjs --out _sito
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

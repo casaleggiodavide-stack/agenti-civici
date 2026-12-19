@@ -1,0 +1,278 @@
+{
+ "verificato": "2026-12-19",
+ "scadenze": [
+  {
+   "id": "voto-fuori-sede-2027",
+   "giorno": "2026-12-31",
+   "fine": null,
+   "titolo": "Fuori sede: ultimo giorno per chiedere di votare dove studi o lavori nel 2027",
+   "strumento": "voto",
+   "nome_strumento": "Come si vota",
+   "profili": [
+    "studenti",
+    "famiglia"
+   ]
+  },
+  {
+   "id": "isee-nuovo-2027",
+   "giorno": "2027-01-01",
+   "fine": null,
+   "titolo": "ISEE: quello del 2026 non vale più, ne serve uno nuovo",
+   "strumento": "isee",
+   "nome_strumento": "Il mio ISEE: stima e cosa cambia",
+   "profili": [
+    "famiglia",
+    "studenti"
+   ]
+  },
+  {
+   "id": "colf-2027-1",
+   "giorno": "2027-01-11",
+   "fine": null,
+   "titolo": "Colf e badanti: contributi INPS di ottobre-dicembre 2026",
+   "strumento": "colf-badanti",
+   "nome_strumento": "Colf, badanti e baby sitter",
+   "profili": [
+    "colf-badanti"
+   ]
+  },
+  {
+   "id": "carta-identita-carta",
+   "giorno": "2027-01-31",
+   "fine": null,
+   "titolo": "Carta d'identità di carta: ultimo giorno in cui vale ancora in Italia",
+   "strumento": "documenti",
+   "nome_strumento": "Carta d'identità, passaporto e patente",
+   "profili": [
+    "famiglia"
+   ]
+  },
+  {
+   "id": "auu-isee-2027",
+   "giorno": "2027-02-28",
+   "fine": null,
+   "titolo": "Assegno unico: ISEE nuovo entro febbraio",
+   "strumento": "isee",
+   "nome_strumento": "Il mio ISEE: stima e cosa cambia",
+   "profili": [
+    "famiglia"
+   ]
+  },
+  {
+   "id": "forfettario-35-2027",
+   "giorno": "2027-02-28",
+   "fine": null,
+   "titolo": "Forfettari artigiani e commercianti: richiesta dei contributi ridotti del 35%",
+   "strumento": "partita-iva",
+   "nome_strumento": "Aprire la partita IVA: quanto pago",
+   "profili": [
+    "partita-iva"
+   ]
+  },
+  {
+   "id": "colf-2027-2",
+   "giorno": "2027-04-10",
+   "fine": null,
+   "titolo": "Colf e badanti: contributi INPS di gennaio-marzo",
+   "strumento": "colf-badanti",
+   "nome_strumento": "Colf, badanti e baby sitter",
+   "profili": [
+    "colf-badanti"
+   ]
+  },
+  {
+   "id": "730-precompilato-2027",
+   "giorno": "2027-04-30",
+   "fine": null,
+   "titolo": "730: la dichiarazione precompilata è disponibile",
+   "strumento": "dichiarazione",
+   "nome_strumento": "Il 730 senza perdere soldi",
+   "profili": [
+    "famiglia",
+    "casa"
+   ]
+  },
+  {
+   "id": "imu-acconto-2027",
+   "giorno": "2027-06-16",
+   "fine": null,
+   "titolo": "IMU: acconto",
+   "strumento": "imu",
+   "nome_strumento": "Quanto pago di IMU?",
+   "profili": [
+    "casa"
+   ]
+  },
+  {
+   "id": "auu-arretrati-2027",
+   "giorno": "2027-06-30",
+   "fine": null,
+   "titolo": "Assegno unico: ultimo giorno per gli arretrati",
+   "strumento": "isee",
+   "nome_strumento": "Il mio ISEE: stima e cosa cambia",
+   "profili": [
+    "famiglia"
+   ]
+  },
+  {
+   "id": "forfettario-saldo-2027",
+   "giorno": "2027-06-30",
+   "fine": null,
+   "titolo": "Forfettari: saldo 2026 e primo acconto 2027",
+   "strumento": "partita-iva",
+   "nome_strumento": "Aprire la partita IVA: quanto pago",
+   "profili": [
+    "partita-iva"
+   ]
+  },
+  {
+   "id": "imu-dichiarazione-2027",
+   "giorno": "2027-06-30",
+   "fine": null,
+   "titolo": "IMU: dichiarazione per quello che è cambiato nel 2026",
+   "strumento": "imu",
+   "nome_strumento": "Quanto pago di IMU?",
+   "profili": [
+    "casa"
+   ]
+  },
+  {
+   "id": "colf-2027-3",
+   "giorno": "2027-07-10",
+   "fine": null,
+   "titolo": "Colf e badanti: contributi INPS di aprile-giugno",
+   "strumento": "colf-badanti",
+   "nome_strumento": "Colf, badanti e baby sitter",
+   "profili": [
+    "colf-badanti"
+   ]
+  },
+  {
+   "id": "agosto-termini-2027",
+   "giorno": "2027-08-01",
+   "fine": "2027-08-31",
+   "titolo": "Ad agosto i termini dei ricorsi davanti al giudice si fermano",
+   "strumento": "tari",
+   "nome_strumento": "Quanto pago di TARI",
+   "profili": [
+    "famiglia",
+    "casa",
+    "partita-iva"
+   ]
+  },
+  {
+   "id": "universita-crediti-2027",
+   "giorno": "2027-08-10",
+   "fine": null,
+   "titolo": "Università: data dei crediti per borsa di studio e no tax area",
+   "strumento": "universita",
+   "nome_strumento": "Università: tasse e borse di studio",
+   "profili": [
+    "studenti"
+   ]
+  },
+  {
+   "id": "730-invio-2027",
+   "giorno": "2027-09-30",
+   "fine": null,
+   "titolo": "730: ultimo giorno per presentarlo",
+   "strumento": "dichiarazione",
+   "nome_strumento": "Il 730 senza perdere soldi",
+   "profili": [
+    "famiglia",
+    "casa"
+   ]
+  },
+  {
+   "id": "colf-2027-4",
+   "giorno": "2027-10-11",
+   "fine": null,
+   "titolo": "Colf e badanti: contributi INPS di luglio-settembre",
+   "strumento": "colf-badanti",
+   "nome_strumento": "Colf, badanti e baby sitter",
+   "profili": [
+    "colf-badanti"
+   ]
+  },
+  {
+   "id": "730-integrativo-2027",
+   "giorno": "2027-10-25",
+   "fine": null,
+   "titolo": "730 integrativo: ultimo giorno per correggere a tuo favore",
+   "strumento": "dichiarazione",
+   "nome_strumento": "Il 730 senza perdere soldi",
+   "profili": [
+    "famiglia",
+    "casa"
+   ]
+  },
+  {
+   "id": "imu-aliquote-2027",
+   "giorno": "2027-10-28",
+   "fine": null,
+   "titolo": "IMU: da oggi le aliquote 2027 del tuo Comune sono definitive",
+   "strumento": "imu",
+   "nome_strumento": "Quanto pago di IMU?",
+   "profili": [
+    "casa"
+   ]
+  },
+  {
+   "id": "forfettario-acconto-2027",
+   "giorno": "2027-11-30",
+   "fine": null,
+   "titolo": "Forfettari: secondo acconto 2027",
+   "strumento": "partita-iva",
+   "nome_strumento": "Aprire la partita IVA: quanto pago",
+   "profili": [
+    "partita-iva"
+   ]
+  },
+  {
+   "id": "imu-saldo-2027",
+   "giorno": "2027-12-16",
+   "fine": null,
+   "titolo": "IMU: saldo",
+   "strumento": "imu",
+   "nome_strumento": "Quanto pago di IMU?",
+   "profili": [
+    "casa"
+   ]
+  },
+  {
+   "id": "isee-scade-2027",
+   "giorno": "2027-12-31",
+   "fine": null,
+   "titolo": "Scade l'ISEE del 2027",
+   "strumento": "isee",
+   "nome_strumento": "Il mio ISEE: stima e cosa cambia",
+   "profili": [
+    "famiglia",
+    "studenti"
+   ]
+  },
+  {
+   "id": "voto-fuori-sede-2028",
+   "giorno": "2027-12-31",
+   "fine": null,
+   "titolo": "Fuori sede: ultimo giorno per chiedere di votare dove studi o lavori nel 2028",
+   "strumento": "voto",
+   "nome_strumento": "Come si vota",
+   "profili": [
+    "studenti",
+    "famiglia"
+   ]
+  },
+  {
+   "id": "colf-2028-1",
+   "giorno": "2028-01-10",
+   "fine": null,
+   "titolo": "Colf e badanti: contributi INPS di ottobre-dicembre 2027",
+   "strumento": "colf-badanti",
+   "nome_strumento": "Colf, badanti e baby sitter",
+   "profili": [
+    "colf-badanti"
+   ]
+  }
+ ]
+}

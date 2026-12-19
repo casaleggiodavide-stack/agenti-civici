@@ -1,0 +1,91 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Il Polpo civico//Calendario//IT
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Il Polpo civico · Studenti e fuori sede
+X-WR-CALDESC:Le scadenze del cittadino\, con la norma e lo strumento per 
+ fare i conti. Promemoria: verifica sempre la data sulla fonte.
+X-WR-TIMEZONE:Europe/Rome
+REFRESH-INTERVAL;VALUE=DURATION:P1D
+X-PUBLISHED-TTL:P1D
+BEGIN:VEVENT
+UID:voto-fuori-sede-2027@polpo-civico
+DTSTAMP:20261219T080000Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:Fuori sede: ultimo giorno per chiedere di votare dove studi o lav
+ ori nel 2027
+DESCRIPTION:Chi studia o lavora in un'altra regione\, con una permanenza 
+ prevista di almeno nove mesi\, chiede l'iscrizione nell'elenco degli elet
+ tori fuori sede entro il 31 dicembre\, per i voti dell'anno dopo. Vale pe
+ r politiche\, europee e referendum\, non per comunali e regionali.\n\nFon
+ te: Legge 180/2026\, art. 8\, comma 2.\nPer fare i conti: Come si vota\, 
+ https://casaleggiodavide-stack.github.io/agenti-civici/voto/\n\nPromemori
+ a del Polpo civico\, letto il 19 dicembre 2026: verifica sempre la data s
+ ulla fonte.
+URL:https://casaleggiodavide-stack.github.io/agenti-civici/voto/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:isee-nuovo-2027@polpo-civico
+DTSTAMP:20261219T080000Z
+DTSTART;VALUE=DATE:20270101
+DTEND;VALUE=DATE:20270102
+SUMMARY:ISEE: quello del 2026 non vale più\, ne serve uno nuovo
+DESCRIPTION:Una DSU vale fino al 31 dicembre dell'anno in cui l'hai prese
+ ntata. Per bonus\, nido\, mensa\, università e Assegno unico del 2027 se
+ rve una DSU nuova.\n\nFonte: DPCM 159/2013\, art. 10\, commi 1 e 2.\nPer 
+ fare i conti: Il mio ISEE: stima e cosa cambia\, https://casaleggiodavide
+ -stack.github.io/agenti-civici/isee/\n\nPromemoria del Polpo civico\, let
+ to il 19 dicembre 2026: verifica sempre la data sulla fonte.
+URL:https://casaleggiodavide-stack.github.io/agenti-civici/isee/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:universita-crediti-2027@polpo-civico
+DTSTAMP:20261219T080000Z
+DTSTART;VALUE=DATE:20270810
+DTEND;VALUE=DATE:20270811
+SUMMARY:Università: data dei crediti per borsa di studio e no tax area
+DESCRIPTION:I crediti per la borsa e per la no tax area del prossimo anno
+  accademico si contano fino al 10 agosto: fai registrare gli esami entro 
+ quella data.\n\nFonte: Legge 232/2016\, art. 1\, commi 255 e 256.\nPer fa
+ re i conti: Università: tasse e borse di studio\, https://casaleggiodavi
+ de-stack.github.io/agenti-civici/universita/\n\nPromemoria del Polpo civi
+ co\, letto il 19 dicembre 2026: verifica sempre la data sulla fonte.
+URL:https://casaleggiodavide-stack.github.io/agenti-civici/universita/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:isee-scade-2027@polpo-civico
+DTSTAMP:20261219T080000Z
+DTSTART;VALUE=DATE:20271231
+DTEND;VALUE=DATE:20280101
+SUMMARY:Scade l'ISEE del 2027
+DESCRIPTION:Una DSU presentata nel 2027 vale fino al 31 dicembre 2027: da
+  gennaio ne serve una nuova.\n\nFonte: DPCM 159/2013\, art. 10\, commi 1 
+ e 2.\nPer fare i conti: Il mio ISEE: stima e cosa cambia\, https://casale
+ ggiodavide-stack.github.io/agenti-civici/isee/\n\nPromemoria del Polpo ci
+ vico\, letto il 19 dicembre 2026: verifica sempre la data sulla fonte.
+URL:https://casaleggiodavide-stack.github.io/agenti-civici/isee/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:voto-fuori-sede-2028@polpo-civico
+DTSTAMP:20261219T080000Z
+DTSTART;VALUE=DATE:20271231
+DTEND;VALUE=DATE:20280101
+SUMMARY:Fuori sede: ultimo giorno per chiedere di votare dove studi o lav
+ ori nel 2028
+DESCRIPTION:Chi studia o lavora in un'altra regione\, con una permanenza 
+ prevista di almeno nove mesi\, chiede l'iscrizione nell'elenco degli elet
+ tori fuori sede entro il 31 dicembre\, per i voti dell'anno dopo.\n\nFont
+ e: Legge 180/2026\, art. 8\, comma 2.\nPer fare i conti: Come si vota\, h
+ ttps://casaleggiodavide-stack.github.io/agenti-civici/voto/\n\nPromemoria
+  del Polpo civico\, letto il 19 dicembre 2026: verifica sempre la data su
+ lla fonte.
+URL:https://casaleggiodavide-stack.github.io/agenti-civici/voto/
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

@@ -232,7 +232,7 @@ test('dati: fonti.json coincide con le fonti del codice, tutte su siti ufficiali
   assert.ok(dati.robots['www.consap.it'].includes('PDF'));
   assert.ok(dati.da_verificare_a_mano.length >= 3);
   const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
-  assert.match(html, /<title>Comprare casa: tasse e controlli<\/title>/);
+  assert.match(html, /<title>Comprare casa: tasse e controlli · /);
   assert.doesNotMatch(html, /border-left/);
   assert.doesNotMatch(html, /alberiperilfuturo/);
 });

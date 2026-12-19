@@ -198,9 +198,78 @@ PORTE = [
 def griglia():
     out = []
     for k, (lato, mestiere, spiega, icona, strumenti) in enumerate(BRACCIA):
+        n = len(strumenti)
         out.append(f'<li class="braccio-riga" id="braccio-{k + 1}"><svg class="br-icona" viewBox="0 0 24 24" aria-hidden="true"><path d="{icona}"/></svg>'
-                   f'<div><h3>{mestiere}</h3><p>{"".join(link(n, h) for n, h in strumenti)}</p></div></li>')
+                   f'<details class="br-apri"><summary><h3>{mestiere}</h3><span class="br-conto">{n} {"strumento" if n == 1 else "strumenti"}</span></summary>'
+                   f'<p>{"".join(link(nome, h) for nome, h in strumenti)}</p></details></li>')
     return ''.join(out)
+
+
+# Sul computer le braccia sono tutte aperte; sul telefono si aprono con un tocco, e quella da cui si arriva è già aperta.
+APRI_BRACCIA = '''<script>
+    (() => {
+      const tutte = [...document.querySelectorAll('.br-apri')], largo = matchMedia('(min-width: 761px)');
+      const sistema = () => {
+        const qui = document.getElementById(location.hash.slice(1));
+        tutte.forEach((d) => { if (largo.matches || (qui && qui.contains(d))) d.open = true; });
+      };
+      sistema(); largo.addEventListener('change', sistema); addEventListener('hashchange', sistema);
+      tutte.forEach((d) => d.querySelector('summary').addEventListener('click', (e) => { if (largo.matches) e.preventDefault(); }));
+    })();
+    </script>'''
+
+
+def oggi():
+    """«In questi giorni»: le prossime scadenze del calendario e le ultime novità. Il browser sceglie le tre scadenze
+    più vicine a oggi; senza script restano le prime tre scritte qui."""
+    import datetime
+    cal = json.load(open(os.path.join(REPO, 'calendario', 'prossime.json'), encoding='utf-8'))
+    nov = json.load(open(os.path.join(REPO, 'novita', 'ultime.json'), encoding='utf-8'))
+    mesi = ['gen', 'feb', 'mar', 'apr', 'mag', 'giu', 'lug', 'ago', 'set', 'ott', 'nov', 'dic']
+    righe = []
+    for x in cal['scadenze']:
+        a, m, g = x['giorno'].split('-')
+        righe.append(f'<li data-giorno="{x.get("fine") or x["giorno"]}"><a href="{x["strumento"]}/"><span class="oggi-data"><b>{int(g)}</b>{mesi[int(m) - 1]} {a}</span>'
+                     f'<span class="oggi-testo">{html.escape(x["titolo"])}</span></a></li>')
+    novita = ''.join(f'<li><a href="{html.escape(v["href"])}"><span class="oggi-tipo">{html.escape(v["etichetta"])}</span><span class="oggi-testo">{html.escape(v["titolo"])}</span></a></li>'
+                     for v in [v for v in nov['voci'] if v['tipo'] in ('regola', 'lettura')][:2] + [v for v in nov['voci'] if v['tipo'] == 'strumento'][:1])
+    return f'''<section class="oggi" aria-labelledby="t-oggi">
+    <p class="bentornato" hidden></p>
+    <div class="oggi-colonne">
+      <div>
+        <h2 id="t-oggi">In questi giorni</h2>
+        <ol class="oggi-scadenze">{''.join(righe)}</ol>
+        <p class="oggi-coda"><a href="calendario/">Mettile nel calendario del telefono</a></p>
+      </div>
+      <div>
+        <h2>Cosa è cambiato</h2>
+        <ul class="oggi-novita">{novita}</ul>
+        <p class="oggi-coda"><a href="novita/">Tutte le novità</a></p>
+      </div>
+    </div>
+    <script>
+    /* Le tre scadenze più vicine a oggi; a chi torna, la sua scheda e i suoi punti. Tutto resta nel browser. */
+    (() => {{
+      const s = document.currentScript.parentElement;
+      const oggi = new Date().toLocaleDateString('sv-SE', {{ timeZone: 'Europe/Rome' }});
+      let viste = 0;
+      s.querySelectorAll('.oggi-scadenze li').forEach((li) => {{ const mostra = li.dataset.giorno >= oggi && viste < 3; if (mostra) viste++; li.hidden = !mostra; li.classList.add('scelta'); }});
+      const riga = s.querySelector('.bentornato');
+      const aggiungi = (testo, href) => {{ const a = document.createElement('a'); a.href = href; a.textContent = testo; riga.append(a); riga.hidden = false; }};
+      try {{
+        const p = JSON.parse(localStorage.getItem('polpo-profilo-v1') || '{{}}');
+        if (p && p.nome) aggiungi('La tua scheda di ' + p.nome, 'per-te/');
+      }} catch {{ /* niente */ }}
+      import('./giochi/comune/ottiadi.js').then((o) => {{
+        const t = o.totale(o.daBrowser(localStorage).record);
+        if (!t.giocati) return;
+        aggiungi('Ottiadi: ' + t.punti.toLocaleString('it-IT') + ' punti', 'giochi/ottiadi/');
+        const p = o.prossima(t, localStorage.getItem('polpo-ottiadi-ultimo'));
+        if (p) aggiungi('Prossima prova: ' + p.nome, 'giochi/' + p.id + '/');
+      }}).catch(() => {{ /* niente */ }});
+    }})();
+    </script>
+  </section>'''
 
 
 def letture():
@@ -360,17 +429,13 @@ def banco():
 def blocco():
     return f'''<!--casa--><header class="marca-riga">
     <a class="marca" href="./" aria-current="page"><img src="comune/marchio.svg" alt="" width="36" height="36">Il Polpo civico</a>
-    <nav aria-label="Principale"><a href="#cosa-puoi-fare">Tutti gli strumenti</a><a href="storie/">Le storie del Polpo</a></nav>
+    <nav aria-label="Principale"><a href="#cosa-puoi-fare">Tutti gli strumenti</a><a href="novita/">Novità</a><a href="storie/">Le storie del Polpo</a></nav>
   </header>
 
   <main id="contenuto">
   {banco()}
 
-  <section class="tutte" id="cosa-puoi-fare" aria-labelledby="t-tutte">
-    <div class="sez-testa"><h2 id="t-tutte">Otto braccia, tutte dalla tua parte</h2><p>La burocrazia ha mille tentacoli. Il Polpo ne ha otto, e ognuna fa un mestiere: se sai già cosa cerchi, lo trovi qui.</p></div>
-    <ol class="braccia-indice">{griglia()}</ol>
-    <p class="arrivo"><b>In arrivo.</b> Le carte del potere: chi siede sulle poltrone nominate dalla politica, chi l'ha nominato, quando scade.</p>
-  </section>
+  {oggi()}
 
   <section class="per-te-casa" aria-labelledby="t-per-te">
     <div class="pt-testo">
@@ -408,9 +473,21 @@ def blocco():
     </script>
   </section>
 
+  <section class="tutte" id="cosa-puoi-fare" aria-labelledby="t-tutte">
+    <div class="sez-testa"><h2 id="t-tutte">Otto braccia, tutte dalla tua parte</h2><p>La burocrazia ha mille tentacoli. Il Polpo ne ha otto, e ognuna fa un mestiere: se sai già cosa cerchi, lo trovi qui.</p></div>
+    <ol class="braccia-indice">{griglia()}</ol>
+    {APRI_BRACCIA}
+    <p class="arrivo"><b>In arrivo.</b> Le carte del potere: chi siede sulle poltrone nominate dalla politica, chi l'ha nominato, quando scade.</p>
+  </section>
+
   {letture()}
 
   <nav class="altro" aria-label="Altro">
+    <a href="novita/">Cosa è cambiato</a>
+    <a href="calendario/">Il calendario del Polpo</a>
+    <a href="comuni/">Tutti i Comuni</a>
+    <a href="in-classe/">Le Ottiadi in classe</a>
+    <a href="per-chi-aiuta/">Per chi aiuta gli altri</a>
     <a href="storie/">Le storie del Polpo</a>
     <a href="legge/">Il Polpo legge per te</a>
     <a href="giochi/">Gioca con il Polpo</a>
@@ -562,6 +639,38 @@ CSS = '''/*casa*/
   .braccio-riga p { margin: 0; display: flex; flex-wrap: wrap; gap: 4px 18px; }
   .braccio-riga p a, .giochi-riga a, .altro a, .letture-coda a { color: var(--inchiostro); font-size: 16px; padding-block: 3px; text-decoration-color: var(--inchiostro-3); }
   .braccio-riga p a:hover, .giochi-riga a:hover, .altro a:hover, .letture-coda a:hover, .marca-riga nav a:hover { text-decoration-color: var(--rosso); text-decoration-thickness: 3px; }
+  .br-apri summary { list-style: none; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; }
+  .br-apri summary::-webkit-details-marker { display: none; }
+  .br-apri summary h3 { margin-bottom: 0; }
+  .br-apri[open] summary h3 { margin-bottom: 8px; }
+  .br-conto { font-family: var(--cifre); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--inchiostro-3); }
+  .br-apri[open] .br-conto { display: none; }
+  @media (max-width: 760px) {
+    .br-apri summary { cursor: pointer; padding-block: 4px; }
+    .br-apri:not([open]) summary::after { content: "+"; margin-left: auto; font-family: var(--cifre); font-size: 22px; line-height: 1; color: var(--inchiostro-2); }
+    .br-apri[open] .br-conto { display: none; }
+  }
+  .oggi { margin-top: clamp(40px, 6vw, 72px); }
+  .oggi-colonne { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px clamp(24px, 5vw, 72px); border-top: 2.5px solid var(--inchiostro); padding-top: 18px; }
+  .oggi h2 { font-size: clamp(24px, 2.6vw, 34px); line-height: 1; letter-spacing: -0.035em; margin: 0 0 10px; }
+  .oggi ol, .oggi ul { list-style: none; margin: 0; padding: 0; }
+  .oggi-scadenze:not(:has(.scelta)) li:nth-child(n+4) { display: none; }
+  .oggi li[hidden] { display: none; }
+  .oggi li a { display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: 14px; align-items: baseline; padding: 12px 0; border-bottom: 1px solid var(--riga); color: var(--inchiostro); text-decoration: none; }
+  .oggi li a:hover .oggi-testo { text-decoration: underline; text-decoration-color: var(--rosso); text-decoration-thickness: 3px; text-underline-offset: 4px; }
+  .oggi-data, .oggi-tipo { font-family: var(--cifre); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--inchiostro-3); }
+  .oggi-data b { display: block; font-family: var(--titoli); font-size: 30px; line-height: .9; letter-spacing: -0.04em; color: var(--inchiostro); font-weight: 700; }
+  .oggi-novita li a { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  .oggi-testo { font-size: 17px; line-height: 1.3; }
+  .oggi-coda { margin: 12px 0 0; }
+  .oggi-coda a { color: var(--inchiostro); font-size: 16px; text-decoration-color: var(--inchiostro-3); }
+  .oggi-coda a:hover { text-decoration-color: var(--rosso); text-decoration-thickness: 3px; }
+  .bentornato { display: flex; flex-wrap: wrap; gap: 8px 10px; align-items: center; margin: 0 0 22px; }
+  .bentornato[hidden] { display: none; }
+  .bentornato::before { content: "Bentornato"; font-family: var(--cifre); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--inchiostro-3); margin-right: 4px; }
+  .bentornato a { border: 1.5px solid var(--inchiostro); border-radius: 999px; padding: 7px 16px; color: var(--inchiostro); text-decoration: none; font-size: 15px; font-weight: 600; }
+  .bentornato a:hover { background: var(--inchiostro); color: var(--fondo); }
+  @media (max-width: 760px) { .oggi-colonne { grid-template-columns: minmax(0, 1fr); } }
   .arrivo { margin: 22px 0 0; color: var(--inchiostro-2); font-size: 16px; max-width: 70ch; }
   .arrivo b { color: var(--inchiostro); }
 

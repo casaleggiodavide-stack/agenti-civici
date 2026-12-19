@@ -1,0 +1,186 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Il Polpo civico//Calendario//IT
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Il Polpo civico · Famiglia
+X-WR-CALDESC:Le scadenze del cittadino\, con la norma e lo strumento per 
+ fare i conti. Promemoria: verifica sempre la data sulla fonte.
+X-WR-TIMEZONE:Europe/Rome
+REFRESH-INTERVAL;VALUE=DURATION:P1D
+X-PUBLISHED-TTL:P1D
+BEGIN:VEVENT
+UID:voto-fuori-sede-2027@polpo-civico
+DTSTAMP:20261219T080000Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:Fuori sede: ultimo giorno per chiedere di votare dove studi o lav
+ ori nel 2027
+DESCRIPTION:Chi studia o lavora in un'altra regione\, con una permanenza 
+ prevista di almeno nove mesi\, chiede l'iscrizione nell'elenco degli elet
+ tori fuori sede entro il 31 dicembre\, per i voti dell'anno dopo. Vale pe
+ r politiche\, europee e referendum\, non per comunali e regionali.\n\nFon
+ te: Legge 180/2026\, art. 8\, comma 2.\nPer fare i conti: Come si vota\, 
+ https://casaleggiodavide-stack.github.io/agenti-civici/voto/\n\nPromemori
+ a del Polpo civico\, letto il 19 dicembre 2026: verifica sempre la data s
+ ulla fonte.
+URL:https://casaleggiodavide-stack.github.io/agenti-civici/voto/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:isee-nuovo-2027@polpo-civico
+DTSTAMP:20261219T080000Z
+DTSTART;VALUE=DATE:20270101
+DTEND;VALUE=DATE:20270102
+SUMMARY:ISEE: quello del 2026 non vale più\, ne serve uno nuovo
+DESCRIPTION:Una DSU vale fino al 31 dicembre dell'anno in cui l'hai prese
+ ntata. Per bonus\, nido\, mensa\, università e Assegno unico del 2027 se
+ rve una DSU nuova.\n\nFonte: DPCM 159/2013\, art. 10\, commi 1 e 2.\nPer 
+ fare i conti: Il mio ISEE: stima e cosa cambia\, https://casaleggiodavide
+ -stack.github.io/agenti-civici/isee/\n\nPromemoria del Polpo civico\, let
+ to il 19 dicembre 2026: verifica sempre la data sulla fonte.
+URL:https://casaleggiodavide-stack.github.io/agenti-civici/isee/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:carta-identita-carta@polpo-civico
+DTSTAMP:20261219T080000Z
+DTSTART;VALUE=DATE:20270131
+DTEND;VALUE=DATE:20270201
+SUMMARY:Carta d'identità di carta: ultimo giorno in cui vale ancora in I
+ talia
+DESCRIPTION:La carta d'identità di carta non scaduta si può usare in It
+ alia fino al 31 gennaio 2027 e solo per alcuni usi (sanità\, previdenza\
+ , uffici pubblici\, posta\, banca). Se hai ancora quella di carta\, preno
+ ta la carta elettronica in Comune.\n\nFonte: D.l. 108/2026\, convertito d
+ alla legge 142/2026\, art. 11\, comma 2.\nPer fare i conti: Carta d'ident
+ ità\, passaporto e patente\, https://casaleggiodavide-stack.github.io/ag
+ enti-civici/documenti/\n\nPromemoria del Polpo civico\, letto il 19 dicem
+ bre 2026: verifica sempre la data sulla fonte.
+URL:https://casaleggiodavide-stack.github.io/agenti-civici/documenti/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:auu-isee-2027@polpo-civico
+DTSTAMP:20261219T080000Z
+DTSTART;VALUE=DATE:20270228
+DTEND;VALUE=DATE:20270301
+SUMMARY:Assegno unico: ISEE nuovo entro febbraio
+DESCRIPTION:Da marzo\, senza un ISEE valido\, l'Assegno unico scende all'
+ importo minimo. È la regola INPS del 2026: per il 2027 va confermata\, c
+ ontrolla nello strumento.\n\nFonte: INPS\, circolare n. 7 del 30/1/2026\,
+  paragrafo 1 (detta per il 2026).\nPer fare i conti: Il mio ISEE: stima e
+  cosa cambia\, https://casaleggiodavide-stack.github.io/agenti-civici/ise
+ e/\n\nPromemoria del Polpo civico\, letto il 19 dicembre 2026: verifica s
+ empre la data sulla fonte.
+URL:https://casaleggiodavide-stack.github.io/agenti-civici/isee/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:730-precompilato-2027@polpo-civico
+DTSTAMP:20261219T080000Z
+DTSTART;VALUE=DATE:20270430
+DTEND;VALUE=DATE:20270501
+SUMMARY:730: la dichiarazione precompilata è disponibile
+DESCRIPTION:Entro il 30 aprile l'Agenzia delle Entrate mette a disposizio
+ ne la precompilata. Prima di accettarla controlla le spese che mancano pi
+ ù spesso.\n\nFonte: D.lgs. 141/2026\, art. 66\, commi 1 e 2.\nPer fare i
+  conti: Il 730 senza perdere soldi\, https://casaleggiodavide-stack.githu
+ b.io/agenti-civici/dichiarazione/\n\nPromemoria del Polpo civico\, letto 
+ il 19 dicembre 2026: verifica sempre la data sulla fonte.
+URL:https://casaleggiodavide-stack.github.io/agenti-civici/dichiarazione/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:auu-arretrati-2027@polpo-civico
+DTSTAMP:20261219T080000Z
+DTSTART;VALUE=DATE:20270630
+DTEND;VALUE=DATE:20270701
+SUMMARY:Assegno unico: ultimo giorno per gli arretrati
+DESCRIPTION:Con la DSU presentata entro il 30 giugno l'INPS ricalcola gli
+  importi da marzo e paga gli arretrati.\n\nFonte: INPS\, circolare n. 7 d
+ el 30/1/2026\, paragrafo 1 (detta per il 2026).\nPer fare i conti: Il mio
+  ISEE: stima e cosa cambia\, https://casaleggiodavide-stack.github.io/age
+ nti-civici/isee/\n\nPromemoria del Polpo civico\, letto il 19 dicembre 20
+ 26: verifica sempre la data sulla fonte.
+URL:https://casaleggiodavide-stack.github.io/agenti-civici/isee/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:agosto-termini-2027@polpo-civico
+DTSTAMP:20261219T080000Z
+DTSTART;VALUE=DATE:20270801
+DTEND;VALUE=DATE:20270901
+SUMMARY:Ad agosto i termini dei ricorsi davanti al giudice si fermano
+DESCRIPTION:I termini processuali sono sospesi dal 1° al 31 agosto e rip
+ rendono dopo\; se il termine comincia in agosto\, parte dal 1° settembre
+ . Non tutti i termini sono processuali: controlla nello strumento del tuo
+  caso.\n\nFonte: Legge 742/1969\, art. 1.\nPer fare i conti: Quanto pago 
+ di TARI\, https://casaleggiodavide-stack.github.io/agenti-civici/tari/\n\
+ nPromemoria del Polpo civico\, letto il 19 dicembre 2026: verifica sempre
+  la data sulla fonte.
+URL:https://casaleggiodavide-stack.github.io/agenti-civici/tari/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:730-invio-2027@polpo-civico
+DTSTAMP:20261219T080000Z
+DTSTART;VALUE=DATE:20270930
+DTEND;VALUE=DATE:20271001
+SUMMARY:730: ultimo giorno per presentarlo
+DESCRIPTION:Il 730 si presenta entro il 30 settembre\, da soli con la pre
+ compilata\, al CAF o al sostituto d'imposta.\n\nFonte: D.lgs. 141/2026\, 
+ art. 68\, comma 3.\nPer fare i conti: Il 730 senza perdere soldi\, https:
+ //casaleggiodavide-stack.github.io/agenti-civici/dichiarazione/\n\nPromem
+ oria del Polpo civico\, letto il 19 dicembre 2026: verifica sempre la dat
+ a sulla fonte.
+URL:https://casaleggiodavide-stack.github.io/agenti-civici/dichiarazione/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:730-integrativo-2027@polpo-civico
+DTSTAMP:20261219T080000Z
+DTSTART;VALUE=DATE:20271025
+DTEND;VALUE=DATE:20271026
+SUMMARY:730 integrativo: ultimo giorno per correggere a tuo favore
+DESCRIPTION:Se hai dimenticato una spesa o c'è un errore a tuo favore\, 
+ il 730 integrativo si presenta al CAF entro il 25 ottobre.\n\nFonte: DM 1
+ 64/1999\, art. 14.\nPer fare i conti: Il 730 senza perdere soldi\, https:
+ //casaleggiodavide-stack.github.io/agenti-civici/dichiarazione/\n\nPromem
+ oria del Polpo civico\, letto il 19 dicembre 2026: verifica sempre la dat
+ a sulla fonte.
+URL:https://casaleggiodavide-stack.github.io/agenti-civici/dichiarazione/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:isee-scade-2027@polpo-civico
+DTSTAMP:20261219T080000Z
+DTSTART;VALUE=DATE:20271231
+DTEND;VALUE=DATE:20280101
+SUMMARY:Scade l'ISEE del 2027
+DESCRIPTION:Una DSU presentata nel 2027 vale fino al 31 dicembre 2027: da
+  gennaio ne serve una nuova.\n\nFonte: DPCM 159/2013\, art. 10\, commi 1 
+ e 2.\nPer fare i conti: Il mio ISEE: stima e cosa cambia\, https://casale
+ ggiodavide-stack.github.io/agenti-civici/isee/\n\nPromemoria del Polpo ci
+ vico\, letto il 19 dicembre 2026: verifica sempre la data sulla fonte.
+URL:https://casaleggiodavide-stack.github.io/agenti-civici/isee/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:voto-fuori-sede-2028@polpo-civico
+DTSTAMP:20261219T080000Z
+DTSTART;VALUE=DATE:20271231
+DTEND;VALUE=DATE:20280101
+SUMMARY:Fuori sede: ultimo giorno per chiedere di votare dove studi o lav
+ ori nel 2028
+DESCRIPTION:Chi studia o lavora in un'altra regione\, con una permanenza 
+ prevista di almeno nove mesi\, chiede l'iscrizione nell'elenco degli elet
+ tori fuori sede entro il 31 dicembre\, per i voti dell'anno dopo.\n\nFont
+ e: Legge 180/2026\, art. 8\, comma 2.\nPer fare i conti: Come si vota\, h
+ ttps://casaleggiodavide-stack.github.io/agenti-civici/voto/\n\nPromemoria
+  del Polpo civico\, letto il 19 dicembre 2026: verifica sempre la data su
+ lla fonte.
+URL:https://casaleggiodavide-stack.github.io/agenti-civici/voto/
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

@@ -485,3 +485,32 @@ input[type="text"], input[type="number"], input[type="date"], input[type="email"
   .menu-pannello { position: fixed; left: 8px; right: 8px; top: auto; margin-top: 4px; max-height: 70vh; overflow-y: auto; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); padding: 14px 16px; gap: 12px 16px; font-size: 14.5px; }
 }
 @media (max-width: 420px) { .menu-pannello { grid-template-columns: minmax(0, 1fr); } }
+
+/* «E adesso?»: in fondo a ogni strumento, cosa serve di solito subito dopo (scripts/adesso.py). */
+.adesso { margin-top: clamp(40px, 6vw, 72px); padding-top: 22px; border-top: 1px solid var(--riga); }
+.adesso h2 { font-family: var(--titoli); font-size: clamp(26px, 3.6vw, 40px); line-height: 1; letter-spacing: -0.035em; margin: 0 0 18px; }
+.adesso-griglia { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px 40px; align-items: start; }
+@media (max-width: 820px) { .adesso-griglia { grid-template-columns: minmax(0, 1fr); } }
+.adesso-etichetta { font-family: var(--cifre); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--inchiostro-3); margin: 0 0 10px; }
+.adesso ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.adesso li a { display: grid; gap: 2px; padding: 14px 16px; border: 1px solid var(--riga); border-radius: 12px; background: var(--carta); text-decoration: none; color: var(--inchiostro); }
+.adesso li a:hover, .adesso li a:focus-visible { border-color: var(--accento); }
+.adesso li b { font-family: var(--titoli); font-size: 18px; letter-spacing: -0.02em; line-height: 1.2; }
+.adesso li span { color: var(--inchiostro-2); font-size: var(--s0); }
+.adesso-manda { margin: 14px 0 0; }
+@media print { .adesso { display: none; } }
+
+/* Sul telefono la prima domanda arriva subito: la scena decorativa sparisce, le garanzie e
+   l'illustrazione scendono sotto il questionario. Vale solo per le pagine con la testata degli strumenti. */
+@media (max-width: 720px) {
+  .max:has(> .testata) { display: flex; flex-direction: column; }
+  .max:has(> .testata) > * { min-width: 0; }
+  .max > .testata { display: contents; }
+  .max > .testata > div:first-child { padding-top: 22px; margin-bottom: 10px; }
+  .testata .scena-testata { display: none; }
+  .max > .testata > .garanzie { order: 1; margin-top: 36px; padding-top: 18px; border-top: 1px solid var(--riga); }
+  .max > .foto-testata { order: 2; margin-top: 24px; }
+  .max > .adesso { order: 3; }
+  .max > .braccia-polpo { order: 4; }
+  .max > .piede { order: 5; }
+}

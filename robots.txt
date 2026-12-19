@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://casaleggiodavide-stack.github.io/agenti-civici/sitemap-indice.xml

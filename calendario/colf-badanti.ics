@@ -1,0 +1,91 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Il Polpo civico//Calendario//IT
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Il Polpo civico · Chi ha una colf o una badante
+X-WR-CALDESC:Le scadenze del cittadino\, con la norma e lo strumento per 
+ fare i conti. Promemoria: verifica sempre la data sulla fonte.
+X-WR-TIMEZONE:Europe/Rome
+REFRESH-INTERVAL;VALUE=DURATION:P1D
+X-PUBLISHED-TTL:P1D
+BEGIN:VEVENT
+UID:colf-2027-1@polpo-civico
+DTSTAMP:20261219T080000Z
+DTSTART;VALUE=DATE:20270111
+DTEND;VALUE=DATE:20270112
+SUMMARY:Colf e badanti: contributi INPS di ottobre-dicembre 2026
+DESCRIPTION:I contributi si pagano ogni tre mesi\, dal 1° al 10 del mese
+  dopo il trimestre\, con pagoPA dal Portale dei pagamenti INPS. Se il 10 
+ è domenica o festivo si paga il giorno dopo.\n\nFonte: INPS\, Pagamento 
+ dei contributi al lavoratore domestico.\nPer fare i conti: Colf\, badanti
+  e baby sitter\, https://casaleggiodavide-stack.github.io/agenti-civici/c
+ olf-badanti/\n\nPromemoria del Polpo civico\, letto il 19 dicembre 2026: 
+ verifica sempre la data sulla fonte.
+URL:https://casaleggiodavide-stack.github.io/agenti-civici/colf-badanti/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:colf-2027-2@polpo-civico
+DTSTAMP:20261219T080000Z
+DTSTART;VALUE=DATE:20270410
+DTEND;VALUE=DATE:20270411
+SUMMARY:Colf e badanti: contributi INPS di gennaio-marzo
+DESCRIPTION:I contributi si pagano ogni tre mesi\, dal 1° al 10 del mese
+  dopo il trimestre\, con pagoPA dal Portale dei pagamenti INPS. Il sabato
+  non sposta la scadenza.\n\nFonte: INPS\, Pagamento dei contributi al lav
+ oratore domestico.\nPer fare i conti: Colf\, badanti e baby sitter\, http
+ s://casaleggiodavide-stack.github.io/agenti-civici/colf-badanti/\n\nProme
+ moria del Polpo civico\, letto il 19 dicembre 2026: verifica sempre la da
+ ta sulla fonte.
+URL:https://casaleggiodavide-stack.github.io/agenti-civici/colf-badanti/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:colf-2027-3@polpo-civico
+DTSTAMP:20261219T080000Z
+DTSTART;VALUE=DATE:20270710
+DTEND;VALUE=DATE:20270711
+SUMMARY:Colf e badanti: contributi INPS di aprile-giugno
+DESCRIPTION:I contributi si pagano ogni tre mesi\, dal 1° al 10 del mese
+  dopo il trimestre\, con pagoPA dal Portale dei pagamenti INPS. Il sabato
+  non sposta la scadenza.\n\nFonte: INPS\, Pagamento dei contributi al lav
+ oratore domestico.\nPer fare i conti: Colf\, badanti e baby sitter\, http
+ s://casaleggiodavide-stack.github.io/agenti-civici/colf-badanti/\n\nProme
+ moria del Polpo civico\, letto il 19 dicembre 2026: verifica sempre la da
+ ta sulla fonte.
+URL:https://casaleggiodavide-stack.github.io/agenti-civici/colf-badanti/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:colf-2027-4@polpo-civico
+DTSTAMP:20261219T080000Z
+DTSTART;VALUE=DATE:20271011
+DTEND;VALUE=DATE:20271012
+SUMMARY:Colf e badanti: contributi INPS di luglio-settembre
+DESCRIPTION:I contributi si pagano ogni tre mesi\, dal 1° al 10 del mese
+  dopo il trimestre\, con pagoPA dal Portale dei pagamenti INPS. Se il 10 
+ è domenica o festivo si paga il giorno dopo.\n\nFonte: INPS\, Pagamento 
+ dei contributi al lavoratore domestico.\nPer fare i conti: Colf\, badanti
+  e baby sitter\, https://casaleggiodavide-stack.github.io/agenti-civici/c
+ olf-badanti/\n\nPromemoria del Polpo civico\, letto il 19 dicembre 2026: 
+ verifica sempre la data sulla fonte.
+URL:https://casaleggiodavide-stack.github.io/agenti-civici/colf-badanti/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:colf-2028-1@polpo-civico
+DTSTAMP:20261219T080000Z
+DTSTART;VALUE=DATE:20280110
+DTEND;VALUE=DATE:20280111
+SUMMARY:Colf e badanti: contributi INPS di ottobre-dicembre 2027
+DESCRIPTION:I contributi si pagano ogni tre mesi\, dal 1° al 10 del mese
+  dopo il trimestre\, con pagoPA dal Portale dei pagamenti INPS.\n\nFonte:
+  INPS\, Pagamento dei contributi al lavoratore domestico.\nPer fare i con
+ ti: Colf\, badanti e baby sitter\, https://casaleggiodavide-stack.github.
+ io/agenti-civici/colf-badanti/\n\nPromemoria del Polpo civico\, letto il 
+ 19 dicembre 2026: verifica sempre la data sulla fonte.
+URL:https://casaleggiodavide-stack.github.io/agenti-civici/colf-badanti/
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,75 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Il Polpo civico//Calendario//IT
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Il Polpo civico · Partita IVA forfettaria
+X-WR-CALDESC:Le scadenze del cittadino\, con la norma e lo strumento per 
+ fare i conti. Promemoria: verifica sempre la data sulla fonte.
+X-WR-TIMEZONE:Europe/Rome
+REFRESH-INTERVAL;VALUE=DURATION:P1D
+X-PUBLISHED-TTL:P1D
+BEGIN:VEVENT
+UID:forfettario-35-2027@polpo-civico
+DTSTAMP:20261219T080000Z
+DTSTART;VALUE=DATE:20270228
+DTEND;VALUE=DATE:20270301
+SUMMARY:Forfettari artigiani e commercianti: richiesta dei contributi rid
+ otti del 35%
+DESCRIPTION:Chi è già attivo e vuole i contributi INPS ridotti del 35% 
+ lo chiede entro il 28 febbraio dell'anno. Chi poi rinuncia non può più 
+ rientrare. Nel 2027 cade di domenica: muoviti prima.\n\nFonte: Legge 190/
+ 2014\, art. 1\, commi 76-84.\nPer fare i conti: Aprire la partita IVA: qu
+ anto pago\, https://casaleggiodavide-stack.github.io/agenti-civici/partit
+ a-iva/\n\nPromemoria del Polpo civico\, letto il 19 dicembre 2026: verifi
+ ca sempre la data sulla fonte.
+URL:https://casaleggiodavide-stack.github.io/agenti-civici/partita-iva/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:forfettario-saldo-2027@polpo-civico
+DTSTAMP:20261219T080000Z
+DTSTART;VALUE=DATE:20270630
+DTEND;VALUE=DATE:20270701
+SUMMARY:Forfettari: saldo 2026 e primo acconto 2027
+DESCRIPTION:Saldo dell'imposta sostitutiva dell'anno prima e primo accont
+ o dell'anno in corso\, con F24. Si può pagare entro 30 giorni dopo con l
+ o 0\,40% in più.\n\nFonte: DPR 435/2001\, art. 17.\nPer fare i conti: Ap
+ rire la partita IVA: quanto pago\, https://casaleggiodavide-stack.github.
+ io/agenti-civici/partita-iva/\n\nPromemoria del Polpo civico\, letto il 1
+ 9 dicembre 2026: verifica sempre la data sulla fonte.
+URL:https://casaleggiodavide-stack.github.io/agenti-civici/partita-iva/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:agosto-termini-2027@polpo-civico
+DTSTAMP:20261219T080000Z
+DTSTART;VALUE=DATE:20270801
+DTEND;VALUE=DATE:20270901
+SUMMARY:Ad agosto i termini dei ricorsi davanti al giudice si fermano
+DESCRIPTION:I termini processuali sono sospesi dal 1° al 31 agosto e rip
+ rendono dopo\; se il termine comincia in agosto\, parte dal 1° settembre
+ . Non tutti i termini sono processuali: controlla nello strumento del tuo
+  caso.\n\nFonte: Legge 742/1969\, art. 1.\nPer fare i conti: Quanto pago 
+ di TARI\, https://casaleggiodavide-stack.github.io/agenti-civici/tari/\n\
+ nPromemoria del Polpo civico\, letto il 19 dicembre 2026: verifica sempre
+  la data sulla fonte.
+URL:https://casaleggiodavide-stack.github.io/agenti-civici/tari/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:forfettario-acconto-2027@polpo-civico
+DTSTAMP:20261219T080000Z
+DTSTART;VALUE=DATE:20271130
+DTEND;VALUE=DATE:20271201
+SUMMARY:Forfettari: secondo acconto 2027
+DESCRIPTION:L'altra metà dell'acconto dell'imposta sostitutiva\, calcola
+ to sull'imposta dell'anno prima\, con F24. Se la prima rata non superava 
+ 103 euro\, si paga tutto ora.\n\nFonte: DPR 435/2001\, art. 17.\nPer fare
+  i conti: Aprire la partita IVA: quanto pago\, https://casaleggiodavide-s
+ tack.github.io/agenti-civici/partita-iva/\n\nPromemoria del Polpo civico\
+ , letto il 19 dicembre 2026: verifica sempre la data sulla fonte.
+URL:https://casaleggiodavide-stack.github.io/agenti-civici/partita-iva/
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR
