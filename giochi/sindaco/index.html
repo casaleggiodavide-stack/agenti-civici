@@ -1,0 +1,434 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!--icone--><link rel="icon" href="../../comune/icona-32.png" type="image/png" sizes="32x32">
+<link rel="icon" href="../../comune/marchio.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../comune/icona-180.png"><!--/icone-->
+<title>Sindaco per un mandato · Il Polpo civico</title>
+<meta name="description" content="Gioco di strategia sui conti del Comune: cinque anni da sindaco, le richieste dei cittadini e le regole vere su mutui, avanzo, pareggio di bilancio e dissesto.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Atkinson+Hyperlegible+Next:wght@400;600;800&family=Atkinson+Hyperlegible+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="../../comune/stile.css">
+<style>
+  .storie-testa { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 20px; align-items: center; margin: 28px 0 8px; }
+  .storie-testa .logo-polpo { width: 110px; height: 110px; }
+  .storie-testa h1 { margin: 0; font-size: var(--s4); line-height: 1; }
+  .storie-testa p { margin: 8px 0 0; color: var(--inchiostro-2); max-width: 62ch; }
+  @media (max-width: 560px) { .storie-testa { grid-template-columns: minmax(0, 1fr); } .storie-testa .logo-polpo { width: 80px; height: 80px; } }
+  .gioco { max-width: 860px; margin: 18px auto 0; }
+  .palco { position: relative; border: 1px solid var(--riga); border-radius: 6px; background: var(--fondo); overflow: hidden; touch-action: none; user-select: none; -webkit-user-select: none; }
+  .palco canvas { display: block; width: 100%; outline: none; }
+  .palco canvas:focus-visible { box-shadow: inset 0 0 0 3px var(--accento); }
+  .barra-gioco { display: flex; gap: 6px 18px; flex-wrap: wrap; align-items: baseline; justify-content: space-between; padding: 6px 2px; font-family: var(--cifre); font-size: 13px; color: var(--inchiostro-2); }
+  .barra-gioco b { font-family: var(--titoli); font-size: 22px; color: var(--inchiostro); letter-spacing: -0.02em; }
+  #vite { color: var(--accento); font-size: 18px; letter-spacing: 2px; }
+  #serie { color: var(--accento); }
+  .esito { min-height: 42px; margin: 0 0 8px; font-size: 14px; line-height: 1.35; color: var(--inchiostro-2); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .esito[data-tono="no"] { color: var(--accento); }
+  .esito[data-tono="si"] { color: var(--si); }
+  .esito[data-tono="forse"] { color: var(--forse); }
+  .velo { position: absolute; inset: 0; display: grid; place-items: center; padding: 18px; background: color-mix(in srgb, var(--fondo) 88%, transparent); overflow-y: auto; }
+  .velo[hidden] { display: none; }
+  .velo-box { max-width: 520px; text-align: left; }
+  .velo-box h2 { font-size: clamp(26px, 4vw, 38px); margin: 0 0 10px; line-height: 1.05; }
+  .velo-box p, .velo-box li { color: var(--inchiostro-2); font-size: var(--s0); }
+  .velo-box ol, .velo-box ul { padding-left: 18px; display: grid; gap: 6px; }
+  .velo-box .btn { margin: 8px 10px 0 0; }
+  #fine-punti { font-family: var(--titoli); font-size: clamp(48px, 9vw, 80px); line-height: 1; color: var(--accento); display: block; }
+  #fine-errori { max-height: 40vh; overflow-y: auto; }
+  .regole-gioco { max-width: 860px; margin: 48px auto 0; padding-top: 24px; border-top: 2px solid var(--inchiostro); }
+  .regole-gioco h2 { font-size: clamp(26px, 3.8vw, 38px); margin: 0 0 10px; }
+  .regole-gioco p { color: var(--inchiostro-2); }
+  .regole-gioco .scorri { overflow-x: auto; }
+  .ordinabile { width: 100%; border-collapse: collapse; font-size: var(--s0); }
+  .ordinabile th { text-align: left; border-bottom: 1px solid var(--inchiostro-3); padding: 0; white-space: nowrap; }
+  .ordinabile th button { all: unset; cursor: pointer; display: block; padding: 8px 10px 8px 0; font-family: var(--cifre); font-size: 11.5px; letter-spacing: .04em; color: var(--inchiostro-3); }
+  .ordinabile th button:focus-visible { outline: 2px solid var(--accento); }
+  .ordinabile th[aria-sort] button { color: var(--inchiostro); }
+  .ordinabile th[aria-sort="descending"] button::after { content: " ↓"; color: var(--accento); }
+  .ordinabile th[aria-sort="ascending"] button::after { content: " ↑"; color: var(--accento); }
+  .ordinabile td { padding: 7px 10px 7px 0; border-bottom: 1px solid var(--riga-tenue); color: var(--inchiostro-2); vertical-align: top; }
+  .ordinabile td:first-child { color: var(--inchiostro); font-weight: 600; }
+  .schede-giochi { list-style: none; padding: 0; margin: 26px 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 14px; }
+  .schede-giochi a { display: grid; grid-template-columns: 46px minmax(0, 1fr); gap: 14px; padding: 18px; background: var(--carta); border: 1px solid var(--riga); border-radius: 4px; text-decoration: none; color: var(--inchiostro-2); }
+  .schede-giochi a:hover { border-color: var(--accento); }
+  .schede-giochi b { display: block; font-family: var(--titoli); font-size: 21px; color: var(--inchiostro); margin-bottom: 6px; }
+  .st-polpo { width: 46px; height: 46px; overflow: visible; }
+  .regole-gioco ol.lista { padding-left: 20px; display: grid; gap: 8px; color: var(--inchiostro-2); }
+  .palco-truffa { padding: 16px; touch-action: auto; }
+  .palco-truffa .velo { position: relative; inset: auto; background: none; padding: 6px 0; display: block; }
+  .palco-truffa .velo[hidden], .tavolo[hidden] { display: none; }
+  .tavolo { display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: 14px; align-items: start; margin-top: 6px; }
+  .tavolo .logo-polpo { width: 76px; height: 76px; overflow: visible; transition: transform .2s; }
+  .tavolo .logo-polpo.contento { animation: salta .5s ease; }
+  .tavolo .logo-polpo.triste { animation: scuoti .5s ease; }
+  @keyframes salta { 40% { transform: translateY(-14px) scale(1.05); } }
+  @keyframes scuoti { 20%, 60% { transform: rotate(-9deg); } 40%, 80% { transform: rotate(9deg); } }
+  .mazzo { position: relative; }
+  .carta { position: relative; background: var(--foglio, #fff); color: var(--foglio-inchiostro, #1d1f24); border-radius: 18px; padding: 16px 18px 22px; box-shadow: 0 18px 40px -20px rgba(0,0,0,.6); touch-action: pan-y; user-select: none; -webkit-user-select: none; cursor: grab; outline: none; overflow: hidden; }
+  .carta:focus-visible { box-shadow: 0 0 0 3px var(--accento); }
+  .carta.entra { animation: entra .28s ease; }
+  .carta.esce { transition: transform .35s ease, opacity .35s; }
+  .carta.esce.a-sinistra { transform: translateX(-30px) rotate(-3deg); }
+  .carta.esce.a-destra { transform: translateX(30px) rotate(3deg); }
+  @keyframes entra { from { transform: translateY(18px) scale(.97); opacity: 0; } }
+  .carta[data-verso="truffa"] { box-shadow: 0 0 0 3px var(--accento); }
+  .carta[data-verso="affidabile"] { box-shadow: 0 0 0 3px var(--si); }
+  .carta-testa { display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; font-size: 13px; color: #5d6270; margin-bottom: 8px; }
+  .carta-icona { font-size: 18px; }
+  .carta-canale { font-family: var(--cifre); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; }
+  .carta-mittente { font-weight: 700; color: #1d1f24; overflow-wrap: anywhere; }
+  .carta-testo { margin: 0; font-size: 17px; line-height: 1.45; overflow-wrap: anywhere; }
+  .carta-tempo { position: absolute; left: 0; right: 0; bottom: 0; height: 5px; background: #e3e1da; }
+  .carta-tempo i { display: block; height: 100%; width: 100%; background: var(--accento); }
+  .carta-timbro { position: absolute; top: 14px; right: 14px; font-family: var(--cifre); font-weight: 700; font-size: 14px; letter-spacing: .12em; padding: 4px 10px; border: 3px solid currentColor; border-radius: 6px; transform: rotate(8deg); opacity: 0; }
+  .carta.esce .carta-timbro { opacity: 1; color: var(--accento); }
+  .scelte { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
+  .scelte[hidden] { display: none; }
+  .scelte .btn { justify-content: center; padding: 14px 10px; font-size: 13px; }
+  #no { border-color: var(--accento); color: var(--accento); }
+  #si { border-color: var(--si); color: var(--si); }
+  .spiega { margin-top: 14px; padding: 16px 18px; background: var(--carta); border: 1px solid var(--riga); border-radius: 8px; }
+  .spiega[hidden] { display: none; }
+  #spiega-titolo { margin: 0 0 6px; font-family: var(--titoli); font-size: 22px; }
+  #spiega-titolo[data-tono="si"] { color: var(--si); }
+  #spiega-titolo[data-tono="no"] { color: var(--accento); }
+  .spiega p, .spiega li { color: var(--inchiostro-2); font-size: var(--s0); }
+  .spiega ul { padding-left: 18px; margin: 4px 0 0; display: grid; gap: 4px; }
+  .spiega-et { font-family: var(--cifre); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--inchiostro-3) !important; margin: 10px 0 0; }
+  #spiega-fonte { font-size: 13px; margin: 10px 0 0; }
+  .finestra { color-scheme: light; background: var(--foglio, #fff); color: var(--foglio-inchiostro, #1d1f24); border-radius: 12px; overflow: hidden; box-shadow: 0 18px 40px -20px rgba(0,0,0,.6); }
+  .finestra-barra { display: flex; gap: 10px; align-items: center; padding: 8px 12px; background: #e3e1da; font-size: 12.5px; color: #5d6270; }
+  .pallini i { display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: #c9c5bc; margin-right: 4px; }
+  .indirizzo { flex: 1; background: #fff; border-radius: 999px; padding: 3px 12px; font-family: var(--cifre); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .negozio-testa { display: flex; justify-content: space-between; align-items: center; padding: 10px 16px; background: #1d1f24; color: #fff; }
+  .negozio-testa span { font-family: var(--cifre); font-size: 11px; letter-spacing: .14em; background: #ff4a36; color: #0b0b0a; padding: 3px 8px; border-radius: 4px; }
+  .negozio-corpo { padding: 16px; display: grid; gap: 14px; }
+  .negozio-corpo h3 { margin: 0; font-size: 20px; color: #1d1f24; }
+  .prodotto { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 14px; align-items: start; }
+  .foto-prodotto { aspect-ratio: 1; display: grid; place-items: center; font-size: 56px; background: #f4f2ec; border-radius: 10px; }
+  .prezzo { font-family: var(--titoli); font-size: 30px; margin: 4px 0 8px; color: #1d1f24; }
+  .etichette { display: flex; flex-wrap: wrap; gap: 6px; }
+  .etichetta, .voce { all: unset; cursor: pointer; position: relative; font-size: 13.5px; padding: 6px 10px; border: 1.5px dashed #c9c5bc; border-radius: 8px; color: #1d1f24; background: #fff; }
+  .etichetta:focus-visible, .voce:focus-visible { outline: 3px solid var(--accento); }
+  .etichetta.conto { color: #c2362b; font-weight: 700; }
+  .etichetta.vista, .voce.vista { border: 2px solid #ff4a36; background: #fdecea; }
+  .etichetta.falso { border-style: solid; border-color: #9aa1ae; opacity: .7; }
+  .bollino { position: absolute; top: -9px; right: -6px; font-family: var(--cifre); font-size: 10px; letter-spacing: .06em; background: #ff4a36; color: #0b0b0a; padding: 1px 6px; border-radius: 999px; }
+  .opzioni { display: grid; gap: 6px; }
+  .opzione { display: flex; gap: 8px; align-items: center; padding: 8px 10px; border: 1px solid #e3e1da; border-radius: 8px; font-size: 14.5px; color: #1d1f24; cursor: pointer; }
+  .opzione b { margin-left: auto; font-family: var(--cifre); font-size: 13px; }
+  .opzione input { width: 20px; height: 20px; accent-color: #1d1f24; }
+  .scelta { padding: 12px; border-radius: 10px; background: #fff4d6; color: #1d1f24; display: grid; gap: 8px; justify-items: start; }
+  .scelta p { margin: 0; font-weight: 700; }
+  .scelta .grande { all: unset; cursor: pointer; background: #16734a; color: #fff; font-weight: 700; padding: 12px 18px; border-radius: 10px; font-size: 16px; }
+  .scelta .piccolo { all: unset; cursor: pointer; color: #5d6270; font-size: 12px; text-decoration: underline; }
+  .scelta .grande:focus-visible, .scelta .piccolo:focus-visible { outline: 3px solid var(--accento); }
+  .scelta-fatta { margin: 0; font-size: 14px; color: #5d6270; }
+  .cassa { justify-self: start; }
+  .riepilogo { width: 100%; border-collapse: collapse; font-size: 15px; color: #1d1f24; }
+  .riepilogo td { padding: 6px 0; border-bottom: 1px solid #e3e1da; }
+  .riepilogo td.n { text-align: right; font-family: var(--cifre); white-space: nowrap; padding-left: 10px; }
+  .riepilogo .tot td { font-weight: 800; font-size: 17px; border-bottom: 0; }
+  .nota-abb { margin: 0; color: #c2362b; font-size: 13.5px; }
+  .azioni-cassa { display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between; }
+  .esito-negozio { margin-top: 6px; }
+  .esito-negozio[hidden] { display: none; }
+  .esito-negozio h2 { font-size: clamp(24px, 3.6vw, 34px); margin: 0 0 8px; }
+  #esito-lista { list-style: none; padding: 0; display: grid; gap: 10px; margin: 14px 0; }
+  #esito-lista li { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 8px; padding: 12px; background: var(--carta); border: 1px solid var(--riga); border-radius: 8px; color: var(--inchiostro-2); font-size: var(--s0); }
+  #esito-lista li b { color: var(--inchiostro); }
+  .segno { font-family: var(--cifre); font-size: 20px; font-weight: 700; text-align: center; }
+  #esito-lista li[data-esito="evitata"] .segno, #esito-lista li[data-esito="scoperta"] .segno { color: var(--si); }
+  #esito-lista li[data-esito="caduto"] .segno { color: var(--accento); }
+  #esito-lista small { color: var(--inchiostro-3); }
+  /* premi, sfide e sorprese (giochi/comune/premi.js) */
+  .barra-gioco .suono { all: unset; cursor: pointer; font-size: 12px; color: var(--inchiostro-3); padding: 2px 6px; border: 1px solid var(--riga); border-radius: 999px; }
+  .barra-gioco .suono:focus-visible { outline: 2px solid var(--accento); }
+  #fase { color: var(--forse); }
+  #scudo { color: var(--forse); font-size: 16px; }
+  #scudo[hidden] { display: none; }
+  .scelta-partita { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 12px; }
+  .scelta-partita .btn { margin: 0; }
+  .scelta-partita small { color: var(--inchiostro-3); flex-basis: 100%; }
+  .banner-sfida { padding: 10px 14px; border: 2px solid var(--forse); border-radius: 8px; color: var(--inchiostro) !important; }
+  .banner-sfida b { color: var(--forse); font-size: 1.15em; }
+  .vicino { font-size: 14px !important; margin: 6px 0; }
+  .vicino b { color: var(--inchiostro); }
+  .titolo-polpo { font-family: var(--titoli); font-size: clamp(22px, 3.4vw, 30px); color: var(--inchiostro) !important; margin: 6px 0 4px; line-height: 1.1; }
+  .sfida-esito { font-weight: 700; margin: 4px 0; }
+  .sfida-esito.si { color: var(--si) !important; }
+  .sfida-esito.no { color: var(--accento) !important; }
+  .medaglie-nuove .medaglia { display: inline-block; margin: 4px 6px 0 0; padding: 4px 10px; border: 1px solid var(--forse); border-radius: 999px; color: var(--inchiostro); font-size: 14px; animation: medaglia .6s ease both; }
+  @keyframes medaglia { from { transform: scale(.4) rotate(-12deg); opacity: 0; } 70% { transform: scale(1.12); } }
+  details.medaglie { margin: 10px 0 0; font-size: 14px; }
+  details.medaglie summary { cursor: pointer; color: var(--inchiostro-2); font-family: var(--cifre); font-size: 12.5px; letter-spacing: .04em; }
+  details.medaglie ul { list-style: none; padding: 0; margin: 8px 0 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(210px, 100%), 1fr)); gap: 6px; }
+  details.medaglie li { padding: 6px 10px; border: 1px dashed var(--riga); border-radius: 8px; color: var(--inchiostro-3); filter: grayscale(1); opacity: .7; }
+  details.medaglie li.presa { border: 1px solid var(--forse); color: var(--inchiostro); filter: none; opacity: 1; }
+  details.medaglie small { display: block; font-size: 12px; color: var(--inchiostro-3); }
+  .annuncio-grande { position: absolute; left: 50%; top: 34%; z-index: 5; transform: translate(-50%, -50%); width: max-content; max-width: 92%; text-align: center; pointer-events: none;
+    font-family: var(--titoli); font-weight: 800; font-size: clamp(22px, 4.4vw, 40px); line-height: 1.05; color: var(--forse); text-shadow: 0 3px 0 var(--fondo), 0 0 24px var(--fondo);
+    animation: annuncio 1.4s ease both; }
+  @keyframes annuncio { 0% { transform: translate(-50%, -50%) scale(.6); opacity: 0; } 15% { transform: translate(-50%, -50%) scale(1.08); opacity: 1; } 25% { transform: translate(-50%, -50%) scale(1); } 80% { opacity: 1; } 100% { transform: translate(-50%, -64%); opacity: 0; } }
+  .coriandoli { position: fixed; inset: 0; pointer-events: none; z-index: 50; overflow: hidden; }
+  .coriandoli i { position: absolute; width: 8px; height: 12px; border-radius: 2px; animation: coriandolo 1.2s cubic-bezier(.2,.7,.4,1) forwards; }
+  @keyframes coriandolo { to { transform: translate(var(--dx), calc(var(--dy) + 160px)) rotate(var(--r)); opacity: 0; } }
+  .stelle { color: var(--forse); letter-spacing: 2px; }
+  .record-gioco { display: block; margin-top: 8px; font-family: var(--cifre); font-size: 12px; color: var(--forse); }
+  .classifica { margin: 14px 0 6px; padding: 14px 16px; background: var(--carta); border: 1px solid var(--riga); border-radius: 8px; }
+  .titolo-classifica { font-family: var(--titoli); font-size: 22px; color: var(--inchiostro) !important; margin: 0 0 8px; }
+  .schede-classifica { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
+  .schede-classifica button { all: unset; cursor: pointer; font-family: var(--cifre); font-size: 12px; letter-spacing: .04em; padding: 5px 12px; border: 1px solid var(--riga); border-radius: 999px; color: var(--inchiostro-2); }
+  .schede-classifica button[aria-selected="true"] { border-color: var(--forse); color: var(--inchiostro); }
+  .schede-classifica button:focus-visible, .link:focus-visible { outline: 2px solid var(--accento); }
+  ol.podio { list-style: none; padding: 0 !important; margin: 0; display: grid; gap: 2px !important; }
+  ol.podio li { display: grid; grid-template-columns: 34px minmax(0, 1fr) auto; gap: 8px; align-items: baseline; padding: 6px 8px; border-radius: 6px; }
+  ol.podio li:nth-child(-n+3) .pos { color: var(--forse); }
+  ol.podio li.mio { background: color-mix(in srgb, var(--forse) 16%, transparent); }
+  ol.podio .pos { font-family: var(--cifre); font-size: 13px; color: var(--inchiostro-3); }
+  ol.podio .chi { color: var(--inchiostro); overflow-wrap: anywhere; }
+  ol.podio small { color: var(--inchiostro-3); font-size: 12px; }
+  ol.podio b { font-family: var(--cifre); color: var(--inchiostro); }
+  .invito-classifica label { display: grid; gap: 4px; font-size: 14px; color: var(--inchiostro-2); max-width: 320px; }
+  .invito-classifica select { font: inherit; font-size: 16px; padding: 6px 8px; background: var(--fondo); color: var(--inchiostro); border: 1px solid var(--riga); border-radius: 6px; }
+  .nome-classifica b { color: var(--forse); }
+  .link { all: unset; cursor: pointer; color: var(--accento); text-decoration: underline; }
+  #in-testa[hidden] { display: none; }
+  @media (prefers-reduced-motion: reduce) { .annuncio-grande { animation-duration: 2s; animation-name: annuncio-piano; } @keyframes annuncio-piano { 0%, 100% { opacity: 0; } 10%, 85% { opacity: 1; } } .medaglie-nuove .medaglia { animation: none; } }
+  @media (max-width: 560px) { .tavolo { grid-template-columns: minmax(0, 1fr); } .tavolo .logo-polpo { width: 56px; height: 56px; } .carta-testo { font-size: 16px; } .prodotto { grid-template-columns: 76px minmax(0, 1fr); } .foto-prodotto { font-size: 40px; } .prezzo { font-size: 24px; } }
+</style>
+</head>
+<body>
+<div class="max">
+  <div class="banda-sostieni"><span><a href="../../">← Il Polpo civico</a> · <a href="../../giochi/">Gioca con il Polpo</a></span><span>Promosso dall'<a href="https://www.gianrobertocasaleggio.com/" target="_blank" rel="noopener">Associazione Gianroberto Casaleggio</a></span></div>
+  <header class="storie-testa">
+    <svg class="logo-polpo" viewBox="-300 -300 600 600" aria-hidden="true"><g transform="rotate(-180)"><path class="pm-arto" d="M70 0 C112 -42 140 40 182 0"/><g transform="translate(226 0)"><circle class="pm-st" r="58"/><path class="pm-ic" transform="rotate(180) scale(2.6) translate(-12 -12)" d="M17 7.5 A6.2 6.2 0 1 0 17 16.5 M5 10.5 H13 M5 13.5 H13"/></g></g><g transform="rotate(-135)"><path class="pm-arto" d="M70 0 C112 -42 140 40 182 0"/><g transform="translate(226 0)"><circle class="pm-st" r="58"/><path class="pm-ic" transform="rotate(135) scale(2.6) translate(-12 -12)" d="M5 19 L9 18 L19 8 L16 5 L6 15 Z M14 7 L17 10"/></g></g><g transform="rotate(-90)"><path class="pm-arto" d="M70 0 C112 -42 140 40 182 0"/><g transform="translate(226 0)"><circle class="pm-st" r="58"/><path class="pm-ic" transform="rotate(90) scale(2.6) translate(-12 -12)" d="M12 3 V21 M12 5 H17.5 L20 7.5 L17.5 10 H12 M12 12 H6.5 L4 14.5 L6.5 17 H12"/></g></g><g transform="rotate(-45)"><path class="pm-arto" d="M70 0 C112 -42 140 40 182 0"/><g transform="translate(226 0)"><circle class="pm-st" r="58"/><path class="pm-ic" transform="rotate(45) scale(2.6) translate(-12 -12)" d="M12 3 L19 6 V11 C19 16 15.5 19 12 21 C8.5 19 5 16 5 11 V6 Z M9 12 L11 14 L15 10"/></g></g><g transform="rotate(0)"><path class="pm-arto pm-attivo" d="M70 0 C112 -42 140 40 182 0"/><g transform="translate(226 0)"><circle class="pm-st pm-attivo" r="58"/><path class="pm-ic pm-attivo" transform="rotate(0) scale(2.6) translate(-12 -12)" d="M4 20 H20 M7 20 V13 M11 20 V8 M15 20 V11 M19 20 V5"/></g></g><g transform="rotate(45)"><path class="pm-arto" d="M70 0 C112 -42 140 40 182 0"/><g transform="translate(226 0)"><circle class="pm-st" r="58"/><path class="pm-ic" transform="rotate(-45) scale(2.6) translate(-12 -12)" d="M10.5 4 A6.5 6.5 0 1 0 10.5 17 A6.5 6.5 0 1 0 10.5 4 Z M15.5 15.5 L20 20"/></g></g><g transform="rotate(90)"><path class="pm-arto" d="M70 0 C112 -42 140 40 182 0"/><g transform="translate(226 0)"><circle class="pm-st" r="58"/><path class="pm-ic" transform="rotate(-90) scale(2.6) translate(-12 -12)" d="M5 4 H15 L19 8 V20 H5 Z M8 13 L11 16 L16 10"/></g></g><g transform="rotate(135)"><path class="pm-arto" d="M70 0 C112 -42 140 40 182 0"/><g transform="translate(226 0)"><circle class="pm-st" r="58"/><path class="pm-ic" transform="rotate(-135) scale(2.6) translate(-12 -12)" d="M12 20 V11 M12 13 C12 8 8.5 6 5 6 C5 10 8 13 12 13 M12 11 C12 7 15 5 19 5 C19 9 16 11 12 11"/></g></g><g class="pm-testa" transform="scale(1.25)"><path class="pm-corpo" d="M-82 34 C-104 -96 104 -96 82 34 C64 64 -64 64 -82 34 Z"/><circle class="pm-lente" cx="-26" cy="-6" r="22"/><circle class="pm-lente" cx="26" cy="-6" r="22"/><path class="pm-lente" d="M-4 -6 H4"/><circle class="pm-occhio" cx="-26" cy="-4" r="8"/><circle class="pm-occhio" cx="26" cy="-4" r="8"/></g></svg>
+    <div>
+      <div class="occhiello">Gioca con il Polpo · braccio 5, Legge i conti del Comune</div>
+      <h1>Sindaco per un mandato</h1>
+      <p>Dieci semestri, il nido, le buche, la piscina che perde e mai abbastanza soldi. Cosa paghi, con quali soldi, e cosa lasci a chi viene dopo?</p>
+    </div>
+  </header>
+  <style>
+  .palco.palco-sindaco { padding: 14px; touch-action: manipulation; overflow: visible; user-select: auto; -webkit-user-select: auto; }
+  .palco-sindaco .velo { position: relative; inset: auto; background: none; padding: 6px 0; display: block; }
+  .palco-sindaco .velo[hidden], .tavolo-sindaco[hidden] { display: none; }
+  .palco-sindaco .velo-box { max-width: 640px; margin-inline: auto; }
+  .palco-sindaco .annuncio-grande { top: 120px; z-index: 12; }
+  .paese { position: relative; border-radius: 6px; overflow: hidden; border: 1px solid var(--riga); background: color-mix(in srgb, var(--forse) 14%, var(--carta)); }
+  .paese svg { display: block; width: 100%; height: clamp(120px, 21vw, 190px); }
+  .paese-nome { position: absolute; left: 10px; top: 8px; display: grid; line-height: 1.2; padding: 4px 10px; background: var(--fondo); border: 1px solid var(--riga); border-radius: 6px; }
+  .paese-nome b { font-family: var(--titoli); font-size: 18px; color: var(--inchiostro); }
+  .paese-nome small { font-size: 12px; color: var(--inchiostro-2); }
+  .sc-colle { fill: color-mix(in srgb, var(--si) 26%, var(--carta)); }
+  .sc-muro { fill: #F2EFE8; stroke: #17202E; stroke-width: 1.6; }
+  .sc-tetto, .sc-bandiera { fill: #FF4A36; stroke: #17202E; stroke-width: 1.6; stroke-linejoin: round; }
+  .sc-linea, .sc-portico, .sc-crepa { fill: none; stroke: #17202E; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .sc-ora { fill: #fff; stroke: #17202E; stroke-width: 1.6; }
+  .sc-fin { fill: #5D6270; transition: fill .5s; }
+  #si-scena[data-s="3"] .sc-fin, #si-scena[data-s="2"] .sc-fin:nth-of-type(odd) { fill: #F0C252; }
+  #si-scena[data-s="1"] .sc-fin:nth-of-type(4n) { fill: #F0C252; }
+  .sc-crepa { stroke: #17202E; opacity: 0; transition: opacity .5s; }
+  #si-scena[data-m="0"] .sc-crepa, #si-scena[data-m="1"] .sc-crepa { opacity: 1; }
+  .sc-acqua { fill: #6FA3C8; }
+  .sc-ponte { fill: #F2EFE8; stroke: #17202E; stroke-width: 1.6; }
+  .sc-strada { fill: #3B4557; } .sc-mezzeria { stroke: #F2EFE8; stroke-width: 1.6; stroke-dasharray: 12 10; opacity: .6; }
+  .sc-buca { fill: #17202E; stroke: #9AA1AE; stroke-width: 1; opacity: 0; transition: opacity .5s; }
+  #si-scena[data-m="0"] .sc-buca, #si-scena[data-m="1"] .sc-b1, #si-scena[data-m="1"] .sc-b2, #si-scena[data-m="2"] .sc-b2 { opacity: 1; }
+  .sc-lamp circle { fill: #F0C252; stroke: #17202E; stroke-width: 1.2; transition: fill .5s; }
+  #si-scena[data-m="0"] .sc-lamp circle, #si-scena[data-m="1"] .sc-lamp1 circle { fill: #5D6270; }
+  .sc-alberi circle { fill: #2E8B63; stroke: #17202E; stroke-width: 1.6; }
+  #si-scena[data-m="0"] .sc-alberi circle { fill: #8A7A4E; }
+  .sc-p { opacity: 0; transition: opacity .6s; } .sc-p circle { fill: #C2362B; } .sc-p path { stroke: #C2362B; stroke-width: 2.4; fill: none; stroke-linecap: round; }
+  .sc-p0, #si-scena[data-f="1"] .sc-p1, #si-scena[data-f="2"] .sc-p1, #si-scena[data-f="2"] .sc-p2, #si-scena[data-f="3"] .sc-p { opacity: 1; }
+  .sc-cartello { fill: #F2EFE8; stroke: #FF4A36; stroke-width: 2; } .sc-palo { stroke: #F2EFE8; stroke-width: 2.4; }
+  .indicatori { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin: 10px 0; padding: 0; list-style: none; }
+  .indicatore { padding: 8px 10px; border: 1px solid var(--riga); border-radius: 6px; background: var(--carta); font-size: 13px; color: var(--inchiostro-2); min-width: 0; }
+  .ind-riga { display: flex; align-items: baseline; gap: 6px; }
+  .indicatore b { font-family: var(--titoli); font-size: 24px; line-height: 1.1; color: var(--inchiostro); }
+  .ind-stato { font-size: 12px; } .ind-delta { margin-left: auto; font-family: var(--cifre); font-size: 12px; color: var(--inchiostro); }
+  .ind-barra { display: block; height: 6px; margin-top: 4px; border-radius: 3px; background: var(--riga); overflow: hidden; }
+  .ind-barra i { display: block; height: 100%; background: var(--si); transition: width .5s ease; }
+  .indicatore[data-tono="forse"] .ind-barra i { background: var(--forse); } .indicatore[data-tono="no"] .ind-barra i { background: var(--accento); }
+  .indicatore[data-tono="no"] { border-color: var(--accento); } .indicatore[data-tono="no"] .ind-stato { color: var(--accento); font-weight: 700; }
+  .borse { position: sticky; top: 0; z-index: 8; margin: 0 -14px; padding: 8px 14px; background: var(--fondo); border-block: 1px solid var(--riga); }
+  .borse-griglia { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+  .borsa { all: unset; box-sizing: border-box; cursor: pointer; display: grid; align-content: center; min-height: 48px; min-width: 0; padding: 5px 9px; border: 1.5px solid var(--inchiostro-3); border-radius: 6px; background: var(--carta); }
+  .borsa:focus-visible, .tasto:focus-visible, .richiesta:focus-visible { outline: 3px solid var(--accento); outline-offset: 2px; }
+  .borsa[aria-expanded="true"] { border-color: var(--forse); }
+  .borsa span { font-size: 12px; color: var(--inchiostro-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .borsa b { font-family: var(--cifre); font-size: 15px; color: var(--inchiostro); white-space: nowrap; }
+  .borse p { margin: 6px 0 0; font-size: 13px; line-height: 1.4; color: var(--inchiostro-2); }
+  #si-prev[data-tono="no"] b { color: var(--accento); } #si-prev[data-tono="forse"] b { color: var(--forse); }
+  #si-note:empty { display: none; }
+  .gazzetta { margin: 10px 0 0; padding: 0; list-style: none; display: grid; gap: 4px; font-size: 14px; line-height: 1.4; color: var(--inchiostro-2); }
+  .gazzetta li, .pesate li { display: grid; grid-template-columns: 16px minmax(0, 1fr); gap: 4px; }
+  .gazzetta small { color: var(--inchiostro-3); font-size: 12px; white-space: nowrap; }
+  .gazzetta li > span > span, .pesate li > span > span, .borsa span span { margin-right: 4px; }
+  .n-segno { font-family: var(--cifre); font-weight: 700; text-align: center; color: var(--inchiostro-3); }
+  li[data-tono="si"] > .n-segno { color: var(--si); } li[data-tono="no"] > .n-segno { color: var(--accento); }
+  .richieste { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; margin: 16px 0 14px; }
+  .richiesta { position: relative; display: flex; flex-direction: column; gap: 8px; min-width: 0; padding: 12px; background: var(--carta); border: 1.5px solid var(--riga); border-radius: 8px; animation: posa .3s ease backwards; }
+  @keyframes posa { from { transform: translateY(16px); } }
+  .richiesta:nth-child(2) { animation-delay: .07s; } .richiesta:nth-child(3) { animation-delay: .14s; }
+  .richiesta[data-obbligo="1"] { border-color: var(--forse); }
+  .richiesta:not([data-scelta=""]) { border-color: var(--inchiostro-3); }
+  .richiesta p { margin: 0; }
+  .r-testa { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 10px; align-items: start; }
+  .r-emoji { font-size: 30px; line-height: 1.1; }
+  .richiesta h3 { margin: 0; font-family: var(--titoli); font-size: 18px; line-height: 1.15; color: var(--inchiostro); overflow-wrap: anywhere; }
+  .r-tipo { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 5px !important; }
+  .r-chip { font-size: 12px; padding: 1px 8px; border: 1px solid var(--inchiostro-3); border-radius: 999px; color: var(--inchiostro-2); }
+  .r-forte { border-color: var(--forse); color: var(--forse); font-weight: 700; }
+  .r-costo b { font-family: var(--titoli); font-size: 22px; color: var(--inchiostro); } .r-costo small { font-size: 12.5px; color: var(--inchiostro-2); }
+  .r-testo { font-size: 14.5px; line-height: 1.4; color: var(--inchiostro-2); }
+  .r-rinvio { color: var(--inchiostro); font-weight: 600; }
+  .r-effetti { display: flex; flex-wrap: wrap; gap: 3px 10px; font-size: 13px; color: var(--inchiostro-2); }
+  .eff > span:first-child { color: var(--si); font-size: 10px; letter-spacing: 1px; } .eff-no { color: var(--accento); }
+  .r-tasti { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin-top: auto; }
+  .tasto[data-f="n"], .tasto[data-f="d"] { grid-column: span 2; }
+  .tasto { all: unset; box-sizing: border-box; cursor: pointer; display: grid; justify-items: center; align-content: center; gap: 1px; min-height: 52px; min-width: 0; padding: 4px 2px; border: 1.5px solid var(--inchiostro-3); border-radius: 6px; font-size: 12px; color: var(--inchiostro); background: var(--fondo); text-align: center; transition: transform .12s, background .12s; }
+  .tasto[hidden] { display: none; }
+  .t-icona { font-size: 18px; line-height: 1.1; }
+  .tasto:hover:not([aria-disabled="true"]) { border-color: var(--inchiostro); transform: translateY(-2px); }
+  .tasto[aria-disabled="true"] { border-style: dashed; border-color: var(--riga); color: var(--inchiostro-3); text-decoration: line-through; } .tasto[aria-disabled="true"] .t-icona { opacity: .35; }
+  .tasto[aria-pressed="true"] { background: var(--inchiostro); color: var(--fondo); border-color: var(--inchiostro); font-weight: 700; }
+  .eff-serve { color: var(--inchiostro); font-weight: 700; }
+  .r-regola[data-tono="no"] { border-color: var(--accento); } .r-regola[data-tono="forse"] { border-color: var(--forse); }
+  .r-regola { font-size: 13.5px; line-height: 1.4; padding: 8px 10px; border: 1px solid var(--riga); border-radius: 6px; color: var(--inchiostro); }
+  .r-timbro { position: absolute; right: 10px; top: -15px; padding: 2px 8px; font-family: var(--cifre); font-size: 12px; font-weight: 700; letter-spacing: .06em; color: var(--si); border: 2px solid currentColor; border-radius: 4px; background: var(--carta); transform: rotate(5deg); pointer-events: none; }
+  .r-timbro:empty { display: none; }
+  .richiesta[data-scelta="n"] .r-timbro { color: var(--forse); } .richiesta[data-scelta="d"] .r-timbro { color: var(--accento); }
+  .richiesta:not([data-scelta=""]) .r-timbro { animation: timbro .22s ease-out; }
+  @keyframes timbro { from { transform: rotate(5deg) scale(1.8); opacity: 0; } }
+  .richiesta.scossa { animation: scossa .3s ease; }
+  @keyframes scossa { 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+  .moneta-vola { position: fixed; z-index: 60; width: 18px; height: 18px; border-radius: 50%; background: #F0C252; border: 2px solid #17202E; pointer-events: none; }
+  .chiudi-riga { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; }
+  #si-chiudi { min-height: 48px; } #si-chiudi[aria-disabled="true"] { background: transparent !important; border: 1.5px dashed var(--inchiostro-3) !important; color: var(--inchiostro-2) !important; }
+  .chiudi-riga small { font-size: 13px; color: var(--inchiostro-3); }
+  .fine-ind { list-style: none; padding: 0 !important; margin: 14px 0; display: grid !important; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px !important; }
+  .fine-ind li { display: grid; padding: 8px 10px; border: 1px solid var(--riga); border-radius: 6px; background: var(--carta); font-size: 13px !important; overflow-wrap: anywhere; }
+  .fine-ind b { font-family: var(--titoli); font-size: 28px; line-height: 1.1; color: var(--inchiostro); } .fine-ind li[data-tono="no"] b { color: var(--accento); } .fine-ind small { font-size: 12px; color: var(--inchiostro-3); }
+  #fine h3 { font-family: var(--titoli); font-size: 22px; margin: 22px 0 6px; color: var(--inchiostro); }
+  .pesate { list-style: none; padding: 0 !important; max-height: none !important; }
+  .conf { list-style: none; padding: 0 !important; display: grid; gap: 8px !important; margin: 8px 0; }
+  .conf li { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 10px; align-items: center; font-size: 14px !important; }
+  .conf-barre > span { display: flex; align-items: center; gap: 6px; } .conf em { font-style: normal; font-family: var(--cifre); font-size: 12px; color: var(--inchiostro); }
+  .conf i { display: block; height: 10px; min-width: 1px; border-radius: 0 3px 3px 0; } i.io { background: var(--accento); } i.vero { background: var(--inchiostro-3); }
+  .conf-legenda { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 13px !important; } .conf-legenda i { display: inline-block; width: 12px; height: 10px; margin-right: 6px; border-radius: 2px; }
+  .regole-gioco h3 { font-family: var(--titoli); font-size: 22px; margin: 28px 0 6px; }
+  .regole-gioco td.n { text-align: right; font-family: var(--cifre); white-space: nowrap; }
+  .regole-gioco .ordinabile td:nth-child(2) { min-width: 180px; }
+  @media (max-width: 780px) { .richieste { grid-template-columns: minmax(0, 1fr); } .r-tasti { grid-template-columns: repeat(5, minmax(0, 1fr)); } .tasto[data-f="n"], .tasto[data-f="d"] { grid-column: auto; } }
+  @media (max-width: 560px) {
+    .palco.palco-sindaco { padding: 10px; } .borse { margin: 0 -10px; padding: 6px 10px; }
+    .indicatori, .fine-ind { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px !important; }
+    .borse-griglia { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px; } .borsa { min-height: 44px; padding: 2px 8px; align-content: center; } .borsa b { font-size: 14px; } .borsa > span { line-height: 1.2; }
+    .paese { display: flex; flex-direction: column-reverse; } .paese-nome { position: static; display: flex; flex-wrap: wrap; gap: 0 8px; align-items: baseline; border-width: 0 0 1px; border-radius: 0; }
+    .tasto[aria-pressed="true"] { font-weight: 400; } .tasto { letter-spacing: -.02em; }
+    .conf li { grid-template-columns: minmax(0, 1fr); gap: 2px; } .r-tasti { gap: 4px; } .tasto { font-size: 11.5px; }
+  }
+  @media (max-width: 400px) { .r-tasti { grid-template-columns: repeat(3, minmax(0, 1fr)); } .tasto[data-f="n"], .tasto[data-f="d"] { grid-column: span 2; } .tasto { font-size: 13px; } }
+  @media (prefers-reduced-motion: reduce) { .tavolo-sindaco, .tavolo-sindaco * { animation: none !important; transition: none !important; } .tasto:hover { transform: none !important; } }
+</style>
+  <section class="gioco" aria-labelledby="t-gioco">
+    <h2 id="t-gioco" class="sr-only">Il gioco</h2>
+    <div class="barra-gioco"><span>Punti <b id="punti">0</b></span><span>Semestre <b id="numero">1 / 10</b></span><span id="fase"></span><span id="serie"></span><button type="button" class="suono" id="suono" aria-pressed="true">🔊 Suono</button></div>
+    <p class="esito sr-only" id="esito" aria-live="polite"></p>
+    <div class="palco palco-sindaco">
+      <div class="tavolo-sindaco" hidden>
+        <div class="paese" id="si-cima"><svg id="si-scena" viewBox="0 0 640 190" data-m="2" data-s="2" data-f="2" aria-hidden="true" preserveAspectRatio="xMidYMax slice">
+      <path class="sc-colle" d="M0 118C90 60 170 70 250 100S430 50 520 72S620 100 640 92V190H0Z"/>
+      <rect class="sc-muro" x="22" y="106" width="40" height="34"/><path class="sc-tetto" d="M18 106L42 92L66 106Z"/><rect class="sc-fin" x="30" y="118" width="8" height="10"/><rect class="sc-fin" x="45" y="118" width="8" height="10"/><rect class="sc-muro" x="66" y="94" width="34" height="46"/><path class="sc-tetto" d="M62 94L83 82L104 94Z"/><rect class="sc-fin" x="74" y="106" width="8" height="10"/><rect class="sc-fin" x="86" y="106" width="8" height="10"/>
+      <g><rect class="sc-muro" x="138" y="96" width="76" height="44"/><path class="sc-tetto" d="M134 96L176 80L218 96Z"/><rect class="sc-fin" x="146" y="108" width="8" height="10"/><rect class="sc-fin" x="163" y="108" width="8" height="10"/><rect class="sc-fin" x="180" y="108" width="8" height="10"/><rect class="sc-fin" x="197" y="108" width="8" height="10"/><path class="sc-linea" d="M176 80V64"/><path class="sc-bandiera" d="M176 64h14l-4 4 4 4h-14Z"/><path class="sc-crepa" d="M150 96l5 9-4 8 6 10"/></g>
+      <g><rect class="sc-muro" x="262" y="78" width="96" height="62"/><rect class="sc-muro" x="298" y="48" width="24" height="32"/><path class="sc-tetto" d="M294 48L310 34L326 48Z"/><circle class="sc-ora" cx="310" cy="61" r="7"/><path class="sc-linea" d="M310 57V61L313 63"/>
+        <path class="sc-portico" d="M270 140V118a8 8 0 0 1 16 0V140M302 140V118a8 8 0 0 1 16 0V140M334 140V118a8 8 0 0 1 16 0V140"/><rect class="sc-fin" x="274" y="90" width="8" height="11"/><rect class="sc-fin" x="306" y="90" width="8" height="11"/><rect class="sc-fin" x="338" y="90" width="8" height="11"/></g>
+      <rect class="sc-muro" x="424" y="100" width="38" height="40"/><path class="sc-tetto" d="M420 100L443 86L466 100Z"/><rect class="sc-fin" x="432" y="112" width="8" height="10"/><rect class="sc-fin" x="446" y="112" width="8" height="10"/><rect class="sc-muro" x="466" y="88" width="36" height="52"/><path class="sc-tetto" d="M462 88L484 76L506 88Z"/><rect class="sc-fin" x="474" y="100" width="8" height="10"/><rect class="sc-fin" x="487" y="100" width="8" height="10"/>
+      <g><path class="sc-acqua" d="M536 140H612V132C598 126 586 136 574 131S550 127 536 133Z"/><path class="sc-ponte" d="M530 128H618V134H530ZM546 134V142M574 134V142M602 134V142"/><path class="sc-crepa" d="M566 128l4 6-3 5"/></g>
+      <g class="sc-alberi"><path class="sc-linea" d="M240 140V122M396 140V120"/><circle cx="240" cy="114" r="12"/><circle cx="396" cy="111" r="13"/></g>
+      <rect class="sc-strada" x="0" y="140" width="640" height="50"/><path class="sc-mezzeria" d="M0 150H640"/>
+      <ellipse class="sc-buca sc-b2" cx="190" cy="149" rx="9" ry="3.2"/><ellipse class="sc-buca sc-b1" cx="96" cy="152" rx="11" ry="3.2"/><ellipse class="sc-buca sc-b1" cx="470" cy="149" rx="10" ry="3.2"/><ellipse class="sc-buca sc-b0" cx="296" cy="151" rx="13" ry="3.2"/><ellipse class="sc-buca sc-b0" cx="566" cy="152" rx="12" ry="3.2"/><ellipse class="sc-buca sc-b0" cx="394" cy="150" rx="8" ry="3.2"/><g class="sc-lamp sc-lamp0"><path class="sc-linea" d="M118 140V108h9"/><circle cx="128" cy="110" r="4"/></g><g class="sc-lamp sc-lamp1"><path class="sc-linea" d="M226 140V108h9"/><circle cx="236" cy="110" r="4"/></g><g class="sc-lamp sc-lamp0"><path class="sc-linea" d="M408 140V108h9"/><circle cx="418" cy="110" r="4"/></g><g class="sc-lamp sc-lamp1"><path class="sc-linea" d="M512 140V108h9"/><circle cx="522" cy="110" r="4"/></g><g class="sc-p sc-p0" transform="translate(300 140)"><circle cy="-15" r="3.4"/><path d="M0 -11V-4M0 -4L-3 0M0 -4L3 0M-4 -8L4 -8"/></g><g class="sc-p sc-p1" transform="translate(318 140)"><circle cy="-15" r="3.4"/><path d="M0 -11V-4M0 -4L-3 0M0 -4L3 0M-4 -8L4 -12"/></g><g class="sc-p sc-p1" transform="translate(352 140)"><circle cy="-15" r="3.4"/><path d="M0 -11V-4M0 -4L-3 0M0 -4L3 0M-4 -8L4 -8"/></g><g class="sc-p sc-p2" transform="translate(338 140)"><circle cy="-15" r="3.4"/><path d="M0 -11V-4M0 -4L-3 0M0 -4L3 0M-4 -8L4 -12"/></g><g class="sc-p sc-p2" transform="translate(282 140)"><circle cy="-15" r="3.4"/><path d="M0 -11V-4M0 -4L-3 0M0 -4L3 0M-4 -8L4 -8"/></g><g class="sc-p sc-p3" transform="translate(366 140)"><circle cy="-15" r="3.4"/><path d="M0 -11V-4M0 -4L-3 0M0 -4L3 0M-4 -8L4 -12"/></g><g class="sc-p sc-p3" transform="translate(268 140)"><circle cy="-15" r="3.4"/><path d="M0 -11V-4M0 -4L-3 0M0 -4L3 0M-4 -8L4 -12"/></g><g class="sc-p sc-p3" transform="translate(384 140)"><circle cy="-15" r="3.4"/><path d="M0 -11V-4M0 -4L-3 0M0 -4L3 0M-4 -8L4 -8"/></g>
+      <g id="si-cantieri"></g>
+    </svg><p class="paese-nome" style="margin:0"><b id="si-comune"></b><small id="si-abitanti"></small></p></div>
+        <ul class="indicatori" aria-label="Come sta il Comune, da 0 a 100"><li class="indicatore" data-k="c"><span>Conti</span><span class="ind-riga"><b>50</b><span class="ind-stato"></span><span class="ind-delta"></span></span><span class="ind-barra" aria-hidden="true"><i></i></span></li><li class="indicatore" data-k="s"><span>Servizi</span><span class="ind-riga"><b>50</b><span class="ind-stato"></span><span class="ind-delta"></span></span><span class="ind-barra" aria-hidden="true"><i></i></span></li><li class="indicatore" data-k="m"><span>Manutenzione</span><span class="ind-riga"><b>50</b><span class="ind-stato"></span><span class="ind-delta"></span></span><span class="ind-barra" aria-hidden="true"><i></i></span></li><li class="indicatore" data-k="f"><span>Fiducia</span><span class="ind-riga"><b>50</b><span class="ind-stato"></span><span class="ind-delta"></span></span><span class="ind-barra" aria-hidden="true"><i></i></span></li></ul>
+        <div class="borse"><div class="borse-griglia" role="group" aria-label="Le borse: toccane una per sapere a cosa serve"><button type="button" class="borsa" data-b="c" aria-expanded="false" aria-controls="si-spiega"><span><span aria-hidden="true">💶</span> Corrente</span><b id="si-b-c"></b></button><button type="button" class="borsa" data-b="i" aria-expanded="false" aria-controls="si-spiega"><span><span aria-hidden="true">🏗️</span> Opere</span><b id="si-b-i"></b></button><button type="button" class="borsa" data-b="m" aria-expanded="false" aria-controls="si-spiega"><span><span aria-hidden="true">🏦</span> Mutuo</span><b id="si-b-m"></b></button><button type="button" class="borsa" data-b="a" aria-expanded="false" aria-controls="si-spiega"><span><span aria-hidden="true">🐖</span> Avanzo</span><b id="si-b-a"></b></button></div>
+          <p id="si-spiega" hidden></p><p id="si-prev"></p><p id="si-note"></p></div>
+        <ul class="gazzetta" id="si-notizie" aria-label="Cosa è successo"></ul>
+        <div class="richieste" id="si-carte"></div>
+        <div class="chiudi-riga"><button type="button" class="btn btn-primario" id="si-chiudi">Chiudi il semestre</button><small>Puoi cambiare idea finché non chiudi.</small></div>
+      </div>
+      <div class="velo" id="apertura"><div class="velo-box">
+        <h2>Sindaco per un mandato</h2>
+        <p>Cinque anni alla guida di un Comune che non esiste, con le regole di quelli che esistono.</p>
+        <ol>
+          <li>Ogni semestre arrivano <b>due richieste</b>. Tocca la <b>borsa</b> con cui pagarle, oppure «Non ora». Alcune borse sono vietate: la prima volta lo scopri gratis, poi ogni errore costa 5 punti.</li>
+          <li><b>Guarda gli indicatori</b>: ognuno vale da −20 a +25 punti a semestre, e 20 in più se reggono tutti e quattro. Spendere dove sei debole rende di più; quello che trascuri trascina giù il resto.</li>
+          <li>Tieni <b>qualcosa da parte</b>: gli imprevisti non chiedono permesso, i lavori rinviati tornano più cari e con troppi debiti arriva il dissesto.</li>
+        </ol>
+        <p><small>Con la tastiera: 1, 2 o le frecce scelgono la richiesta; C corrente, I opere, M mutuo, A avanzo, N non ora; Invio chiude il semestre. Non c'è un tempo: pensa quanto vuoi.</small></p>
+        <div class="scelta-partita"><button type="button" class="btn btn-primario" id="gioca">Gioca</button><button type="button" class="btn" id="gioca-giorno">Sfida del giorno</button><small>La sfida del giorno è la stessa partita per tutti, oggi: confrontati con chi vuoi.</small></div>
+        <div id="premi"></div>
+        <p class="vicino" id="in-testa" hidden></p>
+      </div></div>
+      <div class="velo" id="fine" hidden><div class="velo-box" role="dialog" aria-labelledby="t-fine">
+        <h2 id="t-fine">Relazione di fine mandato</h2>
+        <p><span id="fine-punti">0</span> <span id="fine-dettaglio"></span></p>
+        <div id="fine-premi"></div>
+        <ul class="fine-ind" id="si-fine-ind"></ul>
+        <div id="fine-classifica" class="classifica" hidden></div>
+        <button type="button" class="btn btn-primario" id="rigioca">Gioca ancora</button><button type="button" class="btn" id="condividi">Sfida un amico</button>
+        <h3>Le scelte che hanno pesato</h3>
+        <ul id="fine-errori" class="pesate"></ul>
+        <h3>Un Comune vero della stessa taglia spende così</h3>
+        <div id="si-confronto"></div>
+        <p><small>E il tuo? Guarda <a href="../../bilancio-comune/">il bilancio del tuo Comune</a> e <a href="../../progetti-comune/">i progetti pubblici del tuo Comune</a>.</small></p>
+      </div></div>
+    </div>
+  </section>
+
+  <section class="regole-gioco" aria-labelledby="t-regole">
+    <div class="occhiello">Le regole vere</div>
+    <h2 id="t-regole">Cosa può fare davvero un Comune con i suoi soldi</h2>
+    <p>Le regole del gioco sono quelle della Costituzione, del Testo unico degli enti locali (TUEL, d.lgs. 267/2000) e delle norme collegate, lette su Normattiva il 19/12/2026. Qui sono in breve: per decidere davvero vale il testo.</p>
+    <div class="scorri"><table class="ordinabile" id="t-norme"><thead><tr><th scope="col" data-k="0" data-tipo="t"><button type="button">Regola</button></th><th scope="col" data-k="1" data-tipo="t"><button type="button">Cosa dice, in breve</button></th><th scope="col" data-k="2" data-tipo="t"><button type="button">Dove sta scritta</button></th></tr></thead><tbody><tr><td data-v="Pareggio di bilancio">Pareggio di bilancio</td><td data-v="Il bilancio si approva in pareggio. Le spese correnti, insieme alla quota capitale delle rate dei mutui, stanno dentro le entrate correnti, salvo poche eccezioni.">Il bilancio si approva in pareggio. Le spese correnti, insieme alla quota capitale delle rate dei mutui, stanno dentro le entrate correnti, salvo poche eccezioni.</td><td data-v="TUEL, art. 162 comma 6"><a href="https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2000-08-18;267~art162" target="_blank" rel="noopener">TUEL, art. 162 comma 6</a></td></tr><tr><td data-v="Si guarda a tre anni">Si guarda a tre anni</td><td data-v="Il bilancio di previsione copre almeno tre anni. Una spesa che torna ogni anno deve starci anche negli anni dopo.">Il bilancio di previsione copre almeno tre anni. Una spesa che torna ogni anno deve starci anche negli anni dopo.</td><td data-v="TUEL, art. 151 comma 1"><a href="https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2000-08-18;267~art151" target="_blank" rel="noopener">TUEL, art. 151 comma 1</a></td></tr><tr><td data-v="Senza copertura non si spende">Senza copertura non si spende</td><td data-v="Il Comune può spendere solo con un impegno registrato in bilancio e l&#x27;attestazione che i soldi ci sono.">Il Comune può spendere solo con un impegno registrato in bilancio e l&#x27;attestazione che i soldi ci sono.</td><td data-v="TUEL, art. 191 comma 1"><a href="https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2000-08-18;267~art191" target="_blank" rel="noopener">TUEL, art. 191 comma 1</a></td></tr><tr><td data-v="Mutui solo per gli investimenti">Mutui solo per gli investimenti</td><td data-v="I Comuni possono indebitarsi solo per pagare investimenti, con un piano per restituire i soldi.">I Comuni possono indebitarsi solo per pagare investimenti, con un piano per restituire i soldi.</td><td data-v="Costituzione, art. 119"><a href="https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:costituzione:1947-12-27~art119" target="_blank" rel="noopener">Costituzione, art. 119</a></td></tr><tr><td data-v="Il tetto agli interessi">Il tetto agli interessi</td><td data-v="Un nuovo mutuo è possibile solo se gli interessi di tutti i prestiti non superano il 10% delle entrate correnti del penultimo anno.">Un nuovo mutuo è possibile solo se gli interessi di tutti i prestiti non superano il 10% delle entrate correnti del penultimo anno.</td><td data-v="TUEL, art. 204 comma 1"><a href="https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2000-08-18;267~art204" target="_blank" rel="noopener">TUEL, art. 204 comma 1</a></td></tr><tr><td data-v="L&#x27;opera poi va gestita">L&#x27;opera poi va gestita</td><td data-v="Quando approva un investimento, il Comune deve coprire anche le spese in più che porterà negli anni dopo.">Quando approva un investimento, il Comune deve coprire anche le spese in più che porterà negli anni dopo.</td><td data-v="TUEL, art. 200 comma 1"><a href="https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2000-08-18;267~art200" target="_blank" rel="noopener">TUEL, art. 200 comma 1</a></td></tr><tr><td data-v="I soldi per le opere restano alle opere">I soldi per le opere restano alle opere</td><td data-v="Contributi per opere, vendite di immobili e mutui pagano solo investimenti: non la spesa di ogni giorno.">Contributi per opere, vendite di immobili e mutui pagano solo investimenti: non la spesa di ogni giorno.</td><td data-v="TUEL, art. 199 comma 1-bis"><a href="https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2000-08-18;267~art199" target="_blank" rel="noopener">TUEL, art. 199 comma 1-bis</a></td></tr><tr><td data-v="L&#x27;avanzo si usa una volta sola">L&#x27;avanzo si usa una volta sola</td><td data-v="La parte libera dell&#x27;avanzo paga prima i debiti fuori bilancio e gli squilibri. Poi può pagare investimenti, spese correnti non permanenti o l&#x27;estinzione di vecchi prestiti.">La parte libera dell&#x27;avanzo paga prima i debiti fuori bilancio e gli squilibri. Poi può pagare investimenti, spese correnti non permanenti o l&#x27;estinzione di vecchi prestiti.</td><td data-v="TUEL, art. 187 comma 2"><a href="https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2000-08-18;267~art187" target="_blank" rel="noopener">TUEL, art. 187 comma 2</a></td></tr><tr><td data-v="Il fondo per i crediti dubbi">Il fondo per i crediti dubbi</td><td data-v="Se il Comune sa che una parte di tributi e multe non verrà incassata, deve accantonarla. Quei soldi non si possono spendere.">Se il Comune sa che una parte di tributi e multe non verrà incassata, deve accantonarla. Quei soldi non si possono spendere.</td><td data-v="TUEL, art. 167"><a href="https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2000-08-18;267~art167" target="_blank" rel="noopener">TUEL, art. 167</a></td></tr><tr><td data-v="Somma urgenza">Somma urgenza</td><td data-v="Se un evento eccezionale o imprevedibile mette in pericolo le persone, i lavori partono subito. Poi il Consiglio riconosce la spesa e trova la copertura.">Se un evento eccezionale o imprevedibile mette in pericolo le persone, i lavori partono subito. Poi il Consiglio riconosce la spesa e trova la copertura.</td><td data-v="TUEL, art. 191 comma 3"><a href="https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2000-08-18;267~art191" target="_blank" rel="noopener">TUEL, art. 191 comma 3</a></td></tr><tr><td data-v="Debiti fuori bilancio">Debiti fuori bilancio</td><td data-v="Se un giudice condanna il Comune a pagare, il Consiglio riconosce il debito e deve trovare i soldi.">Se un giudice condanna il Comune a pagare, il Consiglio riconosce il debito e deve trovare i soldi.</td><td data-v="TUEL, art. 194"><a href="https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2000-08-18;267~art194" target="_blank" rel="noopener">TUEL, art. 194</a></td></tr><tr><td data-v="Il controllo di luglio">Il controllo di luglio</td><td data-v="Almeno una volta l&#x27;anno, entro il 31 luglio, il Consiglio controlla che i conti tengano. Se non tengono, deve correggerli.">Almeno una volta l&#x27;anno, entro il 31 luglio, il Consiglio controlla che i conti tengano. Se non tengono, deve correggerli.</td><td data-v="TUEL, art. 193"><a href="https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2000-08-18;267~art193" target="_blank" rel="noopener">TUEL, art. 193</a></td></tr><tr><td data-v="Il disavanzo si ripiana">Il disavanzo si ripiana</td><td data-v="Il buco si copre subito, o negli anni del bilancio di previsione con un piano di rientro, mai oltre la fine del mandato.">Il buco si copre subito, o negli anni del bilancio di previsione con un piano di rientro, mai oltre la fine del mandato.</td><td data-v="TUEL, art. 188 comma 1"><a href="https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2000-08-18;267~art188" target="_blank" rel="noopener">TUEL, art. 188 comma 1</a></td></tr><tr><td data-v="Piano di riequilibrio">Piano di riequilibrio</td><td data-v="Se gli squilibri sono strutturali e le misure normali non bastano, il Comune può chiedere un piano di rientro da 4 a 20 anni.">Se gli squilibri sono strutturali e le misure normali non bastano, il Comune può chiedere un piano di rientro da 4 a 20 anni.</td><td data-v="TUEL, art. 243-bis"><a href="https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2000-08-18;267~art243bis" target="_blank" rel="noopener">TUEL, art. 243-bis</a></td></tr><tr><td data-v="Dissesto">Dissesto</td><td data-v="C&#x27;è dissesto se il Comune non può garantire i servizi indispensabili, o se ha debiti che non riesce a pagare in nessuno dei modi previsti.">C&#x27;è dissesto se il Comune non può garantire i servizi indispensabili, o se ha debiti che non riesce a pagare in nessuno dei modi previsti.</td><td data-v="TUEL, art. 244"><a href="https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2000-08-18;267~art244" target="_blank" rel="noopener">TUEL, art. 244</a></td></tr><tr><td data-v="Il rendiconto">Il rendiconto</td><td data-v="Entro il 30 aprile il Consiglio approva i conti dell&#x27;anno prima: lì si vede se c&#x27;è un avanzo.">Entro il 30 aprile il Consiglio approva i conti dell&#x27;anno prima: lì si vede se c&#x27;è un avanzo.</td><td data-v="TUEL, art. 227 comma 2"><a href="https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2000-08-18;267~art227" target="_blank" rel="noopener">TUEL, art. 227 comma 2</a></td></tr><tr><td data-v="Missioni e programmi">Missioni e programmi</td><td data-v="La spesa di tutti i Comuni è divisa nelle stesse missioni: per questo si possono confrontare.">La spesa di tutti i Comuni è divisa nelle stesse missioni: per questo si possono confrontare.</td><td data-v="D.lgs. 118/2011, art. 14"><a href="https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2011-06-23;118~art14" target="_blank" rel="noopener">D.lgs. 118/2011, art. 14</a></td></tr><tr><td data-v="Le multe hanno un vincolo">Le multe hanno un vincolo</td><td data-v="Metà dei soldi delle multe stradali va a segnaletica, controlli e sicurezza delle strade.">Metà dei soldi delle multe stradali va a segnaletica, controlli e sicurezza delle strade.</td><td data-v="Codice della strada, art. 208 comma 4"><a href="https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:1992-04-30;285~art208" target="_blank" rel="noopener">Codice della strada, art. 208 comma 4</a></td></tr><tr><td data-v="I soldi dei permessi di costruire">I soldi dei permessi di costruire</td><td data-v="Quello che il Comune incassa dai permessi di costruire serve a finanziare investimenti.">Quello che il Comune incassa dai permessi di costruire serve a finanziare investimenti.</td><td data-v="TUEL, art. 199 comma 1 lettera c"><a href="https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2000-08-18;267~art199" target="_blank" rel="noopener">TUEL, art. 199 comma 1 lettera c</a></td></tr><tr><td data-v="Contributi con destinazione">Contributi con destinazione</td><td data-v="Se un contributo arriva per uno scopo preciso, si spende solo per quello. Se avanza, resta vincolato.">Se un contributo arriva per uno scopo preciso, si spende solo per quello. Se avanza, resta vincolato.</td><td data-v="TUEL, art. 187 comma 3-ter"><a href="https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2000-08-18;267~art187" target="_blank" rel="noopener">TUEL, art. 187 comma 3-ter</a></td></tr><tr><td data-v="L&#x27;assistenza a scuola è un obbligo">L&#x27;assistenza a scuola è un obbligo</td><td data-v="Gli enti locali devono fornire l&#x27;assistenza per l&#x27;autonomia e la comunicazione agli alunni con disabilità fisiche o sensoriali.">Gli enti locali devono fornire l&#x27;assistenza per l&#x27;autonomia e la comunicazione agli alunni con disabilità fisiche o sensoriali.</td><td data-v="Legge 104/1992, art. 13 comma 3"><a href="https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:1992-02-05;104~art13" target="_blank" rel="noopener">Legge 104/1992, art. 13 comma 3</a></td></tr><tr><td data-v="Gli aumenti del contratto nazionale">Gli aumenti del contratto nazionale</td><td data-v="Per i dipendenti dei Comuni gli aumenti del contratto nazionale li paga il bilancio del Comune.">Per i dipendenti dei Comuni gli aumenti del contratto nazionale li paga il bilancio del Comune.</td><td data-v="D.lgs. 165/2001, art. 48 comma 2"><a href="https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2001-03-30;165~art48" target="_blank" rel="noopener">D.lgs. 165/2001, art. 48 comma 2</a></td></tr><tr><td data-v="Cinque anni">Cinque anni</td><td data-v="Il sindaco e il Consiglio comunale restano in carica cinque anni.">Il sindaco e il Consiglio comunale restano in carica cinque anni.</td><td data-v="TUEL, art. 51 comma 1"><a href="https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2000-08-18;267~art51" target="_blank" rel="noopener">TUEL, art. 51 comma 1</a></td></tr><tr><td data-v="La relazione di fine mandato">La relazione di fine mandato</td><td data-v="Prima della scadenza il sindaco firma una relazione con i conti e le cose fatte, e la pubblica sul sito del Comune.">Prima della scadenza il sindaco firma una relazione con i conti e le cose fatte, e la pubblica sul sito del Comune.</td><td data-v="D.lgs. 149/2011, art. 4"><a href="https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2011-09-06;149~art4" target="_blank" rel="noopener">D.lgs. 149/2011, art. 4</a></td></tr></tbody></table></div>
+    <h3>Cosa è semplificato</h3>
+    <ol class="lista">
+      <li>Il Comune, i costi e gli effetti sono <b>inventati</b>. Ogni anno parti con 23 € per abitante di spesa corrente libera (37 meno 14 di fondo crediti dubbi), che poi cala perché i costi fissi crescono. Arrivano anche 23,5 € per opere, e l'avanzo iniziale è di 37 €.</li>
+      <li>I mutui del gioco durano 15 anni al 4%: ogni 100 € presi in prestito costano 9,0 € l'anno. Nella realtà tasso e durata cambiano. Nel gioco i debiti nuovi abbassano anche l'indicatore Conti.</li>
+      <li>Il dissesto nel gioco scatta quando il disavanzo supera una soglia, o quando il bilancio non torna nemmeno tagliando. Nella realtà non c'è una cifra: lo dichiara il Consiglio comunale se ci sono le condizioni di legge.</li>
+      <li>Non si toccano le tasse. Un sindaco vero può proporre di cambiare aliquote e tariffe, nei limiti della legge.</li>
+      <li>La fiducia è un numero del gioco, non un sondaggio. I punti premiano l'equilibrio fra i quattro indicatori, non il tipo di spesa: si arriva in alto sia puntando sui servizi sia puntando sui lavori, con o senza mutui.</li>
+    </ol>
+    <h3>Le 38 richieste del gioco</h3>
+    <div class="scorri"><table class="ordinabile" id="t-richieste"><thead><tr><th scope="col" data-k="0" data-tipo="t"><button type="button">Richiesta</button></th><th scope="col" data-k="1" data-tipo="t"><button type="button">Tipo</button></th><th scope="col" data-k="2" data-tipo="t"><button type="button">Borse ammesse</button></th><th scope="col" data-k="3" data-tipo="n"><button type="button">€ per abitante</button></th><th scope="col" data-k="4" data-tipo="t"><button type="button">Missione</button></th><th scope="col" data-k="5" data-tipo="t"><button type="button">Se rinvii</button></th></tr></thead><tbody><tr><td data-v="Frana sulla strada comunale">⛰️ Frana sulla strada comunale</td><td data-v="Opera">Opera</td><td data-v="tutte e quattro">tutte e quattro</td><td class="n" data-v="34">34</td><td data-v="Strade e trasporti">Strade e trasporti</td><td data-v="torna e costa di più">torna e costa di più</td></tr><tr><td data-v="Rifare l&#x27;asfalto in via Roma">🕳️ Rifare l&#x27;asfalto in via Roma</td><td data-v="Opera">Opera</td><td data-v="tutte e quattro">tutte e quattro</td><td class="n" data-v="18">18</td><td data-v="Strade e trasporti">Strade e trasporti</td><td data-v="torna e costa di più">torna e costa di più</td></tr><tr><td data-v="Il tetto della scuola elementare">🏫 Il tetto della scuola elementare</td><td data-v="Opera">Opera</td><td data-v="tutte e quattro">tutte e quattro</td><td class="n" data-v="27">27</td><td data-v="Scuola">Scuola</td><td data-v="torna e costa di più">torna e costa di più</td></tr><tr><td data-v="Il ponte sul torrente">🌉 Il ponte sul torrente</td><td data-v="Opera">Opera</td><td data-v="tutte e quattro">tutte e quattro</td><td class="n" data-v="32">32</td><td data-v="Strade e trasporti">Strade e trasporti</td><td data-v="torna e costa di più">torna e costa di più</td></tr><tr><td data-v="Il fosso che allaga la piazza">🌊 Il fosso che allaga la piazza</td><td data-v="Opera">Opera</td><td data-v="tutte e quattro">tutte e quattro</td><td class="n" data-v="22">22</td><td data-v="Ambiente, rifiuti e acqua">Ambiente, rifiuti e acqua</td><td data-v="torna e costa di più">torna e costa di più</td></tr><tr><td data-v="Lampioni nuovi a led">💡 Lampioni nuovi a led</td><td data-v="Opera">Opera</td><td data-v="tutte e quattro">tutte e quattro</td><td class="n" data-v="21">21</td><td data-v="Strade e trasporti">Strade e trasporti</td><td data-v="può tornare una volta">può tornare una volta</td></tr><tr><td data-v="La palestra della scuola media">🏀 La palestra della scuola media</td><td data-v="Opera">Opera</td><td data-v="tutte e quattro">tutte e quattro</td><td class="n" data-v="17">17</td><td data-v="Scuola">Scuola</td><td data-v="torna e costa di più">torna e costa di più</td></tr><tr><td data-v="La piscina perde">🏊 La piscina perde</td><td data-v="Opera">Opera</td><td data-v="tutte e quattro">tutte e quattro</td><td class="n" data-v="24">24</td><td data-v="Sport e giovani">Sport e giovani</td><td data-v="torna e costa di più">torna e costa di più</td></tr><tr><td data-v="Il muro del cimitero">🧱 Il muro del cimitero</td><td data-v="Opera">Opera</td><td data-v="tutte e quattro">tutte e quattro</td><td class="n" data-v="13">13</td><td data-v="Servizi sociali e famiglie">Servizi sociali e famiglie</td><td data-v="torna e costa di più">torna e costa di più</td></tr><tr><td data-v="Marciapiedi e rampe">♿ Marciapiedi e rampe</td><td data-v="Opera">Opera</td><td data-v="tutte e quattro">tutte e quattro</td><td class="n" data-v="15">15</td><td data-v="Strade e trasporti">Strade e trasporti</td><td data-v="può tornare una volta">può tornare una volta</td></tr><tr><td data-v="Il parco giochi">🛝 Il parco giochi</td><td data-v="Opera">Opera</td><td data-v="tutte e quattro">tutte e quattro</td><td class="n" data-v="9">9</td><td data-v="Ambiente, rifiuti e acqua">Ambiente, rifiuti e acqua</td><td data-v="può tornare una volta">può tornare una volta</td></tr><tr><td data-v="La caldaia del municipio">🔥 La caldaia del municipio</td><td data-v="Opera">Opera</td><td data-v="tutte e quattro">tutte e quattro</td><td class="n" data-v="12">12</td><td data-v="Uffici e amministrazione">Uffici e amministrazione</td><td data-v="torna e costa di più">torna e costa di più</td></tr><tr><td data-v="Bando: un nido nuovo">🧸 Bando: un nido nuovo</td><td data-v="Opera">Opera</td><td data-v="tutte e quattro">tutte e quattro</td><td class="n" data-v="11">11</td><td data-v="Servizi sociali e famiglie">Servizi sociali e famiglie</td><td data-v="il contributo è perso">il contributo è perso</td></tr><tr><td data-v="Bando: scuola che consuma meno">☀️ Bando: scuola che consuma meno</td><td data-v="Opera">Opera</td><td data-v="tutte e quattro">tutte e quattro</td><td class="n" data-v="9">9</td><td data-v="Scuola">Scuola</td><td data-v="il contributo è perso">il contributo è perso</td></tr><tr><td data-v="Bando: la piazza del mercato">⛲ Bando: la piazza del mercato</td><td data-v="Opera">Opera</td><td data-v="tutte e quattro">tutte e quattro</td><td class="n" data-v="12">12</td><td data-v="Urbanistica e case">Urbanistica e case</td><td data-v="il contributo è perso">il contributo è perso</td></tr><tr><td data-v="Bando: certificati online">💻 Bando: certificati online</td><td data-v="Opera">Opera</td><td data-v="tutte e quattro">tutte e quattro</td><td class="n" data-v="4">4</td><td data-v="Uffici e amministrazione">Uffici e amministrazione</td><td data-v="il contributo è perso">il contributo è perso</td></tr><tr><td data-v="Lista d&#x27;attesa al nido">👶 Lista d&#x27;attesa al nido</td><td data-v="Ogni anno">Ogni anno</td><td data-v="solo corrente">solo corrente</td><td class="n" data-v="6">6 l'anno</td><td data-v="Servizi sociali e famiglie">Servizi sociali e famiglie</td><td data-v="può tornare una volta">può tornare una volta</td></tr><tr><td data-v="La mensa anche alle medie">🍝 La mensa anche alle medie</td><td data-v="Ogni anno">Ogni anno</td><td data-v="solo corrente">solo corrente</td><td class="n" data-v="4">4 l'anno</td><td data-v="Scuola">Scuola</td><td data-v="può tornare una volta">può tornare una volta</td></tr><tr><td data-v="Lo scuolabus per la frazione">🚌 Lo scuolabus per la frazione</td><td data-v="Ogni anno">Ogni anno</td><td data-v="solo corrente">solo corrente</td><td class="n" data-v="3">3 l'anno</td><td data-v="Scuola">Scuola</td><td data-v="può tornare una volta">può tornare una volta</td></tr><tr><td data-v="Anziani: assistenza a casa">🧓 Anziani: assistenza a casa</td><td data-v="Ogni anno">Ogni anno</td><td data-v="solo corrente">solo corrente</td><td class="n" data-v="5">5 l'anno</td><td data-v="Servizi sociali e famiglie">Servizi sociali e famiglie</td><td data-v="può tornare una volta">può tornare una volta</td></tr><tr><td data-v="Un tecnico in più">📐 Un tecnico in più</td><td data-v="Ogni anno">Ogni anno</td><td data-v="solo corrente">solo corrente</td><td class="n" data-v="4">4 l'anno</td><td data-v="Uffici e amministrazione">Uffici e amministrazione</td><td data-v="può tornare una volta">può tornare una volta</td></tr><tr><td data-v="Un vigile in più">🚸 Un vigile in più</td><td data-v="Ogni anno">Ogni anno</td><td data-v="solo corrente">solo corrente</td><td class="n" data-v="4">4 l'anno</td><td data-v="Polizia locale">Polizia locale</td><td data-v="può tornare una volta">può tornare una volta</td></tr><tr><td data-v="Biblioteca aperta la sera">📚 Biblioteca aperta la sera</td><td data-v="Ogni anno">Ogni anno</td><td data-v="solo corrente">solo corrente</td><td class="n" data-v="2.5">2,5 l'anno</td><td data-v="Cultura">Cultura</td><td data-v="può tornare una volta">può tornare una volta</td></tr><tr><td data-v="Due mesi per la carta d&#x27;identità">⏳ Due mesi per la carta d&#x27;identità</td><td data-v="Ogni anno">Ogni anno</td><td data-v="solo corrente">solo corrente</td><td class="n" data-v="3">3 l'anno</td><td data-v="Uffici e amministrazione">Uffici e amministrazione</td><td data-v="può tornare una volta">può tornare una volta</td></tr><tr><td data-v="Manutenzione programmata">🔧 Manutenzione programmata</td><td data-v="Ogni anno">Ogni anno</td><td data-v="solo corrente">solo corrente</td><td class="n" data-v="4">4 l'anno</td><td data-v="Strade e trasporti">Strade e trasporti</td><td data-v="può tornare una volta">può tornare una volta</td></tr><tr><td data-v="Cura degli alberi">🌳 Cura degli alberi</td><td data-v="Ogni anno">Ogni anno</td><td data-v="solo corrente">solo corrente</td><td class="n" data-v="2.5">2,5 l'anno</td><td data-v="Ambiente, rifiuti e acqua">Ambiente, rifiuti e acqua</td><td data-v="può tornare una volta">può tornare una volta</td></tr><tr><td data-v="Luminarie e festa patronale">✨ Luminarie e festa patronale</td><td data-v="Una volta">Una volta</td><td data-v="corrente o avanzo">corrente o avanzo</td><td class="n" data-v="2">2</td><td data-v="Cultura">Cultura</td><td data-v="non torna">non torna</td></tr><tr><td data-v="Il programma dell&#x27;estate">🎶 Il programma dell&#x27;estate</td><td data-v="Una volta">Una volta</td><td data-v="corrente o avanzo">corrente o avanzo</td><td class="n" data-v="3">3</td><td data-v="Cultura">Cultura</td><td data-v="non torna">non torna</td></tr><tr><td data-v="I centri estivi">⛺ I centri estivi</td><td data-v="Una volta">Una volta</td><td data-v="corrente o avanzo">corrente o avanzo</td><td class="n" data-v="3">3</td><td data-v="Servizi sociali e famiglie">Servizi sociali e famiglie</td><td data-v="non torna">non torna</td></tr><tr><td data-v="Un aiuto alle società sportive">🤝 Un aiuto alle società sportive</td><td data-v="Una volta">Una volta</td><td data-v="corrente o avanzo">corrente o avanzo</td><td class="n" data-v="2">2</td><td data-v="Sport e giovani">Sport e giovani</td><td data-v="non torna">non torna</td></tr><tr><td data-v="Recuperare i tributi non pagati">🧾 Recuperare i tributi non pagati</td><td data-v="Una volta">Una volta</td><td data-v="corrente o avanzo">corrente o avanzo</td><td class="n" data-v="4">4</td><td data-v="Uffici e amministrazione">Uffici e amministrazione</td><td data-v="può tornare una volta">può tornare una volta</td></tr><tr><td data-v="Chiudere un vecchio mutuo">🏦 Chiudere un vecchio mutuo</td><td data-v="Una volta">Una volta</td><td data-v="corrente o avanzo">corrente o avanzo</td><td class="n" data-v="18">18</td><td data-v="Rate dei mutui">Rate dei mutui</td><td data-v="non torna">non torna</td></tr><tr><td data-v="Una sentenza da pagare">📜 Una sentenza da pagare</td><td data-v="Una volta">Una volta</td><td data-v="corrente o avanzo">corrente o avanzo</td><td class="n" data-v="10">10</td><td data-v="Uffici e amministrazione">Uffici e amministrazione</td><td data-v="non si può">non si può</td></tr><tr><td data-v="Bollette più alte del previsto">⚡ Bollette più alte del previsto</td><td data-v="Una volta">Una volta</td><td data-v="corrente o avanzo">corrente o avanzo</td><td class="n" data-v="9">9</td><td data-v="Uffici e amministrazione">Uffici e amministrazione</td><td data-v="non si può">non si può</td></tr><tr><td data-v="Nubifragio">⛈️ Nubifragio</td><td data-v="Una volta">Una volta</td><td data-v="corrente o avanzo">corrente o avanzo</td><td class="n" data-v="13">13</td><td data-v="Protezione civile">Protezione civile</td><td data-v="non si può">non si può</td></tr><tr><td data-v="Cornicione pericolante">🚧 Cornicione pericolante</td><td data-v="Opera">Opera</td><td data-v="tutte e quattro">tutte e quattro</td><td class="n" data-v="18">18</td><td data-v="Uffici e amministrazione">Uffici e amministrazione</td><td data-v="non si può">non si può</td></tr><tr><td data-v="Assistenza per due alunni con disabilità">🧩 Assistenza per due alunni con disabilità</td><td data-v="Ogni anno">Ogni anno</td><td data-v="solo corrente">solo corrente</td><td class="n" data-v="2.5">2,5 l'anno</td><td data-v="Servizi sociali e famiglie">Servizi sociali e famiglie</td><td data-v="non si può">non si può</td></tr><tr><td data-v="Rinnovo del contratto nazionale">✍️ Rinnovo del contratto nazionale</td><td data-v="Ogni anno">Ogni anno</td><td data-v="solo corrente">solo corrente</td><td class="n" data-v="2.5">2,5 l'anno</td><td data-v="Uffici e amministrazione">Uffici e amministrazione</td><td data-v="non si può">non si può</td></tr></tbody></table></div>
+    <h3>I Comuni veri</h3>
+    <p>Mediane dei rendiconti di 2.237 Comuni nelle tre classi di abitanti del gioco: metà spende di più, metà di meno. Rendiconti 2024 e 2025, il più recente disponibile per ogni Comune.</p>
+    <div class="scorri"><table class="ordinabile" id="t-mediane"><thead><tr><th scope="col" data-k="0" data-tipo="t"><button type="button">Euro per abitante, mediana</button></th><th scope="col" data-k="1" data-tipo="n"><button type="button">da 5.000 a 10.000</button></th><th scope="col" data-k="2" data-tipo="n"><button type="button">da 10.000 a 20.000</button></th><th scope="col" data-k="3" data-tipo="n"><button type="button">da 20.000 a 60.000</button></th></tr></thead><tbody><tr><td data-v="Tutta la spesa">Tutta la spesa</td><td class="n" data-v="1165">1.165</td><td class="n" data-v="1161">1.161</td><td class="n" data-v="1239">1.239</td></tr><tr><td data-v="di cui investimenti">di cui investimenti</td><td class="n" data-v="309">309</td><td class="n" data-v="288">288</td><td class="n" data-v="279">279</td></tr><tr><td data-v="Entrate correnti">Entrate correnti</td><td class="n" data-v="852">852</td><td class="n" data-v="882">882</td><td class="n" data-v="996">996</td></tr><tr><td data-v="Avanzo libero">Avanzo libero</td><td class="n" data-v="89">89</td><td class="n" data-v="79">79</td><td class="n" data-v="61">61</td></tr><tr><td data-v="Debito per mutui e prestiti">Debito per mutui e prestiti</td><td class="n" data-v="137">137</td><td class="n" data-v="158">158</td><td class="n" data-v="217">217</td></tr><tr><td data-v="Strade e trasporti">Strade e trasporti</td><td class="n" data-v="98">98</td><td class="n" data-v="92">92</td><td class="n" data-v="100">100</td></tr><tr><td data-v="Protezione civile">Protezione civile</td><td class="n" data-v="1">1</td><td class="n" data-v="1">1</td><td class="n" data-v="1">1</td></tr><tr><td data-v="Servizi sociali e famiglie">Servizi sociali e famiglie</td><td class="n" data-v="133">133</td><td class="n" data-v="148">148</td><td class="n" data-v="187">187</td></tr><tr><td data-v="Rate dei mutui">Rate dei mutui</td><td class="n" data-v="28">28</td><td class="n" data-v="27">27</td><td class="n" data-v="31">31</td></tr><tr><td data-v="Uffici e amministrazione">Uffici e amministrazione</td><td class="n" data-v="316">316</td><td class="n" data-v="287">287</td><td class="n" data-v="296">296</td></tr><tr><td data-v="Polizia locale">Polizia locale</td><td class="n" data-v="37">37</td><td class="n" data-v="40">40</td><td class="n" data-v="48">48</td></tr><tr><td data-v="Scuola">Scuola</td><td class="n" data-v="131">131</td><td class="n" data-v="130">130</td><td class="n" data-v="119">119</td></tr><tr><td data-v="Cultura">Cultura</td><td class="n" data-v="22">22</td><td class="n" data-v="25">25</td><td class="n" data-v="35">35</td></tr><tr><td data-v="Sport e giovani">Sport e giovani</td><td class="n" data-v="24">24</td><td class="n" data-v="26">26</td><td class="n" data-v="29">29</td></tr><tr><td data-v="Urbanistica e case">Urbanistica e case</td><td class="n" data-v="20">20</td><td class="n" data-v="23">23</td><td class="n" data-v="28">28</td></tr><tr><td data-v="Ambiente, rifiuti e acqua">Ambiente, rifiuti e acqua</td><td class="n" data-v="193">193</td><td class="n" data-v="206">206</td><td class="n" data-v="246">246</td></tr></tbody></table></div>
+    <p class="nota">Tocca i titoli delle colonne per ordinare. Fonte: <a href="https://openbdap.rgs.mef.gov.it/it/FET/Analizza" target="_blank" rel="noopener">OpenBDAP, Ragioneria Generale dello Stato</a>; popolazione ISTAT al 1° gennaio 2025 (CC BY 4.0). Dati preparati il 25/10/2026 per <a href="../../bilancio-comune/">Il bilancio del mio Comune</a>, dove trovi i numeri del tuo.</p>
+  </section>
+</div>
+<script>
+/* Tabelle ordinabili: un clic sul titolo ordina, un secondo clic inverte. */
+document.querySelectorAll('table.ordinabile').forEach((t) => {
+  const corpo = t.tBodies[0];
+  t.querySelectorAll('th button').forEach((b) => b.addEventListener('click', () => {
+    const th = b.parentElement, k = +th.dataset.k, num = th.dataset.tipo === 'n';
+    const verso = th.getAttribute('aria-sort') === 'descending' ? 1 : th.getAttribute('aria-sort') === 'ascending' ? -1 : (num ? -1 : 1);
+    t.querySelectorAll('th').forEach((x) => x.removeAttribute('aria-sort'));
+    th.setAttribute('aria-sort', verso < 0 ? 'descending' : 'ascending');
+    const righe = [...corpo.rows].sort((a, c) => {
+      const x = a.cells[k].dataset.v, y = c.cells[k].dataset.v;
+      return (num ? x - y : x.localeCompare(y, 'it')) * verso;
+    });
+    righe.forEach((r) => corpo.appendChild(r));
+  }));
+});
+</script>
+<script type="module" src="web/gioco.js"></script>
+</body>
+</html>

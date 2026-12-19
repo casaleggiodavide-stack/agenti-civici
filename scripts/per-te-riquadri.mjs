@@ -20,6 +20,8 @@ import * as tasse from '../tasse/src/regole.js';
 import * as eletti from '../eletti/src/regole.js';
 import * as tari from '../tari/src/regole.js';
 import * as patrocinio from '../patrocinio/src/regole.js';
+import * as strade from '../strade/src/regole.js';
+import * as acqua from '../acqua/src/regole.js';
 
 const REPO = join(dirname(fileURLToPath(import.meta.url)), '..');
 const json = (rel) => JSON.parse(readFileSync(join(REPO, rel), 'utf8'));
@@ -110,6 +112,22 @@ const sigleDi = (righe) => [...new Set(righe.map((r) => r.sigla))];
 
 // ---------- avvocato pagato dallo Stato: il Consiglio dell'ordine ----------
 for (const [istat] of perTe.comuni) aggiungi(istat, segna('patrocinio', patrocinio.riquadroPerTe(istat)));
+
+// ---------- incidenti stradali (ISTAT) ----------
+{
+  const comuni = json('strade/dati/comuni.json'), confronto = json('strade/dati/confronto.json');
+  const idx = strade.indicizza(comuni, confronto);
+  perProvincia('strade', sigleDi(idx.righe), (sigla, prov) => {
+    const qui = strade.indicizza(comuni, confronto, { [sigla]: prov });
+    for (const r of idx.righe.filter((x) => x.sigla === sigla)) aggiungi(r.istat, segna('strade', strade.riquadroPerTe(strade.stradeComune(qui, r.istat))));
+  });
+}
+
+// ---------- acqua persa dalla rete (ISTAT) ----------
+{
+  const confronto = json('acqua/dati/confronto.json');
+  for (const r of json('acqua/dati/comuni.json').comuni) aggiungi(r[0], segna('acqua', acqua.riquadroPerTe(acqua.schedaComune(r, confronto))));
+}
 
 // ---------- scrittura, un file per provincia (le sigle di Per te) ----------
 const dir = join(REPO, 'per-te/dati/r');

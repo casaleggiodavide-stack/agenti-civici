@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!--icone--><link rel="icon" href="../../comune/icona-32.png" type="image/png" sizes="32x32">
+<link rel="icon" href="../../comune/marchio.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../comune/icona-180.png"><!--/icone-->
+<title>Controcorrente · Il Polpo civico</title>
+<meta name="description" content="Gioco sui fiumi: risali la corrente con il Polpo civico, raccogli i rifiuti, evita gli scarichi e aiuta i pesci a superare le briglie. Con curiosità vere e fonti.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Atkinson+Hyperlegible+Next:wght@400;600;800&family=Atkinson+Hyperlegible+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="../../comune/stile.css">
+<style>
+  .storie-testa { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 20px; align-items: center; margin: 28px 0 8px; }
+  .storie-testa .logo-polpo { width: 110px; height: 110px; }
+  .storie-testa h1 { margin: 0; font-size: var(--s4); line-height: 1; }
+  .storie-testa p { margin: 8px 0 0; color: var(--inchiostro-2); max-width: 62ch; }
+  @media (max-width: 560px) { .storie-testa { grid-template-columns: minmax(0, 1fr); } .storie-testa .logo-polpo { width: 80px; height: 80px; } }
+  .gioco { max-width: 860px; margin: 18px auto 0; }
+  .palco { position: relative; border: 1px solid var(--riga); border-radius: 6px; background: var(--fondo); overflow: hidden; touch-action: none; user-select: none; -webkit-user-select: none; }
+  .palco canvas { display: block; width: 100%; outline: none; }
+  .palco canvas:focus-visible { box-shadow: inset 0 0 0 3px var(--accento); }
+  .barra-gioco { display: flex; gap: 6px 18px; flex-wrap: wrap; align-items: baseline; justify-content: space-between; padding: 6px 2px; font-family: var(--cifre); font-size: 13px; color: var(--inchiostro-2); }
+  .barra-gioco b { font-family: var(--titoli); font-size: 22px; color: var(--inchiostro); letter-spacing: -0.02em; }
+  #vite { color: var(--accento); font-size: 18px; letter-spacing: 2px; }
+  #serie { color: var(--accento); }
+  .esito { min-height: 42px; margin: 0 0 8px; font-size: 14px; line-height: 1.35; color: var(--inchiostro-2); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .esito[data-tono="no"] { color: var(--accento); }
+  .esito[data-tono="si"] { color: var(--si); }
+  .esito[data-tono="forse"] { color: var(--forse); }
+  .velo { position: absolute; inset: 0; display: grid; place-items: center; padding: 18px; background: color-mix(in srgb, var(--fondo) 88%, transparent); overflow-y: auto; }
+  .velo[hidden] { display: none; }
+  .velo-box { max-width: 520px; text-align: left; }
+  .velo-box h2 { font-size: clamp(26px, 4vw, 38px); margin: 0 0 10px; line-height: 1.05; }
+  .velo-box p, .velo-box li { color: var(--inchiostro-2); font-size: var(--s0); }
+  .velo-box ol, .velo-box ul { padding-left: 18px; display: grid; gap: 6px; }
+  .velo-box .btn { margin: 8px 10px 0 0; }
+  #fine-punti { font-family: var(--titoli); font-size: clamp(48px, 9vw, 80px); line-height: 1; color: var(--accento); display: block; }
+  #fine-errori { max-height: 40vh; overflow-y: auto; }
+  .regole-gioco { max-width: 860px; margin: 48px auto 0; padding-top: 24px; border-top: 2px solid var(--inchiostro); }
+  .regole-gioco h2 { font-size: clamp(26px, 3.8vw, 38px); margin: 0 0 10px; }
+  .regole-gioco p { color: var(--inchiostro-2); }
+  .regole-gioco .scorri { overflow-x: auto; }
+  .ordinabile { width: 100%; border-collapse: collapse; font-size: var(--s0); }
+  .ordinabile th { text-align: left; border-bottom: 1px solid var(--inchiostro-3); padding: 0; white-space: nowrap; }
+  .ordinabile th button { all: unset; cursor: pointer; display: block; padding: 8px 10px 8px 0; font-family: var(--cifre); font-size: 11.5px; letter-spacing: .04em; color: var(--inchiostro-3); }
+  .ordinabile th button:focus-visible { outline: 2px solid var(--accento); }
+  .ordinabile th[aria-sort] button { color: var(--inchiostro); }
+  .ordinabile th[aria-sort="descending"] button::after { content: " ↓"; color: var(--accento); }
+  .ordinabile th[aria-sort="ascending"] button::after { content: " ↑"; color: var(--accento); }
+  .ordinabile td { padding: 7px 10px 7px 0; border-bottom: 1px solid var(--riga-tenue); color: var(--inchiostro-2); vertical-align: top; }
+  .ordinabile td:first-child { color: var(--inchiostro); font-weight: 600; }
+  .schede-giochi { list-style: none; padding: 0; margin: 26px 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 14px; }
+  .schede-giochi a { display: grid; grid-template-columns: 46px minmax(0, 1fr); gap: 14px; padding: 18px; background: var(--carta); border: 1px solid var(--riga); border-radius: 4px; text-decoration: none; color: var(--inchiostro-2); }
+  .schede-giochi a:hover { border-color: var(--accento); }
+  .schede-giochi b { display: block; font-family: var(--titoli); font-size: 21px; color: var(--inchiostro); margin-bottom: 6px; }
+  .st-polpo { width: 46px; height: 46px; overflow: visible; }
+  .regole-gioco ol.lista { padding-left: 20px; display: grid; gap: 8px; color: var(--inchiostro-2); }
+  .palco-truffa { padding: 16px; touch-action: auto; }
+  .palco-truffa .velo { position: relative; inset: auto; background: none; padding: 6px 0; display: block; }
+  .palco-truffa .velo[hidden], .tavolo[hidden] { display: none; }
+  .tavolo { display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: 14px; align-items: start; margin-top: 6px; }
+  .tavolo .logo-polpo { width: 76px; height: 76px; overflow: visible; transition: transform .2s; }
+  .tavolo .logo-polpo.contento { animation: salta .5s ease; }
+  .tavolo .logo-polpo.triste { animation: scuoti .5s ease; }
+  @keyframes salta { 40% { transform: translateY(-14px) scale(1.05); } }
+  @keyframes scuoti { 20%, 60% { transform: rotate(-9deg); } 40%, 80% { transform: rotate(9deg); } }
+  .mazzo { position: relative; }
+  .carta { position: relative; background: var(--foglio, #fff); color: var(--foglio-inchiostro, #1d1f24); border-radius: 18px; padding: 16px 18px 22px; box-shadow: 0 18px 40px -20px rgba(0,0,0,.6); touch-action: pan-y; user-select: none; -webkit-user-select: none; cursor: grab; outline: none; overflow: hidden; }
+  .carta:focus-visible { box-shadow: 0 0 0 3px var(--accento); }
+  .carta.entra { animation: entra .28s ease; }
+  .carta.esce { transition: transform .35s ease, opacity .35s; }
+  .carta.esce.a-sinistra { transform: translateX(-30px) rotate(-3deg); }
+  .carta.esce.a-destra { transform: translateX(30px) rotate(3deg); }
+  @keyframes entra { from { transform: translateY(18px) scale(.97); opacity: 0; } }
+  .carta[data-verso="truffa"] { box-shadow: 0 0 0 3px var(--accento); }
+  .carta[data-verso="affidabile"] { box-shadow: 0 0 0 3px var(--si); }
+  .carta-testa { display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; font-size: 13px; color: #5d6270; margin-bottom: 8px; }
+  .carta-icona { font-size: 18px; }
+  .carta-canale { font-family: var(--cifre); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; }
+  .carta-mittente { font-weight: 700; color: #1d1f24; overflow-wrap: anywhere; }
+  .carta-testo { margin: 0; font-size: 17px; line-height: 1.45; overflow-wrap: anywhere; }
+  .carta-tempo { position: absolute; left: 0; right: 0; bottom: 0; height: 5px; background: #e3e1da; }
+  .carta-tempo i { display: block; height: 100%; width: 100%; background: var(--accento); }
+  .carta-timbro { position: absolute; top: 14px; right: 14px; font-family: var(--cifre); font-weight: 700; font-size: 14px; letter-spacing: .12em; padding: 4px 10px; border: 3px solid currentColor; border-radius: 6px; transform: rotate(8deg); opacity: 0; }
+  .carta.esce .carta-timbro { opacity: 1; color: var(--accento); }
+  .scelte { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
+  .scelte[hidden] { display: none; }
+  .scelte .btn { justify-content: center; padding: 14px 10px; font-size: 13px; }
+  #no { border-color: var(--accento); color: var(--accento); }
+  #si { border-color: var(--si); color: var(--si); }
+  .spiega { margin-top: 14px; padding: 16px 18px; background: var(--carta); border: 1px solid var(--riga); border-radius: 8px; }
+  .spiega[hidden] { display: none; }
+  #spiega-titolo { margin: 0 0 6px; font-family: var(--titoli); font-size: 22px; }
+  #spiega-titolo[data-tono="si"] { color: var(--si); }
+  #spiega-titolo[data-tono="no"] { color: var(--accento); }
+  .spiega p, .spiega li { color: var(--inchiostro-2); font-size: var(--s0); }
+  .spiega ul { padding-left: 18px; margin: 4px 0 0; display: grid; gap: 4px; }
+  .spiega-et { font-family: var(--cifre); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--inchiostro-3) !important; margin: 10px 0 0; }
+  #spiega-fonte { font-size: 13px; margin: 10px 0 0; }
+  .finestra { color-scheme: light; background: var(--foglio, #fff); color: var(--foglio-inchiostro, #1d1f24); border-radius: 12px; overflow: hidden; box-shadow: 0 18px 40px -20px rgba(0,0,0,.6); }
+  .finestra-barra { display: flex; gap: 10px; align-items: center; padding: 8px 12px; background: #e3e1da; font-size: 12.5px; color: #5d6270; }
+  .pallini i { display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: #c9c5bc; margin-right: 4px; }
+  .indirizzo { flex: 1; background: #fff; border-radius: 999px; padding: 3px 12px; font-family: var(--cifre); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .negozio-testa { display: flex; justify-content: space-between; align-items: center; padding: 10px 16px; background: #1d1f24; color: #fff; }
+  .negozio-testa span { font-family: var(--cifre); font-size: 11px; letter-spacing: .14em; background: #ff4a36; color: #0b0b0a; padding: 3px 8px; border-radius: 4px; }
+  .negozio-corpo { padding: 16px; display: grid; gap: 14px; }
+  .negozio-corpo h3 { margin: 0; font-size: 20px; color: #1d1f24; }
+  .prodotto { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 14px; align-items: start; }
+  .foto-prodotto { aspect-ratio: 1; display: grid; place-items: center; font-size: 56px; background: #f4f2ec; border-radius: 10px; }
+  .prezzo { font-family: var(--titoli); font-size: 30px; margin: 4px 0 8px; color: #1d1f24; }
+  .etichette { display: flex; flex-wrap: wrap; gap: 6px; }
+  .etichetta, .voce { all: unset; cursor: pointer; position: relative; font-size: 13.5px; padding: 6px 10px; border: 1.5px dashed #c9c5bc; border-radius: 8px; color: #1d1f24; background: #fff; }
+  .etichetta:focus-visible, .voce:focus-visible { outline: 3px solid var(--accento); }
+  .etichetta.conto { color: #c2362b; font-weight: 700; }
+  .etichetta.vista, .voce.vista { border: 2px solid #ff4a36; background: #fdecea; }
+  .etichetta.falso { border-style: solid; border-color: #9aa1ae; opacity: .7; }
+  .bollino { position: absolute; top: -9px; right: -6px; font-family: var(--cifre); font-size: 10px; letter-spacing: .06em; background: #ff4a36; color: #0b0b0a; padding: 1px 6px; border-radius: 999px; }
+  .opzioni { display: grid; gap: 6px; }
+  .opzione { display: flex; gap: 8px; align-items: center; padding: 8px 10px; border: 1px solid #e3e1da; border-radius: 8px; font-size: 14.5px; color: #1d1f24; cursor: pointer; }
+  .opzione b { margin-left: auto; font-family: var(--cifre); font-size: 13px; }
+  .opzione input { width: 20px; height: 20px; accent-color: #1d1f24; }
+  .scelta { padding: 12px; border-radius: 10px; background: #fff4d6; color: #1d1f24; display: grid; gap: 8px; justify-items: start; }
+  .scelta p { margin: 0; font-weight: 700; }
+  .scelta .grande { all: unset; cursor: pointer; background: #16734a; color: #fff; font-weight: 700; padding: 12px 18px; border-radius: 10px; font-size: 16px; }
+  .scelta .piccolo { all: unset; cursor: pointer; color: #5d6270; font-size: 12px; text-decoration: underline; }
+  .scelta .grande:focus-visible, .scelta .piccolo:focus-visible { outline: 3px solid var(--accento); }
+  .scelta-fatta { margin: 0; font-size: 14px; color: #5d6270; }
+  .cassa { justify-self: start; }
+  .riepilogo { width: 100%; border-collapse: collapse; font-size: 15px; color: #1d1f24; }
+  .riepilogo td { padding: 6px 0; border-bottom: 1px solid #e3e1da; }
+  .riepilogo td.n { text-align: right; font-family: var(--cifre); white-space: nowrap; padding-left: 10px; }
+  .riepilogo .tot td { font-weight: 800; font-size: 17px; border-bottom: 0; }
+  .nota-abb { margin: 0; color: #c2362b; font-size: 13.5px; }
+  .azioni-cassa { display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between; }
+  .esito-negozio { margin-top: 6px; }
+  .esito-negozio[hidden] { display: none; }
+  .esito-negozio h2 { font-size: clamp(24px, 3.6vw, 34px); margin: 0 0 8px; }
+  #esito-lista { list-style: none; padding: 0; display: grid; gap: 10px; margin: 14px 0; }
+  #esito-lista li { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 8px; padding: 12px; background: var(--carta); border: 1px solid var(--riga); border-radius: 8px; color: var(--inchiostro-2); font-size: var(--s0); }
+  #esito-lista li b { color: var(--inchiostro); }
+  .segno { font-family: var(--cifre); font-size: 20px; font-weight: 700; text-align: center; }
+  #esito-lista li[data-esito="evitata"] .segno, #esito-lista li[data-esito="scoperta"] .segno { color: var(--si); }
+  #esito-lista li[data-esito="caduto"] .segno { color: var(--accento); }
+  #esito-lista small { color: var(--inchiostro-3); }
+  /* premi, sfide e sorprese (giochi/comune/premi.js) */
+  .barra-gioco .suono { all: unset; cursor: pointer; font-size: 12px; color: var(--inchiostro-3); padding: 2px 6px; border: 1px solid var(--riga); border-radius: 999px; }
+  .barra-gioco .suono:focus-visible { outline: 2px solid var(--accento); }
+  #fase { color: var(--forse); }
+  #scudo { color: var(--forse); font-size: 16px; }
+  #scudo[hidden] { display: none; }
+  .scelta-partita { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 12px; }
+  .scelta-partita .btn { margin: 0; }
+  .scelta-partita small { color: var(--inchiostro-3); flex-basis: 100%; }
+  .banner-sfida { padding: 10px 14px; border: 2px solid var(--forse); border-radius: 8px; color: var(--inchiostro) !important; }
+  .banner-sfida b { color: var(--forse); font-size: 1.15em; }
+  .vicino { font-size: 14px !important; margin: 6px 0; }
+  .vicino b { color: var(--inchiostro); }
+  .titolo-polpo { font-family: var(--titoli); font-size: clamp(22px, 3.4vw, 30px); color: var(--inchiostro) !important; margin: 6px 0 4px; line-height: 1.1; }
+  .sfida-esito { font-weight: 700; margin: 4px 0; }
+  .sfida-esito.si { color: var(--si) !important; }
+  .sfida-esito.no { color: var(--accento) !important; }
+  .medaglie-nuove .medaglia { display: inline-block; margin: 4px 6px 0 0; padding: 4px 10px; border: 1px solid var(--forse); border-radius: 999px; color: var(--inchiostro); font-size: 14px; animation: medaglia .6s ease both; }
+  @keyframes medaglia { from { transform: scale(.4) rotate(-12deg); opacity: 0; } 70% { transform: scale(1.12); } }
+  details.medaglie { margin: 10px 0 0; font-size: 14px; }
+  details.medaglie summary { cursor: pointer; color: var(--inchiostro-2); font-family: var(--cifre); font-size: 12.5px; letter-spacing: .04em; }
+  details.medaglie ul { list-style: none; padding: 0; margin: 8px 0 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(210px, 100%), 1fr)); gap: 6px; }
+  details.medaglie li { padding: 6px 10px; border: 1px dashed var(--riga); border-radius: 8px; color: var(--inchiostro-3); filter: grayscale(1); opacity: .7; }
+  details.medaglie li.presa { border: 1px solid var(--forse); color: var(--inchiostro); filter: none; opacity: 1; }
+  details.medaglie small { display: block; font-size: 12px; color: var(--inchiostro-3); }
+  .annuncio-grande { position: absolute; left: 50%; top: 34%; z-index: 5; transform: translate(-50%, -50%); width: max-content; max-width: 92%; text-align: center; pointer-events: none;
+    font-family: var(--titoli); font-weight: 800; font-size: clamp(22px, 4.4vw, 40px); line-height: 1.05; color: var(--forse); text-shadow: 0 3px 0 var(--fondo), 0 0 24px var(--fondo);
+    animation: annuncio 1.4s ease both; }
+  @keyframes annuncio { 0% { transform: translate(-50%, -50%) scale(.6); opacity: 0; } 15% { transform: translate(-50%, -50%) scale(1.08); opacity: 1; } 25% { transform: translate(-50%, -50%) scale(1); } 80% { opacity: 1; } 100% { transform: translate(-50%, -64%); opacity: 0; } }
+  .coriandoli { position: fixed; inset: 0; pointer-events: none; z-index: 50; overflow: hidden; }
+  .coriandoli i { position: absolute; width: 8px; height: 12px; border-radius: 2px; animation: coriandolo 1.2s cubic-bezier(.2,.7,.4,1) forwards; }
+  @keyframes coriandolo { to { transform: translate(var(--dx), calc(var(--dy) + 160px)) rotate(var(--r)); opacity: 0; } }
+  .stelle { color: var(--forse); letter-spacing: 2px; }
+  .record-gioco { display: block; margin-top: 8px; font-family: var(--cifre); font-size: 12px; color: var(--forse); }
+  .classifica { margin: 14px 0 6px; padding: 14px 16px; background: var(--carta); border: 1px solid var(--riga); border-radius: 8px; }
+  .titolo-classifica { font-family: var(--titoli); font-size: 22px; color: var(--inchiostro) !important; margin: 0 0 8px; }
+  .schede-classifica { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
+  .schede-classifica button { all: unset; cursor: pointer; font-family: var(--cifre); font-size: 12px; letter-spacing: .04em; padding: 5px 12px; border: 1px solid var(--riga); border-radius: 999px; color: var(--inchiostro-2); }
+  .schede-classifica button[aria-selected="true"] { border-color: var(--forse); color: var(--inchiostro); }
+  .schede-classifica button:focus-visible, .link:focus-visible { outline: 2px solid var(--accento); }
+  ol.podio { list-style: none; padding: 0 !important; margin: 0; display: grid; gap: 2px !important; }
+  ol.podio li { display: grid; grid-template-columns: 34px minmax(0, 1fr) auto; gap: 8px; align-items: baseline; padding: 6px 8px; border-radius: 6px; }
+  ol.podio li:nth-child(-n+3) .pos { color: var(--forse); }
+  ol.podio li.mio { background: color-mix(in srgb, var(--forse) 16%, transparent); }
+  ol.podio .pos { font-family: var(--cifre); font-size: 13px; color: var(--inchiostro-3); }
+  ol.podio .chi { color: var(--inchiostro); overflow-wrap: anywhere; }
+  ol.podio small { color: var(--inchiostro-3); font-size: 12px; }
+  ol.podio b { font-family: var(--cifre); color: var(--inchiostro); }
+  .invito-classifica label { display: grid; gap: 4px; font-size: 14px; color: var(--inchiostro-2); max-width: 320px; }
+  .invito-classifica select { font: inherit; font-size: 16px; padding: 6px 8px; background: var(--fondo); color: var(--inchiostro); border: 1px solid var(--riga); border-radius: 6px; }
+  .nome-classifica b { color: var(--forse); }
+  .link { all: unset; cursor: pointer; color: var(--accento); text-decoration: underline; }
+  #in-testa[hidden] { display: none; }
+  @media (prefers-reduced-motion: reduce) { .annuncio-grande { animation-duration: 2s; animation-name: annuncio-piano; } @keyframes annuncio-piano { 0%, 100% { opacity: 0; } 10%, 85% { opacity: 1; } } .medaglie-nuove .medaglia { animation: none; } }
+  @media (max-width: 560px) { .tavolo { grid-template-columns: minmax(0, 1fr); } .tavolo .logo-polpo { width: 56px; height: 56px; } .carta-testo { font-size: 16px; } .prodotto { grid-template-columns: 76px minmax(0, 1fr); } .foto-prodotto { font-size: 40px; } .prezzo { font-size: 24px; } }
+</style>
+</head>
+<body>
+<div class="max">
+  <div class="banda-sostieni"><span><a href="../../">← Il Polpo civico</a> · <a href="../../giochi/">Gioca con il Polpo</a></span><span>Promosso dall'<a href="https://www.gianrobertocasaleggio.com/" target="_blank" rel="noopener">Associazione Gianroberto Casaleggio</a></span></div>
+  <header class="storie-testa">
+    <svg class="logo-polpo" viewBox="-300 -300 600 600" aria-hidden="true"><g transform="rotate(-315)"><path class="pm-arto" d="M70 0 C112 -42 140 40 182 0"/><g transform="translate(226 0)"><circle class="pm-st" r="58"/><path class="pm-ic" transform="rotate(315) scale(2.6) translate(-12 -12)" d="M17 7.5 A6.2 6.2 0 1 0 17 16.5 M5 10.5 H13 M5 13.5 H13"/></g></g><g transform="rotate(-270)"><path class="pm-arto" d="M70 0 C112 -42 140 40 182 0"/><g transform="translate(226 0)"><circle class="pm-st" r="58"/><path class="pm-ic" transform="rotate(270) scale(2.6) translate(-12 -12)" d="M5 19 L9 18 L19 8 L16 5 L6 15 Z M14 7 L17 10"/></g></g><g transform="rotate(-225)"><path class="pm-arto" d="M70 0 C112 -42 140 40 182 0"/><g transform="translate(226 0)"><circle class="pm-st" r="58"/><path class="pm-ic" transform="rotate(225) scale(2.6) translate(-12 -12)" d="M12 3 V21 M12 5 H17.5 L20 7.5 L17.5 10 H12 M12 12 H6.5 L4 14.5 L6.5 17 H12"/></g></g><g transform="rotate(-180)"><path class="pm-arto" d="M70 0 C112 -42 140 40 182 0"/><g transform="translate(226 0)"><circle class="pm-st" r="58"/><path class="pm-ic" transform="rotate(180) scale(2.6) translate(-12 -12)" d="M12 3 L19 6 V11 C19 16 15.5 19 12 21 C8.5 19 5 16 5 11 V6 Z M9 12 L11 14 L15 10"/></g></g><g transform="rotate(-135)"><path class="pm-arto" d="M70 0 C112 -42 140 40 182 0"/><g transform="translate(226 0)"><circle class="pm-st" r="58"/><path class="pm-ic" transform="rotate(135) scale(2.6) translate(-12 -12)" d="M4 20 H20 M7 20 V13 M11 20 V8 M15 20 V11 M19 20 V5"/></g></g><g transform="rotate(-90)"><path class="pm-arto" d="M70 0 C112 -42 140 40 182 0"/><g transform="translate(226 0)"><circle class="pm-st" r="58"/><path class="pm-ic" transform="rotate(90) scale(2.6) translate(-12 -12)" d="M10.5 4 A6.5 6.5 0 1 0 10.5 17 A6.5 6.5 0 1 0 10.5 4 Z M15.5 15.5 L20 20"/></g></g><g transform="rotate(-45)"><path class="pm-arto" d="M70 0 C112 -42 140 40 182 0"/><g transform="translate(226 0)"><circle class="pm-st" r="58"/><path class="pm-ic" transform="rotate(45) scale(2.6) translate(-12 -12)" d="M5 4 H15 L19 8 V20 H5 Z M8 13 L11 16 L16 10"/></g></g><g transform="rotate(0)"><path class="pm-arto pm-attivo" d="M70 0 C112 -42 140 40 182 0"/><g transform="translate(226 0)"><circle class="pm-st pm-attivo" r="58"/><path class="pm-ic pm-attivo" transform="rotate(0) scale(2.6) translate(-12 -12)" d="M12 20 V11 M12 13 C12 8 8.5 6 5 6 C5 10 8 13 12 13 M12 11 C12 7 15 5 19 5 C19 9 16 11 12 11"/></g></g><g class="pm-testa" transform="scale(1.25)"><path class="pm-corpo" d="M-82 34 C-104 -96 104 -96 82 34 C64 64 -64 64 -82 34 Z"/><circle class="pm-lente" cx="-26" cy="-6" r="22"/><circle class="pm-lente" cx="26" cy="-6" r="22"/><path class="pm-lente" d="M-4 -6 H4"/><circle class="pm-occhio" cx="-26" cy="-4" r="8"/><circle class="pm-occhio" cx="26" cy="-4" r="8"/></g></svg>
+    <div>
+      <div class="occhiello">Gioca con il Polpo · braccio 8, Si prende cura dei luoghi</div>
+      <h1>Controcorrente</h1>
+      <p>Dalla foce alla sorgente, a bracciate: otto braccia per i rifiuti, una scala per i pesci, e la corrente che ti riporta indietro.</p>
+    </div>
+  </header>
+  <style>
+  :root { --cc-acqua: #17283F; }
+  .palco-cc { touch-action: auto; min-height: 380px; }
+  .palco-cc canvas { touch-action: none; cursor: crosshair; }
+  .palco-cc[data-velo="1"] canvas { position: absolute; inset: 0; pointer-events: none; }
+  .palco-cc[data-velo="1"] .velo-lungo { position: relative; inset: auto; overflow: visible; min-height: 460px; }
+  .velo-lungo, .velo-carta { z-index: 2; }
+  .velo-carta { background: color-mix(in srgb, var(--fondo) 62%, transparent); padding: 12px; }
+  .carta-fiume { max-width: 460px; padding: 18px 20px 20px; background: var(--carta); border: 1px solid var(--riga); border-radius: 10px; }
+  .carta-fiume h2 { font-size: clamp(24px, 4vw, 32px); }
+  .carta-fiume p { margin: 0 0 10px; }
+  .carta-fiume .tema { font-family: var(--cifre); font-size: 12px; letter-spacing: .04em; color: var(--forse); }
+  .carta-fiume .poi { color: var(--inchiostro); font-weight: 600; }
+  .carta-fiume .fonti-carta { font-size: 13px; }
+  .percorso { list-style: none; display: grid; grid-template-columns: 1600fr 1800fr 2250fr 2250fr 2250fr; gap: 4px; margin: 2px 0 6px; padding: 0; }
+  .percorso li { --q: 0%; position: relative; padding-top: 9px; font-family: var(--cifre); font-size: 11px; color: var(--inchiostro-3); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .percorso li::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 5px; border-radius: 3px; background: linear-gradient(90deg, var(--accento) var(--q), var(--riga) var(--q)); }
+  .percorso li[aria-current] { color: var(--inchiostro); font-weight: 600; }
+  .barra-cc { align-items: center; }
+  .gioco .barra-cc #serie { min-width: 12ch; }
+  .gioco .barra-cc + .percorso + .esito { min-height: 0; height: 2.7em; }
+  #t-stato th:nth-child(n+2) button { text-align: right; padding-right: 14px; }
+  .barra-cc .suono { min-height: 44px; min-width: 44px; box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; padding: 2px 12px; }
+  .barra-cc .comandi { display: inline-flex; gap: 6px; }
+  .velo-box .btn { min-height: 44px; }
+  .legenda { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr)); gap: 8px 18px; padding: 0; margin: 12px 0; list-style: none; color: var(--inchiostro-2); }
+  .legenda b { color: var(--inchiostro); }
+  .regole-gioco td.n { text-align: right; font-family: var(--cifre); white-space: nowrap; padding-right: 14px; }
+  .fatti { list-style: none; padding: 0; display: grid; gap: 14px; }
+  .fatti li { padding: 14px 16px; border: 1px solid var(--riga); border-radius: 8px; }
+  .fatti h3 { margin: 0 0 4px; font-size: 20px; }
+  .fatti p { margin: 0 0 6px; }
+  .fatti small { color: var(--inchiostro-3); }
+  .fatti small a { color: var(--inchiostro-2); }
+  @media (max-width: 560px) { .barra-cc { display: grid; grid-template-columns: 1.1fr 1fr 1fr 1fr; gap: 2px 8px; align-items: end; } .barra-cc > span { font-size: 12px; } .barra-cc b { display: block; font-size: 20px; line-height: 1.1; } .barra-cc #vite { font-size: 17px; letter-spacing: 1px; } .barra-cc #serie { grid-column: 1 / 3; align-self: center; white-space: nowrap; } .barra-cc .comandi { grid-column: 3 / 5; justify-self: end; } .barra-cc .suono { padding: 2px 10px; white-space: nowrap; } .carta-fiume { padding: 14px 14px 16px; } .percorso li { font-size: 10px; } }
+</style>
+  <section class="gioco" aria-labelledby="t-gioco">
+    <h2 id="t-gioco" class="sr-only">Il gioco</h2>
+    <div class="barra-gioco barra-cc"><span>Punti <b id="punti">0</b></span><span>Luce <b id="tempo">210</b></span><span id="vite" role="img" aria-label="3 vite su 3">♥♥♥</span><span>Braccia <b id="carico">0/8</b></span><span id="serie"></span><span class="comandi"><button type="button" class="suono" id="pausa">Pausa</button><button type="button" class="suono" id="suono" aria-pressed="true">🔊 Suono</button></span></div>
+    <ol class="percorso" id="percorso" aria-label="Il percorso"><li>Foce</li><li>Pianura</li><li>Città</li><li>Collina</li><li>Montagna</li></ol>
+    <p class="esito" id="esito" aria-live="polite"></p>
+    <div class="palco palco-cc" data-velo="1">
+      <canvas id="tela" tabindex="0" role="application" aria-label="Il fiume visto dall'alto, con la sorgente in alto. Frecce o W A S D per una bracciata in quella direzione, spazio per una bracciata in avanti, P per la pausa. I messaggi sopra il gioco raccontano quello che succede."></canvas>
+      <div class="velo velo-lungo" id="apertura"><div class="velo-box">
+        <h2>Controcorrente</h2>
+        <p>Il Polpo risale un fiume, dalla foce alla sorgente, prima che faccia buio.</p>
+        <ol>
+          <li><b>Ogni tocco è una bracciata</b> verso quel punto. Se tocchi quando l'anello intorno al Polpo diventa d'oro, vai più forte.</li>
+          <li><b>Raccogli i rifiuti</b>: hai otto braccia. Lasciali nelle <b>ceste verdi</b> sulle rive: più ne porti insieme, più valgono.</li>
+          <li><b>Evita</b> l'acqua degli scarichi, che toglie una vita, e le reti, che ti bloccano. Il triangolo avvisa prima che uno scarico riparta.</li>
+          <li><b>Guida i pesci</b>: ti seguono fino alla scala accanto alla briglia.</li>
+        </ol>
+        <p><small>Con la tastiera: frecce o W A S D, anche due insieme; spazio in avanti; P mette in pausa. Se tieni premuto, il Polpo continua da solo.</small></p>
+        <div class="scelta-partita"><button type="button" class="btn btn-primario" id="gioca">Gioca</button><button type="button" class="btn" id="gioca-giorno">Sfida del giorno</button><small>La sfida del giorno è lo stesso fiume per tutti, oggi: confrontati con chi vuoi.</small></div>
+        <div id="premi"></div>
+        <p class="vicino" id="in-testa" hidden></p>
+      </div></div>
+      <div class="velo velo-carta" id="carta" hidden><div class="velo-box carta-fiume" role="dialog" aria-labelledby="carta-titolo">
+        <p class="tema" id="carta-tema"></p>
+        <h2 id="carta-titolo"></h2>
+        <p id="carta-testo"></p>
+        <p class="fonti-carta" id="carta-fonti"></p>
+        <p class="poi" id="carta-poi"></p>
+        <button type="button" class="btn btn-primario" id="riparti">Riparti</button>
+      </div></div>
+      <div class="velo velo-lungo" id="fine" hidden><div class="velo-box" role="dialog" aria-labelledby="t-fine">
+        <h2 id="t-fine">Fine della risalita</h2>
+        <p><span id="fine-punti">0</span> <span id="fine-dettaglio"></span></p>
+        <div id="fine-premi"></div>
+        <div id="fine-classifica" class="classifica" hidden></div>
+        <button type="button" class="btn btn-primario" id="rigioca">Gioca ancora</button><button type="button" class="btn" id="condividi">Sfida un amico</button>
+        <p><b>Cosa ti ha fermato</b></p>
+        <ul id="fine-errori"></ul>
+        <p id="fine-fatto"></p>
+        <p><small>Nel tuo fiume c'è qualcosa che non va? <a href="../../segnalazioni/">Prepara la segnalazione con il Polpo</a> oppure guarda <a href="https://www.fiumipuliti.it/" target="_blank" rel="noopener">Fiumi Puliti</a>, dove i cittadini misurano la qualità dell'acqua.</small></p>
+      </div></div>
+    </div>
+  </section>
+
+  <section class="regole-gioco" aria-labelledby="t-regole">
+    <div class="occhiello">I dati del gioco</div>
+    <h2 id="t-regole">Cosa c'è di vero in questo fiume</h2>
+    <p>Il fiume è inventato e cambia a ogni partita. Le curiosità fra un tratto e l'altro sono vere: ognuna ha la sua fonte, letta il 19 dicembre 2026.</p>
+    <ul class="fatti"><li><h3>I fiumi piccoli contano</h3><p>Secondo uno studio del 2021, l&#x27;80% della plastica che i fiumi portano in mare passa da più di 1.000 fiumi. E i piccoli fiumi di città sono fra i più inquinanti.</p><small>Fonti: <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8087412/" target="_blank" rel="noopener">Meijer e altri, Science Advances, 30 aprile 2021 (testo completo su PubMed Central)</a>.</small></li><li><h3>Meno della metà sta bene</h3><p>Su 6.876 tratti di fiume italiani censiti, 2.973 sono in stato ecologico buono o elevato: il 43%. Fra tutte le acque, la pressione più diffusa è quella sparsa sul territorio, soprattutto agricola.</p><small>Fonti: <a href="https://www.isprambiente.gov.it/files2026/pubblicazioni/rapporti/rapporto-427_26.pdf" target="_blank" rel="noopener">ISPRA, Lo stato delle acque in Italia, Rapporto 427/2026 (tabella 4.5 e paragrafo 4.3)</a>; <a href="https://www.isprambiente.gov.it/it/istituto-informa/comunicati-stampa/anno-2026-1/lo-stato-delle-acque-in-italia" target="_blank" rel="noopener">ISPRA, comunicato sul Rapporto «Lo stato delle acque in Italia», 2026</a>.</small></li><li><h3>Vedi uno scarico strano?</h3><p>Schiuma, colore insolito, pesci morti: se succede adesso chiama il 112. I Carabinieri forestali rispondono al 1515. ARPA fa i controlli tecnici: i suoi contatti cambiano da Regione a Regione. Segna luogo, ora e, da lontano, fai una foto.</p><small>Fonti: <a href="https://www.arpa.piemonte.it/scheda-informativa/112-numero-unico-per-emergenze-ambientali" target="_blank" rel="noopener">Arpa Piemonte, 112: numero unico per le emergenze ambientali</a>; <a href="https://www.arpalombardia.it/emergenze/emergenze-ambientali/" target="_blank" rel="noopener">ARPA Lombardia, Emergenze ambientali</a>; <a href="https://www.arpae.it/it/notizie/incendi-nei-boschi-dal-25-giugno-stato-di-grave-pericolosita" target="_blank" rel="noopener">Arpae Emilia-Romagna, notizia con il numero 1515 dei Carabinieri forestali</a>.</small></li><li><h3>Una briglia è un muro</h3><p>Briglie, traverse e dighe spezzano il fiume: i pesci restano divisi in gruppi piccoli e fragili. I passaggi per pesci servono a farli risalire. Entro il 2030 l&#x27;Unione europea vuole liberare almeno 25.000 km di fiumi.</p><small>Fonti: <a href="https://www.isprambiente.gov.it/files2023/eventi/trota-mediterranea/lg_v1_20230515.pdf" target="_blank" rel="noopener">ISPRA e altri, Linee guida nazionali per la trota mediterranea, progetto LIFE STREAMS, 2023</a>; <a href="https://environment.ec.europa.eu/topics/nature-and-biodiversity/nature-restoration-regulation_en" target="_blank" rel="noopener">Commissione europea, regolamento sul ripristino della natura</a>.</small></li><li><h3>Nessuno lo sa di preciso</h3><p>Girano cifre esatte, ma chi studia i rifiuti in mare dice che i dati affidabili sono pochi: dipende da luce, calore, onde e spessore. La plastica si spezza in pezzi sempre più piccoli, senza sparire del tutto.</p><small>Fonti: <a href="https://blog.marinedebris.noaa.gov/node/372" target="_blank" rel="noopener">NOAA Marine Debris Program, The Mystery of How Long Until It&#x27;s Gone, 2020</a>; <a href="https://oceanservice.noaa.gov/facts/degrade.html" target="_blank" rel="noopener">NOAA National Ocean Service, How long does it take for trash to biodegrade?</a>.</small></li></ul>
+    <h3>Come stanno i fiumi italiani</h3>
+    <p>Stato o potenziale ecologico dei 6.876 corpi idrici fluviali italiani, cioè i tratti in cui sono divisi i fiumi per controllarli. Monitoraggio 2016-2021. Fonte: <a href="https://www.isprambiente.gov.it/files2026/pubblicazioni/rapporti/rapporto-427_26.pdf" target="_blank" rel="noopener">ISPRA, Lo stato delle acque in Italia, Rapporto 427/2026 (tabella 4.5 e paragrafo 4.3)</a>.</p>
+    <div class="scorri"><table class="ordinabile" id="t-stato"><thead><tr><th scope="col" data-k="0" data-tipo="n"><button type="button">Stato ecologico</button></th><th scope="col" data-k="1" data-tipo="n"><button type="button">Tratti di fiume</button></th><th scope="col" data-k="2" data-tipo="n"><button type="button">Quota</button></th></tr></thead><tbody><tr><td data-v="0">Elevato</td><td class="n" data-v="304">304</td><td class="n" data-v="304">4,4%</td></tr><tr><td data-v="1">Buono</td><td class="n" data-v="2669">2.669</td><td class="n" data-v="2669">38,8%</td></tr><tr><td data-v="2">Sufficiente</td><td class="n" data-v="2015">2.015</td><td class="n" data-v="2015">29,3%</td></tr><tr><td data-v="3">Scarso</td><td class="n" data-v="1007">1.007</td><td class="n" data-v="1007">14,6%</td></tr><tr><td data-v="4">Cattivo</td><td class="n" data-v="215">215</td><td class="n" data-v="215">3,1%</td></tr><tr><td data-v="5">Sconosciuto</td><td class="n" data-v="666">666</td><td class="n" data-v="666">9,7%</td></tr></tbody></table></div>
+    <p class="nota">Tocca i titoli delle colonne per ordinare.</p>
+    <h3>Come si contano i punti</h3>
+    <ul class="legenda">
+      <li><b>Rifiuti</b>: 10 punti per ogni braccio, più un premio che cresce con il carico. Con otto braccia piene, altri 40. Un copertone occupa due braccia.</li>
+      <li><b>Serie</b>: dopo 12 rifiuti di fila senza incidenti le consegne valgono una volta e mezza, dopo 30 il doppio.</li>
+      <li><b>Pesci</b>: 25 punti ciascuno oltre la briglia, altri 25 se passa tutto il banco.</li>
+      <li><b>Strada</b>: 50 punti a tratto. Alla sorgente 150, più 50 per ogni vita e 2 per ogni secondo di luce rimasto.</li>
+    </ul>
+    <p class="nota">La corrente è più debole vicino alle rive. Se trovi uno scarico, una rete o rifiuti in un fiume vero, non toccare niente: annota luogo e ora e <a href="../../segnalazioni/">segnala</a>. Se c'è un pericolo adesso, chiama il 112.</p>
+  </section>
+</div>
+<script>
+/* Tabelle ordinabili: un clic sul titolo ordina, un secondo clic inverte. */
+document.querySelectorAll('table.ordinabile').forEach((t) => {
+  const corpo = t.tBodies[0];
+  t.querySelectorAll('th button').forEach((b) => b.addEventListener('click', () => {
+    const th = b.parentElement, k = +th.dataset.k, num = th.dataset.tipo === 'n';
+    const verso = th.getAttribute('aria-sort') === 'descending' ? 1 : th.getAttribute('aria-sort') === 'ascending' ? -1 : (num ? -1 : 1);
+    t.querySelectorAll('th').forEach((x) => x.removeAttribute('aria-sort'));
+    th.setAttribute('aria-sort', verso < 0 ? 'descending' : 'ascending');
+    const righe = [...corpo.rows].sort((a, c) => {
+      const x = a.cells[k].dataset.v, y = c.cells[k].dataset.v;
+      return (num ? x - y : x.localeCompare(y, 'it')) * verso;
+    });
+    righe.forEach((r) => corpo.appendChild(r));
+  }));
+});
+</script>
+<script type="module" src="web/gioco.js"></script>
+</body>
+</html>

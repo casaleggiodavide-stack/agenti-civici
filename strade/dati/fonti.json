@@ -1,0 +1,37 @@
+{
+ "verificato_il": "2026-12-19",
+ "nota": "Testi vigenti letti su Normattiva il 19/12/2026, dati scaricati lo stesso giorno con User-Agent «PolpoCivico/1.0 (strumenti civici)», controllando prima il robots.txt di ogni sito. Le stesse fonti, con gli indirizzi, sono in strade/src/regole.js (FONTI).",
+ "robots": {
+  "www.istat.it": "nessun divieto",
+  "esploradati.istat.it": "nessun robots.txt (la radice rimanda alla pagina della banca dati)",
+  "www.siope.it": "nessun robots.txt (404)",
+  "www.normattiva.it": "vietati solo /ricerca/ e /mfr/ricerca/",
+  "finanzalocale.interno.gov.it": "nessun robots.txt (rimanda alla pagina della finanza locale)"
+ },
+ "dati": [
+  { "id": "incidenti", "titolo": "ISTAT, incidenti, morti e feriti per Comune, flusso 41_983, anni 2016-2025", "url": "https://esploradati.istat.it/databrowser/", "licenza": "CC BY 4.0", "note": "Nel 2024 e 2025 la fonte elenca solo i Comuni con incidenti; gli altri valgono zero. La somma dei Comuni nel 2025 è uguale al totale pubblicato: 177.207 incidenti, 2.868 morti, 237.822 feriti." },
+  { "id": "provincia", "titolo": "ISTAT, incidenti per provincia (strada, punto, ora, tipo) e persone morte e ferite per ruolo, flussi 41_269 e 41_270, anni 2021-2025", "url": "https://esploradati.istat.it/databrowser/", "licenza": "CC BY 4.0", "note": "Sardegna con le cinque province usate dall'ISTAT fino al 2025." },
+  { "id": "regionali", "titolo": "ISTAT, Incidenti stradali a livello regionale, anno 2025, tavole 4.2 e 18", "url": "https://www.istat.it/comunicato-territoriale/incidenti-stradali-a-livello-regionale-anno-2025/", "licenza": "CC BY 4.0", "note": "La tavola 18 (strade urbane ed extraurbane) c'è per 423 Comuni: i capoluoghi e quelli sopra una soglia di abitanti che cambia da Regione a Regione." },
+  { "id": "popolazione", "titolo": "ISTAT, popolazione residente al 1° gennaio 2025; Elenco dei Comuni; variazioni amministrative", "url": "https://demo.istat.it/", "licenza": "CC BY 4.0" },
+  { "id": "siope", "titolo": "SIOPE, incassi dei Comuni, codici 3.02.01.01.004, 3.02.02.01.004, 3.02.03.01.004, 3.02.04.01.004, anni 2023-2025", "url": "https://www.siope.it/", "licenza": "non indicata sul sito: dati pubblici della Ragioneria generale dello Stato e della Banca d'Italia, citare la fonte", "note": "Incassi dell'anno, anche di multe di anni prima; non sono i proventi accertati della relazione dell'art. 142, comma 12-quater." }
+ ],
+ "non_usati": [
+  "Microdati ISTAT ad uso pubblico sugli incidenti: per scaricarli bisogna accettare dei termini d'uso e autenticarsi con un account ISTAT.",
+  "Relazioni dei Comuni sui proventi delle multe (Ministero dell'Interno): si consultano un ente per volta da un modulo, senza scarico in blocco. La pagina le collega.",
+  "dati.gov.it: risponde 403 ai programmi automatici."
+ ],
+ "regole": [
+  { "id": "cds7", "cosa": "art. 7, commi 1 e 11-bis: ordinanze del sindaco nei centri abitati, zone scolastiche" },
+  { "id": "cds14", "cosa": "art. 14: compiti dell'ente proprietario della strada" },
+  { "id": "cds36", "cosa": "art. 36: piano urbano del traffico obbligatorio sopra i 30.000 abitanti (comma 1), elenco regionale per gli altri (comma 2), aggiornamento ogni due anni (comma 5)" },
+  { "id": "cds37", "cosa": "art. 37, comma 1: chi mette la segnaletica" },
+  { "id": "cds38", "cosa": "art. 38, comma 1, lettera c): segnali luminosi" },
+  { "id": "cds142", "cosa": "art. 142, commi 1 e 2 (limiti), 12-bis e 12-ter (proventi degli autovelox), 12-quater (relazione entro il 31 maggio, riduzione del 90% per chi non la manda o usa i soldi in modo diverso)" },
+  { "id": "cds208", "cosa": "art. 208, commi 1, 4 e 5: proventi delle multe e quote obbligate" },
+  { "id": "reg145", "cosa": "d.P.R. 495/1992, art. 145: attraversamenti pedonali" },
+  { "id": "reg179", "cosa": "d.P.R. 495/1992, art. 179: rallentatori e dossi (commi 1, 4, 5 e 9)" },
+  { "id": "tuel8", "cosa": "d.lgs. 267/2000, art. 8, comma 3: istanze, petizioni e proposte" },
+  { "id": "accesso", "cosa": "d.lgs. 33/2013, art. 5, commi 1-6: accesso civico" },
+  { "id": "l241", "cosa": "l. 241/1990, art. 18-bis: ricevuta" }
+ ]
+}

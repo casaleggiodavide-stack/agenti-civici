@@ -1,0 +1,402 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!--icone--><link rel="icon" href="../../comune/icona-32.png" type="image/png" sizes="32x32">
+<link rel="icon" href="../../comune/marchio.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../comune/icona-180.png"><!--/icone-->
+<title>Il grafico bugiardo · Il Polpo civico</title>
+<meta name="description" content="Gioco sui grafici che ingannano: dati veri di Eurostat, ISTAT e Banca d&#x27;Italia, disegni bugiardi. Trova il trucco, raddrizza il grafico e guarda la storia cambiare.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Atkinson+Hyperlegible+Next:wght@400;600;800&family=Atkinson+Hyperlegible+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="../../comune/stile.css">
+<style>
+  .storie-testa { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 20px; align-items: center; margin: 28px 0 8px; }
+  .storie-testa .logo-polpo { width: 110px; height: 110px; }
+  .storie-testa h1 { margin: 0; font-size: var(--s4); line-height: 1; }
+  .storie-testa p { margin: 8px 0 0; color: var(--inchiostro-2); max-width: 62ch; }
+  @media (max-width: 560px) { .storie-testa { grid-template-columns: minmax(0, 1fr); } .storie-testa .logo-polpo { width: 80px; height: 80px; } }
+  .gioco { max-width: 860px; margin: 18px auto 0; }
+  .palco { position: relative; border: 1px solid var(--riga); border-radius: 6px; background: var(--fondo); overflow: hidden; touch-action: none; user-select: none; -webkit-user-select: none; }
+  .palco canvas { display: block; width: 100%; outline: none; }
+  .palco canvas:focus-visible { box-shadow: inset 0 0 0 3px var(--accento); }
+  .barra-gioco { display: flex; gap: 6px 18px; flex-wrap: wrap; align-items: baseline; justify-content: space-between; padding: 6px 2px; font-family: var(--cifre); font-size: 13px; color: var(--inchiostro-2); }
+  .barra-gioco b { font-family: var(--titoli); font-size: 22px; color: var(--inchiostro); letter-spacing: -0.02em; }
+  #vite { color: var(--accento); font-size: 18px; letter-spacing: 2px; }
+  #serie { color: var(--accento); }
+  .esito { min-height: 42px; margin: 0 0 8px; font-size: 14px; line-height: 1.35; color: var(--inchiostro-2); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .esito[data-tono="no"] { color: var(--accento); }
+  .esito[data-tono="si"] { color: var(--si); }
+  .esito[data-tono="forse"] { color: var(--forse); }
+  .velo { position: absolute; inset: 0; display: grid; place-items: center; padding: 18px; background: color-mix(in srgb, var(--fondo) 88%, transparent); overflow-y: auto; }
+  .velo[hidden] { display: none; }
+  .velo-box { max-width: 520px; text-align: left; }
+  .velo-box h2 { font-size: clamp(26px, 4vw, 38px); margin: 0 0 10px; line-height: 1.05; }
+  .velo-box p, .velo-box li { color: var(--inchiostro-2); font-size: var(--s0); }
+  .velo-box ol, .velo-box ul { padding-left: 18px; display: grid; gap: 6px; }
+  .velo-box .btn { margin: 8px 10px 0 0; }
+  #fine-punti { font-family: var(--titoli); font-size: clamp(48px, 9vw, 80px); line-height: 1; color: var(--accento); display: block; }
+  #fine-errori { max-height: 40vh; overflow-y: auto; }
+  .regole-gioco { max-width: 860px; margin: 48px auto 0; padding-top: 24px; border-top: 2px solid var(--inchiostro); }
+  .regole-gioco h2 { font-size: clamp(26px, 3.8vw, 38px); margin: 0 0 10px; }
+  .regole-gioco p { color: var(--inchiostro-2); }
+  .regole-gioco .scorri { overflow-x: auto; }
+  .ordinabile { width: 100%; border-collapse: collapse; font-size: var(--s0); }
+  .ordinabile th { text-align: left; border-bottom: 1px solid var(--inchiostro-3); padding: 0; white-space: nowrap; }
+  .ordinabile th button { all: unset; cursor: pointer; display: block; padding: 8px 10px 8px 0; font-family: var(--cifre); font-size: 11.5px; letter-spacing: .04em; color: var(--inchiostro-3); }
+  .ordinabile th button:focus-visible { outline: 2px solid var(--accento); }
+  .ordinabile th[aria-sort] button { color: var(--inchiostro); }
+  .ordinabile th[aria-sort="descending"] button::after { content: " ↓"; color: var(--accento); }
+  .ordinabile th[aria-sort="ascending"] button::after { content: " ↑"; color: var(--accento); }
+  .ordinabile td { padding: 7px 10px 7px 0; border-bottom: 1px solid var(--riga-tenue); color: var(--inchiostro-2); vertical-align: top; }
+  .ordinabile td:first-child { color: var(--inchiostro); font-weight: 600; }
+  .schede-giochi { list-style: none; padding: 0; margin: 26px 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 14px; }
+  .schede-giochi a { display: grid; grid-template-columns: 46px minmax(0, 1fr); gap: 14px; padding: 18px; background: var(--carta); border: 1px solid var(--riga); border-radius: 4px; text-decoration: none; color: var(--inchiostro-2); }
+  .schede-giochi a:hover { border-color: var(--accento); }
+  .schede-giochi b { display: block; font-family: var(--titoli); font-size: 21px; color: var(--inchiostro); margin-bottom: 6px; }
+  .st-polpo { width: 46px; height: 46px; overflow: visible; }
+  .regole-gioco ol.lista { padding-left: 20px; display: grid; gap: 8px; color: var(--inchiostro-2); }
+  .palco-truffa { padding: 16px; touch-action: auto; }
+  .palco-truffa .velo { position: relative; inset: auto; background: none; padding: 6px 0; display: block; }
+  .palco-truffa .velo[hidden], .tavolo[hidden] { display: none; }
+  .tavolo { display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: 14px; align-items: start; margin-top: 6px; }
+  .tavolo .logo-polpo { width: 76px; height: 76px; overflow: visible; transition: transform .2s; }
+  .tavolo .logo-polpo.contento { animation: salta .5s ease; }
+  .tavolo .logo-polpo.triste { animation: scuoti .5s ease; }
+  @keyframes salta { 40% { transform: translateY(-14px) scale(1.05); } }
+  @keyframes scuoti { 20%, 60% { transform: rotate(-9deg); } 40%, 80% { transform: rotate(9deg); } }
+  .mazzo { position: relative; }
+  .carta { position: relative; background: var(--foglio, #fff); color: var(--foglio-inchiostro, #1d1f24); border-radius: 18px; padding: 16px 18px 22px; box-shadow: 0 18px 40px -20px rgba(0,0,0,.6); touch-action: pan-y; user-select: none; -webkit-user-select: none; cursor: grab; outline: none; overflow: hidden; }
+  .carta:focus-visible { box-shadow: 0 0 0 3px var(--accento); }
+  .carta.entra { animation: entra .28s ease; }
+  .carta.esce { transition: transform .35s ease, opacity .35s; }
+  .carta.esce.a-sinistra { transform: translateX(-30px) rotate(-3deg); }
+  .carta.esce.a-destra { transform: translateX(30px) rotate(3deg); }
+  @keyframes entra { from { transform: translateY(18px) scale(.97); opacity: 0; } }
+  .carta[data-verso="truffa"] { box-shadow: 0 0 0 3px var(--accento); }
+  .carta[data-verso="affidabile"] { box-shadow: 0 0 0 3px var(--si); }
+  .carta-testa { display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; font-size: 13px; color: #5d6270; margin-bottom: 8px; }
+  .carta-icona { font-size: 18px; }
+  .carta-canale { font-family: var(--cifre); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; }
+  .carta-mittente { font-weight: 700; color: #1d1f24; overflow-wrap: anywhere; }
+  .carta-testo { margin: 0; font-size: 17px; line-height: 1.45; overflow-wrap: anywhere; }
+  .carta-tempo { position: absolute; left: 0; right: 0; bottom: 0; height: 5px; background: #e3e1da; }
+  .carta-tempo i { display: block; height: 100%; width: 100%; background: var(--accento); }
+  .carta-timbro { position: absolute; top: 14px; right: 14px; font-family: var(--cifre); font-weight: 700; font-size: 14px; letter-spacing: .12em; padding: 4px 10px; border: 3px solid currentColor; border-radius: 6px; transform: rotate(8deg); opacity: 0; }
+  .carta.esce .carta-timbro { opacity: 1; color: var(--accento); }
+  .scelte { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
+  .scelte[hidden] { display: none; }
+  .scelte .btn { justify-content: center; padding: 14px 10px; font-size: 13px; }
+  #no { border-color: var(--accento); color: var(--accento); }
+  #si { border-color: var(--si); color: var(--si); }
+  .spiega { margin-top: 14px; padding: 16px 18px; background: var(--carta); border: 1px solid var(--riga); border-radius: 8px; }
+  .spiega[hidden] { display: none; }
+  #spiega-titolo { margin: 0 0 6px; font-family: var(--titoli); font-size: 22px; }
+  #spiega-titolo[data-tono="si"] { color: var(--si); }
+  #spiega-titolo[data-tono="no"] { color: var(--accento); }
+  .spiega p, .spiega li { color: var(--inchiostro-2); font-size: var(--s0); }
+  .spiega ul { padding-left: 18px; margin: 4px 0 0; display: grid; gap: 4px; }
+  .spiega-et { font-family: var(--cifre); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--inchiostro-3) !important; margin: 10px 0 0; }
+  #spiega-fonte { font-size: 13px; margin: 10px 0 0; }
+  .finestra { color-scheme: light; background: var(--foglio, #fff); color: var(--foglio-inchiostro, #1d1f24); border-radius: 12px; overflow: hidden; box-shadow: 0 18px 40px -20px rgba(0,0,0,.6); }
+  .finestra-barra { display: flex; gap: 10px; align-items: center; padding: 8px 12px; background: #e3e1da; font-size: 12.5px; color: #5d6270; }
+  .pallini i { display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: #c9c5bc; margin-right: 4px; }
+  .indirizzo { flex: 1; background: #fff; border-radius: 999px; padding: 3px 12px; font-family: var(--cifre); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .negozio-testa { display: flex; justify-content: space-between; align-items: center; padding: 10px 16px; background: #1d1f24; color: #fff; }
+  .negozio-testa span { font-family: var(--cifre); font-size: 11px; letter-spacing: .14em; background: #ff4a36; color: #0b0b0a; padding: 3px 8px; border-radius: 4px; }
+  .negozio-corpo { padding: 16px; display: grid; gap: 14px; }
+  .negozio-corpo h3 { margin: 0; font-size: 20px; color: #1d1f24; }
+  .prodotto { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 14px; align-items: start; }
+  .foto-prodotto { aspect-ratio: 1; display: grid; place-items: center; font-size: 56px; background: #f4f2ec; border-radius: 10px; }
+  .prezzo { font-family: var(--titoli); font-size: 30px; margin: 4px 0 8px; color: #1d1f24; }
+  .etichette { display: flex; flex-wrap: wrap; gap: 6px; }
+  .etichetta, .voce { all: unset; cursor: pointer; position: relative; font-size: 13.5px; padding: 6px 10px; border: 1.5px dashed #c9c5bc; border-radius: 8px; color: #1d1f24; background: #fff; }
+  .etichetta:focus-visible, .voce:focus-visible { outline: 3px solid var(--accento); }
+  .etichetta.conto { color: #c2362b; font-weight: 700; }
+  .etichetta.vista, .voce.vista { border: 2px solid #ff4a36; background: #fdecea; }
+  .etichetta.falso { border-style: solid; border-color: #9aa1ae; opacity: .7; }
+  .bollino { position: absolute; top: -9px; right: -6px; font-family: var(--cifre); font-size: 10px; letter-spacing: .06em; background: #ff4a36; color: #0b0b0a; padding: 1px 6px; border-radius: 999px; }
+  .opzioni { display: grid; gap: 6px; }
+  .opzione { display: flex; gap: 8px; align-items: center; padding: 8px 10px; border: 1px solid #e3e1da; border-radius: 8px; font-size: 14.5px; color: #1d1f24; cursor: pointer; }
+  .opzione b { margin-left: auto; font-family: var(--cifre); font-size: 13px; }
+  .opzione input { width: 20px; height: 20px; accent-color: #1d1f24; }
+  .scelta { padding: 12px; border-radius: 10px; background: #fff4d6; color: #1d1f24; display: grid; gap: 8px; justify-items: start; }
+  .scelta p { margin: 0; font-weight: 700; }
+  .scelta .grande { all: unset; cursor: pointer; background: #16734a; color: #fff; font-weight: 700; padding: 12px 18px; border-radius: 10px; font-size: 16px; }
+  .scelta .piccolo { all: unset; cursor: pointer; color: #5d6270; font-size: 12px; text-decoration: underline; }
+  .scelta .grande:focus-visible, .scelta .piccolo:focus-visible { outline: 3px solid var(--accento); }
+  .scelta-fatta { margin: 0; font-size: 14px; color: #5d6270; }
+  .cassa { justify-self: start; }
+  .riepilogo { width: 100%; border-collapse: collapse; font-size: 15px; color: #1d1f24; }
+  .riepilogo td { padding: 6px 0; border-bottom: 1px solid #e3e1da; }
+  .riepilogo td.n { text-align: right; font-family: var(--cifre); white-space: nowrap; padding-left: 10px; }
+  .riepilogo .tot td { font-weight: 800; font-size: 17px; border-bottom: 0; }
+  .nota-abb { margin: 0; color: #c2362b; font-size: 13.5px; }
+  .azioni-cassa { display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between; }
+  .esito-negozio { margin-top: 6px; }
+  .esito-negozio[hidden] { display: none; }
+  .esito-negozio h2 { font-size: clamp(24px, 3.6vw, 34px); margin: 0 0 8px; }
+  #esito-lista { list-style: none; padding: 0; display: grid; gap: 10px; margin: 14px 0; }
+  #esito-lista li { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 8px; padding: 12px; background: var(--carta); border: 1px solid var(--riga); border-radius: 8px; color: var(--inchiostro-2); font-size: var(--s0); }
+  #esito-lista li b { color: var(--inchiostro); }
+  .segno { font-family: var(--cifre); font-size: 20px; font-weight: 700; text-align: center; }
+  #esito-lista li[data-esito="evitata"] .segno, #esito-lista li[data-esito="scoperta"] .segno { color: var(--si); }
+  #esito-lista li[data-esito="caduto"] .segno { color: var(--accento); }
+  #esito-lista small { color: var(--inchiostro-3); }
+  /* premi, sfide e sorprese (giochi/comune/premi.js) */
+  .barra-gioco .suono { all: unset; cursor: pointer; font-size: 12px; color: var(--inchiostro-3); padding: 2px 6px; border: 1px solid var(--riga); border-radius: 999px; }
+  .barra-gioco .suono:focus-visible { outline: 2px solid var(--accento); }
+  #fase { color: var(--forse); }
+  #scudo { color: var(--forse); font-size: 16px; }
+  #scudo[hidden] { display: none; }
+  .scelta-partita { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 12px; }
+  .scelta-partita .btn { margin: 0; }
+  .scelta-partita small { color: var(--inchiostro-3); flex-basis: 100%; }
+  .banner-sfida { padding: 10px 14px; border: 2px solid var(--forse); border-radius: 8px; color: var(--inchiostro) !important; }
+  .banner-sfida b { color: var(--forse); font-size: 1.15em; }
+  .vicino { font-size: 14px !important; margin: 6px 0; }
+  .vicino b { color: var(--inchiostro); }
+  .titolo-polpo { font-family: var(--titoli); font-size: clamp(22px, 3.4vw, 30px); color: var(--inchiostro) !important; margin: 6px 0 4px; line-height: 1.1; }
+  .sfida-esito { font-weight: 700; margin: 4px 0; }
+  .sfida-esito.si { color: var(--si) !important; }
+  .sfida-esito.no { color: var(--accento) !important; }
+  .medaglie-nuove .medaglia { display: inline-block; margin: 4px 6px 0 0; padding: 4px 10px; border: 1px solid var(--forse); border-radius: 999px; color: var(--inchiostro); font-size: 14px; animation: medaglia .6s ease both; }
+  @keyframes medaglia { from { transform: scale(.4) rotate(-12deg); opacity: 0; } 70% { transform: scale(1.12); } }
+  details.medaglie { margin: 10px 0 0; font-size: 14px; }
+  details.medaglie summary { cursor: pointer; color: var(--inchiostro-2); font-family: var(--cifre); font-size: 12.5px; letter-spacing: .04em; }
+  details.medaglie ul { list-style: none; padding: 0; margin: 8px 0 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(210px, 100%), 1fr)); gap: 6px; }
+  details.medaglie li { padding: 6px 10px; border: 1px dashed var(--riga); border-radius: 8px; color: var(--inchiostro-3); filter: grayscale(1); opacity: .7; }
+  details.medaglie li.presa { border: 1px solid var(--forse); color: var(--inchiostro); filter: none; opacity: 1; }
+  details.medaglie small { display: block; font-size: 12px; color: var(--inchiostro-3); }
+  .annuncio-grande { position: absolute; left: 50%; top: 34%; z-index: 5; transform: translate(-50%, -50%); width: max-content; max-width: 92%; text-align: center; pointer-events: none;
+    font-family: var(--titoli); font-weight: 800; font-size: clamp(22px, 4.4vw, 40px); line-height: 1.05; color: var(--forse); text-shadow: 0 3px 0 var(--fondo), 0 0 24px var(--fondo);
+    animation: annuncio 1.4s ease both; }
+  @keyframes annuncio { 0% { transform: translate(-50%, -50%) scale(.6); opacity: 0; } 15% { transform: translate(-50%, -50%) scale(1.08); opacity: 1; } 25% { transform: translate(-50%, -50%) scale(1); } 80% { opacity: 1; } 100% { transform: translate(-50%, -64%); opacity: 0; } }
+  .coriandoli { position: fixed; inset: 0; pointer-events: none; z-index: 50; overflow: hidden; }
+  .coriandoli i { position: absolute; width: 8px; height: 12px; border-radius: 2px; animation: coriandolo 1.2s cubic-bezier(.2,.7,.4,1) forwards; }
+  @keyframes coriandolo { to { transform: translate(var(--dx), calc(var(--dy) + 160px)) rotate(var(--r)); opacity: 0; } }
+  .stelle { color: var(--forse); letter-spacing: 2px; }
+  .record-gioco { display: block; margin-top: 8px; font-family: var(--cifre); font-size: 12px; color: var(--forse); }
+  .classifica { margin: 14px 0 6px; padding: 14px 16px; background: var(--carta); border: 1px solid var(--riga); border-radius: 8px; }
+  .titolo-classifica { font-family: var(--titoli); font-size: 22px; color: var(--inchiostro) !important; margin: 0 0 8px; }
+  .schede-classifica { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
+  .schede-classifica button { all: unset; cursor: pointer; font-family: var(--cifre); font-size: 12px; letter-spacing: .04em; padding: 5px 12px; border: 1px solid var(--riga); border-radius: 999px; color: var(--inchiostro-2); }
+  .schede-classifica button[aria-selected="true"] { border-color: var(--forse); color: var(--inchiostro); }
+  .schede-classifica button:focus-visible, .link:focus-visible { outline: 2px solid var(--accento); }
+  ol.podio { list-style: none; padding: 0 !important; margin: 0; display: grid; gap: 2px !important; }
+  ol.podio li { display: grid; grid-template-columns: 34px minmax(0, 1fr) auto; gap: 8px; align-items: baseline; padding: 6px 8px; border-radius: 6px; }
+  ol.podio li:nth-child(-n+3) .pos { color: var(--forse); }
+  ol.podio li.mio { background: color-mix(in srgb, var(--forse) 16%, transparent); }
+  ol.podio .pos { font-family: var(--cifre); font-size: 13px; color: var(--inchiostro-3); }
+  ol.podio .chi { color: var(--inchiostro); overflow-wrap: anywhere; }
+  ol.podio small { color: var(--inchiostro-3); font-size: 12px; }
+  ol.podio b { font-family: var(--cifre); color: var(--inchiostro); }
+  .invito-classifica label { display: grid; gap: 4px; font-size: 14px; color: var(--inchiostro-2); max-width: 320px; }
+  .invito-classifica select { font: inherit; font-size: 16px; padding: 6px 8px; background: var(--fondo); color: var(--inchiostro); border: 1px solid var(--riga); border-radius: 6px; }
+  .nome-classifica b { color: var(--forse); }
+  .link { all: unset; cursor: pointer; color: var(--accento); text-decoration: underline; }
+  #in-testa[hidden] { display: none; }
+  @media (prefers-reduced-motion: reduce) { .annuncio-grande { animation-duration: 2s; animation-name: annuncio-piano; } @keyframes annuncio-piano { 0%, 100% { opacity: 0; } 10%, 85% { opacity: 1; } } .medaglie-nuove .medaglia { animation: none; } }
+  @media (max-width: 560px) { .tavolo { grid-template-columns: minmax(0, 1fr); } .tavolo .logo-polpo { width: 56px; height: 56px; } .carta-testo { font-size: 16px; } .prodotto { grid-template-columns: 76px minmax(0, 1fr); } .foto-prodotto { font-size: 40px; } .prezzo { font-size: 24px; } }
+</style>
+</head>
+<body>
+<div class="max">
+  <div class="banda-sostieni"><span><a href="../../">← Il Polpo civico</a> · <a href="../../giochi/">Gioca con il Polpo</a></span><span>Promosso dall'<a href="https://www.gianrobertocasaleggio.com/" target="_blank" rel="noopener">Associazione Gianroberto Casaleggio</a></span></div>
+  <header class="storie-testa">
+    <svg class="logo-polpo" viewBox="-300 -300 600 600" aria-hidden="true"><g transform="rotate(-180)"><path class="pm-arto" d="M70 0 C112 -42 140 40 182 0"/><g transform="translate(226 0)"><circle class="pm-st" r="58"/><path class="pm-ic" transform="rotate(180) scale(2.6) translate(-12 -12)" d="M17 7.5 A6.2 6.2 0 1 0 17 16.5 M5 10.5 H13 M5 13.5 H13"/></g></g><g transform="rotate(-135)"><path class="pm-arto" d="M70 0 C112 -42 140 40 182 0"/><g transform="translate(226 0)"><circle class="pm-st" r="58"/><path class="pm-ic" transform="rotate(135) scale(2.6) translate(-12 -12)" d="M5 19 L9 18 L19 8 L16 5 L6 15 Z M14 7 L17 10"/></g></g><g transform="rotate(-90)"><path class="pm-arto" d="M70 0 C112 -42 140 40 182 0"/><g transform="translate(226 0)"><circle class="pm-st" r="58"/><path class="pm-ic" transform="rotate(90) scale(2.6) translate(-12 -12)" d="M12 3 V21 M12 5 H17.5 L20 7.5 L17.5 10 H12 M12 12 H6.5 L4 14.5 L6.5 17 H12"/></g></g><g transform="rotate(-45)"><path class="pm-arto" d="M70 0 C112 -42 140 40 182 0"/><g transform="translate(226 0)"><circle class="pm-st" r="58"/><path class="pm-ic" transform="rotate(45) scale(2.6) translate(-12 -12)" d="M12 3 L19 6 V11 C19 16 15.5 19 12 21 C8.5 19 5 16 5 11 V6 Z M9 12 L11 14 L15 10"/></g></g><g transform="rotate(0)"><path class="pm-arto pm-attivo" d="M70 0 C112 -42 140 40 182 0"/><g transform="translate(226 0)"><circle class="pm-st pm-attivo" r="58"/><path class="pm-ic pm-attivo" transform="rotate(0) scale(2.6) translate(-12 -12)" d="M4 20 H20 M7 20 V13 M11 20 V8 M15 20 V11 M19 20 V5"/></g></g><g transform="rotate(45)"><path class="pm-arto" d="M70 0 C112 -42 140 40 182 0"/><g transform="translate(226 0)"><circle class="pm-st" r="58"/><path class="pm-ic" transform="rotate(-45) scale(2.6) translate(-12 -12)" d="M10.5 4 A6.5 6.5 0 1 0 10.5 17 A6.5 6.5 0 1 0 10.5 4 Z M15.5 15.5 L20 20"/></g></g><g transform="rotate(90)"><path class="pm-arto" d="M70 0 C112 -42 140 40 182 0"/><g transform="translate(226 0)"><circle class="pm-st" r="58"/><path class="pm-ic" transform="rotate(-90) scale(2.6) translate(-12 -12)" d="M5 4 H15 L19 8 V20 H5 Z M8 13 L11 16 L16 10"/></g></g><g transform="rotate(135)"><path class="pm-arto" d="M70 0 C112 -42 140 40 182 0"/><g transform="translate(226 0)"><circle class="pm-st" r="58"/><path class="pm-ic" transform="rotate(-135) scale(2.6) translate(-12 -12)" d="M12 20 V11 M12 13 C12 8 8.5 6 5 6 C5 10 8 13 12 13 M12 11 C12 7 15 5 19 5 C19 9 16 11 12 11"/></g></g><g class="pm-testa" transform="scale(1.25)"><path class="pm-corpo" d="M-82 34 C-104 -96 104 -96 82 34 C64 64 -64 64 -82 34 Z"/><circle class="pm-lente" cx="-26" cy="-6" r="22"/><circle class="pm-lente" cx="26" cy="-6" r="22"/><path class="pm-lente" d="M-4 -6 H4"/><circle class="pm-occhio" cx="-26" cy="-4" r="8"/><circle class="pm-occhio" cx="26" cy="-4" r="8"/></g></svg>
+    <div>
+      <div class="occhiello">Gioca con il Polpo · braccio 5, Legge i conti del Comune</div>
+      <h1>Il grafico bugiardo</h1>
+      <p>I numeri sono veri, il disegno mente. Tocca il trucco, raddrizza il grafico con un dito e guarda la storia cambiare.</p>
+    </div>
+  </header>
+  <style>
+  .palco-gb { padding: 14px; }
+  .tavolo-gb[hidden] { display: none; }
+  .domanda-gb { display: flex; gap: 10px; align-items: center; margin: 0 0 10px; min-height: 60px; }
+  .domanda-gb .logo-polpo { width: 52px; height: 52px; flex: none; overflow: visible; }
+  .domanda-gb .logo-polpo.contento { animation: salta .5s ease; }
+  .domanda-gb .logo-polpo.triste { animation: scuoti .5s ease; }
+  #gb-domanda { margin: 0; padding: 8px 14px; border: 1px solid var(--riga); border-radius: 12px; background: var(--carta); color: var(--inchiostro); font-size: 16px; line-height: 1.35; }
+  #gb-domanda[data-tono="si"] { border-color: var(--si); }
+  #gb-domanda[data-tono="no"] { border-color: var(--accento); }
+  #gb-domanda[data-tono="forse"] { border-color: var(--forse); }
+  .foglio-gb { position: relative; max-width: 620px; margin: 0 auto; padding: 10px 12px 6px; border: 1px solid var(--riga); border-radius: 10px; background: var(--carta); box-shadow: 0 14px 34px -24px rgba(0,0,0,.6); }
+  .foglio-gb.entra { animation: entra .28s ease; }
+  .foglio-gb[data-stato="dritto"], .foglio-gb[data-stato="onesto"] { border-color: var(--si); box-shadow: 0 0 0 2px color-mix(in srgb, var(--si) 35%, transparent); }
+  .gb-parte, .gb-zona { all: unset; box-sizing: border-box; cursor: pointer; border-radius: 8px; -webkit-tap-highlight-color: transparent; }
+  .gb-parte { display: block; width: 100%; padding: 6px 8px; min-height: 44px; overflow-wrap: anywhere; }
+  .gb-parte:disabled { cursor: default; }
+  #gb-titolo { font-family: var(--titoli); font-weight: 800; font-size: clamp(20px, 3.6vw, 27px); line-height: 1.12; letter-spacing: -0.015em; color: var(--inchiostro); }
+  #gb-titolo s { display: block; font-size: .68em; font-weight: 600; letter-spacing: 0; color: var(--inchiostro-3); text-decoration-color: var(--accento); text-decoration-thickness: 2px; }
+  .gb-vero { display: block; animation: gb-sale .45s ease both; }
+  @keyframes gb-sale { from { opacity: 0; transform: translateY(8px); } }
+  #gb-sotto { font-size: 14px; line-height: 1.3; color: var(--inchiostro-2); }
+  #gb-piede { font-size: 12.5px; line-height: 1.3; color: var(--inchiostro-3); display: flex; align-items: center; }
+  .tela-gb { position: relative; margin: 4px 0; }
+  .tela-gb svg { display: block; overflow: visible; }
+  #gb-svg { user-select: none; -webkit-user-select: none; }
+  .gb-strato { position: absolute; inset: 0; }
+  .gb-strato[hidden] { display: none; }
+  .gb-zona { position: absolute; }
+  .gb-zona:hover, .gb-parte:hover:not(:disabled) { background: color-mix(in srgb, var(--forse) 14%, transparent); box-shadow: inset 0 0 0 1.5px var(--forse); }
+  .gb-zona:focus-visible, .gb-parte:focus-visible { outline: 3px solid var(--accento); outline-offset: -2px; }
+  .gb-zona[data-visto="ok"], .gb-parte[data-visto="ok"], .gb-zona[data-visto="quasi"], .gb-parte[data-visto="quasi"] { cursor: default; background: none; box-shadow: inset 0 0 0 1.5px var(--neutro); }
+  .gb-zona[data-visto="ok"]::after, .gb-parte[data-visto="ok"]::after, .gb-zona[data-visto="quasi"]::after, .gb-parte[data-visto="quasi"]::after { content: "in regola"; position: absolute; right: 4px; top: 4px; padding: 1px 7px; border-radius: 999px; background: var(--neutro); color: var(--carta); font-family: var(--cifre); font-size: 11px; line-height: 1.5; letter-spacing: 0; font-weight: 400; }
+  .gb-zona[data-visto="quasi"]::after, .gb-parte[data-visto="quasi"]::after { content: "non qui"; }
+  .gb-parte { position: relative; }
+  .gb-cerchio { position: absolute; pointer-events: none; z-index: 3; }
+  .gb-cerchio svg { width: 100%; height: 100%; overflow: visible; }
+  .gb-cerchio path { fill: none; stroke: var(--accento); stroke-width: 3.5; vector-effect: non-scaling-stroke; stroke-linecap: round; stroke-dasharray: 100; animation: gb-cerchia .6s ease both; }
+  @keyframes gb-cerchia { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 0; } }
+  .gb-timbro { position: absolute; right: 10px; bottom: 12px; z-index: 2; padding: 3px 9px; border: 2.5px solid var(--si); border-radius: 6px; color: var(--si); background: var(--carta); font-family: var(--cifre); font-size: 12px; font-weight: 700; letter-spacing: .12em; transform: rotate(-5deg); animation: gb-timbra .35s cubic-bezier(.2,1.6,.4,1) both; }
+  @keyframes gb-timbra { from { transform: rotate(8deg) scale(2.2); opacity: 0; } }
+  #gb-binario { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+  #gb-binario line { stroke: var(--forse); stroke-width: 3; stroke-dasharray: 2 8; stroke-linecap: round; }
+  #gb-binario circle { fill: color-mix(in srgb, var(--forse) 20%, transparent); stroke: var(--forse); stroke-width: 2.5; }
+  .gb-maniglia { all: unset; position: absolute; left: 0; top: 0; z-index: 4; width: 52px; height: 52px; display: grid; place-items: center; cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
+  .gb-maniglia[hidden] { display: none; }
+  .gb-maniglia span { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; background: var(--forse); color: var(--carta); border: 3px solid var(--carta); box-shadow: 0 4px 14px -4px rgba(0,0,0,.6); font-size: 22px; font-weight: 800; animation: gb-batte 1.3s ease-in-out infinite; }
+  .gb-maniglia.presa { cursor: grabbing; } .gb-maniglia.presa span { animation: none; transform: scale(1.12); }
+  .gb-maniglia:focus-visible span { outline: 3px solid var(--accento); outline-offset: 2px; }
+  @keyframes gb-batte { 50% { transform: scale(1.12); } }
+  /* i segni dei grafici */
+  .gb-t { fill: var(--inchiostro-3); font-family: var(--testo); font-variant-numeric: tabular-nums; } .gb-n { fill: var(--inchiostro); font-family: var(--testo); } .gb-v { fill: var(--inchiostro); font-family: var(--testo); font-weight: 700; }
+  .gb-g { stroke: var(--riga); stroke-width: 1; } .gb-b { stroke: var(--inchiostro-3); stroke-width: 1.5; }
+  .gb-1 { fill: var(--accento); } .gb-0 { fill: var(--neutro); }
+  .gb-l1, .gb-l2, .gb-l3 { fill: none; stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
+  .gb-l1 { stroke: var(--accento); } .gb-l2 { stroke: var(--inchiostro-2); stroke-dasharray: 8 5; } .gb-l3 { stroke: var(--forse); stroke-dasharray: 1 6; stroke-width: 4; }
+  .gb-p1, .gb-p2, .gb-p3 { stroke: var(--carta); stroke-width: 2; } .gb-p1 { fill: var(--accento); } .gb-p2 { fill: var(--inchiostro-2); } .gb-p3 { fill: var(--forse); }
+  .gb-fascia { fill: var(--forse); opacity: .16; }
+  .gb-strappo { fill: none; stroke: var(--inchiostro-3); stroke-width: 1.8; } .gb-taglio { stroke: var(--carta); stroke-width: 6; fill: none; }
+  .gb-asse2 { stroke: var(--inchiostro-2); stroke-width: 2; }
+  .gb-media { stroke: var(--inchiostro); stroke-width: 2; stroke-dasharray: 6 4; } .gb-filo { stroke: var(--inchiostro-3); stroke-width: 1; fill: none; } .gb-cartellino { fill: var(--carta); stroke: var(--inchiostro-3); }
+  .gb-f0 { fill: var(--accento); } .gb-f1 { fill: var(--inchiostro-2); } .gb-f2 { fill: var(--forse); } .gb-f3 { fill: var(--neutro); } .gb-f4 { fill: var(--riga); }
+  .gb-fetta { stroke: var(--carta); stroke-width: 2; stroke-linejoin: round; } .gb-bordo { filter: brightness(.66); } .gb-vuota { fill: var(--riga-tenue); }
+  .gb-s0, .gb-s1, .gb-s2, .gb-s3 { fill: var(--carta); font-weight: 700; } .gb-s4 { fill: var(--inchiostro); font-weight: 700; }
+  .gb-s0, .gb-s1, .gb-s2, .gb-s3, .gb-s4 { font-family: var(--testo); }
+  /* sotto il grafico */
+  .gesto-gb, .azioni-gb { max-width: 620px; margin: 10px auto 0; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: center; }
+  .gesto-gb[hidden] { display: none; }
+  .gesto-gb b { font-family: var(--titoli); font-size: 20px; color: var(--forse); }
+  .gesto-gb .btn, .azioni-gb .btn { min-height: 44px; }
+  #gb-onesto { border-color: var(--si); color: var(--si); font-size: 16px; padding: 10px 26px; min-height: 48px; }
+  .tempo-gb { max-width: 620px; height: 6px; margin: 10px auto 0; background: var(--riga); border-radius: 3px; overflow: hidden; }
+  .tempo-gb i { display: block; height: 100%; background: var(--accento); transform-origin: left; }
+  .tempo-gb[hidden] { display: none; }
+  .aiuto-gb { max-width: 620px; margin: 8px auto 0; font-size: 13px; color: var(--inchiostro-3); text-align: center; }
+  .spiega-gb { max-width: 620px; margin: 12px auto 0; padding: 14px 16px; background: var(--carta); border: 1px solid var(--riga); border-radius: 8px; }
+  .spiega-gb[hidden] { display: none; }
+  .spiega-gb p { margin: 0 0 8px; color: var(--inchiostro-2); font-size: 15.5px; line-height: 1.45; }
+  #gb-verdetto { font-family: var(--titoli); font-size: 22px; line-height: 1.15; }
+  #gb-verdetto[data-tono="si"] { color: var(--si); } #gb-verdetto[data-tono="no"] { color: var(--accento); }
+  #gb-fonte { font-size: 13px; color: var(--inchiostro-3); overflow-wrap: anywhere; }
+  .spiega-gb .btn { min-height: 44px; margin: 4px 8px 0 0; }
+  #tentativi { color: var(--forse); letter-spacing: 2px; font-size: 14px; }
+  .pausa-gb { position: absolute; inset: 0; z-index: 6; display: grid; place-content: center; justify-items: center; gap: 10px; background: var(--fondo); }
+  .pausa-gb[hidden] { display: none; }
+  .regole-gioco details { margin-top: 18px; } .regole-gioco details summary { cursor: pointer; font-weight: 600; color: var(--inchiostro); padding: 10px 0; }
+  #t-trucchi td:nth-child(2), #t-serie td:nth-child(3), #t-serie td:nth-child(5) { min-width: 220px; }
+  @media (max-width: 480px) {
+    #esito { position: absolute; width: 1px; height: 1px; min-height: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); } /* lo dice già il Polpo nel fumetto: qui resta per chi ascolta */
+    .barra-gioco { gap: 2px 12px; padding: 2px; font-size: 12px; } .barra-gioco b { font-size: 18px; } .barra-gioco .suono { min-height: 26px; }
+    .domanda-gb { min-height: 44px; margin-bottom: 6px; } .gb-parte { padding: 4px 6px; } #gb-titolo { font-size: 19px; } #gb-sotto { font-size: 13px; } .azioni-gb { margin-top: 8px; } .tempo-gb { margin-top: 6px; }
+    .palco-gb { padding: 8px; } .foglio-gb { padding: 8px 8px 4px; } .domanda-gb .logo-polpo { width: 40px; height: 40px; } #gb-domanda { font-size: 15px; line-height: 1.25; padding: 6px 11px; } }
+  @media (prefers-reduced-motion: reduce) { .foglio-gb.entra, .domanda-gb .logo-polpo, .gb-vero, .gb-cerchio path, .gb-timbro, .gb-maniglia span { animation: none !important; } }
+</style>
+  <section class="gioco" aria-labelledby="t-gioco">
+    <h2 id="t-gioco" class="sr-only">Il gioco</h2>
+    <div class="barra-gioco"><span>Punti <b id="punti">0</b></span><span>Grafico <b id="numero">1 / 12</b></span><span id="vite" role="img" aria-label="3 vite su 3">♥♥♥</span><span>Tocchi <span id="tentativi" role="img" aria-label="2 tocchi rimasti su 2">●●</span></span><span id="serie"></span><span id="fase"></span><button type="button" class="suono" id="suono" aria-pressed="true">🔊 Suono</button></div>
+    <p class="esito" id="esito" aria-live="polite"></p>
+    <div class="palco palco-truffa palco-gb">
+      <div class="tavolo-gb" hidden>
+        <div class="domanda-gb"><svg class="logo-polpo" viewBox="-300 -300 600 600" aria-hidden="true"><g transform="rotate(-180)"><path class="pm-arto" d="M70 0 C112 -42 140 40 182 0"/><g transform="translate(226 0)"><circle class="pm-st" r="58"/><path class="pm-ic" transform="rotate(180) scale(2.6) translate(-12 -12)" d="M17 7.5 A6.2 6.2 0 1 0 17 16.5 M5 10.5 H13 M5 13.5 H13"/></g></g><g transform="rotate(-135)"><path class="pm-arto" d="M70 0 C112 -42 140 40 182 0"/><g transform="translate(226 0)"><circle class="pm-st" r="58"/><path class="pm-ic" transform="rotate(135) scale(2.6) translate(-12 -12)" d="M5 19 L9 18 L19 8 L16 5 L6 15 Z M14 7 L17 10"/></g></g><g transform="rotate(-90)"><path class="pm-arto" d="M70 0 C112 -42 140 40 182 0"/><g transform="translate(226 0)"><circle class="pm-st" r="58"/><path class="pm-ic" transform="rotate(90) scale(2.6) translate(-12 -12)" d="M12 3 V21 M12 5 H17.5 L20 7.5 L17.5 10 H12 M12 12 H6.5 L4 14.5 L6.5 17 H12"/></g></g><g transform="rotate(-45)"><path class="pm-arto" d="M70 0 C112 -42 140 40 182 0"/><g transform="translate(226 0)"><circle class="pm-st" r="58"/><path class="pm-ic" transform="rotate(45) scale(2.6) translate(-12 -12)" d="M12 3 L19 6 V11 C19 16 15.5 19 12 21 C8.5 19 5 16 5 11 V6 Z M9 12 L11 14 L15 10"/></g></g><g transform="rotate(0)"><path class="pm-arto pm-attivo" d="M70 0 C112 -42 140 40 182 0"/><g transform="translate(226 0)"><circle class="pm-st pm-attivo" r="58"/><path class="pm-ic pm-attivo" transform="rotate(0) scale(2.6) translate(-12 -12)" d="M4 20 H20 M7 20 V13 M11 20 V8 M15 20 V11 M19 20 V5"/></g></g><g transform="rotate(45)"><path class="pm-arto" d="M70 0 C112 -42 140 40 182 0"/><g transform="translate(226 0)"><circle class="pm-st" r="58"/><path class="pm-ic" transform="rotate(-45) scale(2.6) translate(-12 -12)" d="M10.5 4 A6.5 6.5 0 1 0 10.5 17 A6.5 6.5 0 1 0 10.5 4 Z M15.5 15.5 L20 20"/></g></g><g transform="rotate(90)"><path class="pm-arto" d="M70 0 C112 -42 140 40 182 0"/><g transform="translate(226 0)"><circle class="pm-st" r="58"/><path class="pm-ic" transform="rotate(-90) scale(2.6) translate(-12 -12)" d="M5 4 H15 L19 8 V20 H5 Z M8 13 L11 16 L16 10"/></g></g><g transform="rotate(135)"><path class="pm-arto" d="M70 0 C112 -42 140 40 182 0"/><g transform="translate(226 0)"><circle class="pm-st" r="58"/><path class="pm-ic" transform="rotate(-135) scale(2.6) translate(-12 -12)" d="M12 20 V11 M12 13 C12 8 8.5 6 5 6 C5 10 8 13 12 13 M12 11 C12 7 15 5 19 5 C19 9 16 11 12 11"/></g></g><g class="pm-testa" transform="scale(1.25)"><path class="pm-corpo" d="M-82 34 C-104 -96 104 -96 82 34 C64 64 -64 64 -82 34 Z"/><circle class="pm-lente" cx="-26" cy="-6" r="22"/><circle class="pm-lente" cx="26" cy="-6" r="22"/><path class="pm-lente" d="M-4 -6 H4"/><circle class="pm-occhio" cx="-26" cy="-4" r="8"/><circle class="pm-occhio" cx="26" cy="-4" r="8"/></g></svg><p id="gb-domanda">Dov'è il trucco?</p></div>
+        <div class="foglio-gb" id="gb-foglio" role="group" aria-label="Il grafico da controllare">
+          <button type="button" class="gb-parte" id="gb-titolo"></button>
+          <button type="button" class="gb-parte" id="gb-sotto"></button>
+          <div class="tela-gb" id="gb-tela"><div id="gb-svg"></div><svg id="gb-binario" aria-hidden="true"></svg><div class="gb-strato" id="gb-strato"></div><button type="button" class="gb-maniglia" id="gb-maniglia" role="slider" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" hidden><span aria-hidden="true">→</span></button></div>
+          <button type="button" class="gb-parte" id="gb-piede"></button>
+        </div>
+        <div class="tempo-gb" id="gb-tempo" aria-hidden="true"><i></i></div>
+        <div class="gesto-gb" id="gb-gesto" hidden><b id="gb-gesto-testo"></b><button type="button" class="btn" id="gb-faitu">Fallo tu, Polpo</button></div>
+        <div class="azioni-gb"><button type="button" class="btn" id="gb-onesto">È onesto</button></div>
+        <p class="aiuto-gb" id="gb-aiuto">Puoi toccare titolo, unità, assi, disegno e fonte. Con la tastiera: Tab e Invio per le parti, O per «È onesto».</p>
+        <div class="spiega-gb" id="gb-spiega" hidden>
+          <p id="gb-verdetto"></p>
+          <p id="gb-dati"></p>
+          <p id="gb-regola"></p>
+          <p id="gb-fonte"></p>
+          <button type="button" class="btn btn-primario" id="gb-avanti">Prossimo grafico</button><button type="button" class="btn" id="gb-primadopo">Rivedi il trucco</button>
+        </div>
+        <div class="pausa-gb" id="gb-pausa" hidden><p>In pausa. Il tempo è fermo.</p><button type="button" class="btn btn-primario" id="gb-riprendi">Riprendi</button></div>
+      </div>
+      <div class="velo" id="apertura"><div class="velo-box">
+        <h2>Il grafico bugiardo</h2>
+        <p>I numeri sono veri, presi dalle statistiche ufficiali. Il disegno, però, spesso mente: un asse tagliato, anni scelti ad arte, una torta che fa più di 100.</p>
+        <ol>
+          <li><b>Tocca il punto del trucco</b>: il titolo, l'unità, un asse, il disegno, la fonte. Due tocchi a vuoto e perdi una vita; ne hai tre.</li>
+          <li><b>Raddrizza il grafico</b> trascinando la maniglia, e guarda la storia cambiare.</li>
+          <li>Alcuni grafici sono <b>onesti</b>, anche con un titolo forte: lasciali stare e premi «È onesto».</li>
+        </ol>
+        <p><small>Dodici grafici, sempre più sottili. Più punti se indovini al primo tocco, in fretta o di fila. I titoli sono inventati da noi: non vengono da nessun giornale.</small></p>
+        <div class="scelta-partita"><button type="button" class="btn btn-primario" id="gioca">Gioca</button><button type="button" class="btn" id="gioca-giorno">Sfida del giorno</button><small>La sfida del giorno è la stessa partita per tutti, oggi: confrontati con chi vuoi.</small></div>
+        <div id="premi"></div>
+        <p class="vicino" id="in-testa" hidden></p>
+      </div></div>
+      <div class="velo" id="fine" hidden><div class="velo-box" role="dialog" aria-labelledby="t-fine">
+        <h2 id="t-fine">Fine della partita</h2>
+        <p><span id="fine-punti">0</span> <span id="fine-dettaglio"></span></p>
+        <div id="fine-premi"></div>
+        <div id="fine-classifica" class="classifica" hidden></div>
+        <p><b>I grafici che ti hanno fregato</b></p>
+        <ul id="fine-errori"></ul>
+        <button type="button" class="btn btn-primario" id="rigioca">Gioca ancora</button><button type="button" class="btn" id="condividi">Sfida un amico</button>
+        <p><small>Adesso prova con i numeri di casa tua: <a href="../../bilancio-comune/">Il bilancio del mio Comune</a> e <a href="../../appalti/">Red flag sugli appalti</a>, sempre con i valori per abitante e il confronto con i Comuni simili.</small></p>
+      </div></div>
+    </div>
+  </section>
+
+  <section class="regole-gioco" aria-labelledby="t-regole">
+    <div class="occhiello">I dati del gioco</div>
+    <h2 id="t-regole">58 serie vere, dodici trucchi</h2>
+    <p>I numeri vengono da Eurostat, ISTAT e Banca d'Italia, letti il 19/12/2026. Nessun valore è stato cambiato: il gioco cambia solo il disegno e il titolo. I titoli, veri e falsi, li abbiamo scritti noi.</p>
+    <h3>I dodici trucchi</h3>
+    <div class="scorri"><table class="ordinabile" id="t-trucchi"><thead><tr><th scope="col" data-k="0" data-tipo="t"><button type="button">Trucco</button></th><th scope="col" data-k="1" data-tipo="t"><button type="button">Come funziona</button></th><th scope="col" data-k="2" data-tipo="t"><button type="button">Come si raddrizza</button></th><th scope="col" data-k="3" data-tipo="t"><button type="button">Chi lo scrive</button></th></tr></thead><tbody></tbody></table></div>
+    <p>Una precisazione: le <b>linee</b> possono anche partire da un numero diverso da zero, se è scritto chiaro. Le <b>barre</b> no, perché lì conta l'altezza. Per non farti sbagliare su un caso discutibile, qui le linee partono tutte da zero, tranne quelle con il doppio asse.</p>
+    <h3>Come sono fatti i conti</h3>
+    <ol class="lista">
+      <li><b>A testa</b>: il totale diviso per gli abitanti al 1° gennaio dello stesso anno (Eurostat).</li>
+      <li><b>Dieci gruppi</b>: persone o famiglie in fila dalla più povera alla più ricca, divise in dieci gruppi uguali. Il valore di ogni gruppo è la sua quota del totale per la media generale. Il reddito di Eurostat tiene conto di quante persone vivono insieme e, nell'indagine 2025, si riferisce di solito all'anno prima. I dati della Banca d'Italia sono per famiglia e si fermano al 2022.</li>
+      <li><b>Indice 100</b>: il primo anno in cui ci sono tutte le serie vale 100, gli altri sono in proporzione.</li>
+      <li><b>Parti di un totale</b>: i rifiuti sono divisi sul totale trattato; le auto «ibride» comprendono quelle ricaricabili.</li>
+      <li><b>Turismo</b>: la serie italiana si ferma al 2024, perché nel 2025 il valore sale del 15% in un anno solo senza una nota che lo spieghi: nel dubbio lo lasciamo fuori.</li>
+    </ol>
+    <details id="elenco-serie"><summary>Tutte le 58 serie, con la fonte</summary>
+    <div class="scorri"><table class="ordinabile" id="t-serie"><thead><tr><th scope="col" data-k="0" data-tipo="t"><button type="button">Serie</button></th><th scope="col" data-k="1" data-tipo="t"><button type="button">Genere</button></th><th scope="col" data-k="2" data-tipo="t"><button type="button">Che cosa misura</button></th><th scope="col" data-k="3" data-tipo="t"><button type="button">Anni</button></th><th scope="col" data-k="4" data-tipo="t"><button type="button">Valori</button></th><th scope="col" data-k="5" data-tipo="t"><button type="button">Fonte</button></th></tr></thead><tbody></tbody></table></div>
+    </details>
+    <p class="nota">Tocca i titoli delle colonne per ordinare. Le serie sono preparate da <code>scripts/giochi-grafico-bugiardo-dati.py</code>. Dati Eurostat e ISTAT riusabili citando la fonte.</p>
+  </section>
+</div>
+<script>
+/* Tabelle ordinabili: un clic sul titolo ordina, un secondo clic inverte. */
+document.querySelectorAll('table.ordinabile').forEach((t) => {
+  const corpo = t.tBodies[0];
+  t.querySelectorAll('th button').forEach((b) => b.addEventListener('click', () => {
+    const th = b.parentElement, k = +th.dataset.k, num = th.dataset.tipo === 'n';
+    const verso = th.getAttribute('aria-sort') === 'descending' ? 1 : th.getAttribute('aria-sort') === 'ascending' ? -1 : (num ? -1 : 1);
+    t.querySelectorAll('th').forEach((x) => x.removeAttribute('aria-sort'));
+    th.setAttribute('aria-sort', verso < 0 ? 'descending' : 'ascending');
+    const righe = [...corpo.rows].sort((a, c) => {
+      const x = a.cells[k].dataset.v, y = c.cells[k].dataset.v;
+      return (num ? x - y : x.localeCompare(y, 'it')) * verso;
+    });
+    righe.forEach((r) => corpo.appendChild(r));
+  }));
+});
+</script>
+<script type="module" src="web/gioco.js"></script>
+</body>
+</html>

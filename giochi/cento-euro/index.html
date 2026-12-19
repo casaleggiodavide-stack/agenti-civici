@@ -1,0 +1,391 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!--icone--><link rel="icon" href="../../comune/icona-32.png" type="image/png" sizes="32x32">
+<link rel="icon" href="../../comune/marchio.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../comune/icona-180.png"><!--/icone-->
+<title>Cento euro di tasse · Il Polpo civico</title>
+<meta name="description" content="Gioco sulla spesa pubblica: versa 100 monete in otto vasi, dalla sanità agli interessi sul debito, e scopri come si dividono davvero 100 euro. Con i dati Eurostat di Italia ed Europa.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Atkinson+Hyperlegible+Next:wght@400;600;800&family=Atkinson+Hyperlegible+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="../../comune/stile.css">
+<style>
+  .storie-testa { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 20px; align-items: center; margin: 28px 0 8px; }
+  .storie-testa .logo-polpo { width: 110px; height: 110px; }
+  .storie-testa h1 { margin: 0; font-size: var(--s4); line-height: 1; }
+  .storie-testa p { margin: 8px 0 0; color: var(--inchiostro-2); max-width: 62ch; }
+  @media (max-width: 560px) { .storie-testa { grid-template-columns: minmax(0, 1fr); } .storie-testa .logo-polpo { width: 80px; height: 80px; } }
+  .gioco { max-width: 860px; margin: 18px auto 0; }
+  .palco { position: relative; border: 1px solid var(--riga); border-radius: 6px; background: var(--fondo); overflow: hidden; touch-action: none; user-select: none; -webkit-user-select: none; }
+  .palco canvas { display: block; width: 100%; outline: none; }
+  .palco canvas:focus-visible { box-shadow: inset 0 0 0 3px var(--accento); }
+  .barra-gioco { display: flex; gap: 6px 18px; flex-wrap: wrap; align-items: baseline; justify-content: space-between; padding: 6px 2px; font-family: var(--cifre); font-size: 13px; color: var(--inchiostro-2); }
+  .barra-gioco b { font-family: var(--titoli); font-size: 22px; color: var(--inchiostro); letter-spacing: -0.02em; }
+  #vite { color: var(--accento); font-size: 18px; letter-spacing: 2px; }
+  #serie { color: var(--accento); }
+  .esito { min-height: 42px; margin: 0 0 8px; font-size: 14px; line-height: 1.35; color: var(--inchiostro-2); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .esito[data-tono="no"] { color: var(--accento); }
+  .esito[data-tono="si"] { color: var(--si); }
+  .esito[data-tono="forse"] { color: var(--forse); }
+  .velo { position: absolute; inset: 0; display: grid; place-items: center; padding: 18px; background: color-mix(in srgb, var(--fondo) 88%, transparent); overflow-y: auto; }
+  .velo[hidden] { display: none; }
+  .velo-box { max-width: 520px; text-align: left; }
+  .velo-box h2 { font-size: clamp(26px, 4vw, 38px); margin: 0 0 10px; line-height: 1.05; }
+  .velo-box p, .velo-box li { color: var(--inchiostro-2); font-size: var(--s0); }
+  .velo-box ol, .velo-box ul { padding-left: 18px; display: grid; gap: 6px; }
+  .velo-box .btn { margin: 8px 10px 0 0; }
+  #fine-punti { font-family: var(--titoli); font-size: clamp(48px, 9vw, 80px); line-height: 1; color: var(--accento); display: block; }
+  #fine-errori { max-height: 40vh; overflow-y: auto; }
+  .regole-gioco { max-width: 860px; margin: 48px auto 0; padding-top: 24px; border-top: 2px solid var(--inchiostro); }
+  .regole-gioco h2 { font-size: clamp(26px, 3.8vw, 38px); margin: 0 0 10px; }
+  .regole-gioco p { color: var(--inchiostro-2); }
+  .regole-gioco .scorri { overflow-x: auto; }
+  .ordinabile { width: 100%; border-collapse: collapse; font-size: var(--s0); }
+  .ordinabile th { text-align: left; border-bottom: 1px solid var(--inchiostro-3); padding: 0; white-space: nowrap; }
+  .ordinabile th button { all: unset; cursor: pointer; display: block; padding: 8px 10px 8px 0; font-family: var(--cifre); font-size: 11.5px; letter-spacing: .04em; color: var(--inchiostro-3); }
+  .ordinabile th button:focus-visible { outline: 2px solid var(--accento); }
+  .ordinabile th[aria-sort] button { color: var(--inchiostro); }
+  .ordinabile th[aria-sort="descending"] button::after { content: " ↓"; color: var(--accento); }
+  .ordinabile th[aria-sort="ascending"] button::after { content: " ↑"; color: var(--accento); }
+  .ordinabile td { padding: 7px 10px 7px 0; border-bottom: 1px solid var(--riga-tenue); color: var(--inchiostro-2); vertical-align: top; }
+  .ordinabile td:first-child { color: var(--inchiostro); font-weight: 600; }
+  .schede-giochi { list-style: none; padding: 0; margin: 26px 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 14px; }
+  .schede-giochi a { display: grid; grid-template-columns: 46px minmax(0, 1fr); gap: 14px; padding: 18px; background: var(--carta); border: 1px solid var(--riga); border-radius: 4px; text-decoration: none; color: var(--inchiostro-2); }
+  .schede-giochi a:hover { border-color: var(--accento); }
+  .schede-giochi b { display: block; font-family: var(--titoli); font-size: 21px; color: var(--inchiostro); margin-bottom: 6px; }
+  .st-polpo { width: 46px; height: 46px; overflow: visible; }
+  .regole-gioco ol.lista { padding-left: 20px; display: grid; gap: 8px; color: var(--inchiostro-2); }
+  .palco-truffa { padding: 16px; touch-action: auto; }
+  .palco-truffa .velo { position: relative; inset: auto; background: none; padding: 6px 0; display: block; }
+  .palco-truffa .velo[hidden], .tavolo[hidden] { display: none; }
+  .tavolo { display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: 14px; align-items: start; margin-top: 6px; }
+  .tavolo .logo-polpo { width: 76px; height: 76px; overflow: visible; transition: transform .2s; }
+  .tavolo .logo-polpo.contento { animation: salta .5s ease; }
+  .tavolo .logo-polpo.triste { animation: scuoti .5s ease; }
+  @keyframes salta { 40% { transform: translateY(-14px) scale(1.05); } }
+  @keyframes scuoti { 20%, 60% { transform: rotate(-9deg); } 40%, 80% { transform: rotate(9deg); } }
+  .mazzo { position: relative; }
+  .carta { position: relative; background: var(--foglio, #fff); color: var(--foglio-inchiostro, #1d1f24); border-radius: 18px; padding: 16px 18px 22px; box-shadow: 0 18px 40px -20px rgba(0,0,0,.6); touch-action: pan-y; user-select: none; -webkit-user-select: none; cursor: grab; outline: none; overflow: hidden; }
+  .carta:focus-visible { box-shadow: 0 0 0 3px var(--accento); }
+  .carta.entra { animation: entra .28s ease; }
+  .carta.esce { transition: transform .35s ease, opacity .35s; }
+  .carta.esce.a-sinistra { transform: translateX(-30px) rotate(-3deg); }
+  .carta.esce.a-destra { transform: translateX(30px) rotate(3deg); }
+  @keyframes entra { from { transform: translateY(18px) scale(.97); opacity: 0; } }
+  .carta[data-verso="truffa"] { box-shadow: 0 0 0 3px var(--accento); }
+  .carta[data-verso="affidabile"] { box-shadow: 0 0 0 3px var(--si); }
+  .carta-testa { display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; font-size: 13px; color: #5d6270; margin-bottom: 8px; }
+  .carta-icona { font-size: 18px; }
+  .carta-canale { font-family: var(--cifre); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; }
+  .carta-mittente { font-weight: 700; color: #1d1f24; overflow-wrap: anywhere; }
+  .carta-testo { margin: 0; font-size: 17px; line-height: 1.45; overflow-wrap: anywhere; }
+  .carta-tempo { position: absolute; left: 0; right: 0; bottom: 0; height: 5px; background: #e3e1da; }
+  .carta-tempo i { display: block; height: 100%; width: 100%; background: var(--accento); }
+  .carta-timbro { position: absolute; top: 14px; right: 14px; font-family: var(--cifre); font-weight: 700; font-size: 14px; letter-spacing: .12em; padding: 4px 10px; border: 3px solid currentColor; border-radius: 6px; transform: rotate(8deg); opacity: 0; }
+  .carta.esce .carta-timbro { opacity: 1; color: var(--accento); }
+  .scelte { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
+  .scelte[hidden] { display: none; }
+  .scelte .btn { justify-content: center; padding: 14px 10px; font-size: 13px; }
+  #no { border-color: var(--accento); color: var(--accento); }
+  #si { border-color: var(--si); color: var(--si); }
+  .spiega { margin-top: 14px; padding: 16px 18px; background: var(--carta); border: 1px solid var(--riga); border-radius: 8px; }
+  .spiega[hidden] { display: none; }
+  #spiega-titolo { margin: 0 0 6px; font-family: var(--titoli); font-size: 22px; }
+  #spiega-titolo[data-tono="si"] { color: var(--si); }
+  #spiega-titolo[data-tono="no"] { color: var(--accento); }
+  .spiega p, .spiega li { color: var(--inchiostro-2); font-size: var(--s0); }
+  .spiega ul { padding-left: 18px; margin: 4px 0 0; display: grid; gap: 4px; }
+  .spiega-et { font-family: var(--cifre); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--inchiostro-3) !important; margin: 10px 0 0; }
+  #spiega-fonte { font-size: 13px; margin: 10px 0 0; }
+  .finestra { color-scheme: light; background: var(--foglio, #fff); color: var(--foglio-inchiostro, #1d1f24); border-radius: 12px; overflow: hidden; box-shadow: 0 18px 40px -20px rgba(0,0,0,.6); }
+  .finestra-barra { display: flex; gap: 10px; align-items: center; padding: 8px 12px; background: #e3e1da; font-size: 12.5px; color: #5d6270; }
+  .pallini i { display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: #c9c5bc; margin-right: 4px; }
+  .indirizzo { flex: 1; background: #fff; border-radius: 999px; padding: 3px 12px; font-family: var(--cifre); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .negozio-testa { display: flex; justify-content: space-between; align-items: center; padding: 10px 16px; background: #1d1f24; color: #fff; }
+  .negozio-testa span { font-family: var(--cifre); font-size: 11px; letter-spacing: .14em; background: #ff4a36; color: #0b0b0a; padding: 3px 8px; border-radius: 4px; }
+  .negozio-corpo { padding: 16px; display: grid; gap: 14px; }
+  .negozio-corpo h3 { margin: 0; font-size: 20px; color: #1d1f24; }
+  .prodotto { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 14px; align-items: start; }
+  .foto-prodotto { aspect-ratio: 1; display: grid; place-items: center; font-size: 56px; background: #f4f2ec; border-radius: 10px; }
+  .prezzo { font-family: var(--titoli); font-size: 30px; margin: 4px 0 8px; color: #1d1f24; }
+  .etichette { display: flex; flex-wrap: wrap; gap: 6px; }
+  .etichetta, .voce { all: unset; cursor: pointer; position: relative; font-size: 13.5px; padding: 6px 10px; border: 1.5px dashed #c9c5bc; border-radius: 8px; color: #1d1f24; background: #fff; }
+  .etichetta:focus-visible, .voce:focus-visible { outline: 3px solid var(--accento); }
+  .etichetta.conto { color: #c2362b; font-weight: 700; }
+  .etichetta.vista, .voce.vista { border: 2px solid #ff4a36; background: #fdecea; }
+  .etichetta.falso { border-style: solid; border-color: #9aa1ae; opacity: .7; }
+  .bollino { position: absolute; top: -9px; right: -6px; font-family: var(--cifre); font-size: 10px; letter-spacing: .06em; background: #ff4a36; color: #0b0b0a; padding: 1px 6px; border-radius: 999px; }
+  .opzioni { display: grid; gap: 6px; }
+  .opzione { display: flex; gap: 8px; align-items: center; padding: 8px 10px; border: 1px solid #e3e1da; border-radius: 8px; font-size: 14.5px; color: #1d1f24; cursor: pointer; }
+  .opzione b { margin-left: auto; font-family: var(--cifre); font-size: 13px; }
+  .opzione input { width: 20px; height: 20px; accent-color: #1d1f24; }
+  .scelta { padding: 12px; border-radius: 10px; background: #fff4d6; color: #1d1f24; display: grid; gap: 8px; justify-items: start; }
+  .scelta p { margin: 0; font-weight: 700; }
+  .scelta .grande { all: unset; cursor: pointer; background: #16734a; color: #fff; font-weight: 700; padding: 12px 18px; border-radius: 10px; font-size: 16px; }
+  .scelta .piccolo { all: unset; cursor: pointer; color: #5d6270; font-size: 12px; text-decoration: underline; }
+  .scelta .grande:focus-visible, .scelta .piccolo:focus-visible { outline: 3px solid var(--accento); }
+  .scelta-fatta { margin: 0; font-size: 14px; color: #5d6270; }
+  .cassa { justify-self: start; }
+  .riepilogo { width: 100%; border-collapse: collapse; font-size: 15px; color: #1d1f24; }
+  .riepilogo td { padding: 6px 0; border-bottom: 1px solid #e3e1da; }
+  .riepilogo td.n { text-align: right; font-family: var(--cifre); white-space: nowrap; padding-left: 10px; }
+  .riepilogo .tot td { font-weight: 800; font-size: 17px; border-bottom: 0; }
+  .nota-abb { margin: 0; color: #c2362b; font-size: 13.5px; }
+  .azioni-cassa { display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between; }
+  .esito-negozio { margin-top: 6px; }
+  .esito-negozio[hidden] { display: none; }
+  .esito-negozio h2 { font-size: clamp(24px, 3.6vw, 34px); margin: 0 0 8px; }
+  #esito-lista { list-style: none; padding: 0; display: grid; gap: 10px; margin: 14px 0; }
+  #esito-lista li { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 8px; padding: 12px; background: var(--carta); border: 1px solid var(--riga); border-radius: 8px; color: var(--inchiostro-2); font-size: var(--s0); }
+  #esito-lista li b { color: var(--inchiostro); }
+  .segno { font-family: var(--cifre); font-size: 20px; font-weight: 700; text-align: center; }
+  #esito-lista li[data-esito="evitata"] .segno, #esito-lista li[data-esito="scoperta"] .segno { color: var(--si); }
+  #esito-lista li[data-esito="caduto"] .segno { color: var(--accento); }
+  #esito-lista small { color: var(--inchiostro-3); }
+  /* premi, sfide e sorprese (giochi/comune/premi.js) */
+  .barra-gioco .suono { all: unset; cursor: pointer; font-size: 12px; color: var(--inchiostro-3); padding: 2px 6px; border: 1px solid var(--riga); border-radius: 999px; }
+  .barra-gioco .suono:focus-visible { outline: 2px solid var(--accento); }
+  #fase { color: var(--forse); }
+  #scudo { color: var(--forse); font-size: 16px; }
+  #scudo[hidden] { display: none; }
+  .scelta-partita { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 12px; }
+  .scelta-partita .btn { margin: 0; }
+  .scelta-partita small { color: var(--inchiostro-3); flex-basis: 100%; }
+  .banner-sfida { padding: 10px 14px; border: 2px solid var(--forse); border-radius: 8px; color: var(--inchiostro) !important; }
+  .banner-sfida b { color: var(--forse); font-size: 1.15em; }
+  .vicino { font-size: 14px !important; margin: 6px 0; }
+  .vicino b { color: var(--inchiostro); }
+  .titolo-polpo { font-family: var(--titoli); font-size: clamp(22px, 3.4vw, 30px); color: var(--inchiostro) !important; margin: 6px 0 4px; line-height: 1.1; }
+  .sfida-esito { font-weight: 700; margin: 4px 0; }
+  .sfida-esito.si { color: var(--si) !important; }
+  .sfida-esito.no { color: var(--accento) !important; }
+  .medaglie-nuove .medaglia { display: inline-block; margin: 4px 6px 0 0; padding: 4px 10px; border: 1px solid var(--forse); border-radius: 999px; color: var(--inchiostro); font-size: 14px; animation: medaglia .6s ease both; }
+  @keyframes medaglia { from { transform: scale(.4) rotate(-12deg); opacity: 0; } 70% { transform: scale(1.12); } }
+  details.medaglie { margin: 10px 0 0; font-size: 14px; }
+  details.medaglie summary { cursor: pointer; color: var(--inchiostro-2); font-family: var(--cifre); font-size: 12.5px; letter-spacing: .04em; }
+  details.medaglie ul { list-style: none; padding: 0; margin: 8px 0 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(210px, 100%), 1fr)); gap: 6px; }
+  details.medaglie li { padding: 6px 10px; border: 1px dashed var(--riga); border-radius: 8px; color: var(--inchiostro-3); filter: grayscale(1); opacity: .7; }
+  details.medaglie li.presa { border: 1px solid var(--forse); color: var(--inchiostro); filter: none; opacity: 1; }
+  details.medaglie small { display: block; font-size: 12px; color: var(--inchiostro-3); }
+  .annuncio-grande { position: absolute; left: 50%; top: 34%; z-index: 5; transform: translate(-50%, -50%); width: max-content; max-width: 92%; text-align: center; pointer-events: none;
+    font-family: var(--titoli); font-weight: 800; font-size: clamp(22px, 4.4vw, 40px); line-height: 1.05; color: var(--forse); text-shadow: 0 3px 0 var(--fondo), 0 0 24px var(--fondo);
+    animation: annuncio 1.4s ease both; }
+  @keyframes annuncio { 0% { transform: translate(-50%, -50%) scale(.6); opacity: 0; } 15% { transform: translate(-50%, -50%) scale(1.08); opacity: 1; } 25% { transform: translate(-50%, -50%) scale(1); } 80% { opacity: 1; } 100% { transform: translate(-50%, -64%); opacity: 0; } }
+  .coriandoli { position: fixed; inset: 0; pointer-events: none; z-index: 50; overflow: hidden; }
+  .coriandoli i { position: absolute; width: 8px; height: 12px; border-radius: 2px; animation: coriandolo 1.2s cubic-bezier(.2,.7,.4,1) forwards; }
+  @keyframes coriandolo { to { transform: translate(var(--dx), calc(var(--dy) + 160px)) rotate(var(--r)); opacity: 0; } }
+  .stelle { color: var(--forse); letter-spacing: 2px; }
+  .record-gioco { display: block; margin-top: 8px; font-family: var(--cifre); font-size: 12px; color: var(--forse); }
+  .classifica { margin: 14px 0 6px; padding: 14px 16px; background: var(--carta); border: 1px solid var(--riga); border-radius: 8px; }
+  .titolo-classifica { font-family: var(--titoli); font-size: 22px; color: var(--inchiostro) !important; margin: 0 0 8px; }
+  .schede-classifica { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
+  .schede-classifica button { all: unset; cursor: pointer; font-family: var(--cifre); font-size: 12px; letter-spacing: .04em; padding: 5px 12px; border: 1px solid var(--riga); border-radius: 999px; color: var(--inchiostro-2); }
+  .schede-classifica button[aria-selected="true"] { border-color: var(--forse); color: var(--inchiostro); }
+  .schede-classifica button:focus-visible, .link:focus-visible { outline: 2px solid var(--accento); }
+  ol.podio { list-style: none; padding: 0 !important; margin: 0; display: grid; gap: 2px !important; }
+  ol.podio li { display: grid; grid-template-columns: 34px minmax(0, 1fr) auto; gap: 8px; align-items: baseline; padding: 6px 8px; border-radius: 6px; }
+  ol.podio li:nth-child(-n+3) .pos { color: var(--forse); }
+  ol.podio li.mio { background: color-mix(in srgb, var(--forse) 16%, transparent); }
+  ol.podio .pos { font-family: var(--cifre); font-size: 13px; color: var(--inchiostro-3); }
+  ol.podio .chi { color: var(--inchiostro); overflow-wrap: anywhere; }
+  ol.podio small { color: var(--inchiostro-3); font-size: 12px; }
+  ol.podio b { font-family: var(--cifre); color: var(--inchiostro); }
+  .invito-classifica label { display: grid; gap: 4px; font-size: 14px; color: var(--inchiostro-2); max-width: 320px; }
+  .invito-classifica select { font: inherit; font-size: 16px; padding: 6px 8px; background: var(--fondo); color: var(--inchiostro); border: 1px solid var(--riga); border-radius: 6px; }
+  .nome-classifica b { color: var(--forse); }
+  .link { all: unset; cursor: pointer; color: var(--accento); text-decoration: underline; }
+  #in-testa[hidden] { display: none; }
+  @media (prefers-reduced-motion: reduce) { .annuncio-grande { animation-duration: 2s; animation-name: annuncio-piano; } @keyframes annuncio-piano { 0%, 100% { opacity: 0; } 10%, 85% { opacity: 1; } } .medaglie-nuove .medaglia { animation: none; } }
+  @media (max-width: 560px) { .tavolo { grid-template-columns: minmax(0, 1fr); } .tavolo .logo-polpo { width: 56px; height: 56px; } .carta-testo { font-size: 16px; } .prodotto { grid-template-columns: 76px minmax(0, 1fr); } .foto-prodotto { font-size: 40px; } .prezzo { font-size: 24px; } }
+</style>
+</head>
+<body>
+<div class="max">
+  <div class="banda-sostieni"><span><a href="../../">← Il Polpo civico</a> · <a href="../../giochi/">Gioca con il Polpo</a></span><span>Promosso dall'<a href="https://www.gianrobertocasaleggio.com/" target="_blank" rel="noopener">Associazione Gianroberto Casaleggio</a></span></div>
+  <header class="storie-testa">
+    <svg class="logo-polpo" viewBox="-300 -300 600 600" aria-hidden="true"><g transform="rotate(-180)"><path class="pm-arto" d="M70 0 C112 -42 140 40 182 0"/><g transform="translate(226 0)"><circle class="pm-st" r="58"/><path class="pm-ic" transform="rotate(180) scale(2.6) translate(-12 -12)" d="M17 7.5 A6.2 6.2 0 1 0 17 16.5 M5 10.5 H13 M5 13.5 H13"/></g></g><g transform="rotate(-135)"><path class="pm-arto" d="M70 0 C112 -42 140 40 182 0"/><g transform="translate(226 0)"><circle class="pm-st" r="58"/><path class="pm-ic" transform="rotate(135) scale(2.6) translate(-12 -12)" d="M5 19 L9 18 L19 8 L16 5 L6 15 Z M14 7 L17 10"/></g></g><g transform="rotate(-90)"><path class="pm-arto" d="M70 0 C112 -42 140 40 182 0"/><g transform="translate(226 0)"><circle class="pm-st" r="58"/><path class="pm-ic" transform="rotate(90) scale(2.6) translate(-12 -12)" d="M12 3 V21 M12 5 H17.5 L20 7.5 L17.5 10 H12 M12 12 H6.5 L4 14.5 L6.5 17 H12"/></g></g><g transform="rotate(-45)"><path class="pm-arto" d="M70 0 C112 -42 140 40 182 0"/><g transform="translate(226 0)"><circle class="pm-st" r="58"/><path class="pm-ic" transform="rotate(45) scale(2.6) translate(-12 -12)" d="M12 3 L19 6 V11 C19 16 15.5 19 12 21 C8.5 19 5 16 5 11 V6 Z M9 12 L11 14 L15 10"/></g></g><g transform="rotate(0)"><path class="pm-arto pm-attivo" d="M70 0 C112 -42 140 40 182 0"/><g transform="translate(226 0)"><circle class="pm-st pm-attivo" r="58"/><path class="pm-ic pm-attivo" transform="rotate(0) scale(2.6) translate(-12 -12)" d="M4 20 H20 M7 20 V13 M11 20 V8 M15 20 V11 M19 20 V5"/></g></g><g transform="rotate(45)"><path class="pm-arto" d="M70 0 C112 -42 140 40 182 0"/><g transform="translate(226 0)"><circle class="pm-st" r="58"/><path class="pm-ic" transform="rotate(-45) scale(2.6) translate(-12 -12)" d="M10.5 4 A6.5 6.5 0 1 0 10.5 17 A6.5 6.5 0 1 0 10.5 4 Z M15.5 15.5 L20 20"/></g></g><g transform="rotate(90)"><path class="pm-arto" d="M70 0 C112 -42 140 40 182 0"/><g transform="translate(226 0)"><circle class="pm-st" r="58"/><path class="pm-ic" transform="rotate(-90) scale(2.6) translate(-12 -12)" d="M5 4 H15 L19 8 V20 H5 Z M8 13 L11 16 L16 10"/></g></g><g transform="rotate(135)"><path class="pm-arto" d="M70 0 C112 -42 140 40 182 0"/><g transform="translate(226 0)"><circle class="pm-st" r="58"/><path class="pm-ic" transform="rotate(-135) scale(2.6) translate(-12 -12)" d="M12 20 V11 M12 13 C12 8 8.5 6 5 6 C5 10 8 13 12 13 M12 11 C12 7 15 5 19 5 C19 9 16 11 12 11"/></g></g><g class="pm-testa" transform="scale(1.25)"><path class="pm-corpo" d="M-82 34 C-104 -96 104 -96 82 34 C64 64 -64 64 -82 34 Z"/><circle class="pm-lente" cx="-26" cy="-6" r="22"/><circle class="pm-lente" cx="26" cy="-6" r="22"/><path class="pm-lente" d="M-4 -6 H4"/><circle class="pm-occhio" cx="-26" cy="-4" r="8"/><circle class="pm-occhio" cx="26" cy="-4" r="8"/></g></svg>
+    <div>
+      <div class="occhiello">Gioca con il Polpo · braccio 5, Legge i conti del Comune</div>
+      <h1>Cento euro di tasse</h1>
+      <p>Cento monete, otto vasi: dove va la spesa pubblica? Tu versi, il Polpo svela i numeri veri.</p>
+    </div>
+  </header>
+  <style>
+  .palco-cento { overflow: clip; touch-action: pan-y; padding: 12px; -webkit-touch-callout: none; }
+  .palco-cento > .velo { position: relative; inset: auto; background: none; padding: 8px 6px; display: block; }
+  .palco-cento > .velo[hidden], .tavolo-cento[hidden] { display: none; }
+  .mano-testa h3 { margin: 0; font-family: var(--titoli); font-size: clamp(22px, 3.4vw, 30px); line-height: 1.1; color: var(--inchiostro); }
+  .mano-testa p { margin: 4px 0 0; font-size: 14.5px; line-height: 1.4; color: var(--inchiostro-2); }
+  #ce-legenda { color: var(--inchiostro-3); font-size: 13.5px; }
+  .campo-cento { position: relative; margin-top: 8px; padding-top: 112px; }
+  .campo-cento canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  .scorta { position: absolute; top: 8px; left: calc(50% + 58px); display: flex; align-items: baseline; gap: 6px; color: var(--inchiostro); pointer-events: none; }
+  .scorta b { font-family: var(--titoli); font-size: 42px; line-height: 1; font-variant-numeric: tabular-nums; }
+  .scorta span { font-size: 14px; color: var(--inchiostro-2); }
+  .vasi { position: relative; display: grid; grid-template-columns: repeat(var(--n, 8), minmax(0, 1fr)); gap: 10px 6px; max-width: calc(var(--n, 8) * 128px); margin: 0 auto; }
+  .cella { display: grid; grid-template-rows: auto 32px auto auto; justify-items: stretch; min-width: 0; }
+  .vaso { all: unset; box-sizing: border-box; position: relative; display: block; height: 252px; cursor: pointer; touch-action: none; border-radius: 10px; -webkit-tap-highlight-color: transparent; }
+  .vaso:focus-visible, .togli:focus-visible { outline: 3px solid var(--accento); outline-offset: 1px; }
+  .vaso[aria-disabled="true"] { cursor: default; }
+  .punta { position: absolute; top: 0; left: 50%; width: 36px; height: 36px; margin-left: -18px; display: grid; place-items: center; font-size: 18px; border-radius: 50%; background: var(--carta); border: 2px solid var(--inchiostro-3); }
+  .cella[data-attivo="1"] .punta { border-color: var(--accento); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accento) 30%, transparent); }
+  .nome { align-self: center; text-align: center; font-size: 12.5px; line-height: 1.2; font-weight: 600; color: var(--inchiostro); overflow-wrap: anywhere; hyphens: auto; }
+  .tacca { text-align: center; font-family: var(--cifre); font-size: 11.5px; color: var(--inchiostro-2); }
+  .togli { all: unset; box-sizing: border-box; display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; margin-top: 2px; cursor: pointer; touch-action: none; border: 1px solid var(--riga); border-radius: 10px; background: var(--carta); color: var(--inchiostro); }
+  .togli b { font-family: var(--titoli); font-size: 22px; font-variant-numeric: tabular-nums; }
+  .togli span { font-size: 20px; line-height: 1; color: var(--inchiostro-3); }
+  .togli:disabled { cursor: default; border-color: transparent; background: none; }
+  .togli:disabled span { display: none; }
+  .cella[data-regalo="1"] .punta::after { content: "\1F419"; position: absolute; right: -12px; top: -4px; font-size: 14px; }
+  .cella[data-sorpresa="1"] .punta { background: var(--forse-tenue); border-color: var(--forse); }
+  .bollo { position: absolute; left: 50%; bottom: 12px; width: 46px; height: 46px; margin-left: -23px; transform: rotate(-10deg); }
+  .bollo[hidden], .ce-verd[hidden] { display: none; }
+  .bollo .cera { fill: var(--accento); stroke: var(--fondo); stroke-width: 1.5; }
+  .bollo .stella { stroke: var(--sul-accento); stroke-width: 3; stroke-linecap: round; }
+  .ce-verd { position: absolute; left: 50%; top: 52px; translate: -50% 0; display: grid; justify-items: center; padding: 3px 7px; border-radius: 8px; border: 2px solid currentColor; background: var(--carta); white-space: nowrap; line-height: 1.15; color: var(--inchiostro-2); animation: ce-timbra .35s ease both; }
+  @keyframes ce-timbra { from { transform: scale(.4); opacity: 0; } 70% { transform: scale(1.12); } }
+  .ce-verd b { font-size: 15px; } .ce-verd i { font-style: normal; font-family: var(--cifre); font-size: 12px; color: var(--inchiostro-2); }
+  .cella[data-esito="spaccato"] .ce-verd, .cella[data-esito="centrato"] .ce-verd { color: var(--si); }
+  .cella[data-esito="vicino"] .ce-verd { color: var(--forse); }
+  .cella[data-esito="lontano"] .ce-verd { color: var(--accento); }
+  .palco-cento[data-fase="sigillo"] .cella:not([data-regalo="1"]) .vaso { box-shadow: inset 0 0 0 2px var(--forse); }
+  .comandi-cento { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 12px; }
+  .comandi-cento[hidden] { display: none; }
+  .comandi-cento .btn { background: var(--carta); min-height: 48px; min-width: 220px; justify-content: center; font-variant-numeric: tabular-nums; }
+  .comandi-cento .btn:disabled { opacity: .75; cursor: default; }
+  .pausa-cento { position: absolute; inset: 0; z-index: 4; display: grid; place-content: center; justify-items: center; gap: 10px; background: color-mix(in srgb, var(--fondo) 90%, transparent); }
+  .pausa-cento[hidden] { display: none; }
+  .pausa-cento p { margin: 0; font-family: var(--titoli); font-size: 26px; color: var(--inchiostro); }
+  .spiega-cento { margin-top: 12px; padding: 14px 16px; background: var(--carta); border: 1px solid var(--riga); border-radius: 8px; }
+  .spiega-cento[hidden] { display: none; }
+  .spiega-cento h3 { margin: 0 0 4px; font-family: var(--titoli); font-size: 22px; line-height: 1.15; color: var(--inchiostro); }
+  .spiega-cento p { margin: 6px 0; font-size: 14.5px; line-height: 1.45; color: var(--inchiostro-2); }
+  .spiega-cento .nota-mano { font-size: 12.5px; color: var(--inchiostro-3); }
+  .tab-mano { width: 100%; border-collapse: collapse; font-size: 14px; }
+  .tab-mano th, .tab-mano td { padding: 6px 4px; border-bottom: 1px solid var(--riga-tenue); text-align: left; vertical-align: baseline; color: var(--inchiostro-2); }
+  .tab-mano tbody th { font-weight: 600; color: var(--inchiostro); }
+  .tab-mano thead th { font-family: var(--cifre); font-size: 11.5px; font-weight: 400; color: var(--inchiostro-3); vertical-align: bottom; }
+  .tab-mano .n { text-align: right; padding-left: 8px; font-variant-numeric: tabular-nums; }
+  .tab-mano td.n { white-space: nowrap; }
+  .tab-mano .seg { display: inline-block; width: 1.1em; text-align: center; }
+  .seg[data-tono="si"] { color: var(--si); } .seg[data-tono="forse"] { color: var(--forse); } .seg[data-tono="no"] { color: var(--accento); }
+  .regole-gioco td.n { text-align: right; font-family: var(--cifre); white-space: nowrap; }
+  .regole-gioco td small { display: block; font-weight: 400; font-size: 13px; line-height: 1.35; color: var(--inchiostro-3); }
+  #t-oggi th button, #t-dettagli th button { white-space: normal; } #t-oggi td:first-child { min-width: 200px; } #t-dettagli td:nth-child(2) { min-width: 190px; }
+  .regole-gioco h3 { margin: 28px 0 6px; font-size: 20px; }
+  .regole-gioco details { margin-top: 14px; } .regole-gioco details summary { cursor: pointer; font-weight: 600; color: var(--inchiostro); padding: 8px 0; }
+  @media (max-width: 700px) {
+    .palco-cento { padding: 8px 6px; }
+    .vasi { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px 6px; }
+    .vasi[data-n="5"], .vasi[data-n="6"] { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .vaso { height: clamp(112px, calc((100svh - 446px) / 2), 176px); }
+    .lungo { display: none; }
+    .barra-gioco { gap: 4px 8px; font-size: 12px; } .barra-gioco b { font-size: 19px; } #serie { display: none; }
+    .mano-testa h3 { font-size: 20px; } .mano-testa p { font-size: 13px; margin-top: 1px; } #ce-legenda { font-size: 12.5px; }
+    .cella { grid-template-rows: auto 28px auto auto; }
+    .comandi-cento { margin-top: 8px; }
+    .palco-cento:not([data-fase="versa"]) .comandi-cento, .comandi-cento:has(.btn-primario) { position: sticky; bottom: 6px; z-index: 3; }
+    .punta { width: 32px; height: 32px; margin-left: -16px; font-size: 16px; }
+    .nome { font-size: 11.5px; hyphens: manual; }
+    .campo-cento { padding-top: 74px; margin-top: 0; }
+    .scorta { left: calc(50% + 42px); top: 4px; } .scorta b { font-size: 32px; }
+    .togli b { font-size: 19px; }
+    .ce-verd { top: 48px; padding: 2px 5px; } .ce-verd b { font-size: 13.5px; } .ce-verd i { font-size: 11px; }
+    .spiega-cento { padding: 12px 10px; }
+    .tab-mano { font-size: 13px; } .tab-mano th, .tab-mano td { padding: 5px 2px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .ce-verd { animation: none; } }
+</style>
+  <section class="gioco" aria-labelledby="t-gioco">
+    <h2 id="t-gioco" class="sr-only">Il gioco</h2>
+    <div class="barra-gioco"><span>Punti <b id="punti">0</b></span><span>Mano <b id="numero">1 / 3</b></span><span>Tempo <b id="tempo">–</b></span><span id="serie"></span><button type="button" class="suono" id="suono" aria-pressed="true">🔊 Suono</button></div>
+    <p class="esito" id="esito" aria-live="polite"></p>
+    <div class="palco palco-cento">
+      <div class="tavolo-cento" hidden>
+        <div class="mano-testa"><h3 id="ce-titolo"></h3><p id="ce-sotto"></p><p id="ce-legenda"></p></div>
+        <div class="campo-cento" id="ce-campo">
+          <canvas id="ce-tela" aria-hidden="true"></canvas>
+          <div class="scorta"><b id="ce-resto">100</b><span id="ce-resto-et">monete</span></div>
+          <div class="vasi" id="ce-vasi" role="group" aria-label="I vasi: tieni premuto per versare le monete"></div>
+        </div>
+        <div class="comandi-cento" id="ce-comandi"><button type="button" class="btn" id="ce-avanti" disabled>Ancora 100 monete</button><button type="button" class="btn" id="ce-salta" hidden>Niente sigillo, svela</button></div>
+        <div class="spiega-cento" id="ce-spiega" hidden>
+          <h3 id="ce-verdetto"></h3>
+          <p id="ce-fatto"></p>
+          <table class="tab-mano" id="ce-tabella"></table>
+          <p class="nota-mano"><span id="ce-nota"></span>Fonte: <a href="https://ec.europa.eu/eurostat/databrowser/view/gov_10a_exp/default/table?lang=it" target="_blank" rel="noopener">Eurostat, spesa delle Amministrazioni pubbliche per funzione (COFOG), tabella gov_10a_exp</a>; elaborazione del Polpo.</p>
+          <button type="button" class="btn btn-primario" id="ce-prossima">Prossima mano</button>
+        </div>
+        <div class="pausa-cento" id="ce-pausa" hidden><p>In pausa</p><button type="button" class="btn btn-primario" id="ce-riprendi">Riprendi</button></div>
+      </div>
+      <div class="velo" id="apertura"><div class="velo-box">
+        <h2>Cento euro di tasse</h2>
+        <p>Cento monete sono 100 € di spesa pubblica. Davanti a te ci sono otto vasi, uno per braccio del Polpo. Quante monete vanno in ognuno?</p>
+        <ol>
+          <li><b>Tieni premuto un vaso</b>: le monete scendono, sempre più in fretta. Il numero con il meno sotto il vaso le toglie.</li>
+          <li>Finite le monete, <b>metti il sigillo</b> sul vaso di cui sei più sicuro. Se è centrato, vale tanti punti quante sono le sue monete vere. Se no, ne perdi 10.</li>
+          <li><b>Il Polpo svela la spesa vera</b>, vaso per vaso. Il vaso a sorpresa, quello che si stacca di più dal confronto, vale 25 punti in più.</li>
+          <li><b>Tre mani</b>: l'Italia di oggi, l'Italia di un altro anno, poi un altro Paese europeo o una voce aperta nel dettaglio. Il tempo cala e parte dalla prima moneta.</li>
+        </ol>
+        <p><small>Con la tastiera: tieni premuto un numero da 1 a 8 per versare, con Maiusc per togliere. Oppure frecce per spostarti, spazio per versare, Canc per togliere. P mette in pausa.</small></p>
+        <div class="scelta-partita"><button type="button" class="btn btn-primario" id="gioca">Gioca</button><button type="button" class="btn" id="gioca-giorno">Sfida del giorno</button><small>La sfida del giorno è la stessa partita per tutti, oggi: confrontati con chi vuoi.</small></div>
+        <div id="premi"></div>
+        <p class="vicino" id="in-testa" hidden></p>
+      </div></div>
+      <div class="velo" id="fine" hidden><div class="velo-box" role="dialog" aria-labelledby="t-fine">
+        <h2 id="t-fine">Fine della partita</h2>
+        <p><span id="fine-punti">0</span> <span id="fine-dettaglio"></span></p>
+        <div id="fine-premi"></div>
+        <div id="fine-classifica" class="classifica" hidden></div>
+        <p><b>I vasi più lontani</b></p>
+        <ul id="fine-errori"></ul>
+        <button type="button" class="btn btn-primario" id="rigioca">Gioca ancora</button><button type="button" class="btn" id="condividi">Sfida un amico</button>
+        <p>E i tuoi 100 €? <a href="../../tasse/">Dove finiscono le mie tasse</a> fa il conto sul tuo reddito e sul tuo Comune. Per le spese del Comune, voce per voce: <a href="../../bilancio-comune/">Il bilancio del mio Comune</a>.</p>
+      </div></div>
+    </div>
+  </section>
+
+  <section class="regole-gioco" aria-labelledby="t-regole">
+    <div class="occhiello">I dati del gioco</div>
+    <h2 id="t-regole">Dove vanno 100 € di spesa pubblica</h2>
+    <p>I numeri vengono da <a href="https://ec.europa.eu/eurostat/databrowser/view/gov_10a_exp/default/table?lang=it" target="_blank" rel="noopener">Eurostat, spesa delle Amministrazioni pubbliche per funzione (COFOG), tabella gov_10a_exp</a>. Per l'Italia sono quelli che l'ISTAT trasmette a Eurostat, gli stessi dello strumento <a href="../../tasse/">Dove finiscono le mie tasse</a>. Nel 2024 la spesa delle Amministrazioni pubbliche italiane è stata di 1.109 miliardi di euro: Stato, Regioni, Comuni ed enti di previdenza insieme.</p>
+    <ol class="lista">
+      <li><b>Le tasse non hanno un'etichetta.</b> Entrano tutte nello stesso bilancio, insieme ai contributi sociali e ai prestiti. Cento euro di spesa si dividono così; non è il percorso dei tuoi cento euro.</li>
+      <li><b>Le monete sono intere.</b> Le quote sono arrotondate in modo che la somma faccia sempre 100. Nelle tabelle trovi i decimali.</li>
+      <li><b>A testa</b> vuol dire spesa divisa per la popolazione media dell'anno (<a href="https://ec.europa.eu/eurostat/databrowser/view/demo_gind/default/table?lang=it" target="_blank" rel="noopener">Eurostat, popolazione media dell&#x27;anno, tabella demo_gind</a>). È una media: non è quanto paghi né quanto ricevi.</li>
+      <li><b>Gli euro di anni diversi</b> sono ai prezzi di allora: l'inflazione non è tolta. Le quote su 100 si confrontano senza questo problema.</li>
+      <li><b>Gli interessi</b> sono la voce COFOG «operazioni sul debito pubblico», tolta dai servizi generali e messa in un vaso suo.</li>
+      <li><b>Il vaso a sorpresa</b> lo sceglie una regola fissa: è la voce con la differenza più grande, in euro su 100, dal termine di confronto. Il confronto è la media UE nella prima mano e nei dettagli, l'Italia del 2024 nelle altre.</li>
+      <li><b>Un numero più alto o più basso non è un voto.</b> Dipende dall'età della popolazione, dal debito, da come un Paese organizza i servizi. Qui si confrontano numeri e basta.</li>
+    </ol>
+    <h3>L'Italia del 2024 e la media dell'Unione europea</h3>
+    <div class="scorri"><table class="ordinabile" id="t-oggi"><thead><tr><th scope="col" data-k="0" data-tipo="t"><button type="button">Voce</button></th><th scope="col" data-k="1" data-tipo="n" aria-sort="descending"><button type="button">Italia 2024, milioni di €</button></th><th scope="col" data-k="2" data-tipo="n"><button type="button">Italia, su 100 €</button></th><th scope="col" data-k="3" data-tipo="n"><button type="button">Media UE, su 100 €</button></th><th scope="col" data-k="4" data-tipo="n"><button type="button">Italia, € a testa</button></th><th scope="col" data-k="5" data-tipo="n"><button type="button">UE, € a testa</button></th></tr></thead><tbody><tr><td data-v="Pensioni e protezione sociale">🧓 Pensioni e protezione sociale <small>Pensioni di vecchiaia e ai superstiti, invalidità, famiglie, disoccupazione, povertà. COFOG: GF10.</small></td><td class="n" data-v="468135.0">468.135</td><td class="n" data-v="42.206">42,2</td><td class="n" data-v="39.997">40,0</td><td class="n" data-v="7940">7.940</td><td class="n" data-v="7858">7.858</td></tr><tr><td data-v="Sanità">🏥 Sanità <small>Ospedali, medici di base e specialisti, farmaci, prevenzione. COFOG: GF07.</small></td><td class="n" data-v="146075.0">146.075</td><td class="n" data-v="13.17">13,2</td><td class="n" data-v="15.015">15,0</td><td class="n" data-v="2478">2.478</td><td class="n" data-v="2950">2.950</td></tr><tr><td data-v="Istruzione">🎒 Istruzione <small>Scuole di ogni grado, università, servizi per gli studenti. COFOG: GF09.</small></td><td class="n" data-v="89179.9">89.180</td><td class="n" data-v="8.04">8,0</td><td class="n" data-v="9.709">9,7</td><td class="n" data-v="1513">1.513</td><td class="n" data-v="1908">1.908</td></tr><tr><td data-v="Interessi sul debito pubblico">🏦 Interessi sul debito pubblico <small>Interessi pagati su titoli di Stato e prestiti. COFOG: GF0107.</small></td><td class="n" data-v="87789.0">87.789</td><td class="n" data-v="7.915">7,9</td><td class="n" data-v="3.929">3,9</td><td class="n" data-v="1489">1.489</td><td class="n" data-v="772">772</td></tr><tr><td data-v="Difesa">🪖 Difesa <small>Forze armate, difesa civile, aiuti militari. COFOG: GF02.</small></td><td class="n" data-v="28301.0">28.301</td><td class="n" data-v="2.552">2,6</td><td class="n" data-v="3.008">3,0</td><td class="n" data-v="480">480</td><td class="n" data-v="591">591</td></tr><tr><td data-v="Ordine pubblico e sicurezza">🚒 Ordine pubblico e sicurezza <small>Polizia, vigili del fuoco, tribunali, carceri. COFOG: GF03.</small></td><td class="n" data-v="39094.0">39.094</td><td class="n" data-v="3.525">3,5</td><td class="n" data-v="3.545">3,5</td><td class="n" data-v="663">663</td><td class="n" data-v="696">696</td></tr><tr><td data-v="Economia e trasporti">🚆 Economia e trasporti <small>Strade, ferrovie, trasporto pubblico, lavoro e imprese, energia, agricoltura. COFOG: GF04.</small></td><td class="n" data-v="112380.8">112.381</td><td class="n" data-v="10.132">10,1</td><td class="n" data-v="10.771">10,8</td><td class="n" data-v="1906">1.906</td><td class="n" data-v="2116">2.116</td></tr><tr><td data-v="Tutto il resto">🏛️ Tutto il resto <small>Organi di governo e uffici, ricerca di base, ambiente e rifiuti, case e territorio, cultura e sport. COFOG: GF01 meno GF0107 GF05 GF06 GF08.</small></td><td class="n" data-v="138199.3">138.199</td><td class="n" data-v="12.46">12,5</td><td class="n" data-v="14.026">14,0</td><td class="n" data-v="2344">2.344</td><td class="n" data-v="2756">2.756</td></tr></tbody></table></div>
+    <details><summary>L'Italia anno per anno, dal 2001 (euro su 100)</summary><div class="scorri"><table class="ordinabile" id="t-anni"><thead><tr><th scope="col" data-k="0" data-tipo="n" aria-sort="descending"><button type="button">Anno</button></th><th scope="col" data-k="1" data-tipo="n"><button type="button">Pensioni e sociale</button></th><th scope="col" data-k="2" data-tipo="n"><button type="button">Sanità</button></th><th scope="col" data-k="3" data-tipo="n"><button type="button">Istruzione</button></th><th scope="col" data-k="4" data-tipo="n"><button type="button">Interessi sul debito</button></th><th scope="col" data-k="5" data-tipo="n"><button type="button">Difesa</button></th><th scope="col" data-k="6" data-tipo="n"><button type="button">Ordine pubblico</button></th><th scope="col" data-k="7" data-tipo="n"><button type="button">Economia, trasporti</button></th><th scope="col" data-k="8" data-tipo="n"><button type="button">Il resto</button></th><th scope="col" data-k="9" data-tipo="n"><button type="button">Totale, € a testa</button></th></tr></thead><tbody><tr><td class="n" data-v="2024">2024</td><td class="n" data-v="42.206">42,2</td><td class="n" data-v="13.17">13,2</td><td class="n" data-v="8.04">8,0</td><td class="n" data-v="7.915">7,9</td><td class="n" data-v="2.552">2,6</td><td class="n" data-v="3.525">3,5</td><td class="n" data-v="10.132">10,1</td><td class="n" data-v="12.46">12,5</td><td class="n" data-v="18813">18.813</td></tr><tr><td class="n" data-v="2023">2023</td><td class="n" data-v="39.1">39,1</td><td class="n" data-v="12.152">12,2</td><td class="n" data-v="7.34">7,3</td><td class="n" data-v="6.983">7,0</td><td class="n" data-v="2.22">2,2</td><td class="n" data-v="3.151">3,2</td><td class="n" data-v="10.828">10,8</td><td class="n" data-v="18.226">18,2</td><td class="n" data-v="19483">19.483</td></tr><tr><td class="n" data-v="2022">2022</td><td class="n" data-v="38.915">38,9</td><td class="n" data-v="12.521">12,5</td><td class="n" data-v="7.294">7,3</td><td class="n" data-v="7.77">7,8</td><td class="n" data-v="2.19">2,2</td><td class="n" data-v="3.207">3,2</td><td class="n" data-v="11.8">11,8</td><td class="n" data-v="16.302">16,3</td><td class="n" data-v="18600">18.600</td></tr><tr><td class="n" data-v="2021">2021</td><td class="n" data-v="40.253">40,3</td><td class="n" data-v="13.163">13,2</td><td class="n" data-v="7.473">7,5</td><td class="n" data-v="6.457">6,5</td><td class="n" data-v="2.421">2,4</td><td class="n" data-v="3.283">3,3</td><td class="n" data-v="12.039">12,0</td><td class="n" data-v="14.912">14,9</td><td class="n" data-v="17461">17.461</td></tr><tr><td class="n" data-v="2020">2020</td><td class="n" data-v="43.98">44,0</td><td class="n" data-v="13.74">13,7</td><td class="n" data-v="7.607">7,6</td><td class="n" data-v="6.385">6,4</td><td class="n" data-v="2.397">2,4</td><td class="n" data-v="3.534">3,5</td><td class="n" data-v="10.421">10,4</td><td class="n" data-v="11.936">11,9</td><td class="n" data-v="15954">15.954</td></tr><tr><td class="n" data-v="2019">2019</td><td class="n" data-v="43.374">43,4</td><td class="n" data-v="13.859">13,9</td><td class="n" data-v="8.169">8,2</td><td class="n" data-v="7.293">7,3</td><td class="n" data-v="2.64">2,6</td><td class="n" data-v="3.768">3,8</td><td class="n" data-v="8.69">8,7</td><td class="n" data-v="12.206">12,2</td><td class="n" data-v="14626">14.626</td></tr><tr><td class="n" data-v="2018">2018</td><td class="n" data-v="42.643">42,6</td><td class="n" data-v="13.914">13,9</td><td class="n" data-v="8.184">8,2</td><td class="n" data-v="7.89">7,9</td><td class="n" data-v="2.56">2,6</td><td class="n" data-v="3.784">3,8</td><td class="n" data-v="8.746">8,7</td><td class="n" data-v="12.279">12,3</td><td class="n" data-v="14346">14.346</td></tr><tr><td class="n" data-v="2017">2017</td><td class="n" data-v="42.231">42,2</td><td class="n" data-v="13.86">13,9</td><td class="n" data-v="8.126">8,1</td><td class="n" data-v="8.082">8,1</td><td class="n" data-v="2.622">2,6</td><td class="n" data-v="3.723">3,7</td><td class="n" data-v="9.465">9,5</td><td class="n" data-v="11.89">11,9</td><td class="n" data-v="14183">14.183</td></tr><tr><td class="n" data-v="2016">2016</td><td class="n" data-v="42.375">42,4</td><td class="n" data-v="13.953">14,0</td><td class="n" data-v="8.061">8,1</td><td class="n" data-v="8.351">8,4</td><td class="n" data-v="2.641">2,6</td><td class="n" data-v="3.699">3,7</td><td class="n" data-v="8.552">8,6</td><td class="n" data-v="12.368">12,4</td><td class="n" data-v="13891">13.891</td></tr><tr><td class="n" data-v="2015">2015</td><td class="n" data-v="42.178">42,2</td><td class="n" data-v="13.854">13,9</td><td class="n" data-v="8.04">8,0</td><td class="n" data-v="8.534">8,5</td><td class="n" data-v="2.36">2,4</td><td class="n" data-v="3.684">3,7</td><td class="n" data-v="9.388">9,4</td><td class="n" data-v="11.963">12,0</td><td class="n" data-v="13875">13.875</td></tr><tr><td class="n" data-v="2014">2014</td><td class="n" data-v="41.465">41,5</td><td class="n" data-v="13.893">13,9</td><td class="n" data-v="8.054">8,1</td><td class="n" data-v="9.341">9,3</td><td class="n" data-v="2.329">2,3</td><td class="n" data-v="3.654">3,7</td><td class="n" data-v="8.949">8,9</td><td class="n" data-v="12.314">12,3</td><td class="n" data-v="13754">13.754</td></tr><tr><td class="n" data-v="2013">2013</td><td class="n" data-v="40.903">40,9</td><td class="n" data-v="13.844">13,8</td><td class="n" data-v="8.094">8,1</td><td class="n" data-v="9.779">9,8</td><td class="n" data-v="2.397">2,4</td><td class="n" data-v="3.717">3,7</td><td class="n" data-v="8.283">8,3</td><td class="n" data-v="12.983">13,0</td><td class="n" data-v="13683">13.683</td></tr><tr><td class="n" data-v="2012">2012</td><td class="n" data-v="40.003">40,0</td><td class="n" data-v="13.974">14,0</td><td class="n" data-v="8.085">8,1</td><td class="n" data-v="10.478">10,5</td><td class="n" data-v="2.531">2,5</td><td class="n" data-v="3.716">3,7</td><td class="n" data-v="8.558">8,6</td><td class="n" data-v="12.656">12,7</td><td class="n" data-v="13695">13.695</td></tr><tr><td class="n" data-v="2011">2011</td><td class="n" data-v="39.76">39,8</td><td class="n" data-v="14.397">14,4</td><td class="n" data-v="8.379">8,4</td><td class="n" data-v="9.722">9,7</td><td class="n" data-v="2.776">2,8</td><td class="n" data-v="3.907">3,9</td><td class="n" data-v="8.079">8,1</td><td class="n" data-v="12.98">13,0</td><td class="n" data-v="13536">13.536</td></tr><tr><td class="n" data-v="2010">2010</td><td class="n" data-v="39.487">39,5</td><td class="n" data-v="14.784">14,8</td><td class="n" data-v="8.824">8,8</td><td class="n" data-v="8.947">8,9</td><td class="n" data-v="2.754">2,8</td><td class="n" data-v="3.862">3,9</td><td class="n" data-v="8.022">8,0</td><td class="n" data-v="13.32">13,3</td><td class="n" data-v="13469">13.469</td></tr><tr><td class="n" data-v="2009">2009</td><td class="n" data-v="38.56">38,6</td><td class="n" data-v="14.484">14,5</td><td class="n" data-v="8.965">9,0</td><td class="n" data-v="8.97">9,0</td><td class="n" data-v="2.922">2,9</td><td class="n" data-v="3.816">3,8</td><td class="n" data-v="8.805">8,8</td><td class="n" data-v="13.477">13,5</td><td class="n" data-v="13579">13.579</td></tr><tr><td class="n" data-v="2008">2008</td><td class="n" data-v="37.53">37,5</td><td class="n" data-v="14.597">14,6</td><td class="n" data-v="9.062">9,1</td><td class="n" data-v="10.475">10,5</td><td class="n" data-v="2.732">2,7</td><td class="n" data-v="3.675">3,7</td><td class="n" data-v="8.037">8,0</td><td class="n" data-v="13.892">13,9</td><td class="n" data-v="13256">13.256</td></tr><tr><td class="n" data-v="2007">2007</td><td class="n" data-v="37.211">37,2</td><td class="n" data-v="14.244">14,2</td><td class="n" data-v="9.577">9,6</td><td class="n" data-v="10.387">10,4</td><td class="n" data-v="2.558">2,6</td><td class="n" data-v="3.867">3,9</td><td class="n" data-v="8.477">8,5</td><td class="n" data-v="13.68">13,7</td><td class="n" data-v="12862">12.862</td></tr><tr><td class="n" data-v="2006">2006</td><td class="n" data-v="36.132">36,1</td><td class="n" data-v="14.401">14,4</td><td class="n" data-v="9.232">9,2</td><td class="n" data-v="9.656">9,7</td><td class="n" data-v="2.536">2,5</td><td class="n" data-v="3.837">3,8</td><td class="n" data-v="10.397">10,4</td><td class="n" data-v="13.81">13,8</td><td class="n" data-v="12703">12.703</td></tr><tr><td class="n" data-v="2005">2005</td><td class="n" data-v="36.408">36,4</td><td class="n" data-v="14.417">14,4</td><td class="n" data-v="9.52">9,5</td><td class="n" data-v="10.034">10,0</td><td class="n" data-v="2.681">2,7</td><td class="n" data-v="4.066">4,1</td><td class="n" data-v="8.44">8,4</td><td class="n" data-v="14.433">14,4</td><td class="n" data-v="12127">12.127</td></tr><tr><td class="n" data-v="2004">2004</td><td class="n" data-v="36.575">36,6</td><td class="n" data-v="14.015">14,0</td><td class="n" data-v="9.326">9,3</td><td class="n" data-v="10.33">10,3</td><td class="n" data-v="2.727">2,7</td><td class="n" data-v="4.06">4,1</td><td class="n" data-v="8.374">8,4</td><td class="n" data-v="14.592">14,6</td><td class="n" data-v="11761">11.761</td></tr><tr><td class="n" data-v="2003">2003</td><td class="n" data-v="36.221">36,2</td><td class="n" data-v="13.226">13,2</td><td class="n" data-v="9.737">9,7</td><td class="n" data-v="10.669">10,7</td><td class="n" data-v="2.657">2,7</td><td class="n" data-v="4.189">4,2</td><td class="n" data-v="8.651">8,7</td><td class="n" data-v="14.65">14,6</td><td class="n" data-v="11451">11.451</td></tr><tr><td class="n" data-v="2002">2002</td><td class="n" data-v="34.82">34,8</td><td class="n" data-v="13.33">13,3</td><td class="n" data-v="9.58">9,6</td><td class="n" data-v="11.853">11,9</td><td class="n" data-v="2.46">2,5</td><td class="n" data-v="4.084">4,1</td><td class="n" data-v="9.127">9,1</td><td class="n" data-v="14.746">14,7</td><td class="n" data-v="11039">11.039</td></tr><tr><td class="n" data-v="2001">2001</td><td class="n" data-v="35.039">35,0</td><td class="n" data-v="12.92">12,9</td><td class="n" data-v="9.425">9,4</td><td class="n" data-v="13.005">13,0</td><td class="n" data-v="2.482">2,5</td><td class="n" data-v="3.913">3,9</td><td class="n" data-v="9.066">9,1</td><td class="n" data-v="14.151">14,2</td><td class="n" data-v="10825">10.825</td></tr></tbody></table></div></details>
+    <details><summary>I 27 Paesi dell'Unione europea nel 2024 (euro su 100)</summary><div class="scorri"><table class="ordinabile" id="t-paesi"><thead><tr><th scope="col" data-k="0" data-tipo="t"><button type="button">Paese</button></th><th scope="col" data-k="1" data-tipo="n" aria-sort="descending"><button type="button">Pensioni e sociale</button></th><th scope="col" data-k="2" data-tipo="n"><button type="button">Sanità</button></th><th scope="col" data-k="3" data-tipo="n"><button type="button">Istruzione</button></th><th scope="col" data-k="4" data-tipo="n"><button type="button">Interessi sul debito</button></th><th scope="col" data-k="5" data-tipo="n"><button type="button">Difesa</button></th><th scope="col" data-k="6" data-tipo="n"><button type="button">Ordine pubblico</button></th><th scope="col" data-k="7" data-tipo="n"><button type="button">Economia, trasporti</button></th><th scope="col" data-k="8" data-tipo="n"><button type="button">Il resto</button></th><th scope="col" data-k="9" data-tipo="n"><button type="button">Totale, € a testa</button></th></tr></thead><tbody><tr><td data-v="Finlandia">Finlandia</td><td class="n" data-v="45.808">45,8</td><td class="n" data-v="13.384">13,4</td><td class="n" data-v="10.836">10,8</td><td class="n" data-v="2.856">2,9</td><td class="n" data-v="2.698">2,7</td><td class="n" data-v="2.286">2,3</td><td class="n" data-v="8.453">8,5</td><td class="n" data-v="13.679">13,7</td><td class="n" data-v="28359">28.359</td></tr><tr><td data-v="Lussemburgo">Lussemburgo</td><td class="n" data-v="42.541">42,5</td><td class="n" data-v="11.993">12,0</td><td class="n" data-v="10.626">10,6</td><td class="n" data-v="0.951">1,0</td><td class="n" data-v="1.418">1,4</td><td class="n" data-v="2.746">2,7</td><td class="n" data-v="12.56">12,6</td><td class="n" data-v="17.166">17,2</td><td class="n" data-v="59630">59.630</td></tr><tr><td data-v="Italia">Italia</td><td class="n" data-v="42.206">42,2</td><td class="n" data-v="13.17">13,2</td><td class="n" data-v="8.04">8,0</td><td class="n" data-v="7.915">7,9</td><td class="n" data-v="2.552">2,6</td><td class="n" data-v="3.525">3,5</td><td class="n" data-v="10.132">10,1</td><td class="n" data-v="12.46">12,5</td><td class="n" data-v="18813">18.813</td></tr><tr><td data-v="Danimarca">Danimarca</td><td class="n" data-v="41.486">41,5</td><td class="n" data-v="17.55">17,5</td><td class="n" data-v="11.729">11,7</td><td class="n" data-v="1.672">1,7</td><td class="n" data-v="3.895">3,9</td><td class="n" data-v="2.062">2,1</td><td class="n" data-v="6.454">6,5</td><td class="n" data-v="15.151">15,2</td><td class="n" data-v="31073">31.073</td></tr><tr><td data-v="Francia">Francia <small>(provvisorio)</small></td><td class="n" data-v="41.454">41,5</td><td class="n" data-v="15.621">15,6</td><td class="n" data-v="8.891">8,9</td><td class="n" data-v="3.521">3,5</td><td class="n" data-v="3.242">3,2</td><td class="n" data-v="3.117">3,1</td><td class="n" data-v="9.934">9,9</td><td class="n" data-v="14.219">14,2</td><td class="n" data-v="24308">24.308</td></tr><tr><td data-v="Germania">Germania <small>(provvisorio)</small></td><td class="n" data-v="41.276">41,3</td><td class="n" data-v="15.388">15,4</td><td class="n" data-v="9.094">9,1</td><td class="n" data-v="2.303">2,3</td><td class="n" data-v="2.738">2,7</td><td class="n" data-v="3.302">3,3</td><td class="n" data-v="10.962">11,0</td><td class="n" data-v="14.938">14,9</td><td class="n" data-v="25620">25.620</td></tr><tr><td data-v="Austria">Austria</td><td class="n" data-v="41.257">41,3</td><td class="n" data-v="17.157">17,2</td><td class="n" data-v="9.569">9,6</td><td class="n" data-v="3.035">3,0</td><td class="n" data-v="1.225">1,2</td><td class="n" data-v="2.713">2,7</td><td class="n" data-v="12.847">12,8</td><td class="n" data-v="12.196">12,2</td><td class="n" data-v="29709">29.709</td></tr><tr><td data-v="Spagna">Spagna <small>(provvisorio)</small></td><td class="n" data-v="41.039">41,0</td><td class="n" data-v="14.199">14,2</td><td class="n" data-v="9.084">9,1</td><td class="n" data-v="5.468">5,5</td><td class="n" data-v="1.963">2,0</td><td class="n" data-v="3.949">3,9</td><td class="n" data-v="11.16">11,2</td><td class="n" data-v="13.138">13,1</td><td class="n" data-v="14834">14.834</td></tr><tr><td data-v="Portogallo">Portogallo <small>(provvisorio)</small></td><td class="n" data-v="40.429">40,4</td><td class="n" data-v="16.132">16,1</td><td class="n" data-v="10.25">10,3</td><td class="n" data-v="5.169">5,2</td><td class="n" data-v="2.057">2,1</td><td class="n" data-v="3.89">3,9</td><td class="n" data-v="8.548">8,5</td><td class="n" data-v="13.524">13,5</td><td class="n" data-v="10872">10.872</td></tr><tr><td data-v="Slovacchia">Slovacchia <small>(provvisorio)</small></td><td class="n" data-v="38.773">38,8</td><td class="n" data-v="14.6">14,6</td><td class="n" data-v="10.812">10,8</td><td class="n" data-v="3.156">3,2</td><td class="n" data-v="2.913">2,9</td><td class="n" data-v="4.914">4,9</td><td class="n" data-v="11.497">11,5</td><td class="n" data-v="13.334">13,3</td><td class="n" data-v="11399">11.399</td></tr><tr><td data-v="Svezia">Svezia</td><td class="n" data-v="37.96">38,0</td><td class="n" data-v="14.696">14,7</td><td class="n" data-v="14.417">14,4</td><td class="n" data-v="1.553">1,6</td><td class="n" data-v="3.89">3,9</td><td class="n" data-v="3.159">3,2</td><td class="n" data-v="9.564">9,6</td><td class="n" data-v="14.761">14,8</td><td class="n" data-v="26674">26.674</td></tr><tr><td data-v="Belgio">Belgio <small>(provvisorio)</small></td><td class="n" data-v="37.741">37,7</td><td class="n" data-v="14.787">14,8</td><td class="n" data-v="11.716">11,7</td><td class="n" data-v="4.317">4,3</td><td class="n" data-v="2.37">2,4</td><td class="n" data-v="3.176">3,2</td><td class="n" data-v="11.887">11,9</td><td class="n" data-v="14.006">14,0</td><td class="n" data-v="28294">28.294</td></tr><tr><td data-v="Paesi Bassi">Paesi Bassi</td><td class="n" data-v="37.317">37,3</td><td class="n" data-v="16.349">16,3</td><td class="n" data-v="11.464">11,5</td><td class="n" data-v="1.607">1,6</td><td class="n" data-v="3.667">3,7</td><td class="n" data-v="4.332">4,3</td><td class="n" data-v="9.927">9,9</td><td class="n" data-v="15.338">15,3</td><td class="n" data-v="27705">27.705</td></tr><tr><td data-v="Lituania">Lituania</td><td class="n" data-v="37.241">37,2</td><td class="n" data-v="14.609">14,6</td><td class="n" data-v="13.93">13,9</td><td class="n" data-v="2.113">2,1</td><td class="n" data-v="6.543">6,5</td><td class="n" data-v="3.957">4,0</td><td class="n" data-v="8.04">8,0</td><td class="n" data-v="13.566">13,6</td><td class="n" data-v="10780">10.780</td></tr><tr><td data-v="Polonia">Polonia</td><td class="n" data-v="37.024">37,0</td><td class="n" data-v="12.417">12,4</td><td class="n" data-v="11.347">11,3</td><td class="n" data-v="4.862">4,9</td><td class="n" data-v="5.947">5,9</td><td class="n" data-v="4.85">4,8</td><td class="n" data-v="12.431">12,4</td><td class="n" data-v="11.122">11,1</td><td class="n" data-v="11476">11.476</td></tr><tr><td data-v="Bulgaria">Bulgaria</td><td class="n" data-v="36.756">36,8</td><td class="n" data-v="13.684">13,7</td><td class="n" data-v="10.85">10,9</td><td class="n" data-v="1.323">1,3</td><td class="n" data-v="3.275">3,3</td><td class="n" data-v="7.098">7,1</td><td class="n" data-v="14.871">14,9</td><td class="n" data-v="12.143">12,1</td><td class="n" data-v="6374">6.374</td></tr><tr><td data-v="Slovenia">Slovenia</td><td class="n" data-v="36.718">36,7</td><td class="n" data-v="17.241">17,2</td><td class="n" data-v="11.839">11,8</td><td class="n" data-v="2.732">2,7</td><td class="n" data-v="3.039">3,0</td><td class="n" data-v="3.301">3,3</td><td class="n" data-v="12.331">12,3</td><td class="n" data-v="12.799">12,8</td><td class="n" data-v="14729">14.729</td></tr><tr><td data-v="Grecia">Grecia</td><td class="n" data-v="36.656">36,7</td><td class="n" data-v="11.875">11,9</td><td class="n" data-v="8.168">8,2</td><td class="n" data-v="7.489">7,5</td><td class="n" data-v="4.614">4,6</td><td class="n" data-v="4.241">4,2</td><td class="n" data-v="12.358">12,4</td><td class="n" data-v="14.6">14,6</td><td class="n" data-v="11010">11.010</td></tr><tr><td data-v="Irlanda">Irlanda</td><td class="n" data-v="36.349">36,3</td><td class="n" data-v="23.209">23,2</td><td class="n" data-v="11.963">12,0</td><td class="n" data-v="2.714">2,7</td><td class="n" data-v="0.667">0,7</td><td class="n" data-v="3.304">3,3</td><td class="n" data-v="9.264">9,3</td><td class="n" data-v="12.529">12,5</td><td class="n" data-v="23350">23.350</td></tr><tr><td data-v="Cipro">Cipro</td><td class="n" data-v="32.269">32,3</td><td class="n" data-v="15.979">16,0</td><td class="n" data-v="13.162">13,2</td><td class="n" data-v="3.26">3,3</td><td class="n" data-v="4.707">4,7</td><td class="n" data-v="4.405">4,4</td><td class="n" data-v="7.448">7,4</td><td class="n" data-v="18.769">18,8</td><td class="n" data-v="13657">13.657</td></tr><tr><td data-v="Romania">Romania</td><td class="n" data-v="31.434">31,4</td><td class="n" data-v="11.968">12,0</td><td class="n" data-v="9.314">9,3</td><td class="n" data-v="5.663">5,7</td><td class="n" data-v="3.791">3,8</td><td class="n" data-v="6.511">6,5</td><td class="n" data-v="15.554">15,6</td><td class="n" data-v="15.763">15,8</td><td class="n" data-v="8033">8.033</td></tr><tr><td data-v="Estonia">Estonia</td><td class="n" data-v="31.353">31,4</td><td class="n" data-v="14.39">14,4</td><td class="n" data-v="14.226">14,2</td><td class="n" data-v="1.358">1,4</td><td class="n" data-v="8.513">8,5</td><td class="n" data-v="4.183">4,2</td><td class="n" data-v="10.523">10,5</td><td class="n" data-v="15.454">15,5</td><td class="n" data-v="12764">12.764</td></tr><tr><td data-v="Lettonia">Lettonia</td><td class="n" data-v="30.921">30,9</td><td class="n" data-v="11.88">11,9</td><td class="n" data-v="13.404">13,4</td><td class="n" data-v="2.585">2,6</td><td class="n" data-v="5.995">6,0</td><td class="n" data-v="6.973">7,0</td><td class="n" data-v="14.472">14,5</td><td class="n" data-v="13.769">13,8</td><td class="n" data-v="9852">9.852</td></tr><tr><td data-v="Cechia">Cechia</td><td class="n" data-v="30.849">30,8</td><td class="n" data-v="21.07">21,1</td><td class="n" data-v="10.591">10,6</td><td class="n" data-v="3.331">3,3</td><td class="n" data-v="3.042">3,0</td><td class="n" data-v="3.843">3,8</td><td class="n" data-v="12.748">12,7</td><td class="n" data-v="14.526">14,5</td><td class="n" data-v="12607">12.607</td></tr><tr><td data-v="Croazia">Croazia</td><td class="n" data-v="28.776">28,8</td><td class="n" data-v="18.695">18,7</td><td class="n" data-v="10.477">10,5</td><td class="n" data-v="3.485">3,5</td><td class="n" data-v="3.055">3,1</td><td class="n" data-v="5.082">5,1</td><td class="n" data-v="13.231">13,2</td><td class="n" data-v="17.2">17,2</td><td class="n" data-v="10661">10.661</td></tr><tr><td data-v="Malta">Malta</td><td class="n" data-v="26.138">26,1</td><td class="n" data-v="13.369">13,4</td><td class="n" data-v="12.639">12,6</td><td class="n" data-v="3.56">3,6</td><td class="n" data-v="1.41">1,4</td><td class="n" data-v="3.905">3,9</td><td class="n" data-v="20.29">20,3</td><td class="n" data-v="18.689">18,7</td><td class="n" data-v="15190">15.190</td></tr><tr><td data-v="Ungheria">Ungheria</td><td class="n" data-v="26.008">26,0</td><td class="n" data-v="10.013">10,0</td><td class="n" data-v="10.443">10,4</td><td class="n" data-v="10.54">10,5</td><td class="n" data-v="4.213">4,2</td><td class="n" data-v="3.734">3,7</td><td class="n" data-v="16.338">16,3</td><td class="n" data-v="18.711">18,7</td><td class="n" data-v="10159">10.159</td></tr></tbody></table></div></details>
+    <details><summary>Dentro le voci: i dettagli della terza mano</summary><div class="scorri"><table class="ordinabile" id="t-dettagli"><thead><tr><th scope="col" data-k="0" data-tipo="t"><button type="button">Dentro</button></th><th scope="col" data-k="1" data-tipo="t"><button type="button">Voce</button></th><th scope="col" data-k="2" data-tipo="n"><button type="button">Italia 2024, milioni di €</button></th><th scope="col" data-k="3" data-tipo="n"><button type="button">Italia, su 100 €</button></th><th scope="col" data-k="4" data-tipo="n"><button type="button">Media UE, su 100 €</button></th><th scope="col" data-k="5" data-tipo="n"><button type="button">Italia, € a testa</button></th></tr></thead><tbody><tr><td data-v="Sanità">Sanità</td><td data-v="Ospedali">🏥 Ospedali <small>Ricoveri e cure in ospedale</small></td><td class="n" data-v="60251.0">60.251</td><td class="n" data-v="41.247">41,2</td><td class="n" data-v="44.487">44,5</td><td class="n" data-v="1022">1.022</td></tr><tr><td data-v="Sanità">Sanità</td><td data-v="Medici e ambulatori">🧑‍⚕️ Medici e ambulatori <small>Cure senza ricovero: medici di base, specialisti, dentisti, esami</small></td><td class="n" data-v="53805.0">53.805</td><td class="n" data-v="36.834">36,8</td><td class="n" data-v="31.651">31,7</td><td class="n" data-v="913">913</td></tr><tr><td data-v="Sanità">Sanità</td><td data-v="Farmaci e apparecchi">💊 Farmaci e apparecchi <small>Medicine, protesi e apparecchi dati ai pazienti fuori dall&#x27;ospedale</small></td><td class="n" data-v="20337.0">20.337</td><td class="n" data-v="13.922">13,9</td><td class="n" data-v="15.471">15,5</td><td class="n" data-v="345">345</td></tr><tr><td data-v="Sanità">Sanità</td><td data-v="Prevenzione">💉 Prevenzione <small>Servizi di sanità pubblica: vaccinazioni, controlli, prevenzione</small></td><td class="n" data-v="6748.0">6.748</td><td class="n" data-v="4.62">4,6</td><td class="n" data-v="2.887">2,9</td><td class="n" data-v="114">114</td></tr><tr><td data-v="Sanità">Sanità</td><td data-v="Ricerca e altro">🔬 Ricerca e altro <small>Ricerca sanitaria e spese non divise</small></td><td class="n" data-v="4934.0">4.934</td><td class="n" data-v="3.378">3,4</td><td class="n" data-v="5.504">5,5</td><td class="n" data-v="84">84</td></tr><tr><td data-v="Pensioni e protezione sociale">Pensioni e protezione sociale</td><td data-v="Vecchiaia">🧓 Vecchiaia <small>Soprattutto pensioni di vecchiaia e anticipate</small></td><td class="n" data-v="306359.0">306.359</td><td class="n" data-v="65.442">65,4</td><td class="n" data-v="54.468">54,5</td><td class="n" data-v="5196">5.196</td></tr><tr><td data-v="Pensioni e protezione sociale">Pensioni e protezione sociale</td><td data-v="Superstiti">👵 Superstiti <small>Pensioni ai familiari di chi è morto, come la reversibilità</small></td><td class="n" data-v="53213.0">53.213</td><td class="n" data-v="11.367">11,4</td><td class="n" data-v="7.42">7,4</td><td class="n" data-v="903">903</td></tr><tr><td data-v="Pensioni e protezione sociale">Pensioni e protezione sociale</td><td data-v="Malattia e invalidità">🤒 Malattia e invalidità <small>Prestazioni per chi è malato o invalido</small></td><td class="n" data-v="37782.0">37.782</td><td class="n" data-v="8.071">8,1</td><td class="n" data-v="14.134">14,1</td><td class="n" data-v="641">641</td></tr><tr><td data-v="Pensioni e protezione sociale">Pensioni e protezione sociale</td><td data-v="Famiglia e figli">👶 Famiglia e figli <small>Assegni e servizi per famiglie e bambini</small></td><td class="n" data-v="32266.0">32.266</td><td class="n" data-v="6.892">6,9</td><td class="n" data-v="10.147">10,1</td><td class="n" data-v="547">547</td></tr><tr><td data-v="Pensioni e protezione sociale">Pensioni e protezione sociale</td><td data-v="Disoccupazione">📋 Disoccupazione <small>Indennità e sostegni a chi ha perso il lavoro</small></td><td class="n" data-v="20257.0">20.257</td><td class="n" data-v="4.327">4,3</td><td class="n" data-v="6.056">6,1</td><td class="n" data-v="344">344</td></tr><tr><td data-v="Pensioni e protezione sociale">Pensioni e protezione sociale</td><td data-v="Povertà, casa e altro">🏠 Povertà, casa e altro <small>Aiuti contro la povertà, per l&#x27;affitto, ricerca e spese non divise</small></td><td class="n" data-v="18258.0">18.258</td><td class="n" data-v="3.9">3,9</td><td class="n" data-v="7.775">7,8</td><td class="n" data-v="310">310</td></tr><tr><td data-v="Istruzione">Istruzione</td><td data-v="Infanzia e primaria">🧒 Infanzia e primaria <small>Scuola dell&#x27;infanzia e scuola primaria</small></td><td class="n" data-v="30977.0">30.977</td><td class="n" data-v="34.735">34,7</td><td class="n" data-v="34.694">34,7</td><td class="n" data-v="525">525</td></tr><tr><td data-v="Istruzione">Istruzione</td><td data-v="Medie e superiori">🎒 Medie e superiori <small>Scuola secondaria di primo e di secondo grado</small></td><td class="n" data-v="39545.0">39.545</td><td class="n" data-v="44.343">44,3</td><td class="n" data-v="36.294">36,3</td><td class="n" data-v="671">671</td></tr><tr><td data-v="Istruzione">Istruzione</td><td data-v="Università">🎓 Università <small>Istruzione superiore dopo il diploma</small></td><td class="n" data-v="9144.0">9.144</td><td class="n" data-v="10.253">10,3</td><td class="n" data-v="15.965">16,0</td><td class="n" data-v="155">155</td></tr><tr><td data-v="Istruzione">Istruzione</td><td data-v="Mense, trasporto e aiuti">🚌 Mense, trasporto e aiuti <small>Servizi ausiliari: trasporto, mensa, alloggio per gli studenti</small></td><td class="n" data-v="4869.0">4.869</td><td class="n" data-v="5.46">5,5</td><td class="n" data-v="6.826">6,8</td><td class="n" data-v="83">83</td></tr><tr><td data-v="Istruzione">Istruzione</td><td data-v="Corsi, ricerca e altro">📎 Corsi, ricerca e altro <small>Corsi dopo il diploma non universitari, altra formazione, ricerca</small></td><td class="n" data-v="4644.9">4.645</td><td class="n" data-v="5.208">5,2</td><td class="n" data-v="6.222">6,2</td><td class="n" data-v="79">79</td></tr><tr><td data-v="Economia e trasporti">Economia e trasporti</td><td data-v="Trasporti">🚆 Trasporti <small>Strade, ferrovie, trasporto pubblico, porti e aeroporti</small></td><td class="n" data-v="51823.7">51.824</td><td class="n" data-v="46.114">46,1</td><td class="n" data-v="47.063">47,1</td><td class="n" data-v="879">879</td></tr><tr><td data-v="Economia e trasporti">Economia e trasporti</td><td data-v="Lavoro e commercio">💼 Lavoro e commercio <small>Affari economici generali, commerciali e del lavoro</small></td><td class="n" data-v="18047.0">18.047</td><td class="n" data-v="16.059">16,1</td><td class="n" data-v="18.932">18,9</td><td class="n" data-v="306">306</td></tr><tr><td data-v="Economia e trasporti">Economia e trasporti</td><td data-v="Energia">⚡ Energia <small>Combustibili ed energia</small></td><td class="n" data-v="13272.0">13.272</td><td class="n" data-v="11.81">11,8</td><td class="n" data-v="10.776">10,8</td><td class="n" data-v="225">225</td></tr><tr><td data-v="Economia e trasporti">Economia e trasporti</td><td data-v="Industria e costruzioni">🏭 Industria e costruzioni <small>Attività manifatturiere, estrattive e costruzioni</small></td><td class="n" data-v="11749.8">11.750</td><td class="n" data-v="10.455">10,5</td><td class="n" data-v="3.559">3,6</td><td class="n" data-v="199">199</td></tr><tr><td data-v="Economia e trasporti">Economia e trasporti</td><td data-v="Agricoltura e pesca">🌾 Agricoltura e pesca <small>Agricoltura, foreste, pesca e caccia</small></td><td class="n" data-v="5599.5">5.600</td><td class="n" data-v="4.983">5,0</td><td class="n" data-v="5.505">5,5</td><td class="n" data-v="95">95</td></tr><tr><td data-v="Economia e trasporti">Economia e trasporti</td><td data-v="Ricerca applicata">🔬 Ricerca applicata <small>Ricerca e sviluppo per le attività economiche</small></td><td class="n" data-v="6137.1">6.137</td><td class="n" data-v="5.461">5,5</td><td class="n" data-v="6.792">6,8</td><td class="n" data-v="104">104</td></tr><tr><td data-v="Economia e trasporti">Economia e trasporti</td><td data-v="Comunicazioni e altro">📡 Comunicazioni e altro <small>Comunicazioni, altri settori (come turismo e distribuzione) e spese non divise</small></td><td class="n" data-v="5751.7">5.752</td><td class="n" data-v="5.118">5,1</td><td class="n" data-v="7.372">7,4</td><td class="n" data-v="98">98</td></tr><tr><td data-v="Tutto il resto">Tutto il resto</td><td data-v="Governo, fisco ed esteri">🏛️ Governo, fisco ed esteri <small>Organi esecutivi e legislativi, uffici finanziari e fiscali, affari esteri</small></td><td class="n" data-v="43344.0">43.344</td><td class="n" data-v="31.363">31,4</td><td class="n" data-v="27.497">27,5</td><td class="n" data-v="735">735</td></tr><tr><td data-v="Tutto il resto">Tutto il resto</td><td data-v="Servizi generali">🗂️ Servizi generali <small>Personale, programmazione, statistica, acquisti ed edifici comuni degli uffici</small></td><td class="n" data-v="20816.0">20.816</td><td class="n" data-v="15.062">15,1</td><td class="n" data-v="16.831">16,8</td><td class="n" data-v="353">353</td></tr><tr><td data-v="Tutto il resto">Tutto il resto</td><td data-v="Ambiente">♻️ Ambiente <small>Rifiuti, acque reflue, inquinamento, tutela della natura</small></td><td class="n" data-v="19828.0">19.828</td><td class="n" data-v="14.347">14,3</td><td class="n" data-v="11.967">12,0</td><td class="n" data-v="336">336</td></tr><tr><td data-v="Tutto il resto">Tutto il resto</td><td data-v="Cultura, sport e tempo libero">🎭 Cultura, sport e tempo libero <small>Musei, biblioteche, spettacolo, sport, radio e televisione pubbliche</small></td><td class="n" data-v="18773.6">18.774</td><td class="n" data-v="13.584">13,6</td><td class="n" data-v="17.164">17,2</td><td class="n" data-v="318">318</td></tr><tr><td data-v="Tutto il resto">Tutto il resto</td><td data-v="Abitazioni e territorio">🏘️ Abitazioni e territorio <small>Edilizia abitativa, sviluppo del territorio, acquedotti, illuminazione pubblica</small></td><td class="n" data-v="16972.7">16.973</td><td class="n" data-v="12.281">12,3</td><td class="n" data-v="10.714">10,7</td><td class="n" data-v="288">288</td></tr><tr><td data-v="Tutto il resto">Tutto il resto</td><td data-v="Ricerca di base">🔭 Ricerca di base <small>Ricerca di base, per esempio nelle università e negli enti pubblici</small></td><td class="n" data-v="12757.0">12.757</td><td class="n" data-v="9.231">9,2</td><td class="n" data-v="9.927">9,9</td><td class="n" data-v="216">216</td></tr><tr><td data-v="Tutto il resto">Tutto il resto</td><td data-v="Aiuti allo sviluppo e altro">🌍 Aiuti allo sviluppo e altro <small>Aiuti economici internazionali, altra ricerca e spese non divise</small></td><td class="n" data-v="5708.0">5.708</td><td class="n" data-v="4.13">4,1</td><td class="n" data-v="5.901">5,9</td><td class="n" data-v="97">97</td></tr></tbody></table></div></details>
+    <p class="nota">Tocca i titoli delle colonne per ordinare. Eurostat ha aggiornato la tabella il 21/10/2026; il Polpo l'ha letta il 19/12/2026. Licenza dei dati: <a href="https://ec.europa.eu/eurostat/help/copyright-notice" target="_blank" rel="noopener">CC BY 4.0</a>. Raggruppamenti, arrotondamenti e valori a testa sono elaborazioni del Polpo: Eurostat non ne risponde. I dati sono preparati da <code>scripts/giochi-cento-euro-dati.py</code>.</p>
+  </section>
+</div>
+<script>
+/* Tabelle ordinabili: un clic sul titolo ordina, un secondo clic inverte. */
+document.querySelectorAll('table.ordinabile').forEach((t) => {
+  const corpo = t.tBodies[0];
+  t.querySelectorAll('th button').forEach((b) => b.addEventListener('click', () => {
+    const th = b.parentElement, k = +th.dataset.k, num = th.dataset.tipo === 'n';
+    const verso = th.getAttribute('aria-sort') === 'descending' ? 1 : th.getAttribute('aria-sort') === 'ascending' ? -1 : (num ? -1 : 1);
+    t.querySelectorAll('th').forEach((x) => x.removeAttribute('aria-sort'));
+    th.setAttribute('aria-sort', verso < 0 ? 'descending' : 'ascending');
+    const righe = [...corpo.rows].sort((a, c) => {
+      const x = a.cells[k].dataset.v, y = c.cells[k].dataset.v;
+      return (num ? x - y : x.localeCompare(y, 'it')) * verso;
+    });
+    righe.forEach((r) => corpo.appendChild(r));
+  }));
+});
+</script>
+<script type="module" src="web/gioco.js"></script>
+</body>
+</html>

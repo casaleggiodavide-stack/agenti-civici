@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { punteggio } from '../src/verifica.js';
+import { punteggio, GIOCHI, eRifiutata } from '../src/verifica.js';
 import { crea } from '../src/api.js';
 import { apri } from '../server.js';
 import { scegliPartita } from '../../giochi/truffa/src/regole.js';
@@ -94,5 +94,16 @@ test('i giochi nuovi: mosse impossibili rifiutate, prima partita del giorno che 
     let errore = null;
     try { punteggio(g, { mosse: 'a caso' }, '2026-11-22'); } catch (e) { errore = e; }
     assert.ok(errore && eRifiutata(errore), `${g}: partita impossibile non rifiutata`);
+  }
+});
+
+test('i dieci giochi del 19/12 rifanno i conti da sé: mosse inventate o mancanti sono rifiutate', () => {
+  for (const g of ['sindaco', 'sportello-aperto', 'clausola', 'scadenze', 'cento-euro', 'grafico-bugiardo', 'allerta', 'controcorrente', 'spoglio', 'contatore']) {
+    assert.ok(GIOCHI.includes(g), g);
+    for (const p of [{}, { mosse: 'x' }, { mosse: [[999, 999, 999]] }, { punti: 99999 }]) {
+      let punti = null;
+      try { punti = punteggio(g, p, '2026-12-19'); } catch (e) { assert.ok(eRifiutata(e), `${g}: ${e.message}`); continue; }
+      assert.ok(punti <= 0, `${g} accetta ${JSON.stringify(p)} con ${punti} punti`);
+    }
   }
 });

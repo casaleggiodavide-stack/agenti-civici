@@ -192,6 +192,6 @@ export default {
     ['Lavoro a Bari, mi hanno mandato via in tronco con una raccomandata', { caso: 'licenziamento', tipo_licenziamento: 'giusta_causa', forma_scritta: true, provincia: 'BA' }],
     ['sono incinta e mi hanno licenziata', { caso: 'licenziamento', situazione_protetta: 'gravidanza' }],
     ['vorrei un anticipo del tfr per comprare casa', { caso: 'tfr', domanda_tfr: 'anticipo' }],
-    ['non ho capito la busta paga di novembre', { caso: 'busta_paga' }],
+    ['il datore non mi consegna la busta paga', { caso: 'busta_paga' }],
   ],
 };

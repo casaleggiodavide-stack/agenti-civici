@@ -1,6 +1,6 @@
 # La classifica condivisa dei giochi
 
-I tre giochi di [Gioca con il Polpo](../giochi/) hanno una classifica comune a tutti i giocatori: **oggi** (la sfida del giorno, la stessa partita per tutti), **di sempre** (il miglior punteggio di ogni giocatore) e **regioni** (media dei migliori punteggi della sfida del giorno negli ultimi 7 giorni, solo per le regioni con almeno tre giocatori).
+I giochi di [Gioca con il Polpo](../giochi/) hanno una classifica comune a tutti i giocatori: **oggi** (la sfida del giorno, la stessa partita per tutti), **di sempre** (il miglior punteggio di ogni giocatore) e **regioni** (media dei migliori punteggi della sfida del giorno negli ultimi 7 giorni, solo per le regioni con almeno tre giocatori).
 
 ## Cosa si manda e cosa no
 

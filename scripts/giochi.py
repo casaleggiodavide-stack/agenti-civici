@@ -27,9 +27,19 @@ GIOCHI = [  # cartella, titolo, sommario, braccio
     ('indovina-comune', 'Indovina il Comune', 'Ogni giorno un Comune misterioso: sei tentativi e un indizio in più a ogni errore, dai conti del Comune alla provincia.', 4),
     ('piu-o-meno', 'Più o meno', 'Due contratti pubblici veri, dalla mensa scolastica alle luminarie: quale è costato di più? Con gli importi ANAC e il link a ogni contratto.', 5),
     ('labirinto', 'Il filo del labirinto', 'Una pratica da chiudere e un labirinto di bivi: scegli l\'ufficio, il termine e la lettera giusti. Ogni strada sbagliata costa giorni.', 2),
+    ('sindaco', 'Sindaco per un mandato', 'Dieci semestri alla guida di un Comune inventato: asilo, buche, piscina, luminarie. Scegli cosa pagare e con quali soldi, con le regole vere dei bilanci.', 4),
+    ('sportello-aperto', 'Sportello aperto', 'Il Polpo tiene aperto da solo un ufficio con sei sportelli: manda ognuno al posto giusto, dai il documento che serve e scopri quando non serve niente.', 2),
+    ('clausola', 'Scritto in piccolo', 'Cinque contratti da leggere con la lente: cerchia in rosso le clausole che non valgono prima che la penna arrivi alla firma.', 3),
+    ('scadenze', 'Entro quando?', 'Multe, acquisti, licenziamenti, bollette: appendi ogni busta al filo del tempo, nel punto della sua scadenza, prima che cada.', 1),
+    ('cento-euro', 'Cento euro di tasse', 'Cento monete e otto vasi: versa 100 € di spesa pubblica dove pensi che vadano, poi il Polpo svela i numeri veri. Con i dati Eurostat.', 4),
+    ('grafico-bugiardo', 'Il grafico bugiardo', 'I dati sono veri, ma il disegno mente: tocca il trucco, raddrizza il grafico con un dito e guarda la storia cambiare.', 4),
+    ('allerta', 'Allerta: cosa fai adesso?', 'Una casa in sezione, quattro emergenze e gente piena di idee: ferma quelle sbagliate e porta tutti al sicuro, con le regole della Protezione Civile.', 7),
+    ('controcorrente', 'Controcorrente', 'Risali un fiume a bracciate, dalla foce alla sorgente: raccogli rifiuti con otto braccia, schiva gli scarichi e porta i pesci oltre le briglie.', 7),
+    ('spoglio', 'Notte di spoglio', 'Sei scrutatore: apri le schede e lanciale nella pila giusta. Valida, nulla, bianca o da portare al presidente? Poi il verbale deve quadrare.', 6),
+    ('contatore', 'Non far saltare il contatore', 'Una casa, un contatore da 3 kW e una giornata che corre: accendi, sposta e spegni prima che salti la luce. Alla fine, la bolletta.', 0),
 ]
 # Le pagine dei giochi nuovi le scrivono i loro generatori (scripts/giochi-<cartella>.py), che importano questo file.
-GENERATORI = ['giochi-indovina-comune.py', 'giochi-piu-o-meno.py', 'giochi-labirinto.py']
+GENERATORI = ['giochi-indovina-comune.py', 'giochi-piu-o-meno.py', 'giochi-labirinto.py', 'giochi-sindaco.py', 'giochi-sportello-aperto.py', 'giochi-clausola.py', 'giochi-scadenze.py', 'giochi-cento-euro.py', 'giochi-grafico-bugiardo.py', 'giochi-allerta.py', 'giochi-controcorrente.py', 'giochi-spoglio.py', 'giochi-contatore.py']
 
 CSS = '''
   .storie-testa { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 20px; align-items: center; margin: 28px 0 8px; }
@@ -458,7 +468,7 @@ def ingresso():
     corpo = f'''  <main class="gioco"><ul class="schede-giochi">{schede}</ul>
   <p class="nota" style="margin-top:22px">Giochi brevi per imparare cose che servono. Ogni giorno c'è una sfida nuova, uguale per tutti, e puoi sfidare un amico sulla stessa partita. Nessuna registrazione: record e medaglie restano nel tuo browser. La classifica condivisa è facoltativa e usa un nome inventato, senza dati personali (<a href="https://github.com/casaleggiodavide-stack/agenti-civici/blob/main/docs/classifica.md">come funziona</a>). Ogni regola ha la sua fonte.</p></main>'''
     return cornice('../', 'Gioca con il Polpo', 'I giochi del Polpo civico: imparare giocando la raccolta differenziata e i propri diritti.',
-                   'Il Polpo civico · giochi', 'Gioca con il Polpo', 'Partite da un minuto e mezzo per imparare cose che servono, con la fonte di ogni regola.', corpo,
+                   'Il Polpo civico · giochi', 'Gioca con il Polpo', 'Partite di pochi minuti per imparare cose che servono, con la fonte di ogni regola.', corpo,
                    script='''<script>
   // il tuo record e le medaglie di ogni gioco, letti dal browser (niente esce da qui)
   document.querySelectorAll('.record-gioco').forEach((el) => {

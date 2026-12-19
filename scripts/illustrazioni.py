@@ -550,6 +550,72 @@ SCENE.update({
 })
 
 
+# Scene dei dieci strumenti del 19/12/2026
+SCENE.update({
+    'busta-paga': svg(
+        f'<rect class="s-l" x="46" y="26" width="92" height="90" rx="3" {CARTA}/><path class="s-l" d="M56 40 H100 M56 54 H92 M112 54 H128 M56 66 H88 M112 66 H128 M56 78 H94 M112 78 H128 M56 90 H128"/><text class="s-testo" x="100" y="108">€</text>'
+        f'<circle class="s-l" cx="196" cy="62" r="24" {CARTA}/><path class="s-l" d="M213 79 L232 98" style="stroke-width:4"/><path class="s-l" d="M184 58 H208 M184 66 H202" {ROSSO}/>'
+        + persona(278, 112) +
+        f'{NODO(24, 120, 5)}<path class="s-t" d="M30 118 C36 112 40 106 46 100 M138 68 C150 64 160 62 172 62 M228 96 C238 102 248 106 260 106"/>',
+        'Una busta paga, una lente sulle trattenute e una persona: dal lordo al netto voce per voce', '0 0 320 140'),
+    'fondo-pensione': svg(
+        f'<path class="s-l" d="M44 112 V58 L60 70 V58 L76 70 V58 L92 70 V44 H108 V112 Z" {CARTA}/><path class="s-l" d="M56 88 H66 M78 88 H88 M56 100 H66 M78 100 H88"/>'
+        f'<path class="s-l" d="M160 112 V70 M160 70 L136 46 M160 70 L184 46 M136 46 L138 58 M136 46 L148 48 M184 46 L182 58 M184 46 L172 48"/><circle class="s-p" cx="160" cy="86" r="10"/>'
+        f'<path class="s-l" d="M222 62 H292 V112 H222 Z M214 62 L257 34 L300 62 Z" {CARTA}/><path class="s-l" d="M236 70 V104 M257 70 V104 M278 70 V104"/>'
+        + f'{NODO(24, 120, 5)}<path class="s-t" d="M30 118 C34 116 38 114 44 112 M108 92 C124 92 136 88 150 86 M170 84 C188 82 204 84 222 88"/>',
+        'L\'azienda da una parte, il fondo pensione dall\'altra e in mezzo un bivio con una moneta: dove va il TFR', '0 0 320 140'),
+    'malattia': svg(
+        f'<path class="s-l" d="M40 112 V66 M40 96 H126 V112 M126 96 V84 H62" /><rect class="s-l" x="44" y="76" width="22" height="14" rx="5" {CARTA}/><path class="s-l" d="M66 96 C72 80 92 78 126 84"/>'
+        f'<circle class="s-l" cx="178" cy="66" r="28" {CARTA}/><path class="s-l" d="M178 66 V48 M178 66 L192 74"/><path class="s-l" d="M178 38 A28 28 0 0 1 206 66" {ROSSO}/>'
+        f'<rect class="s-l" x="240" y="30" width="52" height="82" rx="2" {CARTA}/><circle class="s-p" cx="282" cy="74" r="4"/><path class="s-l" d="M256 48 H276"/><path class="s-l" d="M300 70 L308 64 M300 78 H310"/>'
+        + f'{NODO(24, 120, 5)}<path class="s-t" d="M30 118 C34 114 36 112 40 108 M126 88 C136 82 142 76 150 72 M206 66 C218 66 228 68 240 72"/>',
+        'Un letto, un orologio con le ore di reperibilità segnate e una porta a cui bussano: la malattia e la visita fiscale', '0 0 320 140'),
+    'rsa': svg(
+        persona(64, 112) + persona(98, 112) + '<path class="s-l" d="M44 112 V88 C44 82 50 82 50 88"/>'
+        f'<path class="s-l" d="M140 112 V74 L166 52 L192 74 V112 Z" {CARTA}/><path class="s-l" d="M158 112 V90 H174 V112"/>'
+        f'<rect class="s-l" x="226" y="42" width="72" height="70" rx="2" {CARTA}/><path class="s-l" d="M238 56 H248 M257 56 H267 M276 56 H286 M238 74 H248 M276 74 H286 M254 112 V92 H270 V112"/><path class="s-l" d="M262 66 V80 M255 73 H269" {ROSSO}/>'
+        + f'{NODO(24, 120, 5)}<path class="s-t" d="M30 118 C34 116 38 114 42 112 M116 104 C124 98 132 94 140 92 M192 92 C204 88 214 84 226 82"/>',
+        'Una persona anziana con chi la aiuta, la casa e una residenza: le strade per un genitore non autosufficiente', '0 0 320 140'),
+    'iscrizioni': svg(
+        persona(66, 112, 0.85) + f'<rect class="s-l" x="78" y="86" width="16" height="22" rx="4" {CARTA}/><path class="s-l" d="M82 94 H90"/>'
+        f'<rect class="s-l" x="126" y="34" width="60" height="78" rx="3" {CARTA}/><path class="s-l" d="M136 50 H176 M136 64 H176 M136 78 H160"/><path class="s-l" d="M138 94 L146 101 L160 88" {ROSSO}/>'
+        f'<path class="s-l" d="M218 112 V66 H302 V112 Z M236 66 L260 44 L284 66" {CARTA}/><path class="s-l" d="M260 44 V28 L276 34 L260 40 M252 112 V90 H268 V112 M228 80 H240 M228 94 H240 M280 80 H292 M280 94 H292"/>'
+        + f'{NODO(24, 120, 5)}<path class="s-t" d="M30 118 C36 116 42 114 50 112 M96 92 C106 86 116 82 126 80 M186 80 C198 82 208 84 218 88"/>',
+        'Un bambino con lo zaino, la domanda compilata e la scuola con la bandiera: l\'iscrizione a scuola e al nido', '0 0 320 140'),
+    'identita-digitale': svg(
+        f'<rect class="s-l" x="46" y="24" width="50" height="92" rx="8" {CARTA}/><path class="s-l" d="M64 32 H78"/><circle class="s-l" cx="71" cy="60" r="9"/><path class="s-l" d="M55 86 C58 72 84 72 87 86 M58 100 H84"/>'
+        f'<rect class="s-l" x="126" y="48" width="78" height="50" rx="5" {CARTA}/><rect class="s-l" x="134" y="58" width="20" height="26" rx="2"/><path class="s-l" d="M162 62 H194 M162 72 H188"/><rect class="s-p" x="180" y="80" width="14" height="10" rx="2"/>'
+        f'<path class="s-l" d="M246 66 V54 C246 34 280 34 280 54 V66" /><rect class="s-l" x="238" y="66" width="50" height="42" rx="4" {CARTA}/><circle class="s-p" cx="263" cy="84" r="5"/><path class="s-l" d="M263 88 V98"/>'
+        + f'{NODO(24, 120, 5)}<path class="s-t" d="M30 118 C36 114 40 108 46 102 M96 74 C106 72 116 72 126 72 M204 76 C216 78 226 82 238 86"/>',
+        'Un telefono con il tuo profilo, la carta d\'identità con il chip e un lucchetto: SPID, CIE e PEC', '0 0 320 140'),
+    'acqua': svg(
+        '<path class="s-l" d="M44 46 H88 C100 46 104 54 104 66 V72 H88 V64 C88 62 86 62 84 62 H44 Z M62 46 V32 M50 32 H74"/><path class="s-p" d="M96 82 C92 90 88 94 88 99 A8 8 0 0 0 104 99 C104 94 100 90 96 82 Z"/>'
+        f'<circle class="s-l" cx="176" cy="70" r="34" {CARTA}/><rect class="s-l" x="154" y="54" width="44" height="14" rx="2"/><path class="s-l" d="M163 54 V68 M172 54 V68 M181 54 V68 M190 54 V68 M176 92 L186 80" /><path class="s-l" d="M186 54 H198 V68 H186 Z" {ROSSO}/>'
+        f'<rect class="s-l" x="240" y="32" width="56" height="78" rx="3" {CARTA}/><path class="s-l" d="M250 46 H286 M250 58 H286 M250 70 H272"/><text class="s-testo" x="262" y="100">€</text>'
+        + f'{NODO(24, 120, 5)}<path class="s-t" d="M30 118 C52 124 72 118 88 106 M106 92 C118 84 130 78 142 74 M210 70 C220 68 230 68 240 70"/>',
+        'Un rubinetto che gocciola, il contatore e la bolletta dell\'acqua', '0 0 320 140'),
+    'crediti': svg(
+        persona(64, 112) + persona(274, 112)
+        + f'<rect class="s-l" x="112" y="44" width="62" height="50" rx="3" {CARTA}/><path class="s-l" d="M112 44 L143 70 L174 44"/><circle class="s-p" cx="166" cy="86" r="8"/>'
+        f'<circle class="s-l" cx="212" cy="56" r="13" {CARTA}/><circle class="s-l" cx="228" cy="74" r="13" {CARTA}/><text class="s-testo" x="223" y="79">€</text>'
+        '<path class="s-l" d="M244 40 C232 26 206 24 190 30 M190 30 L200 24 M190 30 L199 37"/>'
+        + f'{NODO(24, 120, 5)}<path class="s-t" d="M30 118 C36 116 42 114 48 112 M80 96 C92 90 100 84 112 78 M240 82 C248 88 254 94 260 100"/>',
+        'Due persone, una lettera di messa in mora e le monete che tornano indietro: farsi pagare un credito', '0 0 320 140'),
+    'lavori-fatti-male': svg(
+        f'<rect class="s-l" x="42" y="30" width="84" height="84" rx="2" {CARTA}/><path class="s-l" d="M42 58 H126 M42 86 H126 M70 30 V58 M98 30 V58 M56 58 V86 M84 58 V86 M112 58 V86 M70 86 V114 M98 86 V114"/><path class="s-l" d="M88 30 L80 48 L94 62 L82 80 L92 96 L84 114" {ROSSO}/>'
+        '<path class="s-l" d="M160 112 L188 62 M178 56 L200 68 L206 56 L184 44 Z"/>'
+        f'<rect class="s-l" x="238" y="32" width="58" height="78" rx="3" {CARTA}/><path class="s-l" d="M248 48 L252 52 L258 44 M264 48 H286 M248 66 L256 74 M256 66 L248 74 M264 70 H286 M248 90 H286"/>'
+        + f'{NODO(24, 120, 5)}<path class="s-t" d="M30 118 C34 116 38 112 42 108 M126 80 C140 80 154 80 174 84 M204 66 C216 64 226 66 238 70"/>',
+        'Un muro con una crepa, un martello e la lista dei lavori con una voce sbagliata: contestare la ditta', '0 0 320 140'),
+    'strade': svg(
+        '<path class="s-l" d="M36 114 L92 34 M172 114 L124 34"/><path class="s-l" d="M108 40 V50 M107 60 V72"/><path class="s-l" d="M62 92 H78 M86 92 H102 M110 92 H126 M134 92 H150" style="stroke-width:7"/>'
+        + persona(206, 112, 0.9)
+        + f'<path class="s-l" d="M256 112 V72"/><path class="s-l" d="M256 28 L282 72 H230 Z" {CARTA}/><path class="s-l" d="M256 28 L282 72 H230 Z" {ROSSO}/><path class="s-l" d="M256 44 V56 M256 62 V64"/>'
+        + f'{NODO(24, 120, 5)}<path class="s-t" d="M30 118 C46 122 60 108 70 96 M150 96 C166 98 178 102 190 106 M222 100 C234 92 244 86 254 84"/>',
+        'Una strada con le strisce, una persona che attraversa e un cartello di attenzione: la sicurezza delle strade del Comune', '0 0 320 140'),
+})
+
+
 # Dove vanno le scene: (file, ancora dopo cui inserire, nome della scena)
 POSTI = [
 ]
@@ -565,7 +631,7 @@ def inserisci(testo, ancora, nome):
     return testo.replace(ancora, ancora + blocco, 1)
 
 
-STRUMENTI = ['assistente', 'mi-spetta', 'faccio-ricorso', 'chiedo-gli-atti', 'mi-rimborsano', 'bilancio-comune', 'appalti', 'navigatore', 'segnalazioni', 'reclami-pa', 'raccolte-firme', 'garanzia', 'liste-attesa', 'truffe', 'raccolta', 'per-te', 'progetti-comune', 'bollette', 'imu', 'eletti', 'disdette', 'affitto', 'condominio', 'pensione', 'tasse', 'rischi', 'scuole', 'eredita', 'lavoro', 'disabilita', 'cartelle', 'lavori-casa', 'banca', 'sanita', 'voto', 'dichiarazione', 'isee', 'telemarketing', 'incidente', 'colf-badanti', 'naspi', 'comprare-casa', 'auto', 'amministratore-sostegno', 'universita', 'reversibilita', 'testamento', 'infortunio', 'denuncia', 'pignoramento', 'privacy', 'documenti', 'tari', 'separazione', 'residenza', 'nascita', 'mutuo', 'soggiorno', 'partita-iva', 'patrocinio', 'permessi-edilizi', 'debiti', 'associazione', 'vicini', 'concorsi']
+STRUMENTI = ['assistente', 'mi-spetta', 'faccio-ricorso', 'chiedo-gli-atti', 'mi-rimborsano', 'bilancio-comune', 'appalti', 'navigatore', 'segnalazioni', 'reclami-pa', 'raccolte-firme', 'garanzia', 'liste-attesa', 'truffe', 'raccolta', 'per-te', 'progetti-comune', 'bollette', 'imu', 'eletti', 'disdette', 'affitto', 'condominio', 'pensione', 'tasse', 'rischi', 'scuole', 'eredita', 'lavoro', 'disabilita', 'cartelle', 'lavori-casa', 'banca', 'sanita', 'voto', 'dichiarazione', 'isee', 'telemarketing', 'incidente', 'colf-badanti', 'naspi', 'comprare-casa', 'auto', 'amministratore-sostegno', 'universita', 'reversibilita', 'testamento', 'infortunio', 'denuncia', 'pignoramento', 'privacy', 'documenti', 'tari', 'separazione', 'residenza', 'nascita', 'mutuo', 'soggiorno', 'partita-iva', 'patrocinio', 'permessi-edilizi', 'debiti', 'associazione', 'vicini', 'concorsi', 'busta-paga', 'fondo-pensione', 'malattia', 'rsa', 'iscrizioni', 'identita-digitale', 'acqua', 'crediti', 'lavori-fatti-male', 'strade']
 
 # Pagine con un loro foglio di stile (Atlante, catalogo): stesse classi, colori presi dai loro token
 STILE_ESTERNO = '''<style>
@@ -709,6 +775,16 @@ LOGHI['debiti'] = ('Troppi debiti: come uscirne', LOGHI['reclami-pa'][1])
 LOGHI['associazione'] = ("Fondare un'associazione", LOGHI['reclami-pa'][1])
 LOGHI['vicini'] = ('Liti con i vicini', LOGHI['reclami-pa'][1])
 LOGHI['concorsi'] = ('Concorsi pubblici', LOGHI['reclami-pa'][1])
+LOGHI['busta-paga'] = ('Leggo la mia busta paga', LOGHI['reclami-pa'][1])
+LOGHI['fondo-pensione'] = ('TFR: in azienda o nel fondo pensione', LOGHI['reclami-pa'][1])
+LOGHI['malattia'] = ('Malattia: visite fiscali e stipendio', LOGHI['reclami-pa'][1])
+LOGHI['rsa'] = ('Un genitore non autosufficiente: casa o RSA', LOGHI['reclami-pa'][1])
+LOGHI['iscrizioni'] = ('Iscrivere i figli a scuola e al nido', LOGHI['reclami-pa'][1])
+LOGHI['identita-digitale'] = ('SPID, CIE e PEC: quale mi serve', LOGHI['reclami-pa'][1])
+LOGHI['acqua'] = ("La bolletta dell'acqua", LOGHI['reclami-pa'][1])
+LOGHI['crediti'] = ('Mi devono dei soldi', LOGHI['reclami-pa'][1])
+LOGHI['lavori-fatti-male'] = ('Ditte e artigiani: lavori fatti male', LOGHI['reclami-pa'][1])
+LOGHI['strade'] = ('Le strade del mio Comune sono sicure?', LOGHI['reclami-pa'][1])
 
 STILE_LOGO = ('.lg-f{fill:var(--carta,#FFFDF8);stroke:var(--inchiostro,#17202E);stroke-width:2.4}'
               '.lg-i{fill:none;stroke:var(--inchiostro,#17202E);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}'
@@ -731,7 +807,7 @@ def favicon(nome):
 def applica_loghi():
     nomi_h1 = {'assistente': 'Chiedi al Polpo', 'navigatore': 'Navigatore dei servizi', 'mi-spetta': 'Mi spetta', 'faccio-ricorso': 'Faccio ricorso?',
                'chiedo-gli-atti': 'Chiedo gli atti', 'mi-rimborsano': 'Mi rimborsano?', 'reclami-pa': 'Reclami alla PA', 'segnalazioni': 'Segnalazioni urbane',
-               'bilancio-comune': 'Il bilancio del mio Comune', 'appalti': 'Red flag sugli appalti', 'raccolte-firme': 'Raccolte firme in corso', 'garanzia': 'Si è rotto o ci ho ripensato', 'liste-attesa': 'La visita nei tempi', 'truffe': 'È una truffa?', 'raccolta': 'Chi raccoglie i rifiuti?', 'per-te': 'Per te', 'progetti-comune': 'I fondi europei nel mio Comune', 'bollette': 'Quanto risparmi in bolletta?', 'imu': 'Quanto pago di IMU?', 'eletti': 'Chi ti rappresenta', 'disdette': 'Disdici un abbonamento', 'affitto': 'Affitto: i tuoi diritti', 'condominio': 'Condominio: i tuoi diritti', 'pensione': 'Quando vado in pensione?', 'tasse': 'Dove finiscono le mie tasse', 'rischi': 'I rischi del mio territorio', 'scuole': 'Le scuole del mio Comune', 'eredita': "Un'eredità: cosa fare e entro quando", 'lavoro': 'Lavoro: i tuoi diritti', 'disabilita': 'Disabilità: permessi e agevolazioni', 'cartelle': 'Una cartella o un avviso da pagare', 'lavori-casa': 'Lavori in casa: quanto detrai', 'banca': 'Problemi con la banca', 'sanita': 'Sanità: i tuoi diritti', 'voto': 'Come si vota', 'dichiarazione': 'Il 730 senza perdere soldi', 'isee': 'Il mio ISEE: stima e cosa cambia', 'telemarketing': 'Basta telefonate e pubblicità', 'incidente': 'Incidente stradale e assicurazione', 'colf-badanti': 'Colf, badanti e baby sitter', 'naspi': 'NASpI: quanto e per quanto', 'comprare-casa': 'Comprare casa: tasse e controlli', 'auto': "Bollo, RC e revisione dell'auto", 'amministratore-sostegno': 'Amministratore di sostegno', 'universita': 'Università: tasse e borse di studio', 'reversibilita': 'Pensione di reversibilità', 'testamento': 'Fare testamento', 'infortunio': 'Infortunio sul lavoro e malattia professionale', 'denuncia': 'Denuncia e querela', 'pignoramento': 'Cosa possono pignorarmi', 'privacy': 'I miei dati personali', 'documenti': "Carta d'identità, passaporto e patente", 'tari': 'Quanto pago di TARI', 'separazione': 'Separazione e divorzio', 'residenza': 'Cambio di residenza: chi avvisare', 'nascita': 'Aspetto un bambino: congedi e aiuti', 'mutuo': 'Il mio mutuo', 'soggiorno': 'Permesso di soggiorno e cittadinanza', 'partita-iva': 'Aprire la partita IVA: quanto pago', 'patrocinio': "L'avvocato pagato dallo Stato", 'permessi-edilizi': 'Che permesso serve per i lavori', 'debiti': 'Troppi debiti: come uscirne', 'associazione': "Fondare un'associazione", 'vicini': 'Liti con i vicini', 'concorsi': 'Concorsi pubblici'}
+               'bilancio-comune': 'Il bilancio del mio Comune', 'appalti': 'Red flag sugli appalti', 'raccolte-firme': 'Raccolte firme in corso', 'garanzia': 'Si è rotto o ci ho ripensato', 'liste-attesa': 'La visita nei tempi', 'truffe': 'È una truffa?', 'raccolta': 'Chi raccoglie i rifiuti?', 'per-te': 'Per te', 'progetti-comune': 'I fondi europei nel mio Comune', 'bollette': 'Quanto risparmi in bolletta?', 'imu': 'Quanto pago di IMU?', 'eletti': 'Chi ti rappresenta', 'disdette': 'Disdici un abbonamento', 'affitto': 'Affitto: i tuoi diritti', 'condominio': 'Condominio: i tuoi diritti', 'pensione': 'Quando vado in pensione?', 'tasse': 'Dove finiscono le mie tasse', 'rischi': 'I rischi del mio territorio', 'scuole': 'Le scuole del mio Comune', 'eredita': "Un'eredità: cosa fare e entro quando", 'lavoro': 'Lavoro: i tuoi diritti', 'disabilita': 'Disabilità: permessi e agevolazioni', 'cartelle': 'Una cartella o un avviso da pagare', 'lavori-casa': 'Lavori in casa: quanto detrai', 'banca': 'Problemi con la banca', 'sanita': 'Sanità: i tuoi diritti', 'voto': 'Come si vota', 'dichiarazione': 'Il 730 senza perdere soldi', 'isee': 'Il mio ISEE: stima e cosa cambia', 'telemarketing': 'Basta telefonate e pubblicità', 'incidente': 'Incidente stradale e assicurazione', 'colf-badanti': 'Colf, badanti e baby sitter', 'naspi': 'NASpI: quanto e per quanto', 'comprare-casa': 'Comprare casa: tasse e controlli', 'auto': "Bollo, RC e revisione dell'auto", 'amministratore-sostegno': 'Amministratore di sostegno', 'universita': 'Università: tasse e borse di studio', 'reversibilita': 'Pensione di reversibilità', 'testamento': 'Fare testamento', 'infortunio': 'Infortunio sul lavoro e malattia professionale', 'denuncia': 'Denuncia e querela', 'pignoramento': 'Cosa possono pignorarmi', 'privacy': 'I miei dati personali', 'documenti': "Carta d'identità, passaporto e patente", 'tari': 'Quanto pago di TARI', 'separazione': 'Separazione e divorzio', 'residenza': 'Cambio di residenza: chi avvisare', 'nascita': 'Aspetto un bambino: congedi e aiuti', 'mutuo': 'Il mio mutuo', 'soggiorno': 'Permesso di soggiorno e cittadinanza', 'partita-iva': 'Aprire la partita IVA: quanto pago', 'patrocinio': "L'avvocato pagato dallo Stato", 'permessi-edilizi': 'Che permesso serve per i lavori', 'debiti': 'Troppi debiti: come uscirne', 'associazione': "Fondare un'associazione", 'vicini': 'Liti con i vicini', 'concorsi': 'Concorsi pubblici', 'busta-paga': 'Leggo la mia busta paga', 'fondo-pensione': 'TFR: in azienda o nel fondo pensione', 'malattia': 'Malattia: visite fiscali e stipendio', 'rsa': 'Un genitore non autosufficiente: casa o RSA', 'iscrizioni': 'Iscrivere i figli a scuola e al nido', 'identita-digitale': 'SPID, CIE e PEC: quale mi serve', 'acqua': "La bolletta dell'acqua", 'crediti': 'Mi devono dei soldi', 'lavori-fatti-male': 'Ditte e artigiani: lavori fatti male', 'strade': 'Le strade del mio Comune sono sicure?'}
     for t, h1 in nomi_h1.items():
         cartella = os.path.join(REPO, t)
         open(os.path.join(cartella, 'src', 'logo.svg'), 'w', encoding='utf-8').write(favicon(t))

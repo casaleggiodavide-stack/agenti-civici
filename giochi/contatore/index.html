@@ -1,0 +1,476 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!--icone--><link rel="icon" href="../../comune/icona-32.png" type="image/png" sizes="32x32">
+<link rel="icon" href="../../comune/marchio.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../comune/icona-180.png"><!--/icone-->
+<title>Non far saltare il contatore · Il Polpo civico</title>
+<meta name="description" content="Gioco sul contatore da 3 kW: accendi, sposta e spegni gli elettrodomestici di una casa prima che salti la luce, e leggi la bolletta della giornata. Con le regole vere del contatore, le fasce e i prezzi.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Atkinson+Hyperlegible+Next:wght@400;600;800&family=Atkinson+Hyperlegible+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="../../comune/stile.css">
+<style>
+  .storie-testa { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 20px; align-items: center; margin: 28px 0 8px; }
+  .storie-testa .logo-polpo { width: 110px; height: 110px; }
+  .storie-testa h1 { margin: 0; font-size: var(--s4); line-height: 1; }
+  .storie-testa p { margin: 8px 0 0; color: var(--inchiostro-2); max-width: 62ch; }
+  @media (max-width: 560px) { .storie-testa { grid-template-columns: minmax(0, 1fr); } .storie-testa .logo-polpo { width: 80px; height: 80px; } }
+  .gioco { max-width: 860px; margin: 18px auto 0; }
+  .palco { position: relative; border: 1px solid var(--riga); border-radius: 6px; background: var(--fondo); overflow: hidden; touch-action: none; user-select: none; -webkit-user-select: none; }
+  .palco canvas { display: block; width: 100%; outline: none; }
+  .palco canvas:focus-visible { box-shadow: inset 0 0 0 3px var(--accento); }
+  .barra-gioco { display: flex; gap: 6px 18px; flex-wrap: wrap; align-items: baseline; justify-content: space-between; padding: 6px 2px; font-family: var(--cifre); font-size: 13px; color: var(--inchiostro-2); }
+  .barra-gioco b { font-family: var(--titoli); font-size: 22px; color: var(--inchiostro); letter-spacing: -0.02em; }
+  #vite { color: var(--accento); font-size: 18px; letter-spacing: 2px; }
+  #serie { color: var(--accento); }
+  .esito { min-height: 42px; margin: 0 0 8px; font-size: 14px; line-height: 1.35; color: var(--inchiostro-2); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .esito[data-tono="no"] { color: var(--accento); }
+  .esito[data-tono="si"] { color: var(--si); }
+  .esito[data-tono="forse"] { color: var(--forse); }
+  .velo { position: absolute; inset: 0; display: grid; place-items: center; padding: 18px; background: color-mix(in srgb, var(--fondo) 88%, transparent); overflow-y: auto; }
+  .velo[hidden] { display: none; }
+  .velo-box { max-width: 520px; text-align: left; }
+  .velo-box h2 { font-size: clamp(26px, 4vw, 38px); margin: 0 0 10px; line-height: 1.05; }
+  .velo-box p, .velo-box li { color: var(--inchiostro-2); font-size: var(--s0); }
+  .velo-box ol, .velo-box ul { padding-left: 18px; display: grid; gap: 6px; }
+  .velo-box .btn { margin: 8px 10px 0 0; }
+  #fine-punti { font-family: var(--titoli); font-size: clamp(48px, 9vw, 80px); line-height: 1; color: var(--accento); display: block; }
+  #fine-errori { max-height: 40vh; overflow-y: auto; }
+  .regole-gioco { max-width: 860px; margin: 48px auto 0; padding-top: 24px; border-top: 2px solid var(--inchiostro); }
+  .regole-gioco h2 { font-size: clamp(26px, 3.8vw, 38px); margin: 0 0 10px; }
+  .regole-gioco p { color: var(--inchiostro-2); }
+  .regole-gioco .scorri { overflow-x: auto; }
+  .ordinabile { width: 100%; border-collapse: collapse; font-size: var(--s0); }
+  .ordinabile th { text-align: left; border-bottom: 1px solid var(--inchiostro-3); padding: 0; white-space: nowrap; }
+  .ordinabile th button { all: unset; cursor: pointer; display: block; padding: 8px 10px 8px 0; font-family: var(--cifre); font-size: 11.5px; letter-spacing: .04em; color: var(--inchiostro-3); }
+  .ordinabile th button:focus-visible { outline: 2px solid var(--accento); }
+  .ordinabile th[aria-sort] button { color: var(--inchiostro); }
+  .ordinabile th[aria-sort="descending"] button::after { content: " ↓"; color: var(--accento); }
+  .ordinabile th[aria-sort="ascending"] button::after { content: " ↑"; color: var(--accento); }
+  .ordinabile td { padding: 7px 10px 7px 0; border-bottom: 1px solid var(--riga-tenue); color: var(--inchiostro-2); vertical-align: top; }
+  .ordinabile td:first-child { color: var(--inchiostro); font-weight: 600; }
+  .schede-giochi { list-style: none; padding: 0; margin: 26px 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 14px; }
+  .schede-giochi a { display: grid; grid-template-columns: 46px minmax(0, 1fr); gap: 14px; padding: 18px; background: var(--carta); border: 1px solid var(--riga); border-radius: 4px; text-decoration: none; color: var(--inchiostro-2); }
+  .schede-giochi a:hover { border-color: var(--accento); }
+  .schede-giochi b { display: block; font-family: var(--titoli); font-size: 21px; color: var(--inchiostro); margin-bottom: 6px; }
+  .st-polpo { width: 46px; height: 46px; overflow: visible; }
+  .regole-gioco ol.lista { padding-left: 20px; display: grid; gap: 8px; color: var(--inchiostro-2); }
+  .palco-truffa { padding: 16px; touch-action: auto; }
+  .palco-truffa .velo { position: relative; inset: auto; background: none; padding: 6px 0; display: block; }
+  .palco-truffa .velo[hidden], .tavolo[hidden] { display: none; }
+  .tavolo { display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: 14px; align-items: start; margin-top: 6px; }
+  .tavolo .logo-polpo { width: 76px; height: 76px; overflow: visible; transition: transform .2s; }
+  .tavolo .logo-polpo.contento { animation: salta .5s ease; }
+  .tavolo .logo-polpo.triste { animation: scuoti .5s ease; }
+  @keyframes salta { 40% { transform: translateY(-14px) scale(1.05); } }
+  @keyframes scuoti { 20%, 60% { transform: rotate(-9deg); } 40%, 80% { transform: rotate(9deg); } }
+  .mazzo { position: relative; }
+  .carta { position: relative; background: var(--foglio, #fff); color: var(--foglio-inchiostro, #1d1f24); border-radius: 18px; padding: 16px 18px 22px; box-shadow: 0 18px 40px -20px rgba(0,0,0,.6); touch-action: pan-y; user-select: none; -webkit-user-select: none; cursor: grab; outline: none; overflow: hidden; }
+  .carta:focus-visible { box-shadow: 0 0 0 3px var(--accento); }
+  .carta.entra { animation: entra .28s ease; }
+  .carta.esce { transition: transform .35s ease, opacity .35s; }
+  .carta.esce.a-sinistra { transform: translateX(-30px) rotate(-3deg); }
+  .carta.esce.a-destra { transform: translateX(30px) rotate(3deg); }
+  @keyframes entra { from { transform: translateY(18px) scale(.97); opacity: 0; } }
+  .carta[data-verso="truffa"] { box-shadow: 0 0 0 3px var(--accento); }
+  .carta[data-verso="affidabile"] { box-shadow: 0 0 0 3px var(--si); }
+  .carta-testa { display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; font-size: 13px; color: #5d6270; margin-bottom: 8px; }
+  .carta-icona { font-size: 18px; }
+  .carta-canale { font-family: var(--cifre); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; }
+  .carta-mittente { font-weight: 700; color: #1d1f24; overflow-wrap: anywhere; }
+  .carta-testo { margin: 0; font-size: 17px; line-height: 1.45; overflow-wrap: anywhere; }
+  .carta-tempo { position: absolute; left: 0; right: 0; bottom: 0; height: 5px; background: #e3e1da; }
+  .carta-tempo i { display: block; height: 100%; width: 100%; background: var(--accento); }
+  .carta-timbro { position: absolute; top: 14px; right: 14px; font-family: var(--cifre); font-weight: 700; font-size: 14px; letter-spacing: .12em; padding: 4px 10px; border: 3px solid currentColor; border-radius: 6px; transform: rotate(8deg); opacity: 0; }
+  .carta.esce .carta-timbro { opacity: 1; color: var(--accento); }
+  .scelte { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
+  .scelte[hidden] { display: none; }
+  .scelte .btn { justify-content: center; padding: 14px 10px; font-size: 13px; }
+  #no { border-color: var(--accento); color: var(--accento); }
+  #si { border-color: var(--si); color: var(--si); }
+  .spiega { margin-top: 14px; padding: 16px 18px; background: var(--carta); border: 1px solid var(--riga); border-radius: 8px; }
+  .spiega[hidden] { display: none; }
+  #spiega-titolo { margin: 0 0 6px; font-family: var(--titoli); font-size: 22px; }
+  #spiega-titolo[data-tono="si"] { color: var(--si); }
+  #spiega-titolo[data-tono="no"] { color: var(--accento); }
+  .spiega p, .spiega li { color: var(--inchiostro-2); font-size: var(--s0); }
+  .spiega ul { padding-left: 18px; margin: 4px 0 0; display: grid; gap: 4px; }
+  .spiega-et { font-family: var(--cifre); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--inchiostro-3) !important; margin: 10px 0 0; }
+  #spiega-fonte { font-size: 13px; margin: 10px 0 0; }
+  .finestra { color-scheme: light; background: var(--foglio, #fff); color: var(--foglio-inchiostro, #1d1f24); border-radius: 12px; overflow: hidden; box-shadow: 0 18px 40px -20px rgba(0,0,0,.6); }
+  .finestra-barra { display: flex; gap: 10px; align-items: center; padding: 8px 12px; background: #e3e1da; font-size: 12.5px; color: #5d6270; }
+  .pallini i { display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: #c9c5bc; margin-right: 4px; }
+  .indirizzo { flex: 1; background: #fff; border-radius: 999px; padding: 3px 12px; font-family: var(--cifre); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .negozio-testa { display: flex; justify-content: space-between; align-items: center; padding: 10px 16px; background: #1d1f24; color: #fff; }
+  .negozio-testa span { font-family: var(--cifre); font-size: 11px; letter-spacing: .14em; background: #ff4a36; color: #0b0b0a; padding: 3px 8px; border-radius: 4px; }
+  .negozio-corpo { padding: 16px; display: grid; gap: 14px; }
+  .negozio-corpo h3 { margin: 0; font-size: 20px; color: #1d1f24; }
+  .prodotto { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 14px; align-items: start; }
+  .foto-prodotto { aspect-ratio: 1; display: grid; place-items: center; font-size: 56px; background: #f4f2ec; border-radius: 10px; }
+  .prezzo { font-family: var(--titoli); font-size: 30px; margin: 4px 0 8px; color: #1d1f24; }
+  .etichette { display: flex; flex-wrap: wrap; gap: 6px; }
+  .etichetta, .voce { all: unset; cursor: pointer; position: relative; font-size: 13.5px; padding: 6px 10px; border: 1.5px dashed #c9c5bc; border-radius: 8px; color: #1d1f24; background: #fff; }
+  .etichetta:focus-visible, .voce:focus-visible { outline: 3px solid var(--accento); }
+  .etichetta.conto { color: #c2362b; font-weight: 700; }
+  .etichetta.vista, .voce.vista { border: 2px solid #ff4a36; background: #fdecea; }
+  .etichetta.falso { border-style: solid; border-color: #9aa1ae; opacity: .7; }
+  .bollino { position: absolute; top: -9px; right: -6px; font-family: var(--cifre); font-size: 10px; letter-spacing: .06em; background: #ff4a36; color: #0b0b0a; padding: 1px 6px; border-radius: 999px; }
+  .opzioni { display: grid; gap: 6px; }
+  .opzione { display: flex; gap: 8px; align-items: center; padding: 8px 10px; border: 1px solid #e3e1da; border-radius: 8px; font-size: 14.5px; color: #1d1f24; cursor: pointer; }
+  .opzione b { margin-left: auto; font-family: var(--cifre); font-size: 13px; }
+  .opzione input { width: 20px; height: 20px; accent-color: #1d1f24; }
+  .scelta { padding: 12px; border-radius: 10px; background: #fff4d6; color: #1d1f24; display: grid; gap: 8px; justify-items: start; }
+  .scelta p { margin: 0; font-weight: 700; }
+  .scelta .grande { all: unset; cursor: pointer; background: #16734a; color: #fff; font-weight: 700; padding: 12px 18px; border-radius: 10px; font-size: 16px; }
+  .scelta .piccolo { all: unset; cursor: pointer; color: #5d6270; font-size: 12px; text-decoration: underline; }
+  .scelta .grande:focus-visible, .scelta .piccolo:focus-visible { outline: 3px solid var(--accento); }
+  .scelta-fatta { margin: 0; font-size: 14px; color: #5d6270; }
+  .cassa { justify-self: start; }
+  .riepilogo { width: 100%; border-collapse: collapse; font-size: 15px; color: #1d1f24; }
+  .riepilogo td { padding: 6px 0; border-bottom: 1px solid #e3e1da; }
+  .riepilogo td.n { text-align: right; font-family: var(--cifre); white-space: nowrap; padding-left: 10px; }
+  .riepilogo .tot td { font-weight: 800; font-size: 17px; border-bottom: 0; }
+  .nota-abb { margin: 0; color: #c2362b; font-size: 13.5px; }
+  .azioni-cassa { display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between; }
+  .esito-negozio { margin-top: 6px; }
+  .esito-negozio[hidden] { display: none; }
+  .esito-negozio h2 { font-size: clamp(24px, 3.6vw, 34px); margin: 0 0 8px; }
+  #esito-lista { list-style: none; padding: 0; display: grid; gap: 10px; margin: 14px 0; }
+  #esito-lista li { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 8px; padding: 12px; background: var(--carta); border: 1px solid var(--riga); border-radius: 8px; color: var(--inchiostro-2); font-size: var(--s0); }
+  #esito-lista li b { color: var(--inchiostro); }
+  .segno { font-family: var(--cifre); font-size: 20px; font-weight: 700; text-align: center; }
+  #esito-lista li[data-esito="evitata"] .segno, #esito-lista li[data-esito="scoperta"] .segno { color: var(--si); }
+  #esito-lista li[data-esito="caduto"] .segno { color: var(--accento); }
+  #esito-lista small { color: var(--inchiostro-3); }
+  /* premi, sfide e sorprese (giochi/comune/premi.js) */
+  .barra-gioco .suono { all: unset; cursor: pointer; font-size: 12px; color: var(--inchiostro-3); padding: 2px 6px; border: 1px solid var(--riga); border-radius: 999px; }
+  .barra-gioco .suono:focus-visible { outline: 2px solid var(--accento); }
+  #fase { color: var(--forse); }
+  #scudo { color: var(--forse); font-size: 16px; }
+  #scudo[hidden] { display: none; }
+  .scelta-partita { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 12px; }
+  .scelta-partita .btn { margin: 0; }
+  .scelta-partita small { color: var(--inchiostro-3); flex-basis: 100%; }
+  .banner-sfida { padding: 10px 14px; border: 2px solid var(--forse); border-radius: 8px; color: var(--inchiostro) !important; }
+  .banner-sfida b { color: var(--forse); font-size: 1.15em; }
+  .vicino { font-size: 14px !important; margin: 6px 0; }
+  .vicino b { color: var(--inchiostro); }
+  .titolo-polpo { font-family: var(--titoli); font-size: clamp(22px, 3.4vw, 30px); color: var(--inchiostro) !important; margin: 6px 0 4px; line-height: 1.1; }
+  .sfida-esito { font-weight: 700; margin: 4px 0; }
+  .sfida-esito.si { color: var(--si) !important; }
+  .sfida-esito.no { color: var(--accento) !important; }
+  .medaglie-nuove .medaglia { display: inline-block; margin: 4px 6px 0 0; padding: 4px 10px; border: 1px solid var(--forse); border-radius: 999px; color: var(--inchiostro); font-size: 14px; animation: medaglia .6s ease both; }
+  @keyframes medaglia { from { transform: scale(.4) rotate(-12deg); opacity: 0; } 70% { transform: scale(1.12); } }
+  details.medaglie { margin: 10px 0 0; font-size: 14px; }
+  details.medaglie summary { cursor: pointer; color: var(--inchiostro-2); font-family: var(--cifre); font-size: 12.5px; letter-spacing: .04em; }
+  details.medaglie ul { list-style: none; padding: 0; margin: 8px 0 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(210px, 100%), 1fr)); gap: 6px; }
+  details.medaglie li { padding: 6px 10px; border: 1px dashed var(--riga); border-radius: 8px; color: var(--inchiostro-3); filter: grayscale(1); opacity: .7; }
+  details.medaglie li.presa { border: 1px solid var(--forse); color: var(--inchiostro); filter: none; opacity: 1; }
+  details.medaglie small { display: block; font-size: 12px; color: var(--inchiostro-3); }
+  .annuncio-grande { position: absolute; left: 50%; top: 34%; z-index: 5; transform: translate(-50%, -50%); width: max-content; max-width: 92%; text-align: center; pointer-events: none;
+    font-family: var(--titoli); font-weight: 800; font-size: clamp(22px, 4.4vw, 40px); line-height: 1.05; color: var(--forse); text-shadow: 0 3px 0 var(--fondo), 0 0 24px var(--fondo);
+    animation: annuncio 1.4s ease both; }
+  @keyframes annuncio { 0% { transform: translate(-50%, -50%) scale(.6); opacity: 0; } 15% { transform: translate(-50%, -50%) scale(1.08); opacity: 1; } 25% { transform: translate(-50%, -50%) scale(1); } 80% { opacity: 1; } 100% { transform: translate(-50%, -64%); opacity: 0; } }
+  .coriandoli { position: fixed; inset: 0; pointer-events: none; z-index: 50; overflow: hidden; }
+  .coriandoli i { position: absolute; width: 8px; height: 12px; border-radius: 2px; animation: coriandolo 1.2s cubic-bezier(.2,.7,.4,1) forwards; }
+  @keyframes coriandolo { to { transform: translate(var(--dx), calc(var(--dy) + 160px)) rotate(var(--r)); opacity: 0; } }
+  .stelle { color: var(--forse); letter-spacing: 2px; }
+  .record-gioco { display: block; margin-top: 8px; font-family: var(--cifre); font-size: 12px; color: var(--forse); }
+  .classifica { margin: 14px 0 6px; padding: 14px 16px; background: var(--carta); border: 1px solid var(--riga); border-radius: 8px; }
+  .titolo-classifica { font-family: var(--titoli); font-size: 22px; color: var(--inchiostro) !important; margin: 0 0 8px; }
+  .schede-classifica { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
+  .schede-classifica button { all: unset; cursor: pointer; font-family: var(--cifre); font-size: 12px; letter-spacing: .04em; padding: 5px 12px; border: 1px solid var(--riga); border-radius: 999px; color: var(--inchiostro-2); }
+  .schede-classifica button[aria-selected="true"] { border-color: var(--forse); color: var(--inchiostro); }
+  .schede-classifica button:focus-visible, .link:focus-visible { outline: 2px solid var(--accento); }
+  ol.podio { list-style: none; padding: 0 !important; margin: 0; display: grid; gap: 2px !important; }
+  ol.podio li { display: grid; grid-template-columns: 34px minmax(0, 1fr) auto; gap: 8px; align-items: baseline; padding: 6px 8px; border-radius: 6px; }
+  ol.podio li:nth-child(-n+3) .pos { color: var(--forse); }
+  ol.podio li.mio { background: color-mix(in srgb, var(--forse) 16%, transparent); }
+  ol.podio .pos { font-family: var(--cifre); font-size: 13px; color: var(--inchiostro-3); }
+  ol.podio .chi { color: var(--inchiostro); overflow-wrap: anywhere; }
+  ol.podio small { color: var(--inchiostro-3); font-size: 12px; }
+  ol.podio b { font-family: var(--cifre); color: var(--inchiostro); }
+  .invito-classifica label { display: grid; gap: 4px; font-size: 14px; color: var(--inchiostro-2); max-width: 320px; }
+  .invito-classifica select { font: inherit; font-size: 16px; padding: 6px 8px; background: var(--fondo); color: var(--inchiostro); border: 1px solid var(--riga); border-radius: 6px; }
+  .nome-classifica b { color: var(--forse); }
+  .link { all: unset; cursor: pointer; color: var(--accento); text-decoration: underline; }
+  #in-testa[hidden] { display: none; }
+  @media (prefers-reduced-motion: reduce) { .annuncio-grande { animation-duration: 2s; animation-name: annuncio-piano; } @keyframes annuncio-piano { 0%, 100% { opacity: 0; } 10%, 85% { opacity: 1; } } .medaglie-nuove .medaglia { animation: none; } }
+  @media (max-width: 560px) { .tavolo { grid-template-columns: minmax(0, 1fr); } .tavolo .logo-polpo { width: 56px; height: 56px; } .carta-testo { font-size: 16px; } .prodotto { grid-template-columns: 76px minmax(0, 1fr); } .foto-prodotto { font-size: 40px; } .prezzo { font-size: 24px; } }
+</style>
+</head>
+<body>
+<div class="max">
+  <div class="banda-sostieni"><span><a href="../../">← Il Polpo civico</a> · <a href="../../giochi/">Gioca con il Polpo</a></span><span>Promosso dall'<a href="https://www.gianrobertocasaleggio.com/" target="_blank" rel="noopener">Associazione Gianroberto Casaleggio</a></span></div>
+  <header class="storie-testa">
+    <svg class="logo-polpo" viewBox="-300 -300 600 600" aria-hidden="true"><g transform="rotate(0)"><path class="pm-arto pm-attivo" d="M70 0 C112 -42 140 40 182 0"/><g transform="translate(226 0)"><circle class="pm-st pm-attivo" r="58"/><path class="pm-ic pm-attivo" transform="rotate(0) scale(2.6) translate(-12 -12)" d="M17 7.5 A6.2 6.2 0 1 0 17 16.5 M5 10.5 H13 M5 13.5 H13"/></g></g><g transform="rotate(45)"><path class="pm-arto" d="M70 0 C112 -42 140 40 182 0"/><g transform="translate(226 0)"><circle class="pm-st" r="58"/><path class="pm-ic" transform="rotate(-45) scale(2.6) translate(-12 -12)" d="M5 19 L9 18 L19 8 L16 5 L6 15 Z M14 7 L17 10"/></g></g><g transform="rotate(90)"><path class="pm-arto" d="M70 0 C112 -42 140 40 182 0"/><g transform="translate(226 0)"><circle class="pm-st" r="58"/><path class="pm-ic" transform="rotate(-90) scale(2.6) translate(-12 -12)" d="M12 3 V21 M12 5 H17.5 L20 7.5 L17.5 10 H12 M12 12 H6.5 L4 14.5 L6.5 17 H12"/></g></g><g transform="rotate(135)"><path class="pm-arto" d="M70 0 C112 -42 140 40 182 0"/><g transform="translate(226 0)"><circle class="pm-st" r="58"/><path class="pm-ic" transform="rotate(-135) scale(2.6) translate(-12 -12)" d="M12 3 L19 6 V11 C19 16 15.5 19 12 21 C8.5 19 5 16 5 11 V6 Z M9 12 L11 14 L15 10"/></g></g><g transform="rotate(180)"><path class="pm-arto" d="M70 0 C112 -42 140 40 182 0"/><g transform="translate(226 0)"><circle class="pm-st" r="58"/><path class="pm-ic" transform="rotate(-180) scale(2.6) translate(-12 -12)" d="M4 20 H20 M7 20 V13 M11 20 V8 M15 20 V11 M19 20 V5"/></g></g><g transform="rotate(225)"><path class="pm-arto" d="M70 0 C112 -42 140 40 182 0"/><g transform="translate(226 0)"><circle class="pm-st" r="58"/><path class="pm-ic" transform="rotate(-225) scale(2.6) translate(-12 -12)" d="M10.5 4 A6.5 6.5 0 1 0 10.5 17 A6.5 6.5 0 1 0 10.5 4 Z M15.5 15.5 L20 20"/></g></g><g transform="rotate(270)"><path class="pm-arto" d="M70 0 C112 -42 140 40 182 0"/><g transform="translate(226 0)"><circle class="pm-st" r="58"/><path class="pm-ic" transform="rotate(-270) scale(2.6) translate(-12 -12)" d="M5 4 H15 L19 8 V20 H5 Z M8 13 L11 16 L16 10"/></g></g><g transform="rotate(315)"><path class="pm-arto" d="M70 0 C112 -42 140 40 182 0"/><g transform="translate(226 0)"><circle class="pm-st" r="58"/><path class="pm-ic" transform="rotate(-315) scale(2.6) translate(-12 -12)" d="M12 20 V11 M12 13 C12 8 8.5 6 5 6 C5 10 8 13 12 13 M12 11 C12 7 15 5 19 5 C19 9 16 11 12 11"/></g></g><g class="pm-testa" transform="scale(1.25)"><path class="pm-corpo" d="M-82 34 C-104 -96 104 -96 82 34 C64 64 -64 64 -82 34 Z"/><circle class="pm-lente" cx="-26" cy="-6" r="22"/><circle class="pm-lente" cx="26" cy="-6" r="22"/><path class="pm-lente" d="M-4 -6 H4"/><circle class="pm-occhio" cx="-26" cy="-4" r="8"/><circle class="pm-occhio" cx="26" cy="-4" r="8"/></g></svg>
+    <div>
+      <div class="occhiello">Gioca con il Polpo · braccio 1, Fa i conti dei tuoi diritti</div>
+      <h1>Non far saltare il contatore</h1>
+      <p>Una giornata in due minuti e mezzo, un contatore da 3 kW e una famiglia impaziente. Alla fine, la bolletta.</p>
+    </div>
+  </header>
+  <style>
+  .palco-contatore { padding: 12px; touch-action: manipulation; }
+  .palco-contatore .velo { position: relative; inset: auto; background: none; padding: 6px 0; display: block; overflow: visible; }
+  .palco-contatore .velo[hidden], #tavolo[hidden], .palco-contatore [hidden] { display: none !important; }
+  .barra-gioco { align-items: center; }
+  .barra-gioco .suono { box-sizing: border-box; min-height: 44px; display: inline-flex; align-items: center; padding: 6px 14px; }
+  #scelta-livello { border: 0; padding: 0; margin: 14px 0 0; }
+  #scelta-livello legend { font-weight: 600; color: var(--inchiostro); padding: 0; }
+  #livelli { display: grid; grid-template-columns: repeat(4, minmax(44px, 72px)); gap: 8px; margin: 8px 0 4px; }
+  #livelli button { min-height: 46px; border: 2px solid var(--riga); border-radius: 10px; background: var(--carta); color: var(--inchiostro); font-family: var(--titoli); font-size: 20px; cursor: pointer; }
+  #livelli button[aria-pressed="true"] { border-color: var(--accento); background: var(--accento); color: var(--sul-accento); }
+  #livelli button:focus-visible { outline: 3px solid var(--accento); outline-offset: 2px; }
+  #livello-testo { margin: 0; min-height: 2.9em; }
+
+  #tavolo { display: grid; gap: 10px; grid-template-columns: minmax(0, 1fr); }
+  .quadro { display: grid; gap: 10px; align-content: start; min-width: 0; }
+  @media (min-width: 760px) { #tavolo { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 16px; } #richieste { grid-template-columns: minmax(0, 1fr) !important; min-height: 0 !important; } .quadro-giorno { grid-column: 1 / -1; } }
+
+  /* la casa in sezione */
+  #casa { position: relative; width: 100%; aspect-ratio: 360 / 312; }
+  #casa > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  #casa .muro { fill: var(--carta); stroke: var(--inchiostro-2); stroke-width: 2.5; }
+  #casa .tetto { fill: var(--carta); stroke: var(--inchiostro-2); stroke-width: 2.5; stroke-linejoin: round; }
+  #casa .arredo { fill: none; stroke: var(--inchiostro-3); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+  #casa .stanza { font-family: var(--cifre); font-size: 8.5px; fill: var(--inchiostro-3); }
+  #casa .buio-velo { fill: #0B0B0A; opacity: 0; transition: opacity .6s; }
+  #casa[data-notte="1"] .buio-velo { opacity: .3; }
+  #casa[data-buio="1"] .buio-velo { opacity: .82; transition: none; }
+  #casa[data-buio="1"] .app, #casa[data-buio="1"] #batteria { opacity: .3; }
+  #pannelli { display: none; }
+  #casa[data-sole="1"] #pannelli { display: inline; }
+  #pannelli path { fill: var(--inchiostro); stroke: var(--carta); stroke-width: 1; }
+  #polpo-testa { transform-box: fill-box; transform-origin: 50% 100%; }
+  #polpo-testa.contento { animation: salta .5s ease; }
+  #polpo-testa.triste { animation: scuoti .5s ease; }
+  #braccio { fill: none; stroke: var(--accento); stroke-width: 6; stroke-linecap: round; opacity: 0; pointer-events: none; }
+  #braccio.tocca { animation: braccio .6s ease; }
+  @keyframes braccio { 0% { opacity: 0; } 20%, 60% { opacity: .95; } 100% { opacity: 0; } }
+  #astro, #nuvola { position: absolute; font-size: clamp(18px, 5vw, 26px); line-height: 1; pointer-events: none; }
+  #nuvola { top: 1%; }
+
+  .app, .spreco, #batteria { all: unset; box-sizing: border-box; position: absolute; cursor: pointer; min-width: 44px; min-height: 44px; display: grid; place-content: center; justify-items: center; transform: translate(-50%, -50%); touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+  .app, #batteria { width: 14.2%; aspect-ratio: 1; border-radius: 12px; border: 2px solid var(--riga); background: linear-gradient(to top, color-mix(in srgb, var(--si) 30%, transparent) var(--fatto, 0%), transparent var(--fatto, 0%)), var(--fondo); color: var(--inchiostro); }
+  .app span, #batteria span { font-size: clamp(19px, 5.2vw, 27px); line-height: 1.1; }
+  .app small, #batteria small { font-family: var(--cifre); font-size: clamp(10px, 2.7vw, 12px); line-height: 1.1; color: var(--inchiostro-2); white-space: nowrap; letter-spacing: -0.04em; }
+  .app[data-stato="fermo"] { opacity: .5; border-style: dashed; }
+  .app[data-stato="serve"] { border-color: var(--forse); }
+  .app[data-stato="serve"]::after { content: "!"; position: absolute; top: -8px; right: -7px; width: 18px; height: 18px; border-radius: 50%; background: var(--forse); color: var(--fondo); font-family: var(--cifre); font-size: 13px; font-weight: 700; display: grid; place-content: center; }
+  .app[data-stato="acceso"], #batteria[data-stato="acceso"] { border-color: var(--si); box-shadow: 0 0 0 3px color-mix(in srgb, var(--si) 35%, transparent); }
+  .app[data-stato="acceso"]::after { content: "ON"; position: absolute; top: -8px; right: -7px; padding: 2px 5px; border-radius: 9px; background: var(--si); color: var(--fondo); font-family: var(--cifre); font-size: 10px; font-weight: 700; line-height: 1.2; }
+  .app[data-stato="acceso"] span { animation: lavora .5s ease-in-out infinite alternate; }
+  @keyframes lavora { from { transform: rotate(-5deg); } to { transform: rotate(5deg); } }
+  .app:focus-visible, .spreco:focus-visible, #batteria:focus-visible { outline: 3px solid var(--accento); outline-offset: 2px; }
+  .spreco { width: 46px; height: 46px; z-index: 2; }
+  .spreco span { font-size: clamp(18px, 5vw, 25px); line-height: 1; }
+  .spreco[data-tipo="acceso"] span { filter: drop-shadow(0 0 5px var(--forse)); animation: pulsa .7s ease-in-out infinite alternate; }
+  .spreco[data-tipo="acceso"]::after { content: "?"; position: absolute; top: 2px; right: 2px; font-family: var(--cifre); font-weight: 700; font-size: 14px; color: var(--accento); }
+  .spreco[data-tipo="spia"]::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--accento); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accento) 30%, transparent), 0 0 12px var(--accento); animation: pulsa .6s ease-in-out infinite alternate; }
+  @keyframes pulsa { from { transform: scale(.82); } to { transform: scale(1.12); } }
+  [data-evento] { position: absolute; transform: translate(-50%, -50%); font-size: clamp(16px, 4.4vw, 24px); white-space: nowrap; opacity: .55; pointer-events: none; }
+  [data-evento][data-ora="1"] { opacity: 1; animation: pulsa .25s linear infinite alternate; }
+  #riarma { position: absolute; left: 50%; top: 58%; transform: translate(-50%, -50%); z-index: 4; min-height: 56px; padding: 14px 22px; font-size: 15px; background: var(--accento); color: var(--sul-accento); border-color: var(--accento); white-space: nowrap; }
+  .galleggia { position: absolute; z-index: 5; transform: translate(-50%, -50%); font-family: var(--titoli); font-weight: 800; font-size: 22px; pointer-events: none; animation: sali 1.1s ease-out both; text-shadow: 0 0 6px var(--fondo), 0 0 6px var(--fondo); }
+  .galleggia.si { color: var(--si); } .galleggia.forse { color: var(--forse); }
+  @keyframes sali { to { transform: translate(-50%, -170%); opacity: 0; } }
+  #casa.scossa { animation: scossa .35s linear; }
+  @keyframes scossa { 20%, 60% { transform: translateX(-5px); } 40%, 80% { transform: translateX(5px); } }
+  .palco-contatore[data-pausa="1"] #casa { opacity: .6; }
+
+  /* il contatore */
+  #contatore { border: 2px solid var(--riga); border-radius: 10px; padding: 8px 10px 10px; background: var(--carta); }
+  #contatore[data-stato="giallo"] { border-color: var(--forse); }
+  #contatore[data-stato="rosso"], #contatore[data-stato="buio"] { border-color: var(--accento); background: var(--accento-tenue); }
+  .c-righe { display: flex; justify-content: space-between; align-items: baseline; gap: 4px 12px; flex-wrap: wrap; font-family: var(--cifre); font-size: 12.5px; color: var(--inchiostro-2); }
+  #kw { font-family: var(--titoli); font-weight: 800; font-size: 26px; line-height: 1; color: var(--inchiostro); min-width: 3.6em; }
+  #kw-stato { font-weight: 600; font-size: 14px; color: var(--si); }
+  #contatore[data-stato="giallo"] #kw-stato { color: var(--forse); }
+  #contatore[data-stato="rosso"] #kw-stato, #contatore[data-stato="buio"] #kw-stato { color: var(--accento); }
+  .scala { position: relative; height: 16px; margin: 7px 0 16px; border-radius: 4px; background: var(--riga); }
+  #ago { display: block; height: 100%; width: 0; border-radius: 4px; background: var(--si); transition: width .18s ease-out; }
+  #contatore[data-stato="giallo"] #ago { background: var(--forse); }
+  #contatore[data-stato="rosso"] #ago { background: var(--accento); }
+  .scala u { position: absolute; top: -3px; bottom: -3px; width: 2px; background: var(--inchiostro); text-decoration: none; }
+  .scala u::after { content: attr(data-t); position: absolute; top: 100%; left: 50%; transform: translateX(-50%); font-family: var(--cifre); font-size: 11px; line-height: 1.2; color: var(--inchiostro-2); white-space: nowrap; }
+  #giornata { display: block; width: 100%; height: 104px; border-radius: 6px; }
+  .legenda { margin: 0; font-size: 12px; line-height: 1.35; color: var(--inchiostro-3); }
+
+  /* le richieste */
+  #richieste { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; align-content: start; min-height: 136px; }
+  #richieste li { min-width: 0; }
+  #richieste button, #richieste .imprevisto { all: unset; box-sizing: border-box; position: relative; overflow: hidden; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 6px; width: 100%; min-height: 44px; padding: 5px 8px; border: 2px solid var(--riga); border-radius: 8px; background: var(--carta); line-height: 1.25; }
+  #richieste button { cursor: pointer; }
+  #richieste button:focus-visible { outline: 3px solid var(--accento); outline-offset: 1px; }
+  #richieste b { position: relative; font-size: 13px; color: var(--inchiostro); white-space: nowrap; }
+  #richieste em { font-style: normal; display: inline-block; min-width: 1.5em; }
+  #richieste span { position: relative; grid-column: 1 / -1; font-size: 12.5px; color: var(--inchiostro-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #richieste small { position: relative; grid-row: 1; grid-column: 2; font-family: var(--cifre); font-size: 11px; color: var(--inchiostro-2); white-space: nowrap; align-self: center; }
+  .ri-barra { position: absolute; inset: 0 auto 0 0; background: color-mix(in srgb, var(--si) 22%, transparent); }
+  #richieste button[data-stato="acceso"] { border-color: var(--si); }
+  #richieste button[data-stato="stretto"] { border-color: var(--forse); }
+  #richieste button[data-stato="tardi"] { border-color: var(--accento); }
+  #richieste .imprevisto { border-style: dashed; border-color: var(--forse); }
+  #richieste .vuoto { grid-column: 1 / -1; padding: 10px 2px; font-size: 14px; color: var(--inchiostro-3); }
+  @media (max-width: 420px) { #riarma { font-size: 12.5px; padding: 14px 16px; } .barra-gioco { gap: 2px 10px; } #fase { display: none; } #sole:not(:empty) { order: 3; flex-basis: 100%; } .c-righe { font-size: 12px; } #richieste small { grid-row: 3; grid-column: 1 / -1; justify-self: start; } #richieste { min-height: 186px; } .palco-contatore { padding: 8px; } }
+
+  /* la bolletta */
+  #bolletta { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 15px; }
+  #bolletta caption { text-align: left; font-weight: 600; color: var(--inchiostro); padding-bottom: 4px; }
+  #bolletta th { text-align: left; font-family: var(--cifre); font-size: 12px; color: var(--inchiostro-3); padding: 4px 8px 4px 0; border-bottom: 1px solid var(--inchiostro-3); }
+  #bolletta td { padding: 5px 8px 5px 0; border-bottom: 1px solid var(--riga-tenue); color: var(--inchiostro-2); vertical-align: top; }
+  #bolletta .n { text-align: right; font-family: var(--cifre); white-space: nowrap; padding-right: 0; padding-left: 10px; }
+  #bolletta .n small { display: block; font-size: 11px; color: var(--si); }
+  #bolletta tfoot th, #bolletta tfoot td { font-weight: 700; color: var(--inchiostro); font-size: 16px; border-bottom: 0; border-top: 2px solid var(--inchiostro); }
+  .b-barra { display: block; height: 5px; margin-top: 3px; border-radius: 3px; background: var(--accento); }
+  #t-fine:focus { outline: none; }
+  .regole-gioco h3 { margin: 28px 0 6px; font-size: 22px; }
+  .regole-gioco th[data-tipo="n"] button { text-align: right; }
+  .regole-gioco td.n { text-align: right; font-family: var(--cifre); white-space: nowrap; }
+  .regole-gioco .ordinabile td small { display: block; color: var(--inchiostro-3); }
+  @media (prefers-reduced-motion: reduce) { #casa *, #casa.scossa { animation: none !important; transition: none !important; } .galleggia { animation: sali 1.1s steps(2) both !important; } }
+</style>
+  <section class="gioco" aria-labelledby="t-gioco">
+    <h2 id="t-gioco" class="sr-only">Il gioco</h2>
+    <div class="barra-gioco"><span>Punti <b id="punti">0</b></span><span>Ore <b id="ora">6:00</b></span><span id="vite" role="img" aria-label="pazienza di casa: 3 su 3">♥♥♥</span><span id="serie"></span><span id="fase"></span><button type="button" class="suono" id="pausa" hidden>⏸ Pausa</button><button type="button" class="suono" id="suono" aria-pressed="true">🔊 Suono</button></div>
+    <p class="esito" id="esito" aria-live="polite"></p>
+    <div class="palco palco-contatore">
+      <div id="tavolo" hidden>
+      <div id="casa" role="group" aria-label="La casa in sezione">
+        <span id="astro" aria-hidden="true">☀️</span><span id="nuvola" aria-hidden="true" hidden>☁️</span>
+        <svg viewBox="0 0 360 312" aria-hidden="true">
+          <path class="tetto" d="M6 72 L180 14 L354 72 Z"/>
+          <g id="pannelli"><path d="M214 24 L242 33.400 L236 42 L208 32.600 Z"/><path d="M246 34.700 L274 44.100 L268 52.700 L240 43.300 Z"/><path d="M278 45.400 L306 54.800 L300 63.400 L272 54 Z"/></g>
+          <rect class="muro" x="8" y="72" width="344" height="117"/>
+          <rect class="muro" x="8" y="189" width="344" height="117"/>
+          <path class="arredo" style="stroke:var(--inchiostro-2);stroke-width:2.5" d="M123 72 V306 M238 72 V306"/>
+          <path class="arredo" d="M2 307.500 H358"/>
+          <!-- bagno: finestra e specchio -->
+          <path class="arredo" d="M20 92 h18 v18 h-18 z M29 92 v18 M20 101 h18 M64 92 q10 -6 20 0 v20 h-20 z"/>
+          <!-- camera: TV, letto -->
+          <path class="arredo" d="M134 88 h36 v24 h-36 z M148 116 h8 M152 112 v4 M188 178 v-26 M188 168 h42 v10 M188 160 h14 q4 0 4 8"/>
+          <!-- studio: scrivania con computer, mensola con la console -->
+          <path class="arredo" d="M290 126 h50 M290 98 h28 v22 h-28 z M300 126 l2 -6 M296 126 v50 M334 126 v50 M248 176 h34 v-18 h-34 z M248 148 h30"/>
+          <!-- cucina: pensili e cappa -->
+          <path class="arredo" d="M16 202 h30 v22 h-30 z M31 202 v22 M72 202 h28 l8 18 h-44 z"/>
+          <!-- soggiorno: TV, divano, lampada -->
+          <path class="arredo" d="M132 206 h42 v28 h-42 z M147 238 h12 M153 234 v4 M134 296 v-18 q0 -6 6 -6 h30 q6 0 6 6 v18 M140 284 h30 M210 214 v-12 M202 214 h16 l-4 -10 h-8 z"/>
+          <!-- garage: serranda, quadro del contatore -->
+          <path class="arredo" d="M246 212 h66 M246 220 h66 M246 228 h66 M324 204 h18 v24 h-18 z M328 210 h10 M331 218 h4"/>
+          <g class="stanze"><text class="stanza" x="14" y="84">bagno</text><text class="stanza" x="200" y="84">camera</text><text class="stanza" x="244" y="84">studio</text><text class="stanza" x="84" y="199">cucina</text><text class="stanza" x="184" y="199">soggiorno</text><text class="stanza" x="244" y="199">garage</text></g>
+          <rect class="buio-velo" x="8" y="72" width="344" height="234"/>
+          <g transform="translate(180 54) scale(.2)"><g id="polpo-testa">
+            <path d="M-60 30 C-110 44 -130 76 -176 66 M-34 44 C-60 70 -70 84 -112 88 M34 44 C60 70 70 84 112 88 M60 30 C110 44 130 76 176 66" fill="none" stroke="var(--accento)" stroke-width="20" stroke-linecap="round"/>
+            <path d="M-82 34 C-104 -96 104 -96 82 34 C64 64 -64 64 -82 34 Z" fill="var(--accento)"/>
+            <g fill="none" stroke="var(--fondo)" stroke-width="8"><circle cx="-27" cy="-6" r="22"/><circle cx="27" cy="-6" r="22"/><path d="M-5 -6 H5 M-14 26 Q0 36 14 26" stroke-linecap="round"/></g>
+            <g fill="var(--fondo)"><circle cx="-27" cy="-4" r="8"/><circle cx="27" cy="-4" r="8"/></g>
+          </g></g>
+          <path id="braccio" d="M180 52"/>
+        </svg>
+        <button type="button" class="app" data-app="b" data-stato="fermo" style="left:10.56%;top:49.68%" aria-label="Scaldabagno"><span aria-hidden="true">🛁</span><small></small></button><button type="button" class="app" data-app="l" data-stato="fermo" style="left:25.83%;top:49.68%" aria-label="Lavatrice"><span aria-hidden="true">🧺</span><small></small></button><button type="button" class="app" data-app="p" data-stato="fermo" style="left:25.83%;top:87.18%" aria-label="Lavastoviglie"><span aria-hidden="true">🍽️</span><small></small></button><button type="button" class="app" data-app="f" data-stato="fermo" style="left:10.56%;top:87.18%" aria-label="Forno"><span aria-hidden="true">🥘</span><small></small></button><button type="button" class="app" data-app="a" data-stato="fermo" style="left:57.78%;top:86.54%" aria-label="Aspirapolvere"><span aria-hidden="true">🧹</span><small></small></button><button type="button" class="app" data-app="c" data-stato="fermo" style="left:57.50%;top:41.03%" aria-label="Condizionatore"><span aria-hidden="true">❄️</span><small></small></button><button type="button" class="app" data-app="e" data-stato="fermo" style="left:73.89%;top:87.18%" aria-label="Auto elettrica"><span aria-hidden="true">🚗</span><small></small></button><button type="button" id="batteria" style="left:89.44%;top:87.18%" hidden><span aria-hidden="true">🔋</span><small></small></button><button type="button" class="spreco" data-luogo="cam" style="left:42.22%;top:32.05%" hidden><span aria-hidden="true"></span></button><button type="button" class="spreco" data-luogo="con" style="left:73.61%;top:51.28%" hidden><span aria-hidden="true"></span></button><button type="button" class="spreco" data-luogo="pc" style="left:84.44%;top:34.62%" hidden><span aria-hidden="true"></span></button><button type="button" class="spreco" data-luogo="orf" style="left:8.61%;top:71.15%" hidden><span aria-hidden="true"></span></button><button type="button" class="spreco" data-luogo="pia" style="left:24.17%;top:71.15%" hidden><span aria-hidden="true"></span></button><button type="button" class="spreco" data-luogo="sog" style="left:42.50%;top:70.51%" hidden><span aria-hidden="true"></span></button><span data-evento="phon" style="left:20.56%;top:32.37%" aria-hidden="true" hidden></span><span data-evento="aspira" style="left:57.50%;top:74.36%" aria-hidden="true" hidden></span>
+        <button type="button" class="btn" id="riarma" hidden>⚡ Riattiva il contatore</button>
+      </div>
+      <div class="quadro">
+        <div id="contatore" data-stato="verde" role="group" aria-label="Il contatore">
+          <div class="c-righe"><span id="kw">0,0 kW</span><span id="kw-stato">✓ Tutto bene</span></div>
+          <div class="scala" aria-hidden="true"><i id="ago"></i><u style="left:55%" data-t="3,3"></u><u style="left:66.670%" data-t="4"></u></div>
+          <div class="c-righe"><span id="fascia"></span><span id="sole"></span><span>finora <b id="spesa">0,00 €</b></span></div>
+        </div>
+        <ul id="richieste" aria-label="Le richieste di casa"></ul>
+      </div>
+      <div class="quadro quadro-giorno">
+        <canvas id="giornata" role="img" aria-label="La giornata: le fasce con il prezzo in centesimi, i consumi già fatti, quelli in arrivo e le scadenze delle richieste."></canvas>
+        <p class="legenda">In alto le fasce con i centesimi a kWh e le scadenze. Barre piene: preso dalla rete. Barre chiare: in arrivo. Area tratteggiata: il sole.</p>
+      </div>
+      </div>
+      <div class="velo" id="apertura"><div class="velo-box">
+        <h2>Non far saltare il contatore</h2>
+        <p>Una casa, un contatore da 3 kW, una giornata in due minuti e mezzo. Marco vuole la doccia, Ada il bucato, Teo la pizza. Accendi tutto insieme e resti al buio.</p>
+        <ol>
+          <li><b>Tocca un elettrodomestico</b> per accenderlo, ritoccalo per metterlo in pausa. Ogni richiesta ha un'ora: se la manchi di troppo, qualcuno perde la pazienza.</li>
+          <li><b>Guarda il contatore</b>: fino a 3,3 kW va sempre bene, fino a 4 resiste tre ore, oltre <b>scatta entro due minuti</b>. È la regola vera.</li>
+          <li><b>Scova gli sprechi</b>: TV accese per nessuno e puntini rossi di stand-by. Prima li spegni, più valgono.</li>
+          <li>Se puoi scegliere l'ora, guarda la <b>fascia</b>: la sera costa di più. Dal terzo livello arriva il sole sul tetto.</li>
+        </ol>
+        <fieldset id="scelta-livello"><legend>Da dove cominci?</legend>
+          <div id="livelli"><button type="button" data-livello="1" aria-label="Livello 1">1</button><button type="button" data-livello="2" aria-label="Livello 2">2</button><button type="button" data-livello="3" aria-label="Livello 3">3</button><button type="button" data-livello="4" aria-label="Livello 4">4</button></div>
+          <p id="livello-testo" aria-live="polite"></p>
+        </fieldset>
+        <div class="scelta-partita"><button type="button" class="btn btn-primario" id="gioca">Gioca</button><button type="button" class="btn" id="gioca-giorno">Sfida del giorno</button><small>La sfida del giorno è la stessa giornata per tutti. Oggi: <span id="livello-giorno"></span>.</small></div>
+        <p><small>Con la tastiera: i tasti da 1 a 7 accendono scaldabagno, lavatrice, lavastoviglie, forno, aspirapolvere, condizionatore e auto; S spegne uno spreco, B cambia l'uso della batteria, R riattiva il contatore, P mette in pausa.</small></p>
+        <div id="premi"></div>
+        <p class="vicino" id="in-testa" hidden></p>
+      </div></div>
+      <div class="velo" id="fine" hidden><div class="velo-box" role="dialog" aria-labelledby="t-fine">
+        <h2 id="t-fine" tabindex="-1">Sono le sei: giornata finita</h2>
+        <p><span id="fine-punti">0</span> <span id="fine-dettaglio"></span></p>
+        <p class="vicino" id="fine-conti"></p>
+        <div id="fine-premi"></div>
+        <button type="button" class="btn btn-primario" id="avanti" hidden></button><button type="button" class="btn btn-primario" id="rigioca">Gioca ancora</button><button type="button" class="btn" id="cambia">Cambia livello</button><button type="button" class="btn" id="condividi">Sfida un amico</button>
+        <div id="fine-classifica" class="classifica" hidden></div>
+        <table id="bolletta"><caption>La bolletta della giornata</caption><thead><tr><th scope="col">Chi ha consumato</th><th scope="col" class="n">kWh</th><th scope="col" class="n">Spesa</th></tr></thead><tbody></tbody><tfoot></tfoot></table>
+        <p id="fine-meglio"></p>
+        <p><b>Da portare a casa</b></p>
+        <ul id="fine-errori"></ul>
+        <p>Vuoi sapere se la tua offerta della luce è cara? <a href="../../bollette/">Quanto risparmi in bolletta?</a> confronta quelle del Portale Offerte.</p>
+      </div></div>
+    </div>
+  </section>
+
+  <section class="regole-gioco" aria-labelledby="t-regole">
+    <div class="occhiello">I dati del gioco</div>
+    <h2 id="t-regole">Il contatore vero, i consumi tipici, i prezzi</h2>
+    <p>Potenze e consumi sono <b>valori tipici</b>: i tuoi sono scritti sulla targhetta di ogni apparecchio, e il contatore mostra sul display quanto stai chiedendo in quel momento.</p>
+    <h3>Quando scatta il contatore</h3>
+    <ol class="lista">
+      <li>Con un contratto da 3 kW puoi prendere <b>fino a 3,3 kW senza limiti di tempo</b>: il 10% in più della potenza impegnata. <a href="https://www.arera.it/consumatori/potenza-del-contatore" target="_blank" rel="noopener">ARERA, Potenza del contatore: maggiore scelta e agevolazioni</a>.</li>
+      <li>Sopra i 3,3 e <b>fino a 4 kW hai almeno tre ore</b>. Nel gioco stacca a tre ore esatte. <a href="https://www.e-distribuzione.it/content/dam/e-distribuzione/documenti/open-meter/nuove-guide-open-meter/Guida_Tecnica_GEMIS.pdf" target="_blank" rel="noopener">E-Distribuzione, Guida tecnica del contatore Open Meter (GEMIS), «Cosa è previsto per quanto riguarda il prelievo di potenza?»</a>.</li>
+      <li><b>Sopra i 4 kW scatta entro due minuti</b> (stessa guida). Nel gioco il tempo rallenta, così hai modo di rimediare.</li>
+      <li>I tempi sopra i 3,3 kW vengono dalla guida di E-Distribuzione. Se la tua zona ha un altro distributore le soglie possono essere un po' diverse: le trovi nel manuale del tuo contatore.</li>
+      <li>Se scatta spesso puoi chiedere più potenza, anche solo mezzo kW in più. ARERA calcola circa 26 euro l'anno per ogni kW, IVA compresa, oltre ai costi della richiesta (stessa pagina del punto 1).</li>
+    </ol>
+    <h3>Le fasce e i prezzi</h3>
+    <div class="scorri"><table class="ordinabile" id="t-fasce"><thead><tr><th scope="col" data-k="0" data-tipo="t"><button type="button">Fascia</button></th><th scope="col" data-k="1" data-tipo="t"><button type="button">Quando (ARERA)</button></th><th scope="col" data-k="2" data-tipo="n"><button type="button">Solo energia</button></th><th scope="col" data-k="3" data-tipo="n"><button type="button">Tutto compreso, nel gioco</button></th></tr></thead><tbody><tr><td data-v="F1">F1</td><td data-v="Dal lunedì al venerdì, 8-19">Dal lunedì al venerdì, 8-19</td><td class="n" data-v="0.207">20,7 c/kWh</td><td class="n" data-v="0.3248">32,5 c/kWh</td></tr><tr><td data-v="F2">F2</td><td data-v="Dal lunedì al venerdì, 7-8 e 19-23; sabato, 7-23">Dal lunedì al venerdì, 7-8 e 19-23; sabato, 7-23</td><td class="n" data-v="0.2162">21,6 c/kWh</td><td class="n" data-v="0.335">33,5 c/kWh</td></tr><tr><td data-v="F3">F3</td><td data-v="Dal lunedì al sabato, 23-7; domenica e festivi, tutto il giorno">Dal lunedì al sabato, 23-7; domenica e festivi, tutto il giorno</td><td class="n" data-v="0.1933">19,3 c/kWh</td><td class="n" data-v="0.3098">31,0 c/kWh</td></tr></tbody></table></div>
+    <p>«Solo energia» è la mediana di 24 offerte a prezzo fisso con tre prezzi diversi, pubblicate sul <a href="https://www.ilportaleofferte.it/portaleOfferte/it/open-data.page" target="_blank" rel="noopener">Portale Offerte (ARERA e Acquirente Unico), dati aperti</a> al 15/11/2026: in queste offerte l'ora più cara è la sera, non il giorno. «Tutto compreso» aggiunge dispacciamento (1,8 c), rete (1,5 c) e oneri di sistema (3,3 c) della tabella ARERA di ottobre-dicembre 2026, l'accisa (2,3 c, che nella casa di residenza si paga sui consumi oltre i primi 150 kWh al mese) e l'IVA al 10%. Restano fuori le quote fisse, che paghi comunque.</p>
+    <p>Anche nella maggior tutela, riservata ai clienti vulnerabili, in questo trimestre la sera e la notte costano un po' più del giorno: 27,38 centesimi in F1, 27,78 in F23, tasse escluse. <a href="https://www.arera.it/area-operatori/prezzi-e-tariffe" target="_blank" rel="noopener">ARERA, condizioni economiche della maggior tutela, ottobre-dicembre 2026</a>. Se hai un prezzo unico (monorario), l'ora non cambia la spesa: conta solo quanto consumi. Guarda la tua bolletta. Gli orari delle fasce: <a href="https://www.arera.it/bolletta/glossario-dei-termini/dettaglio/fasce-orarie" target="_blank" rel="noopener">ARERA, glossario della bolletta: fasce orarie</a>.</p>
+    <p>Di notte la lavatrice può disturbare i vicini: controlla il regolamento del condominio.</p>
+    <h3>Elettrodomestici e sprechi</h3>
+    <div class="scorri"><table class="ordinabile" id="t-apparecchi"><thead><tr><th scope="col" data-k="0" data-tipo="t"><button type="button">Che cosa</button></th><th scope="col" data-k="1" data-tipo="n" aria-sort="descending"><button type="button">Potenza tipica</button></th><th scope="col" data-k="2" data-tipo="t"><button type="button">Tipo</button></th><th scope="col" data-k="3" data-tipo="t"><button type="button">Da sapere</button></th><th scope="col" data-k="4" data-tipo="t"><button type="button">Fonte</button></th></tr></thead><tbody><tr><td data-v="Lavastoviglie">🍽️ Lavastoviglie</td><td class="n" data-v="2.4">2,4 kW</td><td data-v="Elettrodomestico">Elettrodomestico</td><td data-v="2.400 W di targa, 1,49 kWh al giorno. Scalda due volte: per lavare e per l&#x27;ultimo risciacquo.">2.400 W di targa, 1,49 kWh al giorno. Scalda due volte: per lavare e per l&#x27;ultimo risciacquo.</td><td data-v="ENEA, report RdS/PAR2014/076: potenze di targa e consumi giornalieri di un appartamento standard (tabelle 1 e 2)"><a href="https://www.ricercasistemaelettrico.enea.it/archivio-documenti/send/462-report-2014-progetto-c-2/5012-modello-di-valutazione-della-qualita-energetica-degli-edifici-integrati-con-sistemi-di-ba-e-fonti-rinnovabili-tramite-lutilizzo-di-specifici-indicatori.html" target="_blank" rel="noopener">ENEA, report RdS/PAR2014/076: potenze di targa e consumi giornalieri di un appartamento standard (tabelle 1 e 2)</a></td></tr><tr><td data-v="Lavatrice">🧺 Lavatrice</td><td class="n" data-v="2.3">2,3 kW</td><td data-v="Elettrodomestico">Elettrodomestico</td><td data-v="2.300 W di targa, 0,91 kWh al giorno. Tira forte solo mentre scalda l&#x27;acqua, all&#x27;inizio.">2.300 W di targa, 0,91 kWh al giorno. Tira forte solo mentre scalda l&#x27;acqua, all&#x27;inizio.</td><td data-v="ENEA, report RdS/PAR2014/076: potenze di targa e consumi giornalieri di un appartamento standard (tabelle 1 e 2)"><a href="https://www.ricercasistemaelettrico.enea.it/archivio-documenti/send/462-report-2014-progetto-c-2/5012-modello-di-valutazione-della-qualita-energetica-degli-edifici-integrati-con-sistemi-di-ba-e-fonti-rinnovabili-tramite-lutilizzo-di-specifici-indicatori.html" target="_blank" rel="noopener">ENEA, report RdS/PAR2014/076: potenze di targa e consumi giornalieri di un appartamento standard (tabelle 1 e 2)</a></td></tr><tr><td data-v="Auto elettrica">🚗 Auto elettrica</td><td class="n" data-v="2.3">2,3 kW</td><td data-v="Elettrodomestico">Elettrodomestico</td><td data-v="Dalla presa di casa: 10 A, al massimo 2,3 kW.">Dalla presa di casa: 10 A, al massimo 2,3 kW.</td><td data-v="ENEA, rapporto RT/2023/14 sulla ricarica elettrica: presa Schuko"><a href="https://iris.enea.it/retrieve/b77f7e76-2711-4b1d-84fa-fe8c04e5fe36/RT-2023-14-ENEA.pdf" target="_blank" rel="noopener">ENEA, rapporto RT/2023/14 sulla ricarica elettrica: presa Schuko</a></td></tr><tr><td data-v="Phon">💨 Phon</td><td class="n" data-v="2">2,0 kW</td><td data-v="Elettrodomestico">Elettrodomestico</td><td data-v="2.000 W per 10 minuti: circa 0,3 kWh.">2.000 W per 10 minuti: circa 0,3 kWh.</td><td data-v="ENEA, La scienza della bolletta (2026)"><a href="https://italiainclassea.enea.it/filesystemMedia/1/2026/02/e81c6d2096ae358ffc835c4fc3ce1405.pdf" target="_blank" rel="noopener">ENEA, La scienza della bolletta (2026)</a></td></tr><tr><td data-v="Forno">🥘 Forno</td><td class="n" data-v="1.4">1,4 kW</td><td data-v="Elettrodomestico">Elettrodomestico</td><td data-v="1,4 kW in media: un&#x27;ora di forno, 1,4 kWh.">1,4 kW in media: un&#x27;ora di forno, 1,4 kWh.</td><td data-v="ENEA, Italia in classe A, glossario: il kilowattora"><a href="https://italiainclassea.enea.it/kdzenergy/glossario-edifici-pubblici" target="_blank" rel="noopener">ENEA, Italia in classe A, glossario: il kilowattora</a></td></tr><tr><td data-v="Scaldabagno">🛁 Scaldabagno</td><td class="n" data-v="1.2">1,2 kW</td><td data-v="Elettrodomestico">Elettrodomestico</td><td data-v="Boiler da 80 litri: 1.200 W, da 3,0 kWh al giorno d&#x27;estate a 3,6 d&#x27;inverno.">Boiler da 80 litri: 1.200 W, da 3,0 kWh al giorno d&#x27;estate a 3,6 d&#x27;inverno.</td><td data-v="ENEA, report RdS/PAR2014/076: potenze di targa e consumi giornalieri di un appartamento standard (tabelle 1 e 2)"><a href="https://www.ricercasistemaelettrico.enea.it/archivio-documenti/send/462-report-2014-progetto-c-2/5012-modello-di-valutazione-della-qualita-energetica-degli-edifici-integrati-con-sistemi-di-ba-e-fonti-rinnovabili-tramite-lutilizzo-di-specifici-indicatori.html" target="_blank" rel="noopener">ENEA, report RdS/PAR2014/076: potenze di targa e consumi giornalieri di un appartamento standard (tabelle 1 e 2)</a></td></tr><tr><td data-v="Aspirapolvere">🧹 Aspirapolvere</td><td class="n" data-v="0.9">0,9 kW</td><td data-v="Elettrodomestico">Elettrodomestico</td><td data-v="900 W è il massimo permesso nell&#x27;Unione europea dal 2017.">900 W è il massimo permesso nell&#x27;Unione europea dal 2017.</td><td data-v="Commissione europea, aspirapolvere: massimo 900 W dal 2017"><a href="https://energy-efficient-products.ec.europa.eu/product-list/vacuum-cleaners_en" target="_blank" rel="noopener">Commissione europea, aspirapolvere: massimo 900 W dal 2017</a></td></tr><tr><td data-v="Condizionatore">❄️ Condizionatore</td><td class="n" data-v="0.9">0,9 kW</td><td data-v="Elettrodomestico">Elettrodomestico</td><td data-v="Circa 0,9 kW per una camera. Con l&#x27;inverter poi scende: il gioco tiene 0,9 per semplicità.">Circa 0,9 kW per una camera. Con l&#x27;inverter poi scende: il gioco tiene 0,9 per semplicità.</td><td data-v="ENEA, Raffrescamento: consigli d&#x27;uso"><a href="https://www.efficienzaenergetica.enea.it/servizi-per/cittadini/interventi-di-efficienza-e-risparmio-energetico-nelle-abitazioni/impianti/raffrescamento/consigli-d-uso.html" target="_blank" rel="noopener">ENEA, Raffrescamento: consigli d&#x27;uso</a></td></tr><tr><td data-v="TV accesa e nessuno la guarda">📺 TV accesa e nessuno la guarda</td><td class="n" data-v="0.1">100 W</td><td data-v="Acceso per nessuno">Acceso per nessuno</td><td data-v="Un televisore da 100 W acceso per 5 ore consuma 0,5 kWh.">Un televisore da 100 W acceso per 5 ore consuma 0,5 kWh.</td><td data-v="ENEA, La scienza della bolletta (2026)"><a href="https://italiainclassea.enea.it/filesystemMedia/1/2026/02/e81c6d2096ae358ffc835c4fc3ce1405.pdf" target="_blank" rel="noopener">ENEA, La scienza della bolletta (2026)</a></td></tr><tr><td data-v="TV della camera accesa per nessuno">📺 TV della camera accesa per nessuno</td><td class="n" data-v="0.1">100 W</td><td data-v="Acceso per nessuno">Acceso per nessuno</td><td data-v="Un televisore da 100 W.">Un televisore da 100 W.</td><td data-v="ENEA, La scienza della bolletta (2026)"><a href="https://italiainclassea.enea.it/filesystemMedia/1/2026/02/e81c6d2096ae358ffc835c4fc3ce1405.pdf" target="_blank" rel="noopener">ENEA, La scienza della bolletta (2026)</a></td></tr><tr><td data-v="Console accesa e nessuno gioca">🎮 Console accesa e nessuno gioca</td><td class="n" data-v="0.072">72 W</td><td data-v="Acceso per nessuno">Acceso per nessuno</td><td data-v="Potenza media delle console vendute nel 2020: 72 W.">Potenza media delle console vendute nel 2020: 72 W.</td><td data-v="Commissione europea, console per videogiochi"><a href="https://energy-efficient-products.ec.europa.eu/product-list/games-consoles_en" target="_blank" rel="noopener">Commissione europea, console per videogiochi</a></td></tr><tr><td data-v="Frigorifero">🧊 Frigorifero</td><td class="n" data-v="0.03208333333333333">32 W</td><td data-v="Sempre acceso">Sempre acceso</td><td data-v="">0,77 kWh al giorno: 32 W è la media, il motore va e viene.</td><td data-v="ENEA, report RdS/PAR2014/076: potenze di targa e consumi giornalieri di un appartamento standard (tabelle 1 e 2)"><a href="https://www.ricercasistemaelettrico.enea.it/archivio-documenti/send/462-report-2014-progetto-c-2/5012-modello-di-valutazione-della-qualita-energetica-degli-edifici-integrati-con-sistemi-di-ba-e-fonti-rinnovabili-tramite-lutilizzo-di-specifici-indicatori.html" target="_blank" rel="noopener">ENEA, report RdS/PAR2014/076: potenze di targa e consumi giornalieri di un appartamento standard (tabelle 1 e 2)</a></td></tr><tr><td data-v="Smart TV in stand-by">📺 Smart TV in stand-by</td><td class="n" data-v="0.0064">6,4 W</td><td data-v="Stand-by">Stand-by</td><td data-v="Media delle smart TV del 2015: 6,4 W. Le nuove scendono verso 4 W.">Media delle smart TV del 2015: 6,4 W. Le nuove scendono verso 4 W.</td><td data-v="Commissione europea, televisori e monitor: stand-by delle smart TV"><a href="https://energy-efficient-products.ec.europa.eu/product-list/electronic-displays_en" target="_blank" rel="noopener">Commissione europea, televisori e monitor: stand-by delle smart TV</a></td></tr><tr><td data-v="Computer in stand-by">💻 Computer in stand-by</td><td class="n" data-v="0.0034">3,4 W</td><td data-v="Stand-by">Stand-by</td><td data-v="Oltre 30 kWh l&#x27;anno: in media 3,4 W.">Oltre 30 kWh l&#x27;anno: in media 3,4 W.</td><td data-v="ENEA, Ogni chilowattora conta (II edizione)"><a href="https://www.efficienzaenergetica.enea.it/component/jdownloads/send/40%20-pubblicazioni/389-ognichilowattoracontaopuscolo.html" target="_blank" rel="noopener">ENEA, Ogni chilowattora conta (II edizione)</a></td></tr><tr><td data-v="Orologio del vecchio forno">🕛 Orologio del vecchio forno</td><td class="n" data-v="0.003">3,0 W</td><td data-v="Stand-by">Stand-by</td><td data-v="3 W nei forni di una volta, 0,5 W in quelli nuovi.">3 W nei forni di una volta, 0,5 W in quelli nuovi.</td><td data-v="Commissione europea, forni domestici: lo stand-by è sceso da 3,0 a 0,5 W"><a href="https://energy-efficient-products.ec.europa.eu/product-list/domestic-ovens_en" target="_blank" rel="noopener">Commissione europea, forni domestici: lo stand-by è sceso da 3,0 a 0,5 W</a></td></tr><tr><td data-v="Piano cottura in stand-by">♨️ Piano cottura in stand-by</td><td class="n" data-v="0.0014">1,4 W</td><td data-v="Stand-by">Stand-by</td><td data-v="1,4 W nei vecchi piani elettrici, 0,5 W nei nuovi.">1,4 W nei vecchi piani elettrici, 0,5 W nei nuovi.</td><td data-v="Commissione europea, piani cottura: lo stand-by è sceso da 1,4 a 0,5 W"><a href="https://energy-efficient-products.ec.europa.eu/product-list/hobs_en" target="_blank" rel="noopener">Commissione europea, piani cottura: lo stand-by è sceso da 1,4 a 0,5 W</a></td></tr></tbody></table></div>
+    <p class="nota">Tocca i titoli delle colonne per ordinare.</p>
+    <h3>Il sole e la batteria</h3>
+    <p>Nei livelli 3 e 4 il tetto ha pannelli da 3 kW, al massimo 2,4 kW dopo le perdite. Un impianto così vicino a Roma produce in media 14,6 kWh al giorno a giugno e 6,6 a dicembre. <a href="https://www.ricercasistemaelettrico.enea.it/archivio-documenti/send/119-report-2015-progetto-c-5/3663-progettazione-e-gestione-di-sistemi-di-accumulo-integrati-in-impianti-fotovoltaici-per-usi-residenziali-e-commerciali.html" target="_blank" rel="noopener">ENEA, report RdS/PAR2015/203: energia prodotta mese per mese da un impianto al centro Casaccia, vicino a Roma</a>. La batteria è da 6 kWh e 3 kW. <a href="https://www.ricercasistemaelettrico.enea.it/archivio-documenti/send/122-report-2018-progetto-c-5/3756-incentivi-e-norme-di-connessione-degli-impianti-fotovoltaici-con-accumulo-alla-rete-elettrica.html" target="_blank" rel="noopener">ENEA, report RdS/PAR2018/100: caso di studio con fotovoltaico da 3 kWp e batteria da 3 kW e 6 kWh</a>.</p>
+    <h3>Dove il gioco semplifica</h3>
+    <ul>
+      <li>La curva del sole e le nuvole sono inventate, e la batteria non ha perdite.</li>
+      <li>Il giorno è sempre feriale, e i prezzi di fine 2026 valgono anche per il giorno di giugno.</li>
+      <li>L'energia che avanza e va in rete non entra nella bolletta: viene pagata a parte, e qui non la contiamo.</li>
+      <li>L'acqua calda non si raffredda, e il condizionatore tira sempre la stessa potenza.</li>
+      <li>«Le scelte migliori» sono il piano più economico che il Polpo trova provando gli orari uno per uno. Forse ne esiste uno migliore di qualche centesimo.</li>
+    </ul>
+    <p class="nota">Fonti lette il 19/12/2026. Il gioco non sostituisce il parere di un elettricista: se il contatore scatta con pochi apparecchi accesi, può esserci un guasto.</p>
+  </section>
+</div>
+<script>
+/* Tabelle ordinabili: un clic sul titolo ordina, un secondo clic inverte. */
+document.querySelectorAll('table.ordinabile').forEach((t) => {
+  const corpo = t.tBodies[0];
+  t.querySelectorAll('th button').forEach((b) => b.addEventListener('click', () => {
+    const th = b.parentElement, k = +th.dataset.k, num = th.dataset.tipo === 'n';
+    const verso = th.getAttribute('aria-sort') === 'descending' ? 1 : th.getAttribute('aria-sort') === 'ascending' ? -1 : (num ? -1 : 1);
+    t.querySelectorAll('th').forEach((x) => x.removeAttribute('aria-sort'));
+    th.setAttribute('aria-sort', verso < 0 ? 'descending' : 'ascending');
+    const righe = [...corpo.rows].sort((a, c) => {
+      const x = a.cells[k].dataset.v, y = c.cells[k].dataset.v;
+      return (num ? x - y : x.localeCompare(y, 'it')) * verso;
+    });
+    righe.forEach((r) => corpo.appendChild(r));
+  }));
+});
+</script>
+<script type="module" src="web/gioco.js"></script>
+</body>
+</html>

@@ -273,11 +273,12 @@ function bolletta(r, oggi) {
         ? `La bolletta scade il ${scrittaBreve(data(r.scadenza_bolletta))}: i consumi precedenti al ${scrittaBreve(limite)} sono più vecchi di due anni e non li devi pagare, anche se la lettura mancata dipendeva da te. Ma la prescrizione non scatta da sola: devi dichiararla per iscritto al venditore (c'è la lettera pronta qui sotto, oppure il modulo allegato alla bolletta).`
         : vale ? 'I consumi fatturati rientrano negli ultimi due anni rispetto alla scadenza della bolletta: la prescrizione breve non si applica.' : `La prescrizione di due anni vale per le bollette ${NOMI_SERVIZIO[r.servizio]} con scadenza dal ${scrittaBreve(data(DECORRENZA[r.servizio]))}.`, [FONTI.l205, FONTI.areraPrescr]));
     }
+    if (r.servizio === 'acqua') voci.push(voce('Per l\'acqua i due anni si contano in un altro modo', 'forse', 'Partono dal giorno entro cui il gestore doveva emettere la fattura, non dalla scadenza della bolletta: una parte dei consumi può essere ancora dovuta. Il conto preciso lo fa «La bolletta dell\'acqua».', [FONTI.areraPrescr]));
   }
   if (r.problema_bolletta === 'doppia') voci.push(voce('Doppia fatturazione', 'si', 'Il venditore deve rimborsarti entro 15 giorni dal reclamo. Se la doppia fattura nasce da un cambio di fornitore, puoi usare anche lo SMART Help dello Sportello per il consumatore ARERA.', [FONTI.tiqv]));
-  if (r.problema_bolletta === 'errata') voci.push(voce('Importi sbagliati', 'si', 'Fai reclamo scritto: il venditore deve rispondere entro 30 giorni e accreditare la rettifica entro 60 giorni (90 con fatturazione ogni quattro mesi).', [FONTI.tiqv]));
+  if (r.problema_bolletta === 'errata') voci.push(voce('Importi sbagliati', 'si', r.servizio === 'acqua' ? 'Fai reclamo scritto: il gestore deve rispondere entro 30 giorni lavorativi e rettificare la bolletta entro 60 giorni lavorativi.' : 'Fai reclamo scritto: il venditore deve rispondere entro 30 giorni e accreditare la rettifica entro 60 giorni (90 con fatturazione ogni quattro mesi).', [FONTI.tiqv]));
   const acquaRifiuti = r.servizio === 'acqua' || r.servizio === 'rifiuti';
-  if (typeof r.importo_bolletta === 'number' && r.importo_bolletta > 50 && r.scadenza_bolletta && r.servizio !== 'rifiuti') {
+  if (typeof r.importo_bolletta === 'number' && r.importo_bolletta > 50 && r.scadenza_bolletta && r.servizio !== 'rifiuti' && r.servizio !== 'acqua') {
     lista.push({ id: 'rate', data: aggiungiGiorni(data(r.scadenza_bolletta), 10), titolo: 'Chiedere di pagare a rate', testo: 'Per le bollette sopra 50 € con conguagli anomali o fatturazione in ritardo si possono chiedere le rate entro 10 giorni dalla scadenza, con interessi al tasso BCE.' });
   }
   if (r.gia_reclamato && r.data_reclamo) {
@@ -291,6 +292,7 @@ function bolletta(r, oggi) {
   const titolo = prescrizione ? 'Puoi non pagare i consumi più vecchi di due anni' : tono === 'si' ? 'Hai diritto alla rettifica' : tono === 'no' ? 'La prescrizione breve non si applica' : tono === 'forse' ? 'Puoi fare reclamo' : 'Che problema hai con la bolletta?';
   const testo = prescrizione ? 'Manda la lettera di eccezione di prescrizione al venditore e paga solo la parte non prescritta. Se paghi tutto, non potrai riavere quanto versato.' : tono === 'dato' ? 'Scegli il servizio e il problema.' : 'Manda un reclamo scritto ai recapiti indicati in bolletta, con il codice POD o PDR. Se la risposta non arriva o non ti soddisfa, c\'è la conciliazione gratuita ARERA.';
   return { voci, fonti: r.servizio === 'acqua' || r.servizio === 'rifiuti' ? fonti : fonti.concat(FONTI.rateArera), verdetto: { tono, titolo, testo }, importo: null, scadenze: lista, passi: [
+    ...(r.servizio === 'acqua' ? [{ titolo: 'La bolletta dell\'acqua', testo: 'Perdite nascoste, consumi vecchi, rate, bonus e indennizzi con le regole del servizio idrico, e le lettere pronte.', link: '../acqua/' }] : []),
     { titolo: 'Reclamo scritto al venditore o gestore', testo: 'Ai recapiti indicati in bolletta, con codice cliente e POD o PDR. Meglio PEC o raccomandata.', link: FONTI.tiqv.url },
     { titolo: 'Conciliazione ARERA gratuita', testo: 'Online, con SPID o CIE, se la risposta manca o non soddisfa.', link: FONTI.conciliazioneArera.url },
     { titolo: 'SMART Help', testo: 'Per bonus sociali, doppia fatturazione dopo un cambio fornitore e indennizzi non pagati.', link: 'https://www.sportelloperilconsumatore.it/luce-e-gas/faq' },

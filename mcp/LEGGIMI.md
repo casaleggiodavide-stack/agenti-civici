@@ -69,6 +69,16 @@ Strumenti (tutti in sola lettura, nessun dato salvato):
 | `fondare_associazione` | Fondare un'associazione: forma, costi, RUNTS |
 | `liti_vicini` | Liti con i vicini: distanze, mediazione, giudice |
 | `concorsi_pubblici` | Concorsi pubblici: requisiti, accesso agli atti, ricorsi |
+| `leggi_busta_paga` | Busta paga: dal lordo al netto, aumento, controllo delle voci |
+| `tfr_o_fondo_pensione` | TFR in azienda o nel fondo pensione: termini, silenzio, confronto in euro |
+| `malattia_lavoro` | Malattia: visite fiscali, indennità, comporto, malattie gravi |
+| `genitore_non_autosufficiente` | Genitore non autosufficiente: aiuti a casa, retta RSA, Comune, figli |
+| `iscrivere_figlio_scuola` | Iscrizioni a scuola e al nido, nulla osta, bonus nido |
+| `identita_digitale` | SPID, CIE, PEC: quale serve, recupero, deleghe |
+| `bolletta_acqua` | Bolletta dell'acqua: perdite, prescrizione, bonus, indennizzi |
+| `valuta_credito` | Crediti non pagati: prescrizione, interessi, strada e costi |
+| `lavori_fatti_male` | Lavori fatti male: termini, acconto, mediazione |
+| `incidenti_stradali_comune` | Incidenti stradali del Comune e proventi delle multe (ISTAT, SIOPE) |
 | `scheda_comune` | Per te: la scheda di un Comune con il dato che conta da ogni strumento e, con le risposte a fasce, gli aiuti probabili |
 | `search`, `fetch` | Cerca e leggi le schede (prestazioni e strumenti), anche per le funzioni di ricerca approfondita |
 

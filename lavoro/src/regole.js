@@ -667,7 +667,8 @@ function bustaPaga(s, e) {
   e.fonti.push(fonte('busta_paga'), fonte('tfr'), fonte('ferie'));
   e.verdetto = { tono: 'si', titolo: 'La busta paga va consegnata con ogni stipendio', testo: R.busta_paga.testo };
   for (const [titolo, spiegazione] of VOCI_BUSTA) e.voci.push({ esito: 'si', titolo, spiegazione });
-  e.voci.push({ esito: 'forse', titolo: 'Non facciamo il conto della tua busta', spiegazione: 'Aliquote, detrazioni e voci del contratto collettivo cambiano da caso a caso: per un controllo chiedi al sindacato, al patronato o a un consulente del lavoro.' });
+  e.voci.push({ esito: 'forse', titolo: 'Il conto della tua busta si fa in un altro strumento', spiegazione: '«Leggo la mia busta paga» calcola il netto dal lordo e ti dice cosa non torna. Le voci del contratto collettivo le controlla il sindacato o un consulente del lavoro.' });
+  e.rimandi.push({ titolo: 'Leggo la mia busta paga: dal lordo al netto', url: '../busta-paga/' });
   e.passi.push({ titolo: 'Conserva tutte le buste paga', testo: 'Sono la prova di quanto ti spetta e di quanto hai ricevuto, anche per il TFR e la pensione.' });
   if (no(s.buste_paga)) { e.voci.unshift({ esito: 'no', titolo: 'Non ti danno la busta paga', spiegazione: R.busta_paga.testo }); e.rimandi.push(RIM.itl_intervento); }
 }

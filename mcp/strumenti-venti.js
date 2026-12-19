@@ -129,10 +129,10 @@ const ELENCO = [
     'Concorsi pubblici: requisiti per partecipare, iscrizione a inPA, titoli di preferenza e riserve, accesso agli atti della propria prova, graduatoria e scorrimento, ricorso al TAR (60 giorni) o straordinario al Presidente della Repubblica (120 giorni) con le date calcolate.'],
 ];
 
-/** I venti tool: schema() viene dal nucleo, per avere gli stessi argomenti dei questionari. */
-export function aggiungiVenti({ schema }) {
+/** Da un elenco di voci ai tool: schema() viene dal nucleo, per avere gli stessi argomenti dei questionari. */
+export function daElenco(elenco, { schema }) {
   const tools = [], gestori = {};
-  for (const [nome, titolo, cartella, domande, calcolo, testo, descrizione, extra = {}] of ELENCO) {
+  for (const [nome, titolo, cartella, domande, calcolo, testo, descrizione, extra = {}] of elenco) {
     tools.push({ name: nome, title: titolo, description: descrizione, inputSchema: schema(domande, { ...extra, ...OGGI }) });
     gestori[nome] = (args = {}) => {
       const esito = calcolo(args || {});
@@ -146,4 +146,6 @@ export function aggiungiVenti({ schema }) {
   return { tools, gestori };
 }
 
-export const SCHEDE_VENTI = ELENCO.map(([nome, titolo, cartella, , , , descrizione]) => [cartella, titolo, `${descrizione} Strumento: ${nome}.`]);
+export const schedeDa = (elenco) => elenco.map(([nome, titolo, cartella, , , , descrizione]) => [cartella, titolo, `${descrizione} Strumento: ${nome}.`]);
+export const aggiungiVenti = ({ schema }) => daElenco(ELENCO, { schema });
+export const SCHEDE_VENTI = schedeDa(ELENCO);
