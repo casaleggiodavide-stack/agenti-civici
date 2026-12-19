@@ -2,11 +2,11 @@ name: Raccolte firme
 
 # Copia una volta al giorno l'elenco pubblico delle raccolte firme (una sola
 # richiesta alla piattaforma del Ministero della Giustizia) e pubblica il sito.
-# L'orario automatico è SPENTO: si attiva togliendo il commento a «schedule».
+# Gira da sola ogni mattina (acceso il 19/12/2026): per spegnerla, commentare «schedule».
 on:
   workflow_dispatch:
-  # schedule:
-  #   - cron: '17 5 * * *'
+  schedule:
+    - cron: '17 5 * * *'
 
 permissions:
   contents: write

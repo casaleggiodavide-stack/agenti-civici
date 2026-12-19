@@ -1,6 +1,6 @@
 # Sentinella delle regole: rilegge le fonti ufficiali e apre una issue quando
-# c'è qualcosa da guardare. Gli orari automatici sono SPENTI: per attivarli
-# togliere il cancelletto dalle righe «schedule» qui sotto.
+# c'è qualcosa da guardare. Gli orari automatici sono accesi dal 19/12/2026:
+# per spegnerli, mettere il cancelletto davanti alle righe «schedule» qui sotto.
 name: Sentinella
 on:
   workflow_dispatch:
@@ -9,9 +9,9 @@ on:
         description: 'Solo i feed (Gazzetta, INPS), senza rileggere le pagine'
         type: boolean
         default: false
-  # schedule:
-  #   - cron: '30 6 * * 1'      # pagine e feed, il lunedì alle 7:30 ora italiana (inverno)
-  #   - cron: '0 7 * * 2-6'     # solo feed, dal martedì al sabato (la Gazzetta esce ogni giorno)
+  schedule:
+    - cron: '30 6 * * 1'      # pagine e feed, il lunedì alle 7:30 ora italiana (inverno)
+    - cron: '0 7 * * 2-6'     # solo feed, dal martedì al sabato (la Gazzetta esce ogni giorno)
 permissions:
   contents: write
   issues: write
