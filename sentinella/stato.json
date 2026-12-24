@@ -114643,7 +114643,7 @@
  },
  "feed": {
   "inps-messaggi": {
-   "letto": "2026-12-23",
+   "letto": "2026-12-24",
    "visti": [
     "https://www.inps.it/it/it/inps-comunica/atti/circolari-messaggi-e-normativa/dettaglio.circolari-e-messaggi.2026.10.messaggio-numero-3422-del-23-10-2026_16400.html",
     "https://www.inps.it/it/it/inps-comunica/atti/circolari-messaggi-e-normativa/dettaglio.circolari-e-messaggi.2026.10.messaggio-numero-3389-del-22-10-2026_16398.html",
@@ -114720,11 +114720,13 @@
     "https://www.inps.it/it/it/inps-comunica/atti/circolari-messaggi-e-normativa/dettaglio.circolari-e-messaggi.2026.11.messaggio-numero-3575-del-04-11-2026_16407.html",
     "https://www.inps.it/it/it/inps-comunica/atti/circolari-messaggi-e-normativa/dettaglio.circolari-e-messaggi.2026.11.messaggio-numero-3568-del-03-11-2026_16406.html",
     "https://www.inps.it/it/it/inps-comunica/atti/circolari-messaggi-e-normativa/dettaglio.circolari-e-messaggi.2026.11.messaggio-numero-3527-del-02-11-2026_16403.html",
-    "https://www.inps.it/it/it/inps-comunica/atti/circolari-messaggi-e-normativa/dettaglio.circolari-e-messaggi.2026.10.messaggio-numero-3484-del-29-10-2026_16401.html"
+    "https://www.inps.it/it/it/inps-comunica/atti/circolari-messaggi-e-normativa/dettaglio.circolari-e-messaggi.2026.10.messaggio-numero-3484-del-29-10-2026_16401.html",
+    "https://www.inps.it/it/it/inps-comunica/atti/circolari-messaggi-e-normativa/dettaglio.circolari-e-messaggi.2026.12.messaggio-numero-4328-del-23-12-2026_16453.html",
+    "https://www.inps.it/it/it/inps-comunica/atti/circolari-messaggi-e-normativa/dettaglio.circolari-e-messaggi.2026.12.messaggio-numero-4326-del-23-12-2026_16450.html"
    ]
   },
   "gu-serie-generale": {
-   "letto": "2026-12-23",
+   "letto": "2026-12-24",
    "visti": [
     "http://www.gazzettaufficiale.it/eli/id/2026/10/24/26G00210/SG",
     "http://www.gazzettaufficiale.it/eli/id/2026/10/24/26A05602/SG",
@@ -114818,7 +114820,28 @@
     "http://www.gazzettaufficiale.it/eli/id/2026/12/22/26A06591/SG",
     "http://www.gazzettaufficiale.it/eli/id/2026/12/22/26A06592/SG",
     "http://www.gazzettaufficiale.it/eli/id/2026/12/22/26A06593/SG",
-    "http://www.gazzettaufficiale.it/eli/id/2026/12/22/26A06596/SG"
+    "http://www.gazzettaufficiale.it/eli/id/2026/12/22/26A06596/SG",
+    "http://www.gazzettaufficiale.it/eli/id/2026/12/23/26A06736/SG",
+    "http://www.gazzettaufficiale.it/eli/id/2026/12/23/26A06654/SG",
+    "http://www.gazzettaufficiale.it/eli/id/2026/12/23/26A06644/SG",
+    "http://www.gazzettaufficiale.it/eli/id/2026/12/23/26A06653/SG",
+    "http://www.gazzettaufficiale.it/eli/id/2026/12/23/26A06643/SG",
+    "http://www.gazzettaufficiale.it/eli/id/2026/12/23/26A06476/SG",
+    "http://www.gazzettaufficiale.it/eli/id/2026/12/23/26A06477/SG",
+    "http://www.gazzettaufficiale.it/eli/id/2026/12/23/26A06478/SG",
+    "http://www.gazzettaufficiale.it/eli/id/2026/12/23/26A06479/SG",
+    "http://www.gazzettaufficiale.it/eli/id/2026/12/23/26A06621/SG",
+    "http://www.gazzettaufficiale.it/eli/id/2026/12/23/26A06622/SG",
+    "http://www.gazzettaufficiale.it/eli/id/2026/12/23/26A06623/SG",
+    "http://www.gazzettaufficiale.it/eli/id/2026/12/23/26A06624/SG",
+    "http://www.gazzettaufficiale.it/eli/id/2026/12/23/26A06625/SG",
+    "http://www.gazzettaufficiale.it/eli/id/2026/12/23/26A06710/SG",
+    "http://www.gazzettaufficiale.it/eli/id/2026/12/23/26A06735/SG",
+    "http://www.gazzettaufficiale.it/eli/id/2026/12/23/26A06658/SG",
+    "http://www.gazzettaufficiale.it/eli/id/2026/12/23/26A06645/SG",
+    "http://www.gazzettaufficiale.it/eli/id/2026/12/23/26A06657/SG",
+    "http://www.gazzettaufficiale.it/eli/id/2026/12/23/26A06655/SG",
+    "http://www.gazzettaufficiale.it/eli/id/2026/12/23/26A06656/SG"
    ]
   }
  }
