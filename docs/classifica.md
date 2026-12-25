@@ -13,6 +13,18 @@ I giochi di [Gioca con il Polpo](../giochi/) hanno una classifica comune a tutti
 - **La classifica della compagnia** funziona senza servizio: un link porta nome inventato e voti, e chi lo apre ti aggiunge alla sua classifica, nel suo browser. Vale sulla fiducia.
 - **La classifica di tutti** compare quando il servizio è acceso: `GET /classifica/generale`. Il totale lo calcola il servizio dalle partite che ha rigiocato; non si può mandare un totale.
 
+## Quello che fa tornare (dal 25/12/2026)
+
+Tutto nel browser, senza server: stanno in `giochi/comune/ottiadi.js` (regole) e `giochi/comune/premi.js` (righe e pulsanti).
+
+- **Le prove di oggi.** Ogni giorno tre giochi, uguali per tutti (`giroDelGiorno`): in ognuno vale la sfida del giorno. Con sedici giochi e tre prove al giorno ogni gioco torna ogni cinque o sei giorni. Le prove fatte e i giorni di fila (`statoGiro`, `filaDelGiro`) si ricavano dalle sfide del giorno che il browser ricorda per tre settimane: non c'è un dato in più da salvare. Si vedono nella pagina dei giochi, nel Palio, nella pagina d'ingresso (bentornato), in apertura del gioco (la sfida del giorno passa davanti) e a fine partita, dove «Prossimo gioco» porta alla prova che manca.
+- **La raccolta.** Ogni gioco ricorda che cosa hai imparato in tutte le partite (`archivio().raccogli`, `rigaRaccolta`): messaggi riconosciuti, trappole smascherate, scadenze al posto giusto. Il gioco passa a `preparaApertura` e a `chiudiPartita` `raccolta: { totale, cosa, valide, ids }`; `valide` sono gli id che esistono oggi, così una cosa tolta dal gioco non resta nel conto.
+- **I sette giorni.** In apertura, un pallino per ogni giorno della settimana in cui hai fatto la sfida del giorno (`setteGiorni`).
+- **Il prossimo titolo.** A fine partita, quanti punti mancano al titolo dopo (`prossimoTitolo`).
+- **I quadratini.** Il testo da condividere finisce con una riga di quadratini (`striscia`): verde giusto, giallo a metà, rosso sbagliato. Racconta la partita senza svelare le risposte.
+- **Chi torna trova i pulsanti.** Dalla terza partita le regole in apertura si chiudono dietro «Come si gioca».
+- **Il promemoria.** `giochi/promemoria.ics`: un appuntamento che si ripete ogni sera, da aggiungere al proprio calendario.
+
 **Un gioco nuovo** va aggiunto in fondo a `GIOCHI` in `giochi/comune/ottiadi.js`, con il suo braccio e le soglie dei titoli (l'ordine è quello dei link della compagnia): il massimo, la pagina e il servizio si adeguano. L'ultimo titolo dev'essere alla portata di chi gioca bene, altrimenti i 100 punti non li prende nessuno. Un test controlla soglie, nomi e braccia.
 
 **Il nome.** Dal 19/12/2026 si chiama «Il Palio del Polpo»: una gara fra le otto braccia, con una parola che in Italia tutti conoscono. Per qualche ora si è chiamato «Le Ottiadi del cittadino»: nel codice restano i nomi vecchi (`ottiadi.js`, le chiavi `polpo-ottiadi-…` nel browser), così i punti già fatti non si perdono, e i cartellini con `#ottiadi=` si leggono ancora. Il vecchio indirizzo `giochi/ottiadi/` rimanda a `giochi/palio/`. Prima di stampare il nome fuori dal sito va fatta la stessa verifica dei marchi prevista per «il Polpo civico». Non usare «Olimpiadi», anelli, fiamme o motto: l'art. 5-bis del DL 16/2020 riserva le espressioni dei Giochi olimpici al CIO, al CONI e a chi è autorizzato per iscritto.

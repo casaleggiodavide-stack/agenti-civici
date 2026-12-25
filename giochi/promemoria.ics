@@ -1,0 +1,22 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Il Polpo civico//Palio//IT
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:prove-di-oggi@polpo-civico
+DTSTAMP:20261225T080000Z
+DTSTART:20261226T190000
+DTEND:20261226T191000
+RRULE:FREQ=DAILY
+SUMMARY:Le tre prove di oggi del Palio del Polpo
+DESCRIPTION:Tre giochi brevi\, uguali per tutti. Cambiano a mezzanotte.
+URL:https://casaleggiodavide-stack.github.io/agenti-civici/giochi/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Le tre prove di oggi del Palio del Polpo
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+END:VCALENDAR

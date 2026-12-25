@@ -290,7 +290,7 @@ document.querySelectorAll('table.ordinabile').forEach((t) => {
   const cosa = daBrowser(deposito), t = totale(cosa.record), oggi = semeDelGiorno();
   // le prove di oggi: tre, uguali per tutti, cambiano a mezzanotte
   document.querySelector('#giro-oggi').innerHTML = rigaGiro(statoGiro(cosa.giornate, oggi), filaDelGiro(cosa.giornate, oggi), '')
-    + '<p class="nota" style="margin:-4px 0 18px">Tre prove al giorno, uguali per tutti, come le prove prima di un palio: in ognuna vale la sfida del giorno. Chi le fa tutti i giorni allunga la serie.</p>';
+    + '<p class="nota" style="margin:-4px 0 18px">Tre prove al giorno, uguali per tutti, come le prove prima di un palio: in ognuna vale la sfida del giorno. Chi le fa tutti i giorni allunga la serie. <a href="promemoria.ics" download>Mettile nel calendario</a>: un promemoria ogni sera, senza lasciare dati.</p>';
   for (const g of t.giochi) {
     const el = document.querySelector(`.record-gioco[data-gioco="${g.id}"]`);
     if (el && g.giocato) el.textContent = `Il tuo record: ${g.punti} · ${g.voto} su 100 al Palio${g.medaglia ? ` (${g.medaglia})` : ''}`;

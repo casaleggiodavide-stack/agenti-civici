@@ -16,14 +16,18 @@ const palco = $('.palco-piu'), polpo = $('.domanda .logo-polpo');
 const lati = { s: $('#pm-s'), d: $('#pm-d') };
 let modo = 'libera', seme = '', partita = null, stato = nuovoStato(), k = 0, attesa = true, inizio = 0, durata = 0, timer = 0, scelte = [], errori = [];
 let storia = [];
-const sfida = preparaApertura({ gioco: GIOCO, catalogo: MEDAGLIE, el: $('#premi'), bottone: $('#gioca') });
+// la raccolta: le categorie di spesa in cui hai indovinato almeno un confronto, in tutte le partite
+const CATEGORIE = [...new Set(CARTE.map((_, i) => carta(i).nomeCategoria))];
+const RACCOLTA = { totale: CATEGORIE.length, cosa: 'categorie di spesa indovinate', valide: CATEGORIE };
+let indovinate = [];
+const sfida = preparaApertura({ gioco: GIOCO, catalogo: MEDAGLIE, el: $('#premi'), bottone: $('#gioca'), raccolta: RACCOLTA });
 inTesta(GIOCO, $('#in-testa'));
 
 function nuovaPartita(m = modo) {
   modo = m;
   seme = modo === 'sfida' && sfida?.seme ? sfida.seme : modo === 'giorno' ? semeDelGiorno() : semeNuovo();
   partita = preparaPartita(seme);
-  stato = nuovoStato(); k = 0; scelte = []; errori = []; storia = [];
+  stato = nuovoStato(); k = 0; scelte = []; errori = []; storia = []; indovinate = [];
   $('#apertura').hidden = true; $('#fine').hidden = true; $('.tavolo-piu').hidden = false;
   window.scrollTo({ top: $('.barra-gioco').getBoundingClientRect().top + window.scrollY - 6, behavior: 'auto' });
   mostra();
@@ -99,7 +103,7 @@ function rispondi(x) {
   const prima = stato;
   stato = segna(stato, ok, rimasto, { livello: lv, oro });
   const a = carta(partita.carte[k]), b = carta(partita.carte[k + 1]);
-  if (!ok) errori.push([a, b]);
+  if (!ok) errori.push([a, b]); else indovinate.push(a.nomeCategoria, b.nomeCategoria);
   storia.push(x === '-' ? null : ok); // un quadratino per coppia, da condividere
   // le due carte svelate
   riempi(lati.s, a, { svelato: true, oro: false });
@@ -160,7 +164,7 @@ function fine() {
   $('#fine-punti').textContent = stato.punti;
   $('#fine-dettaglio').textContent = `${stato.giuste} giuste su ${stato.indice} coppie · serie migliore ${stato.migliore}${stato.lampi ? ` · ${stato.lampi} colpi d'occhio` : ''}${stato.oriPresi ? ` · ${stato.oriPresi} contratti d'oro` : ''}`;
   chiudiPartita({ gioco: GIOCO, punti: stato.punti, delGiorno: modo === 'giorno', sfida: modo === 'sfida' ? sfida : null, catalogo: MEDAGLIE,
-    guadagnate: medaglieGuadagnate(stato), soglie: TITOLI, el: $('#fine-premi'), palco });
+    guadagnate: medaglieGuadagnate(stato), soglie: TITOLI, el: $('#fine-premi'), palco, raccolta: { ...RACCOLTA, ids: indovinate } });
   classificaFine({ gioco: GIOCO, el: $('#fine-classifica'), seme, delGiorno: modo === 'giorno', partita: { scelte } });
   $('#rigioca').textContent = modo === 'sfida' ? 'Riprova la sfida' : modo === 'giorno' ? 'Riprova la sfida del giorno' : 'Gioca ancora';
   $('#fine-errori').innerHTML = errori.length

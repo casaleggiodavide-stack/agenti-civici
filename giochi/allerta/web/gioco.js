@@ -15,7 +15,9 @@ const palco = $('.palco-allerta'), svg = $('#al-svg'), scheda = $('#al-scheda');
 let modo = 'libera', seme = '', s = null, fasi = [[]], scelta = null, gira = false, pausa = false, ultimo = 0, resto = 0, trascina = null, aiuti = 0;
 $('#piano').checked = meno;
 crea(svg);
-const sfida = preparaApertura({ gioco: GIOCO, catalogo: G.MEDAGLIE, el: $('#premi'), bottone: $('#gioca') });
+// la raccolta: le regole di protezione civile messe in pratica in tutte le partite
+const RACCOLTA = { totale: Object.keys(G.REGOLE).length, cosa: 'regole di protezione civile messe in pratica', valide: Object.keys(G.REGOLE) };
+const sfida = preparaApertura({ gioco: GIOCO, catalogo: G.MEDAGLIE, el: $('#premi'), bottone: $('#gioca'), raccolta: RACCOLTA });
 inTesta(GIOCO, $('#in-testa'));
 
 // ---------------------------------------------------------------- partita
@@ -260,7 +262,7 @@ function fine() {
   const salvi = s.riassunti.reduce((n, c) => n + c.salvi, 0), tot = s.riassunti.reduce((n, c) => n + c.persone, 0);
   $('#fine-punti').textContent = s.punti;
   $('#fine-dettaglio').textContent = `${s.vite <= 0 ? 'Salvagenti finiti · ' : ''}${salvi} persone al sicuro su ${tot} · ${s.fermate} idee fermate in tempo · serie migliore ${s.migliore}`;
-  chiudiPartita({ gioco: GIOCO, punti: s.punti, delGiorno: modo === 'giorno', sfida: modo === 'sfida' ? sfida : null, catalogo: G.MEDAGLIE, guadagnate: G.medaglieGuadagnate(s), soglie: G.TITOLI, el: $('#fine-premi'), palco });
+  chiudiPartita({ gioco: GIOCO, punti: s.punti, delGiorno: modo === 'giorno', sfida: modo === 'sfida' ? sfida : null, catalogo: G.MEDAGLIE, guadagnate: G.medaglieGuadagnate(s), soglie: G.TITOLI, el: $('#fine-premi'), palco, raccolta: { ...RACCOLTA, ids: s.riassunti.flatMap((c) => c.giuste) } });
   classificaFine({ gioco: GIOCO, el: $('#fine-classifica'), seme, delGiorno: modo === 'giorno', partita: { calma: s.calma, fasi } });
   $('#rigioca').textContent = modo === 'sfida' ? 'Riprova la sfida' : modo === 'giorno' ? 'Riprova la sfida del giorno' : 'Gioca ancora';
   const err = [...new Set(s.riassunti.flatMap((c) => [...c.errori, ...c.mancate]))];

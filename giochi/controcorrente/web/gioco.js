@@ -22,7 +22,9 @@ let L = 0, H = 0, dpr = 1, z = 1, C = {}, D = null;
 let modo = 'libera', seme = 'apertura', m = preparaPartita(seme), S = nuovoStato(m);
 let inCorso = false, pausa = false, carta = false, ultimo = 0, resto = 0, giro = 0, bracciate = [], ultimaBracciata = 0, incidenti = {}, avvisi = new Set(), avvio = 0;
 let prima = { x: S.x, s: S.s }, cam = { x: S.x, s: S.s }, riva = [];
-const sfida = preparaApertura({ gioco: GIOCO, catalogo: MEDAGLIE, el: $('#premi'), bottone: $('#gioca') });
+// la raccolta: i tratti del fiume raggiunti in tutte le partite, dalla foce alla sorgente (uno per ogni scheda di FATTI)
+const RACCOLTA = { totale: FATTI.length, cosa: 'tratti del fiume risaliti', valide: FATTI.map((_, k) => k) };
+const sfida = preparaApertura({ gioco: GIOCO, catalogo: MEDAGLIE, el: $('#premi'), bottone: $('#gioca'), raccolta: RACCOLTA });
 inTesta(GIOCO, $('#in-testa'));
 
 // ---------------------------------------------------------------- misure e colori
@@ -169,7 +171,7 @@ function fine() {
   $('#t-fine').textContent = S.fine === 'sorgente' ? 'La sorgente!' : 'Fine della risalita';
   $('#fine-dettaglio').textContent = `${dove} · ${S.consegnati} braccia di rifiuti a riva in ${S.consegne} ${S.consegne === 1 ? 'consegna' : 'consegne'} · ${S.pesciSalvi} pesci su 12 oltre le briglie · serie migliore ${S.migliore}`;
   palco.dataset.velo = '1'; $('#fine').hidden = false;
-  chiudiPartita({ gioco: GIOCO, punti: S.punti, delGiorno: modo === 'giorno', sfida: modo === 'sfida' ? sfida : null, catalogo: MEDAGLIE, guadagnate: medaglieGuadagnate(S), soglie: TITOLI, el: $('#fine-premi'), palco });
+  chiudiPartita({ gioco: GIOCO, punti: S.punti, delGiorno: modo === 'giorno', sfida: modo === 'sfida' ? sfida : null, catalogo: MEDAGLIE, guadagnate: medaglieGuadagnate(S), soglie: TITOLI, el: $('#fine-premi'), palco, raccolta: { ...RACCOLTA, ids: Array.from({ length: S.fine === 'sorgente' ? FATTI.length : Math.min(FATTI.length, S.tratto + 1) }, (_, k) => k) } });
   classificaFine({ gioco: GIOCO, el: $('#fine-classifica'), seme, delGiorno: modo === 'giorno', partita: { b: bracciate } });
   $('#rigioca').textContent = modo === 'sfida' ? 'Riprova la sfida' : modo === 'giorno' ? 'Riprova la sfida del giorno' : 'Gioca ancora';
   const righe = Object.entries(incidenti).map(([k, n]) => `<li><b>${esc(RITORNI[k].nome)}</b>, ${n} ${n === 1 ? 'volta' : 'volte'}. ${esc(RITORNI[k].testo)}${RITORNI[k].fonte ? ` <a href="${esc(FONTI[RITORNI[k].fonte].url)}" target="_blank" rel="noopener">Fonte</a>` : ''}</li>`);

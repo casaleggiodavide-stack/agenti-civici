@@ -488,6 +488,14 @@ def carrello():
     open(os.path.join(cartella, 'index.html'), 'w', encoding='utf-8').write(pagina)
 
 
+def vetrina_base():
+    """L'indirizzo pubblico del sito, da scripts/vetrina.py."""
+    import importlib.util
+    sp = importlib.util.spec_from_file_location('vetrina', os.path.join(REPO, 'scripts', 'vetrina.py'))
+    m = importlib.util.module_from_spec(sp); sp.loader.exec_module(m)
+    return m.BASE
+
+
 def ingresso():
     schede = ''.join(f'<li><a href="{d}/">{casa.polpo_mini(b, classe="st-polpo")}<div><b>{esc(t)}</b><span>{esc(s)}</span><span class="record-gioco" data-gioco="{d}"></span></div></a></li>' for d, t, s, b in GIOCHI)
     corpo = f'''  <main class="gioco">
@@ -514,7 +522,7 @@ def ingresso():
   const cosa = daBrowser(deposito), t = totale(cosa.record), oggi = semeDelGiorno();
   // le prove di oggi: tre, uguali per tutti, cambiano a mezzanotte
   document.querySelector('#giro-oggi').innerHTML = rigaGiro(statoGiro(cosa.giornate, oggi), filaDelGiro(cosa.giornate, oggi), '')
-    + '<p class="nota" style="margin:-4px 0 18px">Tre prove al giorno, uguali per tutti, come le prove prima di un palio: in ognuna vale la sfida del giorno. Chi le fa tutti i giorni allunga la serie.</p>';
+    + '<p class="nota" style="margin:-4px 0 18px">Tre prove al giorno, uguali per tutti, come le prove prima di un palio: in ognuna vale la sfida del giorno. Chi le fa tutti i giorni allunga la serie. <a href="promemoria.ics" download>Mettile nel calendario</a>: un promemoria ogni sera, senza lasciare dati.</p>';
   for (const g of t.giochi) {
     const el = document.querySelector(`.record-gioco[data-gioco="${g.id}"]`);
     if (el && g.giocato) el.textContent = `Il tuo record: ${g.punti} · ${g.voto} su 100 al Palio${g.medaglia ? ` (${g.medaglia})` : ''}`;
@@ -534,4 +542,13 @@ if __name__ == '__main__':
     for g in GENERATORI:
         runpy.run_path(os.path.join(REPO, 'scripts', g), run_name='__main__')
     open(os.path.join(REPO, 'giochi', 'index.html'), 'w', encoding='utf-8').write(ingresso())
+    # Il promemoria delle prove di oggi: un solo appuntamento che si ripete ogni sera, da aggiungere al proprio calendario.
+    # L'ora è «locale» (senza fuso), così vale le 19 ovunque sia il telefono. Niente server: è un file uguale per tutti.
+    ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Il Polpo civico//Palio//IT', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH',
+           'BEGIN:VEVENT', 'UID:prove-di-oggi@polpo-civico', 'DTSTAMP:20261225T080000Z', 'DTSTART:20261226T190000', 'DTEND:20261226T191000', 'RRULE:FREQ=DAILY',
+           'SUMMARY:Le tre prove di oggi del Palio del Polpo', 'DESCRIPTION:Tre giochi brevi\\, uguali per tutti. Cambiano a mezzanotte.',
+           'URL:' + vetrina_base() + 'giochi/', 'TRANSP:TRANSPARENT',
+           'BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:Le tre prove di oggi del Palio del Polpo', 'TRIGGER:PT0M', 'END:VALARM', 'END:VEVENT', 'END:VCALENDAR']
+    with open(os.path.join(REPO, 'giochi', 'promemoria.ics'), 'w', encoding='utf-8', newline='') as f:
+        f.write('\r\n'.join(ics) + '\r\n')
     print(f'giochi scritti: Il Polpo differenzia ({n} rifiuti), Truffa o no?, Il carrello del Black Friday, Indovina il Comune, Più o meno, Il filo del labirinto e gli altri, il Palio')
