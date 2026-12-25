@@ -13,8 +13,10 @@ const meno = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 let k = 0, n = null, s = null, passo = 'prodotto', fineTempo = 0, orologio = 0, totale = { punti: 0, viste: 0, trappole: 0, inPiu: 0, abbonamenti: 0 };
 const pagina = $('#pagina'), polpo = $('.tavolo .logo-polpo'), palco = $('.palco-truffa');
-let modo = 'libera', seme = '', rng = Math.random, risultati = [], tuttiVisti = false, mosse = [], scelti = [];
-const sfida = preparaApertura({ gioco: 'carrello', catalogo: MEDAGLIE, el: $('#premi'), bottone: $('#gioca') });
+let modo = 'libera', seme = '', rng = Math.random, risultati = [], tuttiVisti = false, mosse = [], scelti = [], smascherate = [];
+// la raccolta: le trappole viste o evitate in tutte le partite, negozio per negozio
+const RACCOLTA = { totale: NEGOZI.reduce((n, x) => n + trappole(x).length, 0), cosa: 'trappole smascherate', valide: NEGOZI.flatMap((x) => trappole(x).map((e) => `${x.id}:${e.id}`)) };
+const sfida = preparaApertura({ gioco: 'carrello', catalogo: MEDAGLIE, el: $('#premi'), bottone: $('#gioca'), raccolta: RACCOLTA });
 inTesta('carrello', $('#in-testa'));
 const STELLE = (n) => '★'.repeat(n) + '☆'.repeat(3 - n);
 
@@ -23,7 +25,7 @@ function nuovaPartita(m = modo) {
   seme = modo === 'sfida' && sfida?.seme ? sfida.seme : modo === 'giorno' ? semeDelGiorno() : semeNuovo();
   rng = caso(`${seme}-carrello`);
   scelti = scegliNegozi(NEGOZI, caso(`${seme}-carrello-negozi`)); // un negozio per livello: ogni partita ne trova tre diversi
-  risultati = []; mosse = [];
+  risultati = []; mosse = []; smascherate = [];
   k = 0; totale = { punti: 0, viste: 0, trappole: 0, inPiu: 0, abbonamenti: 0 };
   $('#apertura').hidden = true; $('#fine').hidden = true; $('#esito-negozio').hidden = true; $('.tavolo').hidden = false;
   window.scrollTo({ top: $('.barra-gioco').getBoundingClientRect().top + window.scrollY - 6, behavior: 'auto' });
@@ -138,6 +140,7 @@ function paga(scaduto = false) {
   const c = conto(n, s), lista = esiti(n, s);
   const p = punti(n, s, scaduto ? 0 : resta);
   const viste = lista.filter((x) => x.esito === 'evitata' || x.esito === 'scoperta').length;
+  smascherate.push(...lista.filter((x) => x.esito === 'evitata' || x.esito === 'scoperta').map((x) => `${n.id}:${x.e.id}`));
   totale.punti += p; totale.viste += viste; totale.trappole += lista.length; totale.inPiu += c.inPiu; totale.abbonamenti += c.abbonamento;
   mosse.push({ negozio: n.id, trovati: s.trovati, falsi: s.falsi, caselle: s.caselle, scelta: s.scelta, resta: scaduto ? 0 : resta });
   const st = stelle(n, s);
@@ -173,7 +176,7 @@ function fine() {
     : 'Non hai pagato un euro in più: sei pronto per il Black Friday.';
   $('#fine').hidden = false;
   chiudiPartita({ gioco: 'carrello', punti: totale.punti, delGiorno: modo === 'giorno', sfida: modo === 'sfida' ? sfida : null, catalogo: MEDAGLIE,
-    guadagnate: medaglieGuadagnate(risultati), soglie: TITOLI, el: $('#fine-premi'), palco });
+    guadagnate: medaglieGuadagnate(risultati), soglie: TITOLI, el: $('#fine-premi'), palco, raccolta: { ...RACCOLTA, ids: smascherate } });
   classificaFine({ gioco: 'carrello', el: $('#fine-classifica'), seme, delGiorno: modo === 'giorno', partita: { negozi: mosse } });
   $('#rigioca').textContent = modo === 'sfida' ? 'Riprova la sfida' : modo === 'giorno' ? 'Riprova la sfida del giorno' : 'Gioca ancora';
   $('#rigioca').focus();

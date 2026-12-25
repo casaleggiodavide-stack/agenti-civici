@@ -8,7 +8,7 @@ import { GIORNO, CUORI, LIVELLI, MEDAGLIE, TITOLI, orologio, fascia, prezzo, pot
   carichi, bolletta, costoMedio, medaglieGuadagnate, testoCondivisione, virgola, euro, kw, durata } from '../src/regole.js';
 import { pianoMigliore } from '../src/piano.js';
 import { classificaFine, inTesta } from '../../comune/classifica.js';
-import { semeDelGiorno, semeNuovo, preparaApertura, chiudiPartita, condividi, annuncioGrande, coriandoli, suona, pulsanteSuono } from '../../comune/premi.js';
+import { semeDelGiorno, semeNuovo, preparaApertura, chiudiPartita, condividi, annuncioGrande, coriandoli, suona, pulsanteSuono, striscia } from '../../comune/premi.js';
 
 const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)];
 const meno = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -407,7 +407,7 @@ $('#gioca-giorno').addEventListener('click', () => nuovaPartita('giorno'));
 $('#rigioca').addEventListener('click', () => nuovaPartita());
 $('#avanti').addEventListener('click', () => { scegliLivello(partita.livello + 1); nuovaPartita('libera'); });
 $('#cambia').addEventListener('click', () => { lasciaSfida = true; testo($('#gioca'), 'Gioca'); $$('.banner-sfida').forEach((b) => b.remove()); $('#fine').hidden = true; $('#scelta-livello').hidden = false; $('#apertura').hidden = false; $('#gioca').focus(); });
-$('#condividi').addEventListener('click', () => condividi({ titolo: 'Non far saltare il contatore', testo: testoCondivisione(partita, stato), punti: stato.punti, seme, bottone: $('#condividi') }));
+$('#condividi').addEventListener('click', () => condividi({ titolo: 'Non far saltare il contatore', testo: `${testoCondivisione(partita, stato)}\n${striscia(stato.esiti.map((x) => (x === 'ok' ? true : x === 'tardi' ? 'quasi' : x === 'persa' ? false : null)))}\n`, punti: stato.punti, seme, bottone: $('#condividi') }));
 pulsanteSuono($('#suono'));
 let attesa;
 addEventListener('resize', () => { clearTimeout(attesa); attesa = setTimeout(() => { if (inCorso) { leggiColori(); disegna(true); } }, 120); });

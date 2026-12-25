@@ -5,7 +5,7 @@
 import { CARTE, COPPIE, VITE, SECONDI, LAMPO, BONUS_ORO, LIVELLI, MEDAGLIE, TITOLI, preparaPartita, carta, giusta, livello, nuovoStato, segna, finita,
   euro, migliaia, rispettoMediana, perAbitante, quanteVolte, medaglieGuadagnate, testoCondivisione } from '../src/regole.js';
 import { classificaFine, inTesta } from '../../comune/classifica.js';
-import { semeDelGiorno, semeNuovo, preparaApertura, chiudiPartita, condividi, annuncioGrande, coriandoli, suona, pulsanteSuono } from '../../comune/premi.js';
+import { semeDelGiorno, semeNuovo, preparaApertura, chiudiPartita, condividi, annuncioGrande, coriandoli, suona, pulsanteSuono, striscia } from '../../comune/premi.js';
 
 const $ = (s) => document.querySelector(s);
 const meno = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -15,6 +15,7 @@ const GIOCO = 'piu-o-meno';
 const palco = $('.palco-piu'), polpo = $('.domanda .logo-polpo');
 const lati = { s: $('#pm-s'), d: $('#pm-d') };
 let modo = 'libera', seme = '', partita = null, stato = nuovoStato(), k = 0, attesa = true, inizio = 0, durata = 0, timer = 0, scelte = [], errori = [];
+let storia = [];
 const sfida = preparaApertura({ gioco: GIOCO, catalogo: MEDAGLIE, el: $('#premi'), bottone: $('#gioca') });
 inTesta(GIOCO, $('#in-testa'));
 
@@ -22,7 +23,7 @@ function nuovaPartita(m = modo) {
   modo = m;
   seme = modo === 'sfida' && sfida?.seme ? sfida.seme : modo === 'giorno' ? semeDelGiorno() : semeNuovo();
   partita = preparaPartita(seme);
-  stato = nuovoStato(); k = 0; scelte = []; errori = [];
+  stato = nuovoStato(); k = 0; scelte = []; errori = []; storia = [];
   $('#apertura').hidden = true; $('#fine').hidden = true; $('.tavolo-piu').hidden = false;
   window.scrollTo({ top: $('.barra-gioco').getBoundingClientRect().top + window.scrollY - 6, behavior: 'auto' });
   mostra();
@@ -99,6 +100,7 @@ function rispondi(x) {
   stato = segna(stato, ok, rimasto, { livello: lv, oro });
   const a = carta(partita.carte[k]), b = carta(partita.carte[k + 1]);
   if (!ok) errori.push([a, b]);
+  storia.push(x === '-' ? null : ok); // un quadratino per coppia, da condividere
   // le due carte svelate
   riempi(lati.s, a, { svelato: true, oro: false });
   riempi(lati.d, b, { svelato: true, oro: false });
@@ -183,7 +185,7 @@ document.addEventListener('keydown', (e) => {
 $('#gioca').addEventListener('click', () => nuovaPartita(sfida ? 'sfida' : 'libera'));
 $('#gioca-giorno').addEventListener('click', () => nuovaPartita('giorno'));
 $('#rigioca').addEventListener('click', () => nuovaPartita());
-$('#condividi').addEventListener('click', () => condividi({ titolo: 'Più o meno', testo: testoCondivisione(stato), punti: stato.punti, seme, bottone: $('#condividi') }));
+$('#condividi').addEventListener('click', () => condividi({ titolo: 'Più o meno', testo: `${testoCondivisione(stato)}\n${striscia(storia)}\n`, punti: stato.punti, seme, bottone: $('#condividi') }));
 pulsanteSuono($('#suono'));
 
 // «I dati del gioco»: l'elenco di tutti i contratti del mazzo, scritto solo quando lo apri (la tabella resta ordinabile)

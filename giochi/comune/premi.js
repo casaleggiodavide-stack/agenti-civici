@@ -94,6 +94,13 @@ export function archivio(gioco, deposito = memoria()) {
       scrivi({ ...x, record: Math.max(prima, punti), partite, ultimo: oggi, fila, giorno, ...(Object.keys(giorni).length ? { giorni } : {}) });
       return { record: Math.max(prima, punti), prima, nuovoRecord: punti > prima && prima > 0, partite, fila, migliorOggi: giorno?.data === oggi ? giorno.record : null };
     },
+    /** Aggiunge alla raccolta le cose imparate in questa partita: quante sono nuove e quante sono in tutto. */
+    raccogli(ids) {
+      const x = leggi(), gia = new Set(x.raccolta || []);
+      const nuove = [...new Set((ids || []).map(String))].filter((i) => !gia.has(i));
+      if (nuove.length) scrivi({ ...x, raccolta: [...gia, ...nuove] });
+      return { nuove: nuove.length, prese: gia.size + nuove.length };
+    },
     /** Sblocca le medaglie guadagnate: restituisce solo quelle nuove. */
     medaglie(guadagnate) {
       const x = leggi();
@@ -130,7 +137,7 @@ let audio = null, muto = (() => { try { return localStorage.getItem('polpo-suono
 export function suona(tipo) {
   if (muto || typeof window === 'undefined') return;
   // sul telefono l'errore e il premio si sentono anche nelle dita (dove il browser lo permette)
-  try { const v = { no: 45, premio: [25, 40, 25, 40, 60], serie: 20 }[tipo]; if (v && navigator.vibrate) navigator.vibrate(v); } catch { /* niente vibrazione */ }
+  try { const v = { no: 45, premio: [25, 40, 25, 40, 60], serie: 20 }[tipo]; if (v && navigator.vibrate && navigator.userActivation?.hasBeenActive !== false) navigator.vibrate(v); } catch { /* niente vibrazione */ }
   try {
     audio = audio || new (window.AudioContext || window.webkitAudioContext)();
     const note = { si: [660, 880], no: [220, 170], serie: [523, 659, 784], premio: [523, 659, 784, 1047] }[tipo] || [440];
@@ -188,7 +195,7 @@ const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&
  * La schermata d'apertura: la sfida ricevuta, il record, i giorni di fila, le medaglie.
  * Restituisce la sfida letta dall'indirizzo (o null).
  */
-export function preparaApertura({ gioco, catalogo, el, bottone }) {
+export function preparaApertura({ gioco, catalogo, el, bottone, raccolta = null }) {
   const sfida = leggiSfida(typeof location === 'undefined' ? '' : location.hash);
   const x = archivio(gioco).leggi();
   const prese = x.medaglie || [], oggi = semeDelGiorno();
@@ -206,6 +213,7 @@ export function preparaApertura({ gioco, catalogo, el, bottone }) {
   if (x.fila > 1 && (x.ultimo === oggi || x.ultimo === giornoPrima(oggi))) info.push(`🔥 ${x.fila} giorni di fila`);
   if (info.length) righe.push(`<p class="vicino">${info.join(' · ')}</p>`);
   if (x.partite) righe.push(setteGiorni(x, oggi));
+  if (raccolta && (x.raccolta || []).length) righe.push(rigaRaccolta({ prese: contaRaccolta(x, raccolta), totale: raccolta.totale, cosa: raccolta.cosa }));
   righe.push(`<details class="medaglie"><summary>Medaglie: ${prese.filter((m) => catalogo[m]).length} su ${Object.keys(catalogo).length}</summary><ul>${elencoMedaglie(catalogo, prese)}</ul></details>`);
   const cosa = daBrowser(memoria()), t = totale(cosa.record), giro = statoGiro(cosa.giornate, oggi);
   const p = !sfida && GIOCHI.some((g) => g.id === gioco) ? passaggio(gioco, t, giro) : null;
@@ -232,6 +240,17 @@ export function preparaApertura({ gioco, catalogo, el, bottone }) {
   mostraPassaggio(gioco, t, giro);
   return sfida;
 }
+
+/**
+ * La raccolta in una riga con la sua barra. cosa: come si chiamano le cose raccolte («messaggi riconosciuti»);
+ * valide: gli id che esistono oggi nel gioco (quelli tolti dal gioco non si contano più).
+ */
+export function rigaRaccolta({ prese, totale, cosa, nuove = 0 }) {
+  const n = Math.min(prese, totale), parte = totale ? Math.round((n / totale) * 100) : 0;
+  const coda = n >= totale ? ' Raccolta completa!' : nuove ? ` <b>+${nuove}</b> con questa partita.` : '';
+  return `<div class="raccolta${n >= totale ? ' piena' : ''}"><p><b>La tua raccolta:</b> ${n} su ${totale} ${esc(cosa)}.${coda}</p><div class="raccolta-barra" role="img" aria-label="${parte} per cento"><i style="width:${parte}%"></i></div></div>`;
+}
+const contaRaccolta = (x, raccolta) => { const valide = raccolta.valide ? new Set(raccolta.valide.map(String)) : null; return (x.raccolta || []).filter((i) => !valide || valide.has(i)).length; };
 
 const GIORNI_BREVI = ['D', 'L', 'M', 'M', 'G', 'V', 'S'];
 /** La sfida del giorno negli ultimi sette giorni: un pallino pieno per ogni giorno giocato, oggi per ultimo. */
@@ -294,29 +313,36 @@ export function rigaOttiadi(gioco, punti, prima, adesso) {
  * Chiude la partita: registra punti e medaglie, scrive il riquadro finale, festeggia record e medaglie.
  * Restituisce { record, nuovoRecord, medaglieNuove }.
  */
-export function chiudiPartita({ gioco, punti, delGiorno, sfida, catalogo, guadagnate, soglie, el, palco }) {
+export function chiudiPartita({ gioco, punti, delGiorno, sfida, catalogo, guadagnate, soglie, el, palco, raccolta = null }) {
   const oggi = semeDelGiorno();
   const a = archivio(gioco), cosaPrima = daBrowser(memoria()), prima = totale(cosaPrima.record), giroPrima = statoGiro(cosaPrima.giornate, oggi);
   const r = a.partita(punti, oggi, delGiorno);
   const cosa = daBrowser(memoria()), giro = statoGiro(cosa.giornate, oggi), giroChiuso = giro.completo && !giroPrima.completo;
   const nelPalio = GIOCHI.some((g) => g.id === gioco);
   const medaglieNuove = a.medaglie(guadagnate.filter((m) => catalogo[m]));
+  // la raccolta: quello che hai imparato in tutte le partite, non solo in questa
+  let rigaR = '', raccoltaPiena = false;
+  if (raccolta) {
+    const primaR = contaRaccolta(a.leggi(), raccolta), { nuove } = a.raccogli(raccolta.ids), prese = contaRaccolta(a.leggi(), raccolta);
+    rigaR = rigaRaccolta({ prese, totale: raccolta.totale, cosa: raccolta.cosa, nuove });
+    raccoltaPiena = prese >= raccolta.totale && primaR < raccolta.totale;
+  }
   if (el) el.innerHTML = riquadroFine({ titoloOttenuto: titolo(punti, soglie), record: r.prima, nuovoRecord: r.nuovoRecord, medaglieNuove, catalogo, sfida, punti,
     mancano: r.prima - punti, fila: r.fila, migliorOggi: delGiorno ? r.migliorOggi : null, prossimo: prossimoTitolo(punti, soglie) })
-    + rigaOttiadi(gioco, punti, prima, totale(cosa.record))
+    + rigaR + rigaOttiadi(gioco, punti, prima, totale(cosa.record))
     + (nelPalio && (giro.fatte || delGiorno) ? rigaGiro(giro, filaDelGiro(cosa.giornate, oggi), '../', giroChiuso) : '');
   try { memoria()?.setItem(ULTIMO, gioco); } catch { /* niente */ }
   mostraPassaggio(gioco, totale(cosa.record), giro);
   const vinta = sfida && punti > sfida.punti;
-  if (r.nuovoRecord || medaglieNuove.length || vinta || giroChiuso) {
+  if (r.nuovoRecord || medaglieNuove.length || vinta || giroChiuso || raccoltaPiena) {
     suona('premio');
     if (palco) { const b = palco.getBoundingClientRect(); coriandoli(b.left + b.width / 2, Math.max(80, b.top + 120), 46); }
   }
   return { ...r, medaglieNuove, giro, giroChiuso };
 }
 
-/** La partita in quadratini, da condividere senza svelare le risposte: verde giusto, rosso sbagliato, bianco saltato. */
-export const striscia = (esiti, massimo = 30) => (esiti || []).slice(0, massimo).map((e) => (e === true ? '🟩' : e === false ? '🟥' : '⬜')).join('');
+/** La partita in quadratini, da condividere senza svelare le risposte: verde giusto, giallo a metà («quasi»), rosso sbagliato, bianco saltato. */
+export const striscia = (esiti, massimo = 30) => (esiti || []).slice(0, massimo).map((e) => (e === true ? '🟩' : e === 'quasi' ? '🟨' : e === false ? '🟥' : '⬜')).join('');
 
 /** Condividi il risultato con il link di sfida (stessa partita, punti da battere). */
 export async function condividi({ titolo: t, testo, punti, seme, bottone }) {

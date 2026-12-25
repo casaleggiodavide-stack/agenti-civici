@@ -14,15 +14,17 @@ const CANALI = { sms: ['💬', 'SMS'], whatsapp: ['🟢', 'WhatsApp'], email: ['
 
 let partita = [], stato = nuovoStato(), corrente = null, inizio = 0, durata = 0, timer = 0, attesa = false, errori = [];
 const carta = $('#carta'), polpo = $('.tavolo .logo-polpo'), palco = $('.palco-truffa');
-let modo = 'libera', seme = '', mosse = [], esiti = [];
-const sfida = preparaApertura({ gioco: 'truffa', catalogo: MEDAGLIE, el: $('#premi'), bottone: $('#gioca') });
+let modo = 'libera', seme = '', mosse = [], esiti = [], presi = [];
+// la raccolta: i messaggi riconosciuti in tutte le partite
+const RACCOLTA = { totale: MESSAGGI.length, cosa: 'messaggi riconosciuti', valide: MESSAGGI.map((m) => m.id) };
+const sfida = preparaApertura({ gioco: 'truffa', catalogo: MEDAGLIE, el: $('#premi'), bottone: $('#gioca'), raccolta: RACCOLTA });
 inTesta('truffa', $('#in-testa'));
 
 function nuovaPartita(m = modo) {
   modo = m;
   seme = modo === 'sfida' && sfida?.seme ? sfida.seme : modo === 'giorno' ? semeDelGiorno() : semeNuovo();
   partita = scegliPartita(MESSAGGI, caso(`${seme}-truffa`));
-  stato = nuovoStato(); errori = []; mosse = []; esiti = [];
+  stato = nuovoStato(); errori = []; mosse = []; esiti = []; presi = [];
   $('#apertura').hidden = true; $('#fine').hidden = true; $('.tavolo').hidden = false;
   window.scrollTo({ top: $('.barra-gioco').getBoundingClientRect().top + window.scrollY - 6, behavior: 'auto' });
   mostra();
@@ -92,7 +94,7 @@ function rispondi(risposta) {
     stato = segna(stato, ok, rimasto, { livello: m.livello, cascato: m.truffa && risposta === 'affidabile' });
     festeggia(prima, ok, rimasto, m);
   }
-  if (!ok) errori.push(m);
+  if (!ok) errori.push(m); else presi.push(m.id);
   esiti.push(risposta === null ? null : ok);
   carta.className = `carta esce ${risposta === 'truffa' ? 'a-sinistra' : risposta === 'affidabile' ? 'a-destra' : 'ferma'}`;
   carta.querySelector('.carta-timbro').textContent = m.truffa ? 'TRUFFA' : 'AFFIDABILE';
@@ -135,7 +137,7 @@ function fine() {
   $('#fine-punti').textContent = stato.punti;
   $('#fine-dettaglio').textContent = `${stato.giuste} giusti su ${stato.indice} messaggi · serie migliore ${stato.migliore}${stato.parati ? ` · ${stato.parati} errori parati dallo scudo` : ''}`;
   chiudiPartita({ gioco: 'truffa', punti: stato.punti, delGiorno: modo === 'giorno', sfida: modo === 'sfida' ? sfida : null, catalogo: MEDAGLIE,
-    guadagnate: medaglieGuadagnate(stato, partita.length), soglie: TITOLI, el: $('#fine-premi'), palco });
+    guadagnate: medaglieGuadagnate(stato, partita.length), soglie: TITOLI, el: $('#fine-premi'), palco, raccolta: { ...RACCOLTA, ids: presi } });
   classificaFine({ gioco: 'truffa', el: $('#fine-classifica'), seme, delGiorno: modo === 'giorno', partita: { risposte: mosse } });
   $('#rigioca').textContent = modo === 'sfida' ? 'Riprova la sfida' : modo === 'giorno' ? 'Riprova la sfida del giorno' : 'Gioca ancora';
   $('#fine-errori').innerHTML = errori.length

@@ -8,7 +8,7 @@ import {
 } from '../src/regole.js';
 import { aperti } from '../src/labirinto.js';
 import { classificaFine, inTesta } from '../../comune/classifica.js';
-import { semeDelGiorno, semeNuovo, preparaApertura, chiudiPartita, condividi, annuncioGrande, coriandoli, suona, pulsanteSuono, archivio } from '../../comune/premi.js';
+import { semeDelGiorno, semeNuovo, preparaApertura, chiudiPartita, condividi, annuncioGrande, coriandoli, suona, pulsanteSuono, archivio, striscia } from '../../comune/premi.js';
 
 const GIOCO = 'labirinto';
 const $ = (s) => document.querySelector(s);
@@ -21,7 +21,9 @@ const palco = $('.palco-lab'), mappa = $('#mappa');
 
 let modo = 'libera', seme = '', p = null, stato = null, pianta = null, ordine = [], occupato = false;
 let svelate = new Set(), bocche = new Map(), esplorati = [], collegate = new Set();
-const sfida = preparaApertura({ gioco: GIOCO, catalogo: MEDAGLIE, el: $('#premi'), bottone: $('#gioca') });
+// la raccolta: i bivi presi al primo colpo in tutte le partite, percorso per percorso
+const RACCOLTA = { totale: PERCORSI.reduce((n, x) => n + x.bivi.length, 0), cosa: 'bivi presi al primo colpo', valide: PERCORSI.flatMap((x) => x.bivi.map((_, k) => `${x.id}:${k}`)) };
+const sfida = preparaApertura({ gioco: GIOCO, catalogo: MEDAGLIE, el: $('#premi'), bottone: $('#gioca'), raccolta: RACCOLTA });
 inTesta(GIOCO, $('#in-testa'));
 
 // ---------------------------------------------------------------- memoria: i percorsi finiti (nello stesso archivio dei record)
@@ -180,7 +182,7 @@ function fine() {
   $('#fine-punti').textContent = punti;
   $('#fine-dettaglio').textContent = `punti · ${p.titolo} · ${giorni ? `${giorni} giorni persi in ${stato.vicoli} ${stato.vicoli === 1 ? 'vicolo cieco' : 'vicoli ciechi'}` : 'nessun giorno perso'} · ${stato.alPrimo.filter(Boolean).length} bivi su ${p.bivi.length} al primo colpo`;
   chiudiPartita({ gioco: GIOCO, punti, delGiorno: modo === 'giorno', sfida: modo === 'sfida' ? sfida : null, catalogo: MEDAGLIE,
-    guadagnate: medaglieGuadagnate(stato, p, { finiti: finitiPrima, fila, delGiorno: modo === 'giorno' }), soglie: TITOLI, el: $('#fine-premi'), palco });
+    guadagnate: medaglieGuadagnate(stato, p, { finiti: finitiPrima, fila, delGiorno: modo === 'giorno' }), soglie: TITOLI, el: $('#fine-premi'), palco, raccolta: { ...RACCOLTA, ids: stato.alPrimo.map((ok, k) => (ok ? `${p.id}:${k}` : null)).filter(Boolean) } });
   classificaFine({ gioco: GIOCO, el: $('#fine-classifica'), seme, delGiorno: modo === 'giorno', partita: { percorso: p.id, scelte: stato.scelte } });
   $('#davvero-testo').textContent = `Con «${STRUMENTI[p.strumento]}» il Polpo controlla le tue date e ti prepara la lettera.`;
   $('#davvero').href = `../../${p.strumento}/`;
@@ -357,7 +359,7 @@ $('#gioca-giorno').addEventListener('click', () => nuovaPartita('giorno'));
 $('#percorsi').addEventListener('click', (e) => { const b = e.target.closest('[data-percorso]'); if (b) nuovaPartita('libera', b.dataset.percorso); });
 $('#rigioca').addEventListener('click', () => (modo === 'libera' ? nuovaPartita('libera') : nuovaPartita(modo)));
 $('#ripeti').addEventListener('click', () => nuovaPartita('libera', p.id));
-$('#condividi').addEventListener('click', () => condividi({ titolo: 'Il filo del labirinto', testo: testoCondivisione(stato, p), punti: totale(stato, p), seme, bottone: $('#condividi') }));
+$('#condividi').addEventListener('click', () => condividi({ titolo: 'Il filo del labirinto', testo: `${testoCondivisione(stato, p)}\n${striscia(stato.alPrimo)}\n`, punti: totale(stato, p), seme, bottone: $('#condividi') }));
 pulsanteSuono($('#suono'));
 
 if (location.hash === '#prova') {

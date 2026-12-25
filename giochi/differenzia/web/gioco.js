@@ -31,7 +31,10 @@ let presa = null;
 // la partita ripetibile: stesso seme, stessi rifiuti nello stesso ordine (sfida del giorno, sfida a un amico)
 let modo = 'libera', seme = '', rng = Math.random, faseOra = 0, codaFase = -1, generati = 0, finitoIlTempo = false, mosse = [];
 const palco = tela.parentElement;
-const sfida = preparaApertura({ gioco: 'differenzia', catalogo: MEDAGLIE, el: $('#premi'), bottone: $('#gioca') });
+// la raccolta: i rifiuti messi nel bidone giusto in tutte le partite
+const RACCOLTA = { totale: DATI.rifiuti.length, cosa: 'rifiuti messi nel bidone giusto', valide: DATI.rifiuti.map((r) => r.id) };
+let imparati = [];
+const sfida = preparaApertura({ gioco: 'differenzia', catalogo: MEDAGLIE, el: $('#premi'), bottone: $('#gioca'), raccolta: RACCOLTA });
 inTesta('differenzia', $('#in-testa'));
 
 function leggiColori() {
@@ -70,7 +73,7 @@ function nuovaPartita(m = modo) {
   seme = modo === 'sfida' && sfida?.seme ? sfida.seme : modo === 'giorno' ? semeDelGiorno() : semeNuovo();
   rng = caso(`${seme}-differenzia`);
   stato = nuovoStato(); attivi = []; volo = []; scritte = []; sbagli = []; presa = null; umore = null;
-  coda = []; codaFase = -1; faseOra = 0; generati = 0; finitoIlTempo = false; mosse = [];
+  coda = []; codaFase = -1; faseOra = 0; generati = 0; finitoIlTempo = false; mosse = []; imparati = [];
   misura();
   const barra = document.querySelector('.barra-gioco');
   window.scrollTo({ top: barra.getBoundingClientRect().top + window.scrollY - 6, behavior: 'auto' });
@@ -127,6 +130,7 @@ function lancia(o, indice) {
   } else if (esito === 'dipende') {
     annuncia(`Va bene, ma dipende dal Comune: ${o.r.spiegazione}`, 'forse');
   } else {
+    imparati.push(o.r.id);
     annuncia(`${o.r.nome}: ${NOMI[c.id]}. Giusto!`, 'si');
   }
   const m = moltiplicatore(stato.serie);
@@ -169,7 +173,7 @@ function fine() {
   $('#fine-punti').textContent = stato.punti;
   $('#fine-dettaglio').textContent = `${stato.giusti} giusti su ${totale} lanci · serie migliore ${stato.migliore}${stato.ori ? ` · ${stato.ori} d'oro` : ''}`;
   chiudiPartita({ gioco: 'differenzia', punti: stato.punti, delGiorno: modo === 'giorno', sfida: modo === 'sfida' ? sfida : null, catalogo: MEDAGLIE,
-    guadagnate: medaglieGuadagnate(stato, finitoIlTempo), soglie: TITOLI, el: $('#fine-premi'), palco });
+    guadagnate: medaglieGuadagnate(stato, finitoIlTempo), soglie: TITOLI, el: $('#fine-premi'), palco, raccolta: { ...RACCOLTA, ids: imparati } });
   classificaFine({ gioco: 'differenzia', el: $('#fine-classifica'), seme, delGiorno: modo === 'giorno', partita: { lanci: mosse } });
   $('#rigioca').textContent = modo === 'sfida' ? 'Riprova la sfida' : modo === 'giorno' ? 'Riprova la sfida del giorno' : 'Gioca ancora';
   const unici = [...new Map(sbagli.map((s) => [s.r.id, s])).values()];

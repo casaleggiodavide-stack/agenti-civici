@@ -5,7 +5,7 @@ import { TRUCCHI, GRAFICI, VITE, TENTATIVI, SECONDI, LAMPO, LIVELLI, MEDAGLIE, T
 import { disegna, descrivi } from '../src/disegno.js';
 import { elencoSerie } from '../src/mazzo.js';
 import { classificaFine, inTesta } from '../../comune/classifica.js';
-import { semeDelGiorno, semeNuovo, preparaApertura, chiudiPartita, condividi, annuncioGrande, coriandoli, suona, pulsanteSuono } from '../../comune/premi.js';
+import { semeDelGiorno, semeNuovo, preparaApertura, chiudiPartita, condividi, annuncioGrande, coriandoli, suona, pulsanteSuono, striscia } from '../../comune/premi.js';
 
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -16,15 +16,17 @@ const palco = $('.palco-gb'), foglio = $('#gb-foglio'), tela = $('#gb-tela'), st
 const FUORI = { titolo: $('#gb-titolo'), unita: $('#gb-sotto'), fonte: $('#gb-piede') }; // le parti del grafico scritte in HTML
 // fase: 'ferma' | 'caccia' (cerca il trucco) | 'raddrizza' (trascina) | 'spiega'
 let modo = 'libera', seme = '', partita = null, stato = nuovoStato(), k = 0, g = null, fase = 'ferma', t = 0, resa = null;
-let tocchi = [], mosse = [], errori = [], speso = 0, inizio = 0, durata = 0, giro = 0, anima = 0, scatto = 0, presaDa = null;
-const sfida = preparaApertura({ gioco: GIOCO, catalogo: MEDAGLIE, el: $('#premi'), bottone: $('#gioca') });
+let tocchi = [], mosse = [], errori = [], storia = [], speso = 0, inizio = 0, durata = 0, giro = 0, anima = 0, scatto = 0, presaDa = null;
+// la raccolta: i trucchi smascherati in tutte le partite
+const RACCOLTA = { totale: Object.keys(TRUCCHI).length, cosa: 'trucchi smascherati', valide: Object.keys(TRUCCHI) };
+const sfida = preparaApertura({ gioco: GIOCO, catalogo: MEDAGLIE, el: $('#premi'), bottone: $('#gioca'), raccolta: RACCOLTA });
 inTesta(GIOCO, $('#in-testa'));
 
 function nuovaPartita(m = modo) {
   modo = m;
   seme = modo === 'sfida' && sfida?.seme ? sfida.seme : modo === 'giorno' ? semeDelGiorno() : semeNuovo();
   partita = preparaPartita(seme);
-  stato = nuovoStato(); k = 0; mosse = []; errori = [];
+  stato = nuovoStato(); k = 0; mosse = []; storia = []; errori = [];
   $('#apertura').hidden = true; $('#fine').hidden = true; $('.tavolo-gb').hidden = false;
   mostra();
 }
@@ -129,6 +131,7 @@ function provaZona(z) {
   mosse.push([[...tocchi], rimasto]);
   stato = segna(stato, g, ok, tocchi.length, rimasto);
   if (!ok) errori.push(g);
+  storia.push(z === '-' ? null : ok ? (tocchi.length === 1 ? true : 'quasi') : false); // verde al primo tocco, giallo al secondo
   for (const f of Object.values(FUORI)) f.disabled = true;
   strato.hidden = true; $('#gb-onesto').hidden = true; $('#gb-tempo').hidden = true; $('#gb-aiuto').hidden = true;
   muovi(ok ? 'contento' : 'triste');
@@ -258,7 +261,7 @@ function fine() {
   fase = 'ferma'; g = null;
   $('#fine-punti').textContent = stato.punti;
   $('#fine-dettaglio').textContent = `${stato.giusti} grafici giusti su ${stato.indice} · ${stato.primi} al primo tocco · serie migliore ${stato.migliore} · ${stato.trucchi.length} trucchi diversi scoperti`;
-  chiudiPartita({ gioco: GIOCO, punti: stato.punti, delGiorno: modo === 'giorno', sfida: modo === 'sfida' ? sfida : null, catalogo: MEDAGLIE, guadagnate: medaglieGuadagnate(stato), soglie: TITOLI, el: $('#fine-premi'), palco });
+  chiudiPartita({ gioco: GIOCO, punti: stato.punti, delGiorno: modo === 'giorno', sfida: modo === 'sfida' ? sfida : null, catalogo: MEDAGLIE, guadagnate: medaglieGuadagnate(stato), soglie: TITOLI, el: $('#fine-premi'), palco, raccolta: { ...RACCOLTA, ids: stato.trucchi } });
   classificaFine({ gioco: GIOCO, el: $('#fine-classifica'), seme, delGiorno: modo === 'giorno', partita: { mosse } });
   $('#rigioca').textContent = modo === 'sfida' ? 'Riprova la sfida' : modo === 'giorno' ? 'Riprova la sfida del giorno' : 'Gioca ancora';
   $('#fine-errori').innerHTML = errori.length
@@ -309,7 +312,7 @@ new ResizeObserver(() => { const l = tela.clientWidth; if (!g || !l || l === lar
 $('#gioca').addEventListener('click', () => nuovaPartita(sfida ? 'sfida' : 'libera'));
 $('#gioca-giorno').addEventListener('click', () => nuovaPartita('giorno'));
 $('#rigioca').addEventListener('click', () => nuovaPartita());
-$('#condividi').addEventListener('click', () => condividi({ titolo: 'Il grafico bugiardo', testo: testoCondivisione(stato), punti: stato.punti, seme, bottone: $('#condividi') }));
+$('#condividi').addEventListener('click', () => condividi({ titolo: 'Il grafico bugiardo', testo: `${testoCondivisione(stato)}\n${striscia(storia)}\n`, punti: stato.punti, seme, bottone: $('#condividi') }));
 pulsanteSuono($('#suono'));
 
 // ---------------------------------------------------------------- «I dati del gioco»: le tabelle sotto, dagli stessi dati del gioco

@@ -195,6 +195,12 @@ CSS = '''
   .sette-giorni i.fatto { background: var(--si); border-color: var(--si); color: var(--fondo); }
   .sette-giorni i.oggi:not(.fatto) { border-color: var(--inchiostro); border-style: dashed; color: var(--inchiostro); }
   .sette-giorni span { font-family: var(--cifre); font-size: 12px; color: var(--inchiostro-3); margin-left: 6px; }
+  .raccolta { margin: 10px 0; }
+  .raccolta p { margin: 0 0 5px !important; font-size: 14px !important; }
+  .raccolta p b { color: var(--inchiostro); }
+  .raccolta-barra { height: 8px; border-radius: 999px; background: var(--riga-tenue); border: 1px solid var(--riga); overflow: hidden; }
+  .raccolta-barra i { display: block; height: 100%; background: var(--forse); border-radius: 999px; }
+  .raccolta.piena .raccolta-barra i { background: var(--si); }
   .regole-ripasso { margin: 8px 0; }
   .regole-ripasso summary { cursor: pointer; font-family: var(--cifre); font-size: 12.5px; letter-spacing: .04em; color: var(--inchiostro-2); }
   .regole-ripasso ol { margin-top: 8px; }

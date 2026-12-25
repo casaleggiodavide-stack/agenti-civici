@@ -19,7 +19,10 @@ const caselle = [...document.querySelectorAll('.sportello')].sort((a, b) => a.da
 let modo = 'libera', seme = '', stato = null, mosse = [], inCorso = false, pausa = false, resto = 0, ultimo = 0;
 let fuoco = null;                 // che cosa c'è sul banco: { tipo: 'persona', id } oppure { tipo: 'sportello', i }
 let bancoOra = '', ultimaSpiega = null, errori = [], trascina = null, lasciato = 0; // trascina: il gesto in corso; lasciato: quando è finito l'ultimo trascinamento
-const sfida = preparaApertura({ gioco: GIOCO, catalogo: MEDAGLIE, el: $('#premi'), bottone: $('#gioca') });
+// la raccolta: le richieste a cui hai dato il documento giusto (o nessuno, quando non serve) in tutte le partite
+const RACCOLTA = { totale: RICHIESTE.length, cosa: 'richieste risolte', valide: RICHIESTE.map((r) => r.id) };
+let risolte = [];
+const sfida = preparaApertura({ gioco: GIOCO, catalogo: MEDAGLIE, el: $('#premi'), bottone: $('#gioca'), raccolta: RACCOLTA });
 inTesta(GIOCO, $('#in-testa'));
 
 // ---------------------------------------------------------------- le persone, disegnate a mano in SVG
@@ -52,6 +55,7 @@ const frase = (id) => richiesta(stato, id).frasi[persona(stato, id).frase];
 function nuovaPartita(m = modo) {
   modo = m;
   seme = modo === 'sfida' && sfida?.seme ? sfida.seme : modo === 'giorno' ? semeDelGiorno() : semeNuovo();
+  risolte = [];
   stato = nuovoStato(preparaPartita(seme));
   mosse = []; errori = []; fuoco = null; bancoOra = ''; ultimaSpiega = null; resto = 0; pausa = false; trascina = null;
   sala.replaceChildren(); caselle.forEach((c) => { c.dataset.firma = ''; });
@@ -122,6 +126,7 @@ function racconta() {
       suona('no'); scuoti(caselle[e.sportello]); nota(e.id, `${SPORTELLI[e.sportello].breve} non è lo sportello giusto`);
       scrivi(`Non qui: ${SPORTELLI[e.sportello].breve} si occupa di ${SPORTELLI[e.sportello].fa}. Provane un altro.`, 'no');
     } else if (e.tipo === 'documento-giusto') {
+      if (r) risolte.push(r.id);
       suona('si'); scrivi(`Sì, serve: ${DOCUMENTI[e.documento].nome.toLowerCase()}. Il Polpo lavora con tre braccia; intanto servi qualcun altro.`, 'si'); prossimoFuoco();
     } else if (e.tipo === 'documento-sbagliato') {
       const niente = e.documento === 'niente';
@@ -334,7 +339,7 @@ function fine() {
   $('#t-fine').textContent = stato.vite > 0 ? 'Si chiude: giornata finita' : 'Ufficio chiuso: troppa gente se n\'è andata';
   $('#fine-dettaglio').textContent = `${stato.serviti} persone aiutate su ${PERSONE} · ${stato.sole} «una volta sola» · serie migliore ${stato.migliore}${stato.turniPerfetti ? ` · turni perfetti ${stato.turniPerfetti}` : ''}`;
   chiudiPartita({ gioco: GIOCO, punti: stato.punti, delGiorno: modo === 'giorno', sfida: modo === 'sfida' ? sfida : null, catalogo: MEDAGLIE,
-    guadagnate: medaglieGuadagnate(stato), soglie: TITOLI, el: $('#fine-premi'), palco });
+    guadagnate: medaglieGuadagnate(stato), soglie: TITOLI, el: $('#fine-premi'), palco, raccolta: { ...RACCOLTA, ids: risolte } });
   classificaFine({ gioco: GIOCO, el: $('#fine-classifica'), seme, delGiorno: modo === 'giorno', partita: { mosse } });
   $('#rigioca').textContent = modo === 'sfida' ? 'Riprova la sfida' : modo === 'giorno' ? 'Riprova la sfida del giorno' : 'Gioca ancora';
   $('#condividi').textContent = 'Sfida un amico';

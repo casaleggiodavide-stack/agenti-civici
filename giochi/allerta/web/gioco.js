@@ -3,7 +3,7 @@
 import * as G from '../src/regole.js';
 import { crea, disegna, azzera, posto, postoCosa, nodoSotto } from './scena.js';
 import { classificaFine, inTesta } from '../../comune/classifica.js';
-import { semeDelGiorno, semeNuovo, preparaApertura, chiudiPartita, condividi, annuncioGrande, coriandoli, suona, pulsanteSuono } from '../../comune/premi.js';
+import { semeDelGiorno, semeNuovo, preparaApertura, chiudiPartita, condividi, annuncioGrande, coriandoli, suona, pulsanteSuono, striscia } from '../../comune/premi.js';
 
 const $ = (s) => document.querySelector(s);
 const meno = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -273,7 +273,7 @@ function fine() {
 $('#gioca').addEventListener('click', () => nuovaPartita(sfida ? 'sfida' : 'libera'));
 $('#gioca-giorno').addEventListener('click', () => nuovaPartita('giorno'));
 $('#rigioca').addEventListener('click', () => nuovaPartita());
-$('#condividi').addEventListener('click', () => condividi({ titolo: 'Allerta: cosa fai adesso?', testo: G.testoCondivisione(s), punti: s.punti, seme, bottone: $('#condividi') }));
+$('#condividi').addEventListener('click', () => condividi({ titolo: 'Allerta: cosa fai adesso?', testo: `${G.testoCondivisione(s)}\n${striscia(s.riassunti.map((c) => (c.salvi >= c.persone ? true : c.salvi > 0 ? 'quasi' : false)))}\n`, punti: s.punti, seme, bottone: $('#condividi') }));
 pulsanteSuono($('#suono'));
 
 if (location.hash === '#prova') { // per le prove nel browser: avanza anche se la scheda è nascosta

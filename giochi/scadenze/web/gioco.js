@@ -8,7 +8,7 @@
 import { TERMINI, PASSI, FILO, ONDATE, LIVELLI, MOLLETTE, MEDAGLIE, TITOLI, posto, giorniDa, leggiGiorni, inMesi, vento, preparaPartita, nuovoStato, avanza,
   appendi, appendibile, salta, saltabile, resta, termine, moltiplicatore, medaglieGuadagnate, testoCondivisione } from '../src/regole.js';
 import { classificaFine, inTesta } from '../../comune/classifica.js';
-import { semeDelGiorno, semeNuovo, preparaApertura, chiudiPartita, condividi, annuncioGrande, coriandoli, suona, pulsanteSuono } from '../../comune/premi.js';
+import { semeDelGiorno, semeNuovo, preparaApertura, chiudiPartita, condividi, annuncioGrande, coriandoli, suona, pulsanteSuono, striscia } from '../../comune/premi.js';
 
 const $ = (s) => document.querySelector(s);
 const meno = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -20,9 +20,11 @@ const TACCHE = [[1, '1 giorno', '1 g'], [3, '3 giorni', '3 g'], [7, '7 giorni', 
 const palco = $('.palco-scad'), campo = $('#campo'), corda = $('#corda'), segni = $('#segni'), steso = $('#steso'), molletta = $('#molletta');
 const buste = [$('#busta-0'), $('#busta-1')], bracci = [$('#braccio-0'), $('#braccio-1')], legami = [$('#legame-0'), $('#legame-1')], polpo = $('#polpo-filo');
 let W = 0, H = 0, margine = 24, quota = 76;
-let modo = 'libera', seme = '', ondate = [], s = nuovoStato(), mosse = [], sbagli = [];
+let modo = 'libera', seme = '', ondate = [], s = nuovoStato(), mosse = [], sbagli = [], storia = [], appese = [];
+// la raccolta: le scadenze appese al posto giusto in tutte le partite
+const RACCOLTA = { totale: TERMINI.length, cosa: 'scadenze messe al posto giusto', valide: TERMINI.map((t) => t.id) };
 let corsa = false, pausa = false, ultimo = 0, resto = 0, attiva = 0, x = 0, verso = 0, tenuto = 0, presa = null, quandoEsito = 0, umore = null, detto = 0;
-const sfida = preparaApertura({ gioco: GIOCO, catalogo: MEDAGLIE, el: $('#premi'), bottone: $('#gioca') });
+const sfida = preparaApertura({ gioco: GIOCO, catalogo: MEDAGLIE, el: $('#premi'), bottone: $('#gioca'), raccolta: RACCOLTA });
 inTesta(GIOCO, $('#in-testa'));
 
 // ---------------------------------------------------------------- misure e filo
@@ -80,7 +82,7 @@ function nuovaPartita(m = modo) {
   seme = modo === 'sfida' && sfida?.seme ? sfida.seme : modo === 'giorno' ? semeDelGiorno() : semeNuovo();
   ondate = preparaPartita(seme);
   s = nuovoStato({ calma: meno });
-  mosse = []; sbagli = []; resto = 0; attiva = 0; x = 0; presa = null; verso = 0; umore = null; quandoEsito = 0;
+  mosse = []; sbagli = []; storia = []; appese = []; resto = 0; attiva = 0; x = 0; presa = null; verso = 0; umore = null; quandoEsito = 0;
   steso.innerHTML = ''; segni.innerHTML = '';
   for (const b of buste) b.hidden = true;
   $('#apertura').hidden = true; $('#fine').hidden = true; $('#gioco-filo').hidden = false; $('#velo-pausa').hidden = true;
@@ -132,6 +134,8 @@ const VERDETTI = { timbro: 'Timbro!', buona: 'Quasi al centro', storta: 'Storta'
 function esito(e) {
   const t = termine(e.busta.id), el = buste[e.lato], bene = e.esito === 'timbro' || e.esito === 'buona';
   quandoEsito = s.passo;
+  if (bene) appese.push(e.busta.id);
+  storia.push(bene ? true : e.esito === 'storta' ? 'quasi' : e.esito === 'caduta' ? null : false); // un quadratino per busta
   umore = { bene: e.esito !== 'errore' && e.esito !== 'caduta', passo: s.passo };
   if (e.esito === 'timbro' || e.esito === 'buona' || e.esito === 'storta') stendi(e.u, t, e.esito, e.busta.oro);
   if (e.esito !== 'timbro') segna(t, e.esito === 'errore' ? e.u : null);
@@ -243,7 +247,7 @@ function fine() {
   $('#t-fine').textContent = s.mollette > 0 ? 'Tutto steso!' : 'Mollette finite';
   $('#fine-dettaglio').textContent = `${bene} appese bene su ${s.viste} · ${s.timbri} ${s.timbri === 1 ? 'centro esatto' : 'centri esatti'} · serie migliore ${s.migliore}${s.rimediate ? ` · ${s.rimediate} rimediate` : ''}`;
   chiudiPartita({ gioco: GIOCO, punti: s.punti, delGiorno: modo === 'giorno', sfida: modo === 'sfida' ? sfida : null, catalogo: MEDAGLIE,
-    guadagnate: medaglieGuadagnate(s), soglie: TITOLI, el: $('#fine-premi'), palco });
+    guadagnate: medaglieGuadagnate(s), soglie: TITOLI, el: $('#fine-premi'), palco, raccolta: { ...RACCOLTA, ids: appese } });
   classificaFine({ gioco: GIOCO, el: $('#fine-classifica'), seme, delGiorno: modo === 'giorno', partita: { calma: s.calma ? 1 : 0, mosse } });
   $('#rigioca').textContent = modo === 'sfida' ? 'Riprova la sfida' : modo === 'giorno' ? 'Riprova la sfida del giorno' : 'Gioca ancora';
   const unici = [...new Map(sbagli.map((b) => [b.t.id, b])).values()];
@@ -321,7 +325,7 @@ $('#riprendi').addEventListener('click', () => metti(false));
 $('#gioca').addEventListener('click', () => nuovaPartita(sfida ? 'sfida' : 'libera'));
 $('#gioca-giorno').addEventListener('click', () => nuovaPartita('giorno'));
 $('#rigioca').addEventListener('click', () => nuovaPartita());
-$('#condividi').addEventListener('click', () => condividi({ titolo: 'Entro quando?', testo: testoCondivisione(s), punti: s.punti, seme, bottone: $('#condividi') }));
+$('#condividi').addEventListener('click', () => condividi({ titolo: 'Entro quando?', testo: `${testoCondivisione(s)}\n${striscia(storia, 40)}\n`, punti: s.punti, seme, bottone: $('#condividi') }));
 pulsanteSuono($('#suono'));
 let attesaMisura;
 addEventListener('resize', () => { clearTimeout(attesaMisura); attesaMisura = setTimeout(() => { if (!$('#gioco-filo').hidden) { const u = uDi(x); steso.innerHTML = ''; segni.innerHTML = ''; misura(); x = xDi(u); disegna(); } }, 120); });

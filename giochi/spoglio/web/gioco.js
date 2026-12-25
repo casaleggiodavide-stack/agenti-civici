@@ -5,7 +5,7 @@ import { CASO, VITE, LAMPO, PACCHI, MEDAGLIE, TITOLI, SECONDI_VERBALE, BONUS_STA
   nomePila, descrivi, fonte, abitanti, medaglieGuadagnate, testoCondivisione } from '../src/regole.js';
 import { disegnaScheda, manifesto, simbolo } from '../src/disegno.js';
 import { classificaFine, inTesta } from '../../comune/classifica.js';
-import { semeDelGiorno, semeNuovo, preparaApertura, chiudiPartita, condividi, annuncioGrande, coriandoli, suona, pulsanteSuono } from '../../comune/premi.js';
+import { semeDelGiorno, semeNuovo, preparaApertura, chiudiPartita, condividi, annuncioGrande, coriandoli, suona, pulsanteSuono, striscia } from '../../comune/premi.js';
 
 const $ = (s) => document.querySelector(s);
 const meno = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -13,10 +13,12 @@ const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&
 const GIOCO = 'spoglio';
 
 const palco = $('.palco-sp'), tavolo = $('.tavolo-sp'), posto = $('#sp-posto'), chiusa = $('#sp-chiusa'), carta = $('#sp-carta'), polpo = $('.capo-sp .logo-polpo');
-let modo = 'libera', seme = '', partita = null, stato = null, mosse = [], errori = [];
+let modo = 'libera', seme = '', partita = null, stato = null, mosse = [], errori = [], storia = [], giuste = [];
+// la raccolta: le schede difficili assegnate bene in tutte le partite
+const RACCOLTA = { totale: Object.keys(CASO).length, cosa: 'schede difficili assegnate bene', valide: Object.keys(CASO) };
 let scena = 'ferma';            // intro, chiusa, aperta, volo, spiega, verbale, esito, ferma
 let durata = 0, speso = 0, battito = 0, ultimo = 0, pausa = false, staccata = 0, presa = null, giro = 0;
-const sfida = preparaApertura({ gioco: GIOCO, catalogo: MEDAGLIE, el: $('#premi'), bottone: $('#gioca') });
+const sfida = preparaApertura({ gioco: GIOCO, catalogo: MEDAGLIE, el: $('#premi'), bottone: $('#gioca'), raccolta: RACCOLTA });
 inTesta(GIOCO, $('#in-testa'));
 
 const pacco = () => partita[stato.p];
@@ -28,7 +30,7 @@ function nuovaPartita(m = modo) {
   seme = modo === 'sfida' && sfida?.seme ? sfida.seme : modo === 'giorno' ? semeDelGiorno() : semeNuovo();
   partita = preparaPartita(seme);
   tavolo.classList.remove('spiegando', 'verbalizza'); $('#sp-spiega').hidden = true; $('#sp-verbale').hidden = true;
-  stato = nuovoStato(partita); mosse = []; errori = []; pausa = false;
+  stato = nuovoStato(partita); mosse = []; storia = []; giuste = []; errori = []; pausa = false;
   $('#apertura').hidden = true; $('#fine').hidden = true; tavolo.hidden = false; $('#sp-pausa').hidden = true;
   palco.classList.remove('nebbia');
   $('#esito').textContent = '';
@@ -158,6 +160,8 @@ function scegli(pila) {
   const prima = stato;
   const x = assegna(partita, stato, mossa);
   stato = x.stato;
+  if (x.esito !== 'sbagliata' && x.esito !== 'tempo' && x.esito !== 'difendibile') giuste.push(s.caso);
+  storia.push(x.esito === 'sbagliata' ? false : x.esito === 'tempo' ? null : x.esito === 'difendibile' ? 'quasi' : true); // un quadratino per scheda
   const dove = x.esito === 'difendibile' ? pila : s.pila;
   scena = 'volo';
   aggiornaBarra();
@@ -296,7 +300,7 @@ function fine() {
   $('#t-fine').textContent = stato.completa ? 'Seggio chiuso' : 'Finisce qui il tuo turno';
   $('#fine-dettaglio').textContent = `${stato.giuste} schede giuste su ${stato.viste} · serie migliore ${stato.migliore} · ${stato.verbali} ${stato.verbali === 1 ? 'verbale giusto' : 'verbali giusti'}${stato.perse ? ` · ${stato.perse} ${stato.perse === 1 ? 'scheda persa' : 'schede perse'}` : ''}`;
   chiudiPartita({ gioco: GIOCO, punti: stato.punti, delGiorno: modo === 'giorno', sfida: modo === 'sfida' ? sfida : null, catalogo: MEDAGLIE,
-    guadagnate: medaglieGuadagnate(stato), soglie: TITOLI, el: $('#fine-premi'), palco });
+    guadagnate: medaglieGuadagnate(stato), soglie: TITOLI, el: $('#fine-premi'), palco, raccolta: { ...RACCOLTA, ids: giuste } });
   classificaFine({ gioco: GIOCO, el: $('#fine-classifica'), seme, delGiorno: modo === 'giorno', partita: { mosse } });
   $('#rigioca').textContent = modo === 'sfida' ? 'Riprova la sfida' : modo === 'giorno' ? 'Riprova la sfida del giorno' : 'Gioca ancora';
   $('#fine-errori').innerHTML = errori.length
@@ -385,7 +389,7 @@ document.addEventListener('keydown', (e) => {
 $('#gioca').addEventListener('click', () => nuovaPartita(sfida ? 'sfida' : 'libera'));
 $('#gioca-giorno').addEventListener('click', () => nuovaPartita('giorno'));
 $('#rigioca').addEventListener('click', () => nuovaPartita());
-$('#condividi').addEventListener('click', () => condividi({ titolo: 'Notte di spoglio', testo: testoCondivisione(stato), punti: stato.punti, seme, bottone: $('#condividi') }));
+$('#condividi').addEventListener('click', () => condividi({ titolo: 'Notte di spoglio', testo: `${testoCondivisione(stato)}\n${striscia(storia)}\n`, punti: stato.punti, seme, bottone: $('#condividi') }));
 pulsanteSuono($('#suono'));
 
 // Solo per le prove automatiche (#prova nell'indirizzo)

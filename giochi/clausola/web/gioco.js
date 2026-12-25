@@ -5,7 +5,7 @@ import { CLAUSOLE, CONTRATTI, LIVELLI, QUANTI, QUADRANTE, ERRORE, TIPI, MEDAGLIE
   medaglieGuadagnate, testoCondivisione } from '../src/regole.js';
 import { NORME } from '../src/clausole.js';
 import { classificaFine, inTesta } from '../../comune/classifica.js';
-import { semeDelGiorno, semeNuovo, preparaApertura, chiudiPartita, condividi, annuncioGrande, coriandoli, suona, pulsanteSuono } from '../../comune/premi.js';
+import { semeDelGiorno, semeNuovo, preparaApertura, chiudiPartita, condividi, annuncioGrande, coriandoli, suona, pulsanteSuono, striscia } from '../../comune/premi.js';
 
 const $ = (s) => document.querySelector(s);
 const meno = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -14,10 +14,12 @@ const GIOCO = 'clausola';
 const ZOOM = 2.1;
 
 const palco = $('.palco-cl'), zona = $('#cl-zona'), foglio = $('#cl-foglio'), lente = $('#cl-lente'), copia = $('#cl-copia'), polpo = $('.testata-cl .logo-polpo');
-let modo = 'libera', seme = '', partita = null, stato = nuovoStato(), mosse = [], sfuggite = [];
+let modo = 'libera', seme = '', partita = null, stato = nuovoStato(), mosse = [], sfuggite = [], storia = [], prese = [];
+// la raccolta: le clausole scorrette cerchiate in tutte le partite (il numero è il posto della clausola nell'elenco)
+const RACCOLTA = { totale: CLAUSOLE.filter((x) => x.esito).length, cosa: 'clausole scorrette trovate', valide: CLAUSOLE.map((x, i) => (x.esito ? i : -1)).filter((i) => i >= 0) };
 let gioca = false, pausa = false, passato = 0, durata = 1, ultimoGiro = 0, giro = 0, sotto = 0, avviso = false;
 let cx = 0, cy = 0; // il punto del foglio al centro della lente
-const sfida = preparaApertura({ gioco: GIOCO, catalogo: MEDAGLIE, el: $('#premi'), bottone: $('#gioca') });
+const sfida = preparaApertura({ gioco: GIOCO, catalogo: MEDAGLIE, el: $('#premi'), bottone: $('#gioca'), raccolta: RACCOLTA });
 inTesta(GIOCO, $('#in-testa'));
 
 const contratto = () => partita.contratti[stato.contratto];
@@ -27,7 +29,7 @@ function nuovaPartita(m = modo) {
   modo = m;
   seme = modo === 'sfida' && sfida?.seme ? sfida.seme : modo === 'giorno' ? semeDelGiorno() : semeNuovo();
   partita = preparaPartita(seme);
-  stato = nuovoStato(); mosse = []; sfuggite = [];
+  stato = nuovoStato(); mosse = []; sfuggite = []; storia = []; prese = [];
   $('#apertura').hidden = true; $('#fine').hidden = true;
   apriContratto();
 }
@@ -193,7 +195,8 @@ function chiudi(scaduto, quando = tempo()) {
   const c = contratto(), T = CONTRATTI[c.tipo];
   let r; [stato, r] = firma(stato, partita, quando);
   mosse[mosse.length - 1].push(['f', quando]);
-  for (const x of r.esiti) if (x.esito === 'sfuggita') sfuggite.push(x.i);
+  for (const x of r.esiti) { if (x.esito === 'sfuggita') sfuggite.push(x.i); else if (x.esito === 'presa') prese.push(x.i); }
+  storia.push(r.pulito ? true : r.sfuggite ? false : 'quasi'); // un quadratino per contratto, da condividere
   barra(c.livello);
   $('#cl-tavolo').hidden = true; $('#cl-resoconto').hidden = false;
   $('#r-titolo').textContent = r.pulito ? 'Contratto pulito!' : scaduto ? 'Firmato. Ha deciso la penna.' : r.sfuggite ? 'Firmato, ma qualcosa ti è sfuggito' : 'Firmato, con qualche cerchio di troppo';
@@ -228,7 +231,7 @@ function fine() {
   $('#fine-punti').textContent = stato.punti;
   $('#fine-dettaglio').textContent = `${stato.prese} trappole prese su ${stato.prese + stato.sfuggite} · ${stato.puliti} ${stato.puliti === 1 ? 'contratto pulito' : 'contratti puliti'} su ${QUANTI} · ${stato.falsi} ${stato.falsi === 1 ? 'falso allarme' : 'falsi allarmi'} · serie migliore ${stato.migliore}`;
   chiudiPartita({ gioco: GIOCO, punti: stato.punti, delGiorno: modo === 'giorno', sfida: modo === 'sfida' ? sfida : null, catalogo: MEDAGLIE,
-    guadagnate: medaglieGuadagnate(stato), soglie: TITOLI, el: $('#fine-premi'), palco });
+    guadagnate: medaglieGuadagnate(stato), soglie: TITOLI, el: $('#fine-premi'), palco, raccolta: { ...RACCOLTA, ids: prese } });
   classificaFine({ gioco: GIOCO, el: $('#fine-classifica'), seme, delGiorno: modo === 'giorno', partita: { mosse } });
   $('#rigioca').textContent = modo === 'sfida' ? 'Riprova la sfida' : modo === 'giorno' ? 'Riprova la sfida del giorno' : 'Gioca ancora';
   $('#fine-errori').innerHTML = sfuggite.length
@@ -267,7 +270,7 @@ document.addEventListener('keydown', (e) => {
 $('#gioca').addEventListener('click', () => nuovaPartita(sfida ? 'sfida' : 'libera'));
 $('#gioca-giorno').addEventListener('click', () => nuovaPartita('giorno'));
 $('#rigioca').addEventListener('click', () => nuovaPartita());
-$('#condividi').addEventListener('click', () => condividi({ titolo: 'Scritto in piccolo', testo: testoCondivisione(stato), punti: stato.punti, seme, bottone: $('#condividi') }));
+$('#condividi').addEventListener('click', () => condividi({ titolo: 'Scritto in piccolo', testo: `${testoCondivisione(stato)}\n${striscia(storia)}\n`, punti: stato.punti, seme, bottone: $('#condividi') }));
 pulsanteSuono($('#suono'));
 
 if (location.hash === '#prova') {

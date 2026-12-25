@@ -190,3 +190,15 @@ test('le prove di oggi: tre giochi diversi al giorno, tutti a turno, e la serie 
   assert.deepEqual(prossimoTitolo(120, [[0, 'A'], [100, 'B'], [300, 'C']]), { nome: 'C', mancano: 180 });
   assert.equal(prossimoTitolo(300, [[0, 'A'], [100, 'B'], [300, 'C']]), null);
 });
+
+test('la raccolta: si riempie di partita in partita, conta solo quello che esiste ancora', async () => {
+  const { rigaRaccolta } = await import('../premi.js');
+  const m = new Map(), deposito = { getItem: (k) => m.get(k) ?? null, setItem: (k, v) => m.set(k, v) };
+  const a = archivio('prova-raccolta', deposito);
+  assert.deepEqual(a.raccogli(['a', 'b', 'a']), { nuove: 2, prese: 2 });
+  assert.deepEqual(a.raccogli(['b', 'c']), { nuove: 1, prese: 3 });
+  assert.deepEqual(a.raccogli([]), { nuove: 0, prese: 3 });
+  assert.deepEqual(a.leggi().raccolta, ['a', 'b', 'c']);
+  assert.match(rigaRaccolta({ prese: 3, totale: 10, cosa: 'messaggi riconosciuti', nuove: 1 }), /3 su 10 messaggi riconosciuti\..*\+1/);
+  assert.match(rigaRaccolta({ prese: 12, totale: 10, cosa: 'cose' }), /10 su 10 cose\. Raccolta completa!/);
+});
