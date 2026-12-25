@@ -264,8 +264,11 @@ def oggi():
         const t = o.totale(o.daBrowser(localStorage).record);
         if (!t.giocati) return;
         aggiungi('Palio: ' + t.punti.toLocaleString('it-IT') + ' punti', 'giochi/palio/');
-        const p = o.prossima(t, localStorage.getItem('polpo-ottiadi-ultimo'));
-        if (p) aggiungi('Prossima prova: ' + p.nome, 'giochi/' + p.id + '/');
+        // le tre prove di oggi: se ne manca una si va lì, altrimenti alla prossima prova del Palio
+        const cosa = o.daBrowser(localStorage), giro = o.statoGiro(cosa.giornate, oggi);
+        const p = giro.prossima || o.prossima(t, localStorage.getItem('polpo-ottiadi-ultimo'));
+        if (giro.prossima) aggiungi('Prove di oggi: ' + giro.fatte + ' su ' + giro.quante + ', manca ' + p.nome, 'giochi/' + p.id + '/');
+        else if (p) aggiungi((giro.completo ? 'Prove di oggi fatte. ' : '') + 'Prossima prova: ' + p.nome, 'giochi/' + p.id + '/');
       }}).catch(() => {{ /* niente */ }});
     }})();
     </script>

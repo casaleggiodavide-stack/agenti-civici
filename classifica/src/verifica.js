@@ -70,10 +70,14 @@ function truffa({ risposte }, seme) {
   return s.punti;
 }
 
-function carrello({ negozi }) {
-  if (!Array.isArray(negozi) || negozi.length !== NEGOZI.length) no('servono tutti e tre i negozi');
+function carrello({ negozi }, seme) {
+  if (!Array.isArray(negozi) || negozi.length !== C.NEGOZI_PER_PARTITA) no('servono tutti e tre i negozi');
+  // un negozio per livello, in ordine; con un seme devono essere proprio quelli della partita
+  const attesi = seme ? C.scegliNegozi(NEGOZI, caso(`${seme}-carrello-negozi`)) : null;
   return negozi.reduce((tot, x, k) => {
-    const n = NEGOZI[k], ids = new Set(n.elementi.map((e) => e.id));
+    const n = NEGOZI.find((y) => y.id === x.negozio);
+    if (!n || n.livello !== k + 1 || (attesi && attesi[k].id !== n.id)) no('negozio non valido');
+    const ids = new Set(n.elementi.map((e) => e.id));
     const tipo = (id) => n.elementi.find((e) => e.id === id);
     const lista = (a) => (Array.isArray(a) ? [...new Set(a)] : no('elenco non valido'));
     const trovati = lista(x.trovati), falsi = lista(x.falsi);
@@ -97,7 +101,7 @@ export function punteggio(gioco, partita, seme) {
   if (!partita || typeof partita !== 'object') no('partita mancante');
   if (gioco === 'differenzia') return differenzia(partita);
   if (gioco === 'truffa') return truffa(partita, seme);
-  if (gioco === 'carrello') return carrello(partita);
+  if (gioco === 'carrello') return carrello(partita, seme);
   // i giochi nuovi ricalcolano da sé: un loro errore vuol dire mosse impossibili
   const altri = { 'indovina-comune': indovinaComune, labirinto, 'piu-o-meno': piuOMeno, sindaco, 'sportello-aperto': sportelloAperto, clausola, scadenze, 'cento-euro': centoEuro, 'grafico-bugiardo': graficoBugiardo, allerta, controcorrente, spoglio, contatore };
   if (altri[gioco]) {

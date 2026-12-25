@@ -4,7 +4,7 @@
 //   - piccole sorprese: coriandoli, suoni brevi (spegnibili), annunci
 // Niente server e niente dati personali: record e medaglie restano nel browser; il link di sfida contiene
 // solo i punti da battere e il seme della partita.
-import { voto, totale, daBrowser, medaglia, prossima, GIOCHI, SOLO_PRIMO_INVIO } from './ottiadi.js';
+import { voto, totale, daBrowser, medaglia, prossima, GIOCHI, SOLO_PRIMO_INVIO, statoGiro, filaDelGiro } from './ottiadi.js';
 
 /** Generatore pseudocasuale ripetibile (mulberry32) a partire da una parola. */
 export function caso(seme) {
@@ -47,6 +47,12 @@ export function titolo(punti, soglie) {
   let t = soglie[0][1];
   for (const [min, nome] of soglie) if (punti >= min) t = nome;
   return t;
+}
+
+/** Il titolo dopo quello raggiunto: { nome, mancano }, o null se è già l'ultimo. */
+export function prossimoTitolo(punti, soglie) {
+  const dopo = soglie.find(([min]) => min > punti);
+  return dopo ? { nome: dopo[1], mancano: dopo[0] - punti } : null;
 }
 
 // ---------------------------------------------------------------- record e medaglie (solo nel browser)
@@ -123,6 +129,8 @@ let audio = null, muto = (() => { try { return localStorage.getItem('polpo-suono
 /** Suoni brevi fatti al volo (niente file): «si», «no», «serie», «premio». */
 export function suona(tipo) {
   if (muto || typeof window === 'undefined') return;
+  // sul telefono l'errore e il premio si sentono anche nelle dita (dove il browser lo permette)
+  try { const v = { no: 45, premio: [25, 40, 25, 40, 60], serie: 20 }[tipo]; if (v && navigator.vibrate) navigator.vibrate(v); } catch { /* niente vibrazione */ }
   try {
     audio = audio || new (window.AudioContext || window.webkitAudioContext)();
     const note = { si: [660, 880], no: [220, 170], serie: [523, 659, 784], premio: [523, 659, 784, 1047] }[tipo] || [440];
@@ -155,9 +163,10 @@ export function annuncioGrande(contenitore, testo) {
 }
 
 /** Il riquadro finale con titolo, record, medaglie nuove e sfida. */
-export function riquadroFine({ titoloOttenuto, record, nuovoRecord, medaglieNuove, catalogo, sfida, punti, mancano, fila = 1, migliorOggi = null }) {
+export function riquadroFine({ titoloOttenuto, record, nuovoRecord, medaglieNuove, catalogo, sfida, punti, mancano, fila = 1, migliorOggi = null, prossimo = null }) {
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const righe = [`<p class="titolo-polpo">${esc(titoloOttenuto)}</p>`];
+  if (prossimo) righe.push(`<p class="vicino">Ancora <b>${prossimo.mancano.toLocaleString('it-IT')}</b> ${prossimo.mancano === 1 ? 'punto' : 'punti'} per il titolo «${esc(prossimo.nome)}».</p>`);
   if (sfida) righe.push(punti > sfida.punti ? `<p class="sfida-esito si">Sfida vinta: hai superato ${sfida.punti} punti!</p>` : `<p class="sfida-esito no">Sfida persa: ne servivano ${sfida.punti}. Riprova la stessa partita.</p>`);
   if (nuovoRecord) righe.push('<p class="sfida-esito si">Nuovo record personale!</p>');
   else if (mancano > 0) righe.push(`<p class="vicino">Ti mancavano ${mancano} punti per il tuo record (${record}).</p>`);
@@ -196,12 +205,51 @@ export function preparaApertura({ gioco, catalogo, el, bottone }) {
   if (x.giorno?.data === oggi) info.push(`oggi nella sfida del giorno: <b>${x.giorno.record}</b>`);
   if (x.fila > 1 && (x.ultimo === oggi || x.ultimo === giornoPrima(oggi))) info.push(`🔥 ${x.fila} giorni di fila`);
   if (info.length) righe.push(`<p class="vicino">${info.join(' · ')}</p>`);
+  if (x.partite) righe.push(setteGiorni(x, oggi));
   righe.push(`<details class="medaglie"><summary>Medaglie: ${prese.filter((m) => catalogo[m]).length} su ${Object.keys(catalogo).length}</summary><ul>${elencoMedaglie(catalogo, prese)}</ul></details>`);
-  const t = totale(daBrowser(memoria()).record), p = !sfida && GIOCHI.some((g) => g.id === gioco) ? passaggio(gioco, t) : null;
+  const cosa = daBrowser(memoria()), t = totale(cosa.record), giro = statoGiro(cosa.giornate, oggi);
+  const p = !sfida && GIOCHI.some((g) => g.id === gioco) ? passaggio(gioco, t, giro) : null;
+  const qui = giro.prove.find((g) => g.id === gioco);
+  const scatola = el ? (el.closest('.velo-box') || el.parentElement) : null, scelta = bottone?.closest('.scelta-partita') || bottone;
+  if (!sfida && qui && !qui.fatta && el && scelta) { // oggi questo gioco è una delle tre prove: la sfida del giorno passa davanti
+    const invito = document.createElement('p');
+    invito.className = 'invito-giro';
+    invito.innerHTML = `<b>Oggi è una delle tre prove del Palio.</b> Vale la sfida del giorno, la stessa partita per tutti${giro.fatte ? `: ne hai già ${giro.fatte === 1 ? 'fatta una' : `fatte ${giro.fatte}`}` : ''}.`;
+    scelta.before(invito);
+    const g = document.getElementById('gioca-giorno');
+    if (g && bottone) { g.classList.add('btn-primario'); bottone.classList.remove('btn-primario'); g.textContent = 'Gioca la prova di oggi'; bottone.textContent = 'Partita libera'; scelta.prepend(g); }
+  }
+  // chi ha già giocato trova subito i pulsanti: le regole restano a un tocco
+  const regole = scatola?.querySelector(':scope > ol');
+  if (regole && (x.partite || 0) >= 2 && !scatola.querySelector('.regole-ripasso')) {
+    const d = document.createElement('details');
+    d.className = 'regole-ripasso';
+    d.innerHTML = '<summary>Come si gioca</summary>';
+    regole.before(d); d.append(regole);
+  }
   if (p) righe.push(`<p class="vicino">Palio del Polpo: ${t.giocati} ${t.giocati === 1 ? 'gioco' : 'giochi'} su ${t.quanti}. Non ti va questo? <a href="${p.href}">${esc(p.testo)}</a></p>`);
   if (el) el.innerHTML = righe.join('');
-  mostraPassaggio(gioco, t);
+  mostraPassaggio(gioco, t, giro);
   return sfida;
+}
+
+const GIORNI_BREVI = ['D', 'L', 'M', 'M', 'G', 'V', 'S'];
+/** La sfida del giorno negli ultimi sette giorni: un pallino pieno per ogni giorno giocato, oggi per ultimo. */
+export function setteGiorni(x, oggi) {
+  const fatti = new Set([...Object.keys(x.giorni || {}), ...(x.giorno?.data ? [x.giorno.data] : [])]);
+  const giorni = [];
+  for (let d = oggi, k = 0; k < 7; k++, d = giornoPrima(d)) giorni.unshift(d);
+  const quanti = giorni.filter((d) => fatti.has(d)).length;
+  const pallini = giorni.map((d) => `<i class="${fatti.has(d) ? 'fatto' : ''}${d === oggi ? ' oggi' : ''}">${GIORNI_BREVI[new Date(`${d}T12:00:00Z`).getUTCDay()]}</i>`).join('');
+  return `<p class="sette-giorni" role="img" aria-label="Sfida del giorno negli ultimi sette giorni: ${quanti} su 7${fatti.has(oggi) ? '' : ', oggi non ancora'}">${pallini}<span>${fatti.has(oggi) ? 'oggi fatta' : 'oggi ti aspetta'}</span></p>`;
+}
+
+/** Le prove di oggi in una riga: le tre prove, quelle fatte, la serie. prefisso: il percorso verso giochi/. */
+export function rigaGiro(giro, fila, prefisso = '../', appenaChiuso = false) {
+  const prove = giro.prove.map((g) => `<a class="${g.fatta ? 'fatta' : ''}" href="${prefisso}${g.id}/">${g.fatta ? '✓' : '○'} ${esc(g.nome)}</a>`).join('');
+  const serie = fila > 1 ? ` · 🔥 ${fila}${fila >= 21 ? '+' : ''} giorni di fila` : '';
+  const testa = giro.completo ? `${appenaChiuso ? 'Le tre prove di oggi: fatte!' : 'Le tre prove di oggi: fatte'}${serie}. Domani ce ne sono altre tre.` : `Le prove di oggi: ${giro.fatte} su ${giro.quante}${serie}`;
+  return `<div class="giro-oggi${giro.completo ? ' chiuso' : ''}"><b>${testa}</b><span class="giro-prove">${prove}</span></div>`;
 }
 
 const ULTIMO = 'polpo-ottiadi-ultimo';
@@ -209,16 +257,18 @@ const ULTIMO = 'polpo-ottiadi-ultimo';
 export function ultimoGioco() { try { return memoria()?.getItem(ULTIMO) || null; } catch { return null; } }
 
 /** Dove porta «Prossimo gioco» da questo gioco: testo e indirizzo. */
-export function passaggio(gioco, t) {
+export function passaggio(gioco, t, giro = null) {
+  const delGiro = giro && !giro.completo ? giro.prove.find((g) => !g.fatta && g.id !== gioco) : null;
+  if (delGiro) return { testo: `Prova di oggi: ${delGiro.nome}`, href: `../${delGiro.id}/` };
   const p = prossima(t, gioco);
   if (p) return { testo: `${p.giocato ? 'Migliora' : 'Prossimo gioco'}: ${p.nome}`, href: `../${p.id}/` };
   return { testo: 'Hai finito: la classifica generale', href: '../palio/' };
 }
 
 /** Il pulsante per passare al gioco successivo, accanto a «Gioca ancora»; in apertura, il modo di saltare questo. */
-function mostraPassaggio(gioco, t) {
+function mostraPassaggio(gioco, t, giro = null) {
   if (typeof document === 'undefined' || !GIOCHI.some((g) => g.id === gioco)) return;
-  const { testo, href } = passaggio(gioco, t);
+  const { testo, href } = passaggio(gioco, t, giro);
   let b = document.getElementById('prossimo-gioco');
   if (!b) {
     const vicino = document.getElementById('condividi');
@@ -237,7 +287,7 @@ export function rigaOttiadi(gioco, punti, prima, adesso) {
   if (!GIOCHI.some((g) => g.id === gioco)) return '';
   const v = voto(gioco, punti), guadagnati = adesso.punti - prima.punti, m = medaglia(v);
   const gara = adesso.completo && !prima.completo ? `<b>Giro completo!</b> Hai provato tutti e ${adesso.quanti} i giochi: ` : '';
-  return `<p class="riga-ottiadi">Palio del Polpo: questa partita vale <b>${v}</b> su 100${m ? ` (${m.nome.toLowerCase()})` : ''}. ${gara}${gara ? 'il' : 'Il'} tuo totale è <b>${migliaia(adesso.punti)}</b> su ${migliaia(adesso.massimo)}${guadagnati > 0 ? `, <b>+${guadagnati}</b> con questa` : ''}. <a href="../ottiadi/">Vedi la classifica generale</a></p>`;
+  return `<p class="riga-ottiadi">Palio del Polpo: questa partita vale <b>${v}</b> su 100${m ? ` (${m.nome.toLowerCase()})` : ''}. ${gara}${gara ? 'il' : 'Il'} tuo totale è <b>${migliaia(adesso.punti)}</b> su ${migliaia(adesso.massimo)}${guadagnati > 0 ? `, <b>+${guadagnati}</b> con questa` : ''}. <a href="../palio/">Vedi la classifica generale</a></p>`;
 }
 
 /**
@@ -245,20 +295,28 @@ export function rigaOttiadi(gioco, punti, prima, adesso) {
  * Restituisce { record, nuovoRecord, medaglieNuove }.
  */
 export function chiudiPartita({ gioco, punti, delGiorno, sfida, catalogo, guadagnate, soglie, el, palco }) {
-  const a = archivio(gioco), prima = totale(daBrowser(memoria()).record);
-  const r = a.partita(punti, semeDelGiorno(), delGiorno);
+  const oggi = semeDelGiorno();
+  const a = archivio(gioco), cosaPrima = daBrowser(memoria()), prima = totale(cosaPrima.record), giroPrima = statoGiro(cosaPrima.giornate, oggi);
+  const r = a.partita(punti, oggi, delGiorno);
+  const cosa = daBrowser(memoria()), giro = statoGiro(cosa.giornate, oggi), giroChiuso = giro.completo && !giroPrima.completo;
+  const nelPalio = GIOCHI.some((g) => g.id === gioco);
   const medaglieNuove = a.medaglie(guadagnate.filter((m) => catalogo[m]));
   if (el) el.innerHTML = riquadroFine({ titoloOttenuto: titolo(punti, soglie), record: r.prima, nuovoRecord: r.nuovoRecord, medaglieNuove, catalogo, sfida, punti,
-    mancano: r.prima - punti, fila: r.fila, migliorOggi: delGiorno ? r.migliorOggi : null }) + rigaOttiadi(gioco, punti, prima, totale(daBrowser(memoria()).record));
+    mancano: r.prima - punti, fila: r.fila, migliorOggi: delGiorno ? r.migliorOggi : null, prossimo: prossimoTitolo(punti, soglie) })
+    + rigaOttiadi(gioco, punti, prima, totale(cosa.record))
+    + (nelPalio && (giro.fatte || delGiorno) ? rigaGiro(giro, filaDelGiro(cosa.giornate, oggi), '../', giroChiuso) : '');
   try { memoria()?.setItem(ULTIMO, gioco); } catch { /* niente */ }
-  mostraPassaggio(gioco, totale(daBrowser(memoria()).record));
+  mostraPassaggio(gioco, totale(cosa.record), giro);
   const vinta = sfida && punti > sfida.punti;
-  if (r.nuovoRecord || medaglieNuove.length || vinta) {
+  if (r.nuovoRecord || medaglieNuove.length || vinta || giroChiuso) {
     suona('premio');
     if (palco) { const b = palco.getBoundingClientRect(); coriandoli(b.left + b.width / 2, Math.max(80, b.top + 120), 46); }
   }
-  return { ...r, medaglieNuove };
+  return { ...r, medaglieNuove, giro, giroChiuso };
 }
+
+/** La partita in quadratini, da condividere senza svelare le risposte: verde giusto, rosso sbagliato, bianco saltato. */
+export const striscia = (esiti, massimo = 30) => (esiti || []).slice(0, massimo).map((e) => (e === true ? '🟩' : e === false ? '🟥' : '⬜')).join('');
 
 /** Condividi il risultato con il link di sfida (stessa partita, punti da battere). */
 export async function condividi({ titolo: t, testo, punti, seme, bottone }) {

@@ -6,13 +6,14 @@ import { apri } from '../server.js';
 import { scegliPartita } from '../../giochi/truffa/src/regole.js';
 import { MESSAGGI } from '../../giochi/truffa/src/messaggi.js';
 import { NEGOZI } from '../../giochi/carrello/src/negozi.js';
+import { scegliNegozi } from '../../giochi/carrello/src/regole.js';
 import RIFIUTI from '../../giochi/differenzia/src/rifiuti.js';
 import { caso } from '../../giochi/comune/premi.js';
 import { nome, codiceCasuale, CREATURE, AGGETTIVI } from '../../giochi/comune/nomi.js';
 
 const truffaPerfetta = (seme) => ({ risposte: scegliPartita(MESSAGGI, caso(`${seme}-truffa`)).map((m) => [m.truffa ? 't' : 'a', 1]) });
-const carrelloPerfetto = () => ({ negozi: NEGOZI.map((n) => ({
-  trovati: n.elementi.filter((e) => e.trappola && ['info', 'costo'].includes(e.tipo)).map((e) => e.id), falsi: [],
+const carrelloPerfetto = (seme = '2026-10-01') => ({ negozi: scegliNegozi(NEGOZI, caso(`${seme}-carrello-negozi`)).map((n) => ({
+  negozio: n.id, trovati: n.elementi.filter((e) => e.trappola && ['info', 'costo'].includes(e.tipo)).map((e) => e.id), falsi: [],
   caselle: Object.fromEntries(n.elementi.filter((e) => e.tipo === 'casella').map((e) => [e.id, false])), scelta: 'piccolo', resta: 20 })) });
 const giusti = (k) => ({ lanci: RIFIUTI.rifiuti.slice(0, k).map((r) => [r.id, r.contenitore, 0]) });
 
@@ -27,14 +28,16 @@ test('i nomi sono solo quelli inventati, con l\'accordo giusto', () => {
 
 test('il servizio rifà i conti: truffa, carrello, differenzia', () => {
   assert.equal(punteggio('truffa', truffaPerfetta('abc'), 'abc'), 15 * 15 + 13 * 5);
-  assert.equal(punteggio('carrello', carrelloPerfetto()), NEGOZI.reduce((t, n) => t + n.elementi.filter((e) => e.trappola).length * 10 + 10 + 20, 0));
+  assert.equal(punteggio('carrello', carrelloPerfetto()), 13 * 10 + 3 * (10 + 20), 'tredici trappole in ogni partita, quali che siano i negozi');
+  assert.throws(() => punteggio('carrello', carrelloPerfetto('2026-10-01'), '2026-10-05-altro'), /negozio/, 'con un seme i negozi devono essere quelli della partita');
+  assert.equal(punteggio('carrello', carrelloPerfetto('abc'), 'abc'), 220);
   assert.equal(punteggio('differenzia', giusti(5)), 10 + 10 + 10 + 10 + 20);
   // un trucco: la stessa partita della truffa con un altro seme non torna
   assert.throws(() => punteggio('truffa', truffaPerfetta('abc'), 'altro'));
   assert.throws(() => punteggio('differenzia', { lanci: [['non-esiste', 'carta', 0]] }));
   assert.throws(() => punteggio('differenzia', { lanci: RIFIUTI.rifiuti.slice(0, 10).map((r) => [r.id, r.contenitore, 1]) }), /oro/);
   assert.throws(() => punteggio('carrello', { negozi: [carrelloPerfetto().negozi[0]] }));
-  const furbo = carrelloPerfetto(); furbo.negozi[0].trovati.push('spedizione');
+  const furbo = carrelloPerfetto(); furbo.negozi[0].trovati.push(NEGOZI.find((n) => n.id === furbo.negozi[0].negozio).elementi.find((e) => e.tipo === 'info' && !e.trappola).id);
   assert.throws(() => punteggio('carrello', furbo), /trappola/);
 });
 
@@ -72,7 +75,7 @@ test('una sfida del giorno vecchia non entra nella classifica di oggi; si può u
   const g = nuovo();
   const [, r] = await chiama(g, 'POST', '/classifica/carrello', { giocatore: gioc(5), nome: [3, 3, 3], seme: '2026-10-01', giorno: true, partita: carrelloPerfetto() });
   assert.equal(r.delGiorno, false);
-  const [s, rifiuto] = await chiama(g, 'POST', '/classifica/carrello', { giocatore: gioc(5), nome: [3, 3, 3], seme: 'a', partita: carrelloPerfetto() });
+  const [s, rifiuto] = await chiama(g, 'POST', '/classifica/carrello', { giocatore: gioc(5), nome: [3, 3, 3], seme: 'a', partita: carrelloPerfetto('a') });
   assert.equal(s, 429, rifiuto.errore); // una partita alla volta
   await chiama(g, 'DELETE', `/classifica/giocatore/${gioc(5)}`);
   const [, dopo] = await chiama(g, 'GET', '/classifica/carrello');
@@ -116,7 +119,7 @@ test('il Palio: il totale si rifà dalle partite controllate, con settimana, reg
   const oggi = '2026-12-19';
   assert.equal((await manda(1, 'truffa', truffaPerfetta(oggi), oggi, true))[0], 200);
   ora = '2026-12-19T10:01:00Z';
-  assert.equal((await manda(1, 'carrello', carrelloPerfetto(), 'abc', false))[0], 200);
+  assert.equal((await manda(1, 'carrello', carrelloPerfetto('abc'), 'abc', false))[0], 200);
   let [s, r] = await chiama(g, 'GET', `/classifica/generale?giocatore=${gioc(1)}`);
   assert.equal(s, 200);
   assert.deepEqual(r.generale[0], { posizione: 1, nome: 'Seppia Saggia 1', regione: 'Puglia', punti: 200, giochi: 2 });

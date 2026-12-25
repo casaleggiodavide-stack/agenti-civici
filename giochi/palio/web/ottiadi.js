@@ -1,8 +1,8 @@
 // Il Palio del Polpo: la classifica generale. Legge i record che i giochi hanno lasciato nel browser,
 // accende le braccia del Polpo, tiene la classifica della compagnia e disegna l'attestato. Niente esce da qui,
 // tranne il cartellino che decidi tu di mandare.
-import { totale, daBrowser, prossima, edizione, settimana, voto, puntiPer, medaglia, cartellino, linkCompagnia, leggiCartellino, totaleDaVoti, classifica, testoCondivisione, GIOCHI, DISCIPLINE, SOLO_PRIMO_INVIO } from '../../comune/ottiadi.js';
-import { semeDelGiorno, coriandoli, ultimoGioco } from '../../comune/premi.js';
+import { totale, daBrowser, prossima, edizione, settimana, voto, puntiPer, medaglia, cartellino, linkCompagnia, leggiCartellino, totaleDaVoti, classifica, testoCondivisione, GIOCHI, DISCIPLINE, SOLO_PRIMO_INVIO, statoGiro, filaDelGiro } from '../../comune/ottiadi.js';
+import { semeDelGiorno, coriandoli, ultimoGioco, rigaGiro } from '../../comune/premi.js';
 import { profilo, cambiaNome, classificaOttiadi } from '../../comune/classifica.js';
 import { nome } from '../../comune/nomi.js';
 
@@ -39,6 +39,7 @@ function tuoi() {
     b.textContent = !io.giocati ? `Comincia: ${p.nome}` : p.giocato ? `Migliora: ${p.nome} (${p.voto} su 100)` : `Prossima prova: ${p.nome}`;
   } else b.hidden = true;
   $('#ot-attestato').hidden = !io.giocati;
+  { const oggi = semeDelGiorno(); $('#ot-giro').innerHTML = rigaGiro(statoGiro(giornate, oggi), filaDelGiro(giornate, oggi), '../'); }
   conta($('#ot-punti'), io.punti);
 
   io.discipline.forEach((d, k) => {

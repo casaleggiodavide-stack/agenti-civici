@@ -2,7 +2,7 @@
 // trappole: tocca quelle che vedi, togli le caselle già spuntate, rifiuta l'abbonamento. Alla cassa
 // compaiono i costi nascosti. Poi il conto e i casi veri sanzionati dall'Antitrust.
 import { NEGOZI, CASI, NORME } from '../src/negozi.js';
-import { secondiPer, nuovoNegozio, tocca, conto, esiti, punti, trappole, testoCondivisione, stelle, perfetto, disponi, evitabile, PREMIO_PERFETTO, MEDAGLIE, medaglieGuadagnate, TITOLI } from '../src/regole.js';
+import { scegliNegozi, secondiPer, nuovoNegozio, tocca, conto, esiti, punti, trappole, testoCondivisione, stelle, perfetto, disponi, evitabile, PREMIO_PERFETTO, MEDAGLIE, medaglieGuadagnate, TITOLI } from '../src/regole.js';
 import { classificaFine, inTesta } from '../../comune/classifica.js';
 import { caso, semeDelGiorno, semeNuovo, preparaApertura, chiudiPartita, condividi, annuncioGrande, coriandoli, suona, pulsanteSuono } from '../../comune/premi.js';
 
@@ -13,7 +13,7 @@ const meno = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 let k = 0, n = null, s = null, passo = 'prodotto', fineTempo = 0, orologio = 0, totale = { punti: 0, viste: 0, trappole: 0, inPiu: 0, abbonamenti: 0 };
 const pagina = $('#pagina'), polpo = $('.tavolo .logo-polpo'), palco = $('.palco-truffa');
-let modo = 'libera', seme = '', rng = Math.random, risultati = [], tuttiVisti = false, mosse = [];
+let modo = 'libera', seme = '', rng = Math.random, risultati = [], tuttiVisti = false, mosse = [], scelti = [];
 const sfida = preparaApertura({ gioco: 'carrello', catalogo: MEDAGLIE, el: $('#premi'), bottone: $('#gioca') });
 inTesta('carrello', $('#in-testa'));
 const STELLE = (n) => '★'.repeat(n) + '☆'.repeat(3 - n);
@@ -22,6 +22,7 @@ function nuovaPartita(m = modo) {
   modo = m;
   seme = modo === 'sfida' && sfida?.seme ? sfida.seme : modo === 'giorno' ? semeDelGiorno() : semeNuovo();
   rng = caso(`${seme}-carrello`);
+  scelti = scegliNegozi(NEGOZI, caso(`${seme}-carrello-negozi`)); // un negozio per livello: ogni partita ne trova tre diversi
   risultati = []; mosse = [];
   k = 0; totale = { punti: 0, viste: 0, trappole: 0, inPiu: 0, abbonamenti: 0 };
   $('#apertura').hidden = true; $('#fine').hidden = true; $('#esito-negozio').hidden = true; $('.tavolo').hidden = false;
@@ -30,14 +31,14 @@ function nuovaPartita(m = modo) {
 }
 
 function apriNegozio() {
-  n = disponi(NEGOZI[k], rng); s = nuovoNegozio(n); passo = 'prodotto'; tuttiVisti = false;
+  n = disponi(scelti[k], rng); s = nuovoNegozio(n); passo = 'prodotto'; tuttiVisti = false;
   fineTempo = performance.now() + secondiPer(k) * 1000 * (meno ? 1.5 : 1);
   $('#esito-negozio').hidden = true; $('.tavolo').hidden = false;
   disegna();
   cancelAnimationFrame(orologio);
   orologio = requestAnimationFrame(batti);
   annuncia(`${n.nome}: compra «${n.regalo}» senza cadere nelle trappole. ${secondiPer(k)} secondi.`);
-  annuncioGrande(palco, `Negozio ${k + 1} di ${NEGOZI.length}: ${n.nome}`);
+  annuncioGrande(palco, `Negozio ${k + 1} di ${scelti.length}: ${n.nome}`);
 }
 
 /** Quando hai visto o evitato tutte le trappole che si vedono già sulla pagina del prodotto. */
@@ -96,7 +97,7 @@ function elemento(e) {
 }
 
 function disegna() {
-  $('#negozio-n').textContent = `${k + 1} / ${NEGOZI.length}`;
+  $('#negozio-n').textContent = `${k + 1} / ${scelti.length}`;
   $('#punti').textContent = totale.punti;
   const el = n.elementi;
   const c = conto(n, s);
@@ -138,7 +139,7 @@ function paga(scaduto = false) {
   const p = punti(n, s, scaduto ? 0 : resta);
   const viste = lista.filter((x) => x.esito === 'evitata' || x.esito === 'scoperta').length;
   totale.punti += p; totale.viste += viste; totale.trappole += lista.length; totale.inPiu += c.inPiu; totale.abbonamenti += c.abbonamento;
-  mosse.push({ trovati: s.trovati, falsi: s.falsi, caselle: s.caselle, scelta: s.scelta, resta: scaduto ? 0 : resta });
+  mosse.push({ negozio: n.id, trovati: s.trovati, falsi: s.falsi, caselle: s.caselle, scelta: s.scelta, resta: scaduto ? 0 : resta });
   const st = stelle(n, s);
   risultati.push({ stelle: st, inPiu: evitabile(n, s), abbonamento: c.abbonamento, falsi: s.falsi.length, restaFrazione: scaduto ? 0 : resta / secondiPer(k) });
   $('#punti').textContent = totale.punti;
@@ -156,7 +157,7 @@ function paga(scaduto = false) {
     return `<li data-esito="${esito}"><span class="segno" aria-hidden="true">${icona[esito]}</span><div><b>${esc(e.testo)}</b> · ${parola[esito]}<br>${esc(e.spiega)}
       <br><small>Caso vero: ${esc(caso.impresa)}, ${euro(caso.euro).replace(',00 €', ' €')} di multa (${caso.anno}) per ${esc(caso.pratica)}. <a href="${esc(caso.url)}" target="_blank" rel="noopener">La decisione</a> · <a href="${esc(norma.url)}" target="_blank" rel="noopener">La norma</a></small></div></li>`;
   }).join('');
-  $('#prossimo').textContent = k < NEGOZI.length - 1 ? 'Prossimo negozio' : 'Vedi il risultato';
+  $('#prossimo').textContent = k < scelti.length - 1 ? 'Prossimo negozio' : 'Vedi il risultato';
   $('.tavolo').hidden = true;
   $('#esito-negozio').hidden = false;
   $('#esito-negozio').scrollIntoView({ block: 'start', behavior: meno ? 'auto' : 'smooth' });
@@ -166,7 +167,7 @@ function paga(scaduto = false) {
 function fine() {
   $('#esito-negozio').hidden = true; $('.tavolo').hidden = true;
   $('#fine-punti').textContent = totale.punti;
-  $('#fine-dettaglio').textContent = `Trappole scoperte o evitate: ${totale.viste} su ${totale.trappole} · ${risultati.map((r, i) => `${NEGOZI[i].nome} ${STELLE(r.stelle)}`).join(' · ')}`;
+  $('#fine-dettaglio').textContent = `Trappole scoperte o evitate: ${totale.viste} su ${totale.trappole} · ${risultati.map((r, i) => `${scelti[i].nome} ${STELLE(r.stelle)}`).join(' · ')}`;
   $('#fine-conto').textContent = totale.inPiu > 0 || totale.abbonamenti > 0
     ? `Nei tre negozi hai pagato ${euro(totale.inPiu)} in più per le trappole${totale.abbonamenti ? `, più ${euro(totale.abbonamenti)} l'anno di abbonamenti` : ''}.`
     : 'Non hai pagato un euro in più: sei pronto per il Black Friday.';
@@ -210,11 +211,11 @@ pagina.addEventListener('change', (ev) => {
   disegna();
   controllaTutte();
 });
-$('#prossimo').addEventListener('click', () => { k += 1; if (k < NEGOZI.length) apriNegozio(); else fine(); });
+$('#prossimo').addEventListener('click', () => { k += 1; if (k < scelti.length) apriNegozio(); else fine(); });
 $('#gioca').addEventListener('click', () => nuovaPartita(sfida ? 'sfida' : 'libera'));
 $('#gioca-giorno').addEventListener('click', () => nuovaPartita('giorno'));
 $('#rigioca').addEventListener('click', () => nuovaPartita());
-$('#condividi').addEventListener('click', () => condividi({ titolo: 'Il carrello del Black Friday', testo: testoCondivisione(totale.viste, totale.trappole, totale.inPiu), punti: totale.punti, seme, bottone: $('#condividi') }));
+$('#condividi').addEventListener('click', () => condividi({ titolo: 'Il carrello del Black Friday', testo: testoCondivisione(totale.viste, totale.trappole, totale.inPiu, risultati.map((r) => r.stelle)), punti: totale.punti, seme, bottone: $('#condividi') }));
 pulsanteSuono($('#suono'));
 
 if (location.hash === '#prova') window.carrelloProva = { negozio: () => n && n.id, stato: () => s && JSON.parse(JSON.stringify(s)), totale: () => ({ ...totale }), passo: () => passo, risultati: () => [...risultati], seme: () => seme };

@@ -142,6 +142,7 @@ def pagina():
       <p class="ot-titolo" id="ot-titolo">{esc(r['titoli'][0][1])}</p>
       <p class="ot-stato" id="ot-stato">Nessun gioco provato: i primi punti sono a pochi minuti da qui.</p>
       <div class="ot-azioni"><a class="btn btn-primario" id="ot-prossima" href="../contatore/">Comincia</a><button type="button" class="btn" id="ot-attestato" hidden>Scarica l'attestato</button></div>
+      <div id="ot-giro" aria-live="polite"></div>
       <noscript><p class="ot-stato">Per contare i punti serve JavaScript: i giochi sono comunque tutti qui sotto.</p></noscript>
     </div>
   </section>

@@ -190,6 +190,22 @@ CSS = '''
   .banner-sfida b { color: var(--forse); font-size: 1.15em; }
   .vicino { font-size: 14px !important; margin: 6px 0; }
   .vicino b { color: var(--inchiostro); }
+  .sette-giorni { display: flex; gap: 5px; align-items: center; margin: 8px 0 !important; }
+  .sette-giorni i { width: 24px; height: 24px; border-radius: 50%; border: 1.5px solid var(--riga); display: grid; place-items: center; font-style: normal; font-family: var(--cifre); font-size: 10px; color: var(--inchiostro-3); }
+  .sette-giorni i.fatto { background: var(--si); border-color: var(--si); color: var(--fondo); }
+  .sette-giorni i.oggi:not(.fatto) { border-color: var(--inchiostro); border-style: dashed; color: var(--inchiostro); }
+  .sette-giorni span { font-family: var(--cifre); font-size: 12px; color: var(--inchiostro-3); margin-left: 6px; }
+  .regole-ripasso { margin: 8px 0; }
+  .regole-ripasso summary { cursor: pointer; font-family: var(--cifre); font-size: 12.5px; letter-spacing: .04em; color: var(--inchiostro-2); }
+  .regole-ripasso ol { margin-top: 8px; }
+  .invito-giro { padding: 10px 14px; border: 1.5px solid var(--accento); border-radius: 8px; color: var(--inchiostro) !important; margin: 0 0 10px; }
+  .giro-oggi { margin: 12px 0; padding: 12px 14px; border: 1px solid var(--riga); border-radius: 8px; background: var(--carta); display: grid; gap: 8px; }
+  .giro-oggi.chiuso { border-color: var(--si); }
+  .giro-oggi > b { font-size: 15px; color: var(--inchiostro); }
+  .giro-prove { display: flex; flex-wrap: wrap; gap: 6px 8px; }
+  .giro-prove a { font-size: 14px; border: 1px solid var(--riga); border-radius: 999px; padding: 4px 12px; text-decoration: none; color: var(--inchiostro); }
+  .giro-prove a:hover { border-color: var(--accento); }
+  .giro-prove a.fatta { color: var(--si); border-color: var(--si); }
   .titolo-polpo { font-family: var(--titoli); font-size: clamp(22px, 3.4vw, 30px); color: var(--inchiostro) !important; margin: 6px 0 4px; line-height: 1.1; }
   .sfida-esito { font-weight: 700; margin: 4px 0; }
   .sfida-esito.si { color: var(--si) !important; }
@@ -424,7 +440,7 @@ def carrello():
       </div>
       <div class="velo" id="apertura"><div class="velo-box">
         <h2>Il carrello del Black Friday</h2>
-        <p>Devi comprare tre regali in tre negozi online. Ogni negozio nasconde le trappole che l'Antitrust ha davvero sanzionato negli ultimi anni.</p>
+        <p>Devi comprare tre regali in tre negozi online, ogni volta diversi: sono nove in tutto. Ogni negozio nasconde le trappole che l'Antitrust ha davvero sanzionato negli ultimi anni.</p>
         <ol>
           <li><b>Tocca le trappole</b> che vedi: sconti finti, conti alla rovescia, recensioni gonfiate. Attento: toccare un'informazione corretta costa punti.</li>
           <li><b>Togli le caselle già spuntate</b> e <b>rifiuta</b> l'abbonamento che ti offrono a tutti i costi.</li>
@@ -479,22 +495,27 @@ def ingresso():
     @media (max-width: 620px) {{ .invito-ottiadi {{ grid-template-columns: minmax(0, 1fr); }} }}
   </style>
   <a class="invito-ottiadi" href="palio/"><span><b>Il Palio del Polpo</b><span class="detto">Tu di braccia ne hai due, il Polpo otto: le altre sei si allenano. Otto discipline, una per braccio, e un punteggio solo per tutti i {len(GIOCHI)} giochi.</span></span><span class="totale-ottiadi"><span id="ottiadi-punti">0</span><small id="ottiadi-stato">punti su {f'{len(GIOCHI) * 100:,}'.replace(',', '.')}: comincia da qui</small></span></a>
+  <div id="giro-oggi" aria-live="polite"></div>
   <ul class="schede-giochi">{schede}</ul>
   <p class="nota" style="margin-top:22px">Giochi brevi per imparare cose che servono. Ogni giorno c'è una sfida nuova, uguale per tutti, e puoi sfidare un amico sulla stessa partita. Nessuna registrazione: record e medaglie restano nel tuo browser. La classifica condivisa è facoltativa e usa un nome inventato, senza dati personali (<a href="https://github.com/casaleggiodavide-stack/agenti-civici/blob/main/docs/classifica.md">come funziona</a>). Ogni regola ha la sua fonte.</p></main>'''
     return cornice('../', 'Gioca con il Polpo', 'I giochi del Polpo civico: imparare giocando la raccolta differenziata e i propri diritti.',
                    'Il Polpo civico · giochi', 'Gioca con il Polpo', 'Partite di pochi minuti per imparare cose che servono, con la fonte di ogni regola.', corpo,
                    script='''<script type="module">
   // il tuo record, il voto del Palio e il totale, letti dal browser (niente esce da qui)
-  import { totale, daBrowser } from './comune/ottiadi.js';
+  import { totale, daBrowser, statoGiro, filaDelGiro } from './comune/ottiadi.js';
+  import { rigaGiro, semeDelGiorno } from './comune/premi.js';
   let deposito = null; try { deposito = localStorage; } catch { /* niente */ }
-  const t = totale(daBrowser(deposito).record);
+  const cosa = daBrowser(deposito), t = totale(cosa.record), oggi = semeDelGiorno();
+  // le prove di oggi: tre, uguali per tutti, cambiano a mezzanotte
+  document.querySelector('#giro-oggi').innerHTML = rigaGiro(statoGiro(cosa.giornate, oggi), filaDelGiro(cosa.giornate, oggi), '')
+    + '<p class="nota" style="margin:-4px 0 18px">Tre prove al giorno, uguali per tutti, come le prove prima di un palio: in ognuna vale la sfida del giorno. Chi le fa tutti i giorni allunga la serie.</p>';
   for (const g of t.giochi) {
     const el = document.querySelector(`.record-gioco[data-gioco="${g.id}"]`);
     if (el && g.giocato) el.textContent = `Il tuo record: ${g.punti} · ${g.voto} su 100 al Palio${g.medaglia ? ` (${g.medaglia})` : ''}`;
   }
   if (t.giocati) {
     document.querySelector('#ottiadi-punti').textContent = t.punti.toLocaleString('it-IT', { useGrouping: 'always' });
-    document.querySelector('#ottiadi-stato').textContent = t.completo ? `${t.titolo}: giro completo` : `${t.titolo}: ${t.giocati} giochi su ${t.quanti}`;
+    document.querySelector('#ottiadi-stato').textContent = t.completo ? `${t.titolo}: li hai provati tutti` : `${t.titolo}: ${t.giocati} ${t.giocati === 1 ? 'gioco' : 'giochi'} su ${t.quanti}`;
   }
 </script>''')
 

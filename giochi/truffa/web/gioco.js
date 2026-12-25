@@ -4,7 +4,7 @@
 import { MESSAGGI, FONTI } from '../src/messaggi.js';
 import { scegliPartita, giusto, nuovoStato, segna, finita, testoCondivisione, SECONDI, VITE, bonusSerie, LIVELLI, MEDAGLIE, medaglieGuadagnate, TITOLI } from '../src/regole.js';
 import { classificaFine, inTesta } from '../../comune/classifica.js';
-import { caso, semeDelGiorno, semeNuovo, preparaApertura, chiudiPartita, condividi, annuncioGrande, coriandoli, suona, pulsanteSuono } from '../../comune/premi.js';
+import { caso, semeDelGiorno, semeNuovo, preparaApertura, chiudiPartita, condividi, annuncioGrande, coriandoli, suona, pulsanteSuono, striscia } from '../../comune/premi.js';
 import { analizza } from '../../../truffe/src/segnali.js';
 
 const $ = (s) => document.querySelector(s);
@@ -14,7 +14,7 @@ const CANALI = { sms: ['💬', 'SMS'], whatsapp: ['🟢', 'WhatsApp'], email: ['
 
 let partita = [], stato = nuovoStato(), corrente = null, inizio = 0, durata = 0, timer = 0, attesa = false, errori = [];
 const carta = $('#carta'), polpo = $('.tavolo .logo-polpo'), palco = $('.palco-truffa');
-let modo = 'libera', seme = '', mosse = [];
+let modo = 'libera', seme = '', mosse = [], esiti = [];
 const sfida = preparaApertura({ gioco: 'truffa', catalogo: MEDAGLIE, el: $('#premi'), bottone: $('#gioca') });
 inTesta('truffa', $('#in-testa'));
 
@@ -22,7 +22,7 @@ function nuovaPartita(m = modo) {
   modo = m;
   seme = modo === 'sfida' && sfida?.seme ? sfida.seme : modo === 'giorno' ? semeDelGiorno() : semeNuovo();
   partita = scegliPartita(MESSAGGI, caso(`${seme}-truffa`));
-  stato = nuovoStato(); errori = []; mosse = [];
+  stato = nuovoStato(); errori = []; mosse = []; esiti = [];
   $('#apertura').hidden = true; $('#fine').hidden = true; $('.tavolo').hidden = false;
   window.scrollTo({ top: $('.barra-gioco').getBoundingClientRect().top + window.scrollY - 6, behavior: 'auto' });
   mostra();
@@ -93,6 +93,7 @@ function rispondi(risposta) {
     festeggia(prima, ok, rimasto, m);
   }
   if (!ok) errori.push(m);
+  esiti.push(risposta === null ? null : ok);
   carta.className = `carta esce ${risposta === 'truffa' ? 'a-sinistra' : risposta === 'affidabile' ? 'a-destra' : 'ferma'}`;
   carta.querySelector('.carta-timbro').textContent = m.truffa ? 'TRUFFA' : 'AFFIDABILE';
   polpo.classList.remove('contento', 'triste');
@@ -184,7 +185,7 @@ document.addEventListener('keydown', (e) => {
 $('#gioca').addEventListener('click', () => nuovaPartita(sfida ? 'sfida' : 'libera'));
 $('#gioca-giorno').addEventListener('click', () => nuovaPartita('giorno'));
 $('#rigioca').addEventListener('click', () => nuovaPartita());
-$('#condividi').addEventListener('click', () => condividi({ titolo: 'Truffa o no?', testo: testoCondivisione(stato), punti: stato.punti, seme, bottone: $('#condividi') }));
+$('#condividi').addEventListener('click', () => condividi({ titolo: 'Truffa o no?', testo: `${testoCondivisione(stato)}\n${striscia(esiti)}\n`, punti: stato.punti, seme, bottone: $('#condividi') }));
 pulsanteSuono($('#suono'));
 
 if (location.hash === '#prova') window.truffaProva = { corrente: () => corrente && { id: corrente.id, truffa: corrente.truffa, livello: corrente.livello }, stato: () => ({ ...stato }), seme: () => seme, partita: () => partita.map((m) => m.id) };

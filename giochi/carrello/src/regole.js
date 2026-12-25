@@ -5,6 +5,12 @@ export const secondiPer = (k) => SECONDI[Math.min(k, SECONDI.length - 1)];
 
 export const trappole = (negozio) => negozio.elementi.filter((e) => e.trappola);
 
+export const NEGOZI_PER_PARTITA = 3;
+/** I negozi della partita: uno per livello, dal più facile; con lo stesso seme, gli stessi negozi. */
+export function scegliNegozi(negozi, caso = Math.random) {
+  return [1, 2, 3].map((l) => { const suoi = negozi.filter((n) => n.livello === l); return suoi[Math.floor(caso() * suoi.length)]; });
+}
+
 export function nuovoNegozio(negozio) {
   return { caselle: Object.fromEntries(negozio.elementi.filter((e) => e.tipo === 'casella').map((e) => [e.id, !!e.spuntata])), trovati: [], falsi: [], scelta: null };
 }
@@ -96,7 +102,7 @@ export function medaglieGuadagnate(negozi) {
 
 export const TITOLI = [[0, 'Cliente distratto'], [60, 'Cliente attento'], [130, 'Occhio al carrello'], [190, 'Difensore dei consumatori'], [220, 'Ispettore dell\'Antitrust']];
 
-export function testoCondivisione(viste, totali, inPiu) {
+export function testoCondivisione(viste, totali, inPiu, stelleNegozi = []) {
   const euro = inPiu.toLocaleString('it-IT', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-  return `Al Black Friday del Polpo civico ho scoperto ${viste} trappole su ${totali}${inPiu > 0 ? ` e ho pagato ${euro} € in più` : ' senza pagare un euro in più'}. Tu ci cadresti?`;
+  return `Al Black Friday del Polpo civico ho scoperto ${viste} trappole su ${totali}${inPiu > 0 ? ` e ho pagato ${euro} € in più` : ' senza pagare un euro in più'}. Tu ci cadresti?${stelleNegozi.length ? `\n${stelleNegozi.map((n) => '★'.repeat(n) + '☆'.repeat(3 - n)).join('  ')}\n` : ''}`;
 }

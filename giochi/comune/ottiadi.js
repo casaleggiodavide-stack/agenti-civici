@@ -150,6 +150,42 @@ export function settimana(giornate, lun) {
   return { da: lun, a: fine, punti: prove.reduce((n, p) => n + p.voto, 0), massimo: MASSIMO_SETTIMANA, discipline: prove.filter((p) => p.gioco).length, prove };
 }
 
+// ---------------------------------------------------------------- il giro di oggi
+
+/**
+ * Ogni giorno tre prove, uguali per tutti: bastano le loro sfide del giorno per chiudere il giro.
+ * L'ordine mescola le braccia; con sedici giochi e tre prove al giorno ogni gioco torna ogni cinque o sei giorni.
+ * Un gioco nuovo si aggiunge in fondo anche qui.
+ */
+export const GIRO = ['contatore', 'truffa', 'differenzia', 'scadenze', 'indovina-comune', 'spoglio', 'labirinto', 'carrello', 'controcorrente',
+  'piu-o-meno', 'cento-euro', 'sportello-aperto', 'clausola', 'sindaco', 'allerta', 'grafico-bugiardo'];
+export const PROVE_DEL_GIRO = 3;
+
+/** Le tre prove di AAAA-MM-GG. */
+export function giroDelGiorno(giorno) {
+  const n = Math.round((inMs(giorno) - inMs(PRIMA_EDIZIONE)) / GIORNO), q = GIRO.length;
+  const da = (((n * PROVE_DEL_GIRO) % q) + q) % q;
+  return Array.from({ length: PROVE_DEL_GIRO }, (_, k) => PER_ID[GIRO[(da + k) % q]]).map((g) => ({ id: g.id, nome: g.nome, braccio: g.braccio }));
+}
+
+/** A che punto è il giro di un giorno: giornate come in daBrowser, [{ gioco, giorno, punti }]. */
+export function statoGiro(giornate, giorno) {
+  const fatti = new Set((giornate || []).filter((x) => x.giorno === giorno).map((x) => x.gioco));
+  const prove = giroDelGiorno(giorno).map((g) => ({ ...g, fatta: fatti.has(g.id) }));
+  const fatte = prove.filter((g) => g.fatta).length;
+  return { giorno, prove, fatte, quante: prove.length, completo: fatte === prove.length, prossima: prove.find((g) => !g.fatta) || null };
+}
+
+/**
+ * I giri chiusi di fila fino a oggi. Se quello di oggi non è ancora chiuso la serie è quella fino a ieri:
+ * si spezza solo quando passa un giorno intero senza giro. Si conta sui giorni che il browser ricorda (tre settimane).
+ */
+export function filaDelGiro(giornate, giorno) {
+  let d = statoGiro(giornate, giorno).completo ? giorno : inGiorno(inMs(giorno) - GIORNO), n = 0;
+  while (n < 21 && statoGiro(giornate, d).completo) { n++; d = inGiorno(inMs(d) - GIORNO); }
+  return n;
+}
+
 // ---------------------------------------------------------------- quello che c'è nel browser
 
 /** Legge i record e le sfide del giorno salvati dai giochi (archivio di premi.js). */

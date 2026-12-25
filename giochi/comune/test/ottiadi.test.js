@@ -153,3 +153,40 @@ test('il passaggio: gioco nuovo, gioco da migliorare, niente più da fare', () =
   assert.equal(passaggio('spoglio', quasi).href, '../palio/', 'dal solo gioco da migliorare si va alla classifica');
   assert.equal(passaggio('truffa', totale(tutti((g) => g.soglie.at(-1)))).href, '../palio/');
 });
+
+test('le prove di oggi: tre giochi diversi al giorno, tutti a turno, e la serie dei giorni fatti', async () => {
+  const { GIRO, giroDelGiorno, statoGiro, filaDelGiro } = await import('../ottiadi.js');
+  const { rigaGiro, setteGiorni, prossimoTitolo, passaggio: passa } = await import('../premi.js');
+  assert.deepEqual([...GIRO].sort(), GIOCHI.map((g) => g.id).sort(), 'ogni gioco del Palio è nel giro, una volta');
+  const visti = new Map();
+  for (let k = 0; k < 16; k++) {
+    const giorno = new Date(Date.UTC(2026, 11, 20 + k, 12)).toISOString().slice(0, 10), tre = giroDelGiorno(giorno);
+    assert.equal(new Set(tre.map((g) => g.id)).size, 3, `${giorno}: tre prove diverse`);
+    for (const g of tre) visti.set(g.id, (visti.get(g.id) || 0) + 1);
+  }
+  assert.equal(visti.size, 16); assert.ok([...visti.values()].every((n) => n === 3), 'in sedici giorni ogni gioco torna tre volte');
+  assert.deepEqual(giroDelGiorno('2026-12-25'), giroDelGiorno('2026-12-25'), 'uguale per tutti');
+  assert.equal(giroDelGiorno('2026-12-01').length, 3, 'anche prima della prima edizione');
+
+  const oggi = '2026-12-25', ieri = '2026-12-24', laltro = '2026-12-23';
+  const fatte = (giorno, quante = 3) => giroDelGiorno(giorno).slice(0, quante).map((g) => ({ gioco: g.id, giorno, punti: 10 }));
+  let s = statoGiro([], oggi);
+  assert.equal(s.fatte, 0); assert.equal(s.prossima.id, giroDelGiorno(oggi)[0].id); assert.equal(filaDelGiro([], oggi), 0);
+  s = statoGiro(fatte(oggi, 2), oggi);
+  assert.equal(s.fatte, 2); assert.equal(s.completo, false); assert.equal(s.prossima.id, giroDelGiorno(oggi)[2].id);
+  assert.equal(statoGiro(fatte(oggi), oggi).completo, true);
+  assert.equal(filaDelGiro([...fatte(ieri), ...fatte(laltro)], oggi), 2, 'oggi non ancora fatto: la serie è quella fino a ieri');
+  assert.equal(filaDelGiro([...fatte(oggi), ...fatte(ieri), ...fatte(laltro)], oggi), 3);
+  assert.equal(filaDelGiro([...fatte(oggi), ...fatte(laltro)], oggi), 1, 'un giorno saltato spezza la serie');
+  assert.equal(filaDelGiro([...fatte(ieri, 2)], oggi), 0);
+
+  assert.match(rigaGiro(statoGiro(fatte(oggi, 1), oggi), 0), /Le prove di oggi: 1 su 3/);
+  assert.match(rigaGiro(statoGiro(fatte(oggi), oggi), 3, '../', true), /fatte!.*3 giorni di fila/);
+  const t = totale({});
+  assert.match(passa('nessuno', t, statoGiro(fatte(oggi, 1), oggi)).testo, /^Prova di oggi: /);
+  assert.equal(passa(giroDelGiorno(oggi)[2].id, t, statoGiro(fatte(oggi, 2), oggi)).testo.startsWith('Prova di oggi'), false, 'non rimanda al gioco in cui sei');
+  assert.match(setteGiorni({ giorni: { [ieri]: 5 }, giorno: { data: oggi, record: 9 } }, oggi), /2 su 7/);
+  assert.match(setteGiorni({ giorni: { [ieri]: 5 } }, oggi), /oggi ti aspetta/);
+  assert.deepEqual(prossimoTitolo(120, [[0, 'A'], [100, 'B'], [300, 'C']]), { nome: 'C', mancano: 180 });
+  assert.equal(prossimoTitolo(300, [[0, 'A'], [100, 'B'], [300, 'C']]), null);
+});

@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { NEGOZI, CASI, NORME } from '../src/negozi.js';
-import { nuovoNegozio, tocca, conto, esiti, punti, trappole, testoCondivisione, stelle, perfetto, disponi, evitabile, medaglieGuadagnate, MEDAGLIE, SECONDI } from '../src/regole.js';
+import { scegliNegozi, nuovoNegozio, tocca, conto, esiti, punti, trappole, testoCondivisione, stelle, perfetto, disponi, evitabile, medaglieGuadagnate, MEDAGLIE, SECONDI } from '../src/regole.js';
 import { caso } from '../../comune/premi.js';
 
 const decisioni = JSON.parse(readFileSync(new URL('../../../legge/antitrust/dati/decisioni.json', import.meta.url), 'utf8'));
@@ -68,12 +68,24 @@ test('esiti e punti', () => {
   assert.match(testoCondivisione(10, 15, 3.5), /3,50 € in più/);
 });
 
-test('dal più facile al più difficile: più trappole e meno tempo', () => {
-  assert.deepEqual(NEGOZI.map((n) => n.id), ['casa', 'tech', 'viaggio']);
-  for (let i = 1; i < NEGOZI.length; i++) {
-    assert.ok(trappole(NEGOZI[i]).length >= trappole(NEGOZI[i - 1]).length, `${NEGOZI[i].id}: meno trappole del precedente`);
-    assert.ok(SECONDI[i] < SECONDI[i - 1], 'il tempo deve scendere');
+test('dal più facile al più difficile: un negozio per livello, stesse trappole nello stesso livello, meno tempo', () => {
+  assert.deepEqual(NEGOZI.slice(0, 3).map((n) => n.id), ['casa', 'tech', 'viaggio']);
+  assert.equal(new Set(NEGOZI.map((n) => n.id)).size, NEGOZI.length);
+  const perLivello = [1, 2, 3].map((l) => NEGOZI.filter((n) => n.livello === l));
+  assert.ok(perLivello.every((x) => x.length >= 3), 'almeno tre negozi per livello');
+  perLivello.forEach((suoi) => assert.equal(new Set(suoi.map((n) => trappole(n).length)).size, 1, 'nello stesso livello le trappole sono quante negli altri: i punti si confrontano'));
+  assert.deepEqual(perLivello.map((suoi) => trappole(suoi[0]).length), [4, 4, 5]);
+  for (const n of NEGOZI) {
+    assert.ok(n.elementi.some((e) => e.tipo === 'info' && !e.trappola), `${n.id}: serve almeno un'etichetta onesta`);
+    assert.ok(n.elementi.filter((e) => e.conto).length <= 1, `${n.id}: un solo conto alla rovescia`);
+    for (const e of n.elementi.filter((x) => x.conto)) assert.ok(e.testo.includes('00:59'), `${n.id}: il conto alla rovescia mostra 00:59`);
+    assert.equal(new Set(n.elementi.map((e) => e.id)).size, n.elementi.length, `${n.id}: id doppi`);
   }
+  for (let i = 1; i < SECONDI.length; i++) assert.ok(SECONDI[i] < SECONDI[i - 1], 'il tempo deve scendere');
+  let k = 3; const caso = () => ((k = (k * 16807) % 2147483647) / 2147483647);
+  const visti = new Set();
+  for (let i = 0; i < 60; i++) { const tre = scegliNegozi(NEGOZI, caso); assert.deepEqual(tre.map((n) => n.livello), [1, 2, 3]); tre.forEach((n) => visti.add(n.id)); }
+  assert.equal(visti.size, NEGOZI.length, 'tutti i negozi escono');
 });
 
 test('stelle, falsi allarmi e medaglie', () => {
