@@ -1,7 +1,7 @@
 // Sindaco per un mandato: l'interfaccia. Due richieste per semestre: tocca la borsa con cui pagarle, o «Non ora».
 // Le borse vietate dalla legge non pagano e dicono quale regola lo impedisce: la prima volta è gratis, poi costa punti.
 // Tutto resta nel browser; alla classifica (se scegli di entrare) vanno solo le mosse.
-import { TURNI, BORSE, REGOLE, MISSIONI, PER_ID, TIPI, MEDAGLIE, TITOLI, LIVELLI, EQUILIBRIO, RATA, ANNI_MUTUO, COSTO_ERRORE, preparaPartita, nuovoStato, prova, chiudi, indicatori,
+import { BORSE, breve, semeBreve, REGOLE, MISSIONI, PER_ID, TIPI, MEDAGLIE, TITOLI, LIVELLI, EQUILIBRIO, RATA, ANNI_MUTUO, COSTO_ERRORE, preparaPartita, nuovoStato, prova, chiudi, indicatori,
   previsione, annoDi, fasciaDi, resa, attesa, costoRinviata, soldi, migliaia, testo, finale, contiInOrdine, scelteCheHannoPesato, spesaPerMissione, medaglieGuadagnate, testoCondivisione } from '../src/regole.js';
 import { classeDi } from '../src/mediane.js';
 import { classificaFine, inTesta } from '../../comune/classifica.js';
@@ -36,16 +36,17 @@ const inCima = (el, modoScorri = 'auto') => window.scrollTo({ top: el.getBoundin
 const zitto = () => $$('.annuncio-grande', palco).forEach((x) => x.remove());
 const annuncia = (t) => { zitto(); annuncioGrande(palco, t); };
 
-function nuovaPartita(m = modo) {
+/** corta: la partita breve (due anni). La sfida del giorno lo è sempre; la sfida di un amico ha la durata scritta nel suo seme. */
+function nuovaPartita(m = modo, corta = partita ? breve(partita) : false) {
   modo = m;
-  seme = modo === 'sfida' && sfida?.seme ? sfida.seme : modo === 'giorno' ? semeDelGiorno() : semeNuovo();
+  seme = modo === 'sfida' && sfida?.seme ? sfida.seme : modo === 'giorno' ? semeDelGiorno() : corta ? semeBreve(semeNuovo()) : semeNuovo();
   partita = preparaPartita(seme);
   stato = nuovoStato(partita); mosse = []; vietate = 0; errori = 0; spiegate = new Set(); prima = null; inizio = indicatori(stato);
   $('#apertura').hidden = true; $('#fine').hidden = true; $('.tavolo-sindaco').hidden = false;
   $('#si-comune').textContent = partita.nome;
   $('#si-abitanti').textContent = `${migliaia(partita.abitanti)} abitanti, tutti inventati`;
   chiuso = false;
-  notizie([{ tono: 'neutro', e: '🎗️', testo: 'Primo giorno. Tocca la borsa con cui pagare ogni richiesta, oppure «Non ora».' }]);
+  notizie([{ tono: 'neutro', e: '🎗️', testo: `Primo giorno. Tocca la borsa con cui pagare ogni richiesta, oppure «Non ora».${breve(stato) ? ' Partita breve: erediti un Comune un po\' trascurato e hai due anni per rimetterlo in equilibrio.' : ''}` }]);
   nuovoSemestre();
   inCima($('.barra-gioco'));
   annuncia(LIVELLI[1]);
@@ -137,9 +138,9 @@ function aggiorna() {
   $('#si-note').textContent = note.join(' ');
   const mancano = scelte.filter((x) => !x).length, b = $('#si-chiudi');
   b.setAttribute('aria-disabled', String(!pr.pronto));
-  b.textContent = pr.pronto ? (stato.turno === TURNI - 1 ? 'Chiudi il mandato' : 'Chiudi il semestre') : mancano === 1 ? 'Manca una scelta' : `Mancano ${mancano} scelte`;
+  b.textContent = pr.pronto ? (stato.turno === stato.turni - 1 ? (breve(stato) ? 'Chiudi i due anni' : 'Chiudi il mandato') : 'Chiudi il semestre') : mancano === 1 ? 'Manca una scelta' : `Mancano ${mancano} scelte`;
   $('#punti').textContent = Math.max(0, stato.punti - COSTO_ERRORE * errori);
-  $('#numero').textContent = `${stato.turno + 1} / ${TURNI}`;
+  $('#numero').textContent = `${stato.turno + 1} / ${stato.turni}`;
   $('#fase').textContent = `anno ${annoDi(stato.turno)}`;
   $('#serie').textContent = stato.serie >= 2 ? `in equilibrio ×${stato.serie}` : '';
   disegnaIndicatori(indicatori(q));
@@ -250,11 +251,11 @@ function chiudiSemestre() {
 function fine(r) {
   chiuso = true; zitto();
   const v = indicatori(stato);
-  $('#t-fine').textContent = stato.dissesto ? 'Il Comune è in dissesto' : 'Relazione di fine mandato';
+  $('#t-fine').textContent = stato.dissesto ? 'Il Comune è in dissesto' : breve(stato) ? 'Il bilancio dei primi due anni' : 'Relazione di fine mandato';
   $('#fine-punti').textContent = stato.punti;
   $('#fine-dettaglio').textContent = stato.dissesto
     ? `${ORDINALI[stato.turno - 1]} semestre: debiti che il Comune non riesce a pagare in nessuno dei modi previsti (TUEL, art. 244).`
-    : `punti, di cui ${finale(stato)} per come lasci ${partita.nome}${contiInOrdine(stato) ? ', senza disavanzo' : ''}`;
+    : `punti, di cui ${finale(stato)} per come ${breve(stato) ? 'sta' : 'lasci'} ${partita.nome}${contiInOrdine(stato) ? ', senza disavanzo' : ''}${breve(stato) ? '. Il mandato intero dura cinque anni: lì si vede cosa lasci davvero.' : ''}`;
   $('#si-fine-ind').innerHTML = Object.entries(INDICATORI).map(([k, n]) => `<li data-tono="${fasciaDi(v[k])[2]}"><span>${n}</span><b>${v[k]}</b><small>all'inizio ${inizio[k]}</small></li>`).join('');
   $('#fine-errori').innerHTML = scelteCheHannoPesato(stato).map((x) => `<li data-tono="${x.tono}"><span class="n-segno" aria-hidden="true">${x.tono === 'si' ? '+' : '−'}</span><span><span aria-hidden="true">${x.e}</span> ${esc(testo(x.testo, partita.abitanti))}</span></li>`).join('')
     || '<li><span class="n-segno" aria-hidden="true">·</span><span>Hai rinviato quasi tutto: non c\'è molto da raccontare.</span></li>';
@@ -265,6 +266,7 @@ function fine(r) {
     guadagnate: medaglieGuadagnate(stato, { vietate }), soglie: TITOLI, el: $('#fine-premi'), palco });
   classificaFine({ gioco: GIOCO, el: $('#fine-classifica'), seme, delGiorno: modo === 'giorno', partita: { mosse } });
   $('#rigioca').textContent = modo === 'sfida' ? 'Riprova la sfida' : modo === 'giorno' ? 'Riprova la sfida del giorno' : 'Gioca ancora';
+  $('#mandato-intero').hidden = !breve(stato);
   if (stato.dissesto) suona('no');
   $('#punti').textContent = stato.punti;
   $('#esito').textContent = r.notizie.filter((n) => n.tipo === 'dissesto').map((n) => n.testo).join(' ');
@@ -307,7 +309,9 @@ document.addEventListener('keydown', (e) => {
     if (b && !b.hidden) { scegli(corrente, k); e.preventDefault(); }
   } else if (k === 'enter' && !document.activeElement?.closest('button, a, summary, select')) { chiudiSemestre(); e.preventDefault(); }
 });
-$('#gioca').addEventListener('click', () => nuovaPartita(sfida ? 'sfida' : 'libera'));
+$('#gioca').addEventListener('click', () => nuovaPartita(sfida ? 'sfida' : 'libera', false));
+$('#gioca-breve').addEventListener('click', () => nuovaPartita('libera', true));
+$('#mandato-intero').addEventListener('click', () => nuovaPartita('libera', false));
 $('#gioca-giorno').addEventListener('click', () => nuovaPartita('giorno'));
 $('#rigioca').addEventListener('click', () => nuovaPartita());
 $('#condividi').addEventListener('click', () => condividi({ titolo: 'Sindaco per un mandato', testo: testoCondivisione(stato, partita), punti: stato.punti, seme, bottone: $('#condividi') }));

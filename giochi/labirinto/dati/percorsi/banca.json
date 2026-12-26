@@ -1,0 +1,81 @@
+{
+  "id": "banca",
+  "titolo": "Le spese in più sul mutuo",
+  "pratica": "Sulle rate del mutuo la banca ti addebita spese che nel contratto non ci sono. In filiale non ti ascoltano: vuoi farti sentire e riavere i soldi.",
+  "strumento": "banca",
+  "livello": 2,
+  "bivi": [
+    {
+      "tipo": "ufficio",
+      "domanda": "In filiale ti dicono che non possono farci niente. Qual è il primo passo per farti ascoltare?",
+      "scelte": [
+        { "testo": "Un ricorso all'Arbitro Bancario Finanziario, subito", "giusta": false, "giorni": 15, "perche": "Senza reclamo non si può andare all'Arbitro Bancario Finanziario. Il primo passo è il reclamo scritto alla banca." },
+        { "testo": "Un reclamo scritto all'ufficio reclami della banca", "giusta": true },
+        { "testo": "Un esposto alla Banca d'Italia, per riavere i soldi", "giusta": false, "giorni": 30, "perche": "L'esposto segnala un comportamento scorretto, ma non decide la tua controversia: per un rimborso serve il ricorso all'Arbitro o al giudice." }
+      ],
+      "spiega": "La banca deve avere un ufficio reclami e rispondere per iscritto. Il reclamo è gratuito ed è il primo passo: senza, non puoi andare all'Arbitro Bancario Finanziario (ABF).",
+      "fonte": { "norma": "Banca d'Italia, Disposizioni di trasparenza (provvedimento 11/2/2025), Sezione XI, paragrafo 3", "url": "https://www.bancaditalia.it/compiti/vigilanza/normativa/archivio-norme/disposizioni/trasparenza_operazioni/2025.02.13/SMDD-Disposizioni-di-trasparenza.pdf" },
+      "rif": "banca/src/regole.js:158"
+    },
+    {
+      "tipo": "lettera",
+      "domanda": "Come mandi il reclamo?",
+      "scelte": [
+        { "testo": "A voce, allo sportello della tua filiale", "giusta": false, "giorni": 10, "perche": "Il reclamo è scritto e ti serve la ricevuta: da lì partono i termini per la risposta." },
+        { "testo": "Per PEC o raccomandata all'ufficio reclami, tenendo la ricevuta", "giusta": true },
+        { "testo": "Con un messaggio sui profili social della banca", "giusta": false, "giorni": 10, "perche": "Il reclamo va all'ufficio reclami: per PEC o raccomandata, oppure con il modulo sul sito della banca. E conservi la ricevuta." }
+      ],
+      "spiega": "Mandalo per PEC (posta elettronica certificata) o raccomandata, oppure con il modulo sul sito della banca. Scrivi i fatti, con date e importi, e cosa chiedi. Conserva la ricevuta: da lì partono i termini.",
+      "fonte": { "norma": "Banca d'Italia, Disposizioni di trasparenza (provvedimento 11/2/2025), Sezione XI, paragrafo 3", "url": "https://www.bancaditalia.it/compiti/vigilanza/normativa/archivio-norme/disposizioni/trasparenza_operazioni/2025.02.13/SMDD-Disposizioni-di-trasparenza.pdf" },
+      "rif": "banca/src/regole.js:161"
+    },
+    {
+      "tipo": "termine",
+      "domanda": "Il reclamo riguarda un mutuo. Entro quando deve risponderti la banca?",
+      "scelte": [
+        { "testo": "Entro 15 giornate lavorative", "giusta": false, "giorni": 15, "perche": "Le 15 giornate lavorative valgono per i servizi di pagamento: bonifici, carte, addebiti diretti. Per un mutuo i giorni sono 60." },
+        { "testo": "Entro 60 giorni da quando riceve il reclamo", "giusta": true },
+        { "testo": "Non ha un termine: risponde quando può", "giusta": false, "giorni": 30, "perche": "La banca deve rispondere per iscritto entro 60 giorni da quando riceve il reclamo." }
+      ],
+      "spiega": "La banca deve rispondere per iscritto entro 60 giorni da quando riceve il reclamo. Se lo respinge, deve spiegare perché e dirti come rivolgerti all'ABF.",
+      "fonte": { "norma": "Banca d'Italia, Disposizioni di trasparenza (provvedimento 11/2/2025), Sezione XI, paragrafo 3", "url": "https://www.bancaditalia.it/compiti/vigilanza/normativa/archivio-norme/disposizioni/trasparenza_operazioni/2025.02.13/SMDD-Disposizioni-di-trasparenza.pdf" },
+      "rif": "banca/dati/fonti.json:17"
+    },
+    {
+      "tipo": "ufficio",
+      "domanda": "Dopo 50 giorni la banca risponde di no. Chi può decidere la questione, anche senza avvocato?",
+      "scelte": [
+        { "testo": "L'Arbitro Bancario Finanziario (ABF)", "giusta": true },
+        { "testo": "L'Arbitro della CONSOB", "giusta": false, "giorni": 15, "perche": "L'Arbitro per le Controversie Finanziarie della CONSOB decide sugli investimenti: titoli, consulenza, gestione del patrimonio. Per un mutuo c'è l'ABF." },
+        { "testo": "Nessuno: dopo il no della banca la partita è chiusa", "giusta": false, "giorni": 30, "perche": "Se la risposta non ti soddisfa puoi ricorrere all'ABF, anche senza avvocato. E resta sempre possibile rivolgersi al giudice." }
+      ],
+      "spiega": "Se la banca non risponde nei termini o la risposta non ti soddisfa, puoi ricorrere all'ABF, anche senza avvocato. Il ricorso deve riguardare la stessa questione del reclamo.",
+      "fonte": { "norma": "Banca d'Italia, Disposizioni sull'Arbitro Bancario Finanziario (testo consolidato 2025), Sezione VI, paragrafo 1", "url": "https://www.bancaditalia.it/compiti/vigilanza/normativa/archivio-norme/disposizioni/disposizioni/SMD_Disposizioni_ABF.pdf" },
+      "rif": "banca/dati/fonti.json:30"
+    },
+    {
+      "tipo": "termine",
+      "domanda": "Entro quando devi presentare il ricorso all'ABF?",
+      "scelte": [
+        { "testo": "Entro 12 mesi da quando hai presentato il reclamo", "giusta": true },
+        { "testo": "Entro 12 mesi dalla risposta della banca", "giusta": false, "giorni": 30, "perche": "I 12 mesi si contano da quando hai presentato il reclamo, non dalla risposta della banca." },
+        { "testo": "Quando vuoi: non c'è una scadenza", "giusta": false, "giorni": 60, "perche": "Dopo 12 mesi dal reclamo il ricorso non si può più presentare: prima serve un nuovo reclamo." }
+      ],
+      "spiega": "Il ricorso all'ABF non si può fare se sono passati più di 12 mesi da quando hai presentato il reclamo. Se il termine è passato, puoi fare un nuovo reclamo e ripartire da lì.",
+      "fonte": { "norma": "Banca d'Italia, Disposizioni sull'Arbitro Bancario Finanziario (testo consolidato 2025), Sezione VI, paragrafo 1", "url": "https://www.bancaditalia.it/compiti/vigilanza/normativa/archivio-norme/disposizioni/disposizioni/SMD_Disposizioni_ABF.pdf" },
+      "rif": "banca/src/regole.js:174"
+    },
+    {
+      "tipo": "documento",
+      "domanda": "Presenti il ricorso sul Portale ABF. Cosa devi allegare, oltre al reclamo e alla risposta della banca?",
+      "scelte": [
+        { "testo": "La procura a un avvocato", "giusta": false, "giorni": 15, "perche": "All'ABF puoi ricorrere anche senza avvocato. Serve invece la ricevuta del contributo di 20 euro." },
+        { "testo": "La ricevuta del versamento di 20 euro", "giusta": true },
+        { "testo": "Niente altro: il ricorso è del tutto gratuito", "giusta": false, "giorni": 10, "perche": "Il ricorso costa 20 euro di contributo alle spese. Se l'ABF ti dà ragione, anche solo in parte, la banca te li rimborsa." }
+      ],
+      "spiega": "Versi 20 euro con causale «Ricorso ABF» e il tuo codice fiscale, e alleghi la ricevuta al ricorso. Se l'ABF ti dà ragione, anche solo in parte, la banca ti rimborsa i 20 euro.",
+      "fonte": { "norma": "Disposizioni sull'ABF, Sezione V, paragrafo 2", "url": "https://www.bancaditalia.it/compiti/vigilanza/normativa/archivio-norme/disposizioni/disposizioni/SMD_Disposizioni_ABF.pdf" },
+      "rif": "banca/src/regole.js:201"
+    }
+  ]
+}

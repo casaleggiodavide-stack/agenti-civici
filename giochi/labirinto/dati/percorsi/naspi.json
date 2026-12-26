@@ -1,0 +1,81 @@
+{
+  "id": "naspi",
+  "titolo": "Senza lavoro: la NASpI",
+  "pratica": "Il negozio dove lavori da tre anni chiude e ti licenzia. Devi chiedere la NASpI, l'indennità mensile di disoccupazione: a chi, entro quando e cosa fare dopo.",
+  "strumento": "naspi",
+  "livello": 2,
+  "bivi": [
+    {
+      "tipo": "documento",
+      "domanda": "Apri il tuo estratto conto dei contributi su MyINPS. Cosa devi trovarci per avere la NASpI?",
+      "scelte": [
+        { "testo": "Almeno 30 giornate di lavoro negli ultimi 12 mesi", "giusta": false, "giorni": 5, "perche": "Il vecchio requisito delle 30 giornate di lavoro non si applica più alle disoccupazioni dal 1° gennaio 2022." },
+        { "testo": "Almeno 13 settimane di contributi negli ultimi 4 anni", "giusta": true },
+        { "testo": "Almeno due anni di contributi senza interruzioni", "giusta": false, "giorni": 5, "perche": "Bastano 13 settimane di contributi nei 4 anni prima della disoccupazione." }
+      ],
+      "spiega": "La NASpI spetta a chi ha perso il lavoro senza volerlo e ha almeno 13 settimane di contributi nei 4 anni prima. Le settimane le trovi nell'estratto conto contributivo su MyINPS.",
+      "fonte": { "norma": "D.lgs. 22/2015, art. 3, comma 1, lettere a) e b)", "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2015-03-04;22~art3" },
+      "rif": "naspi/src/regole.js:197"
+    },
+    {
+      "tipo": "ufficio",
+      "domanda": "A chi presenti la domanda di NASpI?",
+      "scelte": [
+        { "testo": "Al centro per l'impiego", "giusta": false, "giorni": 10, "perche": "Al centro per l'impiego vai dopo, nei 15 giorni dalla domanda, per il patto di servizio. La domanda si presenta all'INPS." },
+        { "testo": "Al tuo ex datore di lavoro, che la inoltra all'INPS", "giusta": false, "giorni": 10, "perche": "La domanda la presenti tu all'INPS: online, oppure tramite un patronato, che è gratis." },
+        { "testo": "All'INPS: online, oppure tramite un patronato", "giusta": true }
+      ],
+      "spiega": "La domanda si fa sul sito INPS, servizio «NASpI», entrando con SPID, CIE o CNS, oppure tramite un patronato (gratis) o il Contact Center INPS.",
+      "fonte": { "norma": "D.lgs. 22/2015, art. 6, comma 1", "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2015-03-04;22~art6" },
+      "rif": "naspi/src/regole.js:362"
+    },
+    {
+      "tipo": "termine",
+      "domanda": "Entro quando devi presentare la domanda?",
+      "scelte": [
+        { "testo": "Entro 68 giorni dalla fine del lavoro", "giusta": true },
+        { "testo": "Entro 8 giorni dalla fine del lavoro, o è persa", "giusta": false, "giorni": 5, "perche": "L'ottavo giorno è quello da cui parte la NASpI. Per la domanda hai 68 giorni dalla fine del lavoro." },
+        { "testo": "Senza fretta: è un diritto e non scade", "giusta": false, "giorni": 60, "perche": "Il termine è a pena di decadenza: dopo 68 giorni dalla fine del lavoro la NASpI è persa." }
+      ],
+      "spiega": "La domanda va presentata entro 68 giorni dalla fine del lavoro, a pena di decadenza: dopo, la NASpI è persa.",
+      "fonte": { "norma": "D.lgs. 22/2015, art. 6, comma 1", "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2015-03-04;22~art6" },
+      "rif": "naspi/dati/fonti.json:116"
+    },
+    {
+      "tipo": "termine",
+      "domanda": "Presenti la domanda venti giorni dopo la fine del lavoro. Da quando parte la NASpI?",
+      "scelte": [
+        { "testo": "Dall'ottavo giorno dopo la fine del lavoro, comunque", "giusta": false, "giorni": 10, "perche": "Vale solo se la domanda arriva entro l'ottavo giorno. Se arriva dopo, la NASpI parte dal giorno dopo la domanda." },
+        { "testo": "Dal giorno dopo la domanda", "giusta": true },
+        { "testo": "Dal primo giorno senza lavoro, con gli arretrati", "giusta": false, "giorni": 10, "perche": "Non parte dal primo giorno: parte dall'ottavo giorno dopo la fine del lavoro, o dal giorno dopo la domanda se la fai più tardi." }
+      ],
+      "spiega": "La NASpI parte dall'ottavo giorno dopo la fine del lavoro. Se fai la domanda più tardi, parte dal giorno dopo la domanda: per non perdere giorni, presentala entro l'ottavo.",
+      "fonte": { "norma": "D.lgs. 22/2015, art. 6, comma 2", "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2015-03-04;22~art6" },
+      "rif": "naspi/dati/fonti.json:128"
+    },
+    {
+      "tipo": "ufficio",
+      "domanda": "Hai mandato la domanda. Dove devi andare adesso, ed entro quando?",
+      "scelte": [
+        { "testo": "Da nessuna parte: aspetti il pagamento", "giusta": false, "giorni": 15, "perche": "Nei 15 giorni dopo la domanda devi andare al centro per l'impiego per il patto di servizio, altrimenti ti convocano." },
+        { "testo": "Al centro per l'impiego, nei 15 giorni dopo la domanda", "giusta": true },
+        { "testo": "All'INPS, di persona, per confermare che cerchi lavoro", "giusta": false, "giorni": 10, "perche": "La domanda di NASpI vale già come dichiarazione di disponibilità al lavoro. Il passo dopo è il centro per l'impiego." }
+      ],
+      "spiega": "Nei 15 giorni dopo la domanda vai al centro per l'impiego per il patto di servizio. Poi partecipa alle iniziative che ti propongono: se manchi senza motivo puoi perdere una parte dell'indennità.",
+      "fonte": { "norma": "D.lgs. 150/2015, art. 19; scheda INPS NASpI", "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2015-09-14;150~art19" },
+      "rif": "naspi/dati/fonti.json:86"
+    },
+    {
+      "tipo": "diritto",
+      "domanda": "Dopo due mesi di NASpI ti offrono un lavoro dipendente di tre mesi. Cosa succede all'indennità?",
+      "scelte": [
+        { "testo": "La perdi per sempre: meglio rifiutare", "giusta": false, "giorni": 60, "perche": "Un lavoro dipendente che dura al massimo 6 mesi sospende la NASpI, non la cancella: alla fine del contratto riprende." },
+        { "testo": "Si sospende per la durata del contratto, poi riprende", "giusta": true },
+        { "testo": "La prendi intera, insieme allo stipendio", "giusta": false, "giorni": 30, "perche": "Con un lavoro dipendente fino a 6 mesi la NASpI si sospende da sola per la durata del contratto." }
+      ],
+      "spiega": "Un lavoro dipendente che dura al massimo 6 mesi sospende la NASpI da sola per la durata del contratto, poi riprende. I contributi di quel lavoro valgono per una NASpI futura.",
+      "fonte": { "norma": "D.lgs. 22/2015, art. 9, comma 1", "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2015-03-04;22~art9" },
+      "rif": "naspi/dati/fonti.json:152"
+    }
+  ]
+}

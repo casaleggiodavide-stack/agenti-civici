@@ -54,10 +54,11 @@ export function manoOggi(regalo) {
     confronto: { nome: 'media UE', frase: 'nella media dell\'Unione europea', mln: UE.mln, totale: UE.totale, pop: UE.pop } });
 }
 
-export function manoAnno(anno) {
+/** righe: le righe tratteggiate dell'Italia di oggi. Nella Macchina del tempo ci sono solo nella prima mano: copiarle non deve bastare. */
+export function manoAnno(anno, righe = true) {
   const it = italiaOggi(), x = ITALIA[anno];
   return costruisci({ tipo: 'anno', titolo: `L'Italia nel ${anno}`, dove: `in Italia nel ${anno}`, anno, voci: VOCI, mln: x.mln, totale: x.totale, pop: x.pop,
-    tacche: inMonete(it.mln), confronto: { nome: `Italia ${META.anno}`, frase: `in Italia nel ${META.anno}`, mln: it.mln, totale: it.totale, pop: it.pop } });
+    tacche: righe ? inMonete(it.mln) : null, confronto: { nome: `Italia ${META.anno}`, frase: `in Italia nel ${META.anno}`, mln: it.mln, totale: it.totale, pop: it.pop } });
 }
 
 export function manoPaese(id) {
@@ -75,14 +76,50 @@ export function manoDettaglio(id) {
     confronto: { nome: 'media UE', frase: 'nella media dell\'Unione europea', mln: d.ue, totale: d.ue.reduce((a, b) => a + b, 0), pop: UE.pop } });
 }
 
+// I viaggi: quattro partite diverse con gli stessi dati. Il viaggio sta scritto nel seme («e-x7k2p»), così la sfida a un amico
+// e la classifica rifanno la stessa partita; un seme senza prefisso è la partita classica. La sfida del giorno li fa girare.
+export const VIAGGI = {
+  classica: { prefisso: '', nome: 'Classica', cosa: 'L\'Italia oggi, un altro anno, poi un Paese o una voce' },
+  europa: { prefisso: 'e', nome: 'Giro d\'Europa', cosa: 'Tre Paesi dell\'Unione europea' },
+  tempo: { prefisso: 't', nome: 'Macchina del tempo', cosa: `Tre anni dell'Italia, dal ${ANNI[0]} in poi: le righe di aiuto solo nel primo` },
+  voci: { prefisso: 'd', nome: 'Dentro le voci', cosa: 'Tre voci aperte nel dettaglio, senza righe di aiuto' },
+};
+const GIRO_VIAGGI = Object.keys(VIAGGI);
+
+/** Il viaggio di una partita: dal prefisso del seme; nella sfida del giorno (il seme è la data) uno al giorno, a turno. */
+export function viaggioDi(seme) {
+  const s = String(seme || '');
+  if (/^\d{4}-\d{2}-\d{2}$/.test(s)) { const g = Math.floor(Date.parse(`${s}T00:00:00Z`) / 864e5); return GIRO_VIAGGI[((g % 4) + 4) % 4] || 'classica'; }
+  const m = /^([etd])-/.exec(s);
+  return m ? GIRO_VIAGGI.find((k) => VIAGGI[k].prefisso === m[1]) : 'classica';
+}
+export const semeViaggio = (viaggio, coda) => (VIAGGI[viaggio]?.prefisso ? `${VIAGGI[viaggio].prefisso}-${String(coda).replace(/[^a-z0-9]/g, '').slice(0, 10)}` : String(coda));
+
 /** Le tre mani della partita, dal seme. */
 export function preparaPartita(seme) {
-  const rnd = caso(`${seme}-cento-euro`);
+  const rnd = caso(`${seme}-cento-euro`), viaggio = viaggioDi(seme);
   const pesca = (a) => a[Math.floor(rnd() * a.length)];
+  const tre = (a) => { const b = [...a]; for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b.slice(0, MANI); };
+  if (viaggio === 'europa') return { viaggio, mani: tre(PAESI).map((p) => manoPaese(p.id)) };
+  if (viaggio === 'voci') return { viaggio, mani: tre(DETTAGLI).map((d) => manoDettaglio(d.id)) };
+  if (viaggio === 'tempo') { // un anno per ogni terzo della serie, dal più lontano al più vicino
+    const n = Math.ceil(ANNI.length / MANI);
+    return { viaggio, mani: [0, 1, 2].map((k) => manoAnno(pesca(ANNI.slice(k * n, (k + 1) * n)), k === 0)) };
+  }
   const mani = [manoOggi(pesca(REGALI)), manoAnno(pesca(ANNI))];
   mani.push(rnd() < 0.55 ? manoPaese(pesca(PAESI).id) : manoDettaglio(pesca(DETTAGLI).id));
-  return { mani };
+  return { viaggio, mani };
 }
+
+/** Come si chiama la mano, per l'annuncio. */
+export function nomeMano(mano, k) {
+  const cosa = mano.tipo === 'oggi' ? 'l\'Italia oggi' : mano.tipo === 'anno' ? `l'Italia nel ${mano.anno}` : mano.tipo === 'paese' ? PAESI.find((p) => p.id === mano.id).nome : mano.titolo.replace(/^D/, 'd');
+  return `Mano ${k + 1}: ${cosa}`;
+}
+
+/** Cosa entra nella raccolta: ogni bilancio aperto (l'Italia di oggi, un anno, un Paese, una voce nel dettaglio). */
+export const idMano = (mano) => (mano.tipo === 'oggi' ? 'oggi' : mano.tipo === 'anno' ? `a${mano.anno}` : mano.tipo === 'paese' ? `p${mano.id}` : `d${mano.id}`);
+export const BILANCI = ['oggi', ...ANNI.map((a) => `a${a}`), ...PAESI.map((p) => `p${p.id}`), ...DETTAGLI.map((d) => `d${d.id}`)];
 
 /** Come partono i vasi: vuoti, tranne quello che nella prima mano riempie il Polpo. */
 export const vasiIniziali = (mano) => mano.vere.map((v, i) => (i === mano.regalo ? v : 0));
@@ -116,6 +153,8 @@ export function puntiVaso(esito, quantiVasi) {
   return esito === 'lontano' ? 0 : Math.round(MONTE[esito] / quantiVasi);
 }
 
+export const tolleranzaDi = (mano, k) => (mano.tipo === 'oggi' ? 0 : Math.max(1, k));
+
 export const nuovoStato = () => ({ punti: 0, mano: 0, serie: 0, migliore: 0, spaccati: 0, centrati: 0, vasi: 0, giuste: 0, sorprese: 0, sigilli: 0, sigilloGrande: 0, piuSpaccati: 0, manoPiena: 0, annoGiuste: 0, svelati: [] });
 
 /**
@@ -123,7 +162,8 @@ export const nuovoStato = () => ({ punti: 0, mano: 0, serie: 0, migliore: 0, spa
  * Restituisce lo stato nuovo; stato.svelati ha un passo per ogni vaso, nell'ordine in cui il Polpo li svela.
  */
 export function chiudiMano(stato, mano, mossa) {
-  const quale = stato.mano, n = mano.vere.length - (mano.regalo >= 0 ? 1 : 0);
+  // la tolleranza larga è solo per la prima mano classica (l'Italia oggi); le altre hanno le righe dell'Italia o sono per esperti
+  const quale = tolleranzaDi(mano, stato.mano), n = mano.vere.length - (mano.regalo >= 0 ? 1 : 0);
   const s = { ...stato, svelati: [] };
   let spaccati = 0, lontani = 0;
   for (const i of ordineSvelamento(mano)) {
@@ -152,7 +192,7 @@ export function chiudiMano(stato, mano, mossa) {
   s.giuste += giuste; s.spaccati += spaccati;
   s.piuSpaccati = Math.max(s.piuSpaccati, spaccati);
   if (!lontani) s.manoPiena += 1;
-  if (mano.tipo === 'anno') s.annoGiuste = giuste;
+  if (mano.tipo === 'anno') s.annoGiuste = Math.max(s.annoGiuste, giuste);
   s.mano += 1;
   s.ultimaGiuste = giuste;
   return s;
@@ -218,7 +258,7 @@ export const MEDAGLIE = {
   fila: { icona: '🔥', nome: 'Otto di fila', come: '8 vasi centrati di fila' },
   sigillo: { icona: '🔖', nome: 'Sigillo pesante', come: 'Il sigillo su un vaso da 30 monete o più, centrato' },
   sorpresa: { icona: '🎁', nome: 'Niente mi sorprende', come: 'Centra tutti e tre i vasi a sorpresa' },
-  tempo: { icona: '⏳', nome: 'Macchina del tempo', come: '95 monete al posto giusto nella mano dell\'altro anno' },
+  tempo: { icona: '⏳', nome: 'Macchina del tempo', come: '95 monete al posto giusto in una mano di un altro anno' },
   piena: { icona: '🏺', nome: 'Nessun vaso lontano', come: 'In tutte e tre le mani, ogni vaso almeno vicino' },
   polpo: { icona: '🐙', nome: 'Otto braccia contabili', come: '290 monete al posto giusto su 300' },
 };
@@ -237,6 +277,6 @@ export function medaglieGuadagnate(s) {
 
 export const TITOLI = [[0, 'Salvadanaio curioso'], [100, 'Contabile in prova'], [200, 'Lettore di bilanci'], [300, 'Ragioniere dei vasi'], [420, 'Tesoriere con otto braccia']];
 
-export function testoCondivisione(s) {
-  return `Ho messo al posto giusto ${s.giuste} monete su ${MANI * MONETE} a «Cento euro di tasse» del Polpo civico: ${s.punti} punti. Sai come si dividono 100 € di spesa pubblica?`;
+export function testoCondivisione(s, viaggio = 'classica') {
+  return `Ho messo al posto giusto ${s.giuste} monete su ${MANI * MONETE} a «Cento euro di tasse» del Polpo civico${viaggio !== 'classica' && VIAGGI[viaggio] ? ` (${VIAGGI[viaggio].nome})` : ''}: ${s.punti} punti. Sai come si dividono 100 € di spesa pubblica?`;
 }

@@ -44,9 +44,9 @@ test('ogni bivio ha una sola strada giusta, vicoli con giorni e perché, la norm
   }
 });
 
-test('le norme citano l\'articolo quando sono leggi', () => {
+test('le norme citano l\'articolo (o sezione e paragrafo) quando sono leggi o disposizioni', () => {
   const legge = /(L\.|D\.lgs|D\.l\.|Codice|codice|D\.P\.R\.|Regolamento|Cod\. proc|Disposizioni)/;
-  for (const p of PERCORSI) for (const b of p.bivi) if (legge.test(b.fonte.norma)) assert.match(b.fonte.norma, /artt?\.\s/, `${p.id}: ${b.fonte.norma}`);
+  for (const p of PERCORSI) for (const b of p.bivi) if (legge.test(b.fonte.norma)) assert.match(b.fonte.norma, /artt?\.\s|Sezione [IVX]+, paragrafo \d/, `${p.id}: ${b.fonte.norma}`); // le disposizioni della Banca d'Italia non hanno articoli: sezione e paragrafo
 });
 
 test('ogni link dei bivi compare nei file dello strumento (anche composto nel codice)', async () => {

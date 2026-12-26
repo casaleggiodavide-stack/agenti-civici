@@ -1,70 +1,382 @@
 {
-  "nota": "Le novità del sito, scritte a mano a ogni aggiornamento: la più recente in cima. tipo: «regola» (una regola che cambia per le persone), «strumento», «lettura», «gioco». Le voci «regola» hanno una «prova»: un pezzo del testo dello strumento da cui vengono; se non si trova più, scripts/novita.py si ferma. «vale_dal» è il giorno da cui la regola si applica, quando è diverso dalla data della voce.",
-  "voci": [
-    {"data": "2026-12-25", "tipo": "gioco", "titolo": "Tre prove al giorno, e una raccolta da completare",
-     "testo": "Ogni giorno il Palio sceglie tre giochi, uguali per tutti: chi li fa tutti i giorni allunga la serie. Ogni gioco ora ricorda quello che hai imparato in tutte le partite, e il risultato si condivide in quadratini senza svelare le risposte. «Truffa o no?» ha quindici messaggi nuovi, «Il carrello del Black Friday» sei negozi in più.",
-     "collegamenti": [["Le prove di oggi", "giochi/"], ["Il Palio del Polpo", "giochi/palio/"]]},
-    {"data": "2026-12-19", "tipo": "lettura", "titolo": "La manovra 2027, letta misura per misura",
-     "testo": "59 misure della legge di bilancio in discussione: per chi sono, quanto valgono, cosa può ancora cambiare in Parlamento e chi è favorevole o contrario. Il testo definitivo è atteso entro il 31 dicembre: la pagina sarà aggiornata.",
-     "collegamenti": [["La manovra letta dal Polpo", "legge/manovra/"]]},
-    {"data": "2026-12-19", "tipo": "gioco", "titolo": "Il Palio del Polpo: un punteggio solo per sedici giochi",
-     "testo": "Otto discipline, una per braccio del Polpo. Ogni gioco è una prova, e alla fine di una partita si passa alla successiva.",
-     "collegamenti": [["Il Palio del Polpo", "giochi/palio/"]]},
-    {"data": "2026-12-19", "tipo": "strumento", "titolo": "Dieci strumenti nuovi: busta paga, TFR, malattia, acqua, crediti",
-     "testo": "Leggere la busta paga voce per voce, scegliere dove va il TFR, sapere cosa fare in malattia, un genitore non autosufficiente, le iscrizioni a scuola, SPID e CIE, la bolletta dell'acqua, i soldi che ti devono, i lavori fatti male, la sicurezza delle strade del tuo Comune.",
-     "collegamenti": [["Leggo la mia busta paga", "busta-paga/"], ["TFR: in azienda o nel fondo pensione", "fondo-pensione/"], ["Malattia", "malattia/"], ["Casa o RSA", "rsa/"], ["Iscrizioni a scuola", "iscrizioni/"], ["SPID, CIE e PEC", "identita-digitale/"], ["La bolletta dell'acqua", "acqua/"], ["Mi devono dei soldi", "crediti/"], ["Lavori fatti male", "lavori-fatti-male/"], ["Le strade del mio Comune", "strade/"]]},
-    {"data": "2026-12-19", "tipo": "gioco", "titolo": "Dieci giochi nuovi",
-     "testo": "Sindaco per un mandato, Sportello aperto, Scritto in piccolo, Entro quando?, Cento euro di tasse, Il grafico bugiardo, Allerta, Controcorrente, Notte di spoglio, Non far saltare il contatore.",
-     "collegamenti": [["Gioca con il Polpo", "giochi/"]]},
-    {"data": "2026-12-13", "tipo": "regola", "vale_dal": "2027-01-01", "titolo": "Bollo auto 2027: esenzione per un'auto fino a 80 kW",
-     "testo": "Per i pagamenti con scadenza nel 2027 è esente una sola auto a benzina o gasolio fino a 80 kW, assicurata, di una persona fisica. Nelle Regioni a statuto speciale e nelle Province autonome serve un accordo con lo Stato: lo strumento ti dice cosa vale per te.",
-     "strumento": "auto", "norma": "D.l. 162/2026, art. 2, convertito dalla legge 209/2026", "prova": "esenzione per il 2027, per i pagamenti con termine ordinario dal 1° gennaio al 31 dicembre 2027",
-     "collegamenti": [["Bollo, RC e revisione dell'auto", "auto/"]]},
-    {"data": "2026-12-13", "tipo": "regola", "vale_dal": "2027-01-31", "titolo": "La carta d'identità di carta vale in Italia fino al 31 gennaio 2027",
-     "testo": "Dal 3 agosto 2026 non vale più per l'espatrio. In Italia, se non è scaduta, si può usare fino al 31 gennaio 2027 e solo per alcuni usi: sanità, previdenza, uffici pubblici, posta, banca.",
-     "strumento": "documenti", "norma": "D.l. 108/2026, convertito dalla legge 142/2026, art. 11, comma 2", "prova": "si può ancora usare in Italia fino al 31 gennaio 2027",
-     "collegamenti": [["Carta d'identità, passaporto e patente", "documenti/"]]},
-    {"data": "2026-12-13", "tipo": "regola", "vale_dal": "2027-01-01", "titolo": "Colf e badanti: dal 1° gennaio 2027 aumentano i minimi del contratto",
-     "testo": "Il rinnovo del contratto collettivo aggiunge 30 euro al mese al livello B super convivente, e in proporzione agli altri livelli. Lo strumento fa il conto per il tuo caso.",
-     "strumento": "colf-badanti", "norma": "Contratto collettivo del lavoro domestico: la fonte è nello strumento", "prova": "Dal 1° gennaio 2027 il rinnovo aggiunge 30 € al mese al livello B super convivente",
-     "collegamenti": [["Colf, badanti e baby sitter", "colf-badanti/"]]},
-    {"data": "2026-12-13", "tipo": "regola", "vale_dal": "2027-01-01", "titolo": "Dal 1° gennaio 2027 un nuovo testo unico sostituisce il TUIR",
-     "testo": "Le regole su redditi, detrazioni e forfettario passano nel nuovo Testo unico delle imposte sui redditi (d.lgs. 117/2026). Negli strumenti trovi già i nuovi articoli accanto a quelli validi fino al 2026.",
-     "strumento": "tasse", "norma": "D.lgs. 117/2026", "prova": "che sostituisce il TUIR dal 1° gennaio 2027",
-     "collegamenti": [["Dove finiscono le mie tasse", "tasse/"], ["Il 730 senza perdere soldi", "dichiarazione/"], ["Aprire la partita IVA", "partita-iva/"]]},
-    {"data": "2026-12-13", "tipo": "strumento", "titolo": "Trenta strumenti nuovi in un giorno",
-     "testo": "730, ISEE, NASpI, comprare casa, auto, università, reversibilità, nascita di un figlio, mutuo, partita IVA, TARI, dati personali, testamento, avvocato pagato dallo Stato, documenti, residenza, permesso di soggiorno, separazione e altri: li trovi tutti divisi per le otto braccia.",
-     "collegamenti": [["Il mio ISEE", "isee/"], ["Il 730 senza perdere soldi", "dichiarazione/"], ["NASpI", "naspi/"], ["Tutti gli strumenti", "#cosa-puoi-fare"]]},
-    {"data": "2026-12-06", "tipo": "strumento", "titolo": "«Raccontalo al Polpo»: scrivi il problema con parole tue",
-     "testo": "Nella pagina d'ingresso scrivi cosa ti è successo. Il Polpo fa due o tre domande, ti dice la cosa che conta e apre lo strumento giusto già compilato. Tutto resta sul tuo dispositivo.",
-     "collegamenti": [["Vai al banco del Polpo", ""]]},
-    {"data": "2026-12-05", "tipo": "strumento", "titolo": "Dieci strumenti nuovi: lavori in casa, disabilità, cartelle, sanità, eredità",
-     "testo": "Quanto detrai per i lavori in casa, permessi e agevolazioni per la disabilità, cosa fare con una cartella o un avviso da pagare, i tuoi diritti in sanità, un'eredità passo per passo, e altri cinque.",
-     "collegamenti": [["Lavori in casa", "lavori-casa/"], ["Disabilità", "disabilita/"], ["Una cartella o un avviso", "cartelle/"], ["Sanità", "sanita/"], ["Un'eredità", "eredita/"]]},
-    {"data": "2026-11-15", "tipo": "strumento", "titolo": "Nove strumenti nuovi: pensione, IMU, bollette, affitto, condominio",
-     "testo": "Quando vai in pensione, quanto paghi di IMU con le aliquote del tuo Comune, quanto risparmi cambiando offerta di luce e gas, come disdire un abbonamento, i tuoi diritti in affitto e in condominio, i fondi europei dove abiti.",
-     "collegamenti": [["Quando vado in pensione?", "pensione/"], ["Quanto pago di IMU?", "imu/"], ["Quanto risparmi in bolletta?", "bollette/"], ["Affitto", "affitto/"], ["Condominio", "condominio/"]]},
-    {"data": "2026-11-05", "tipo": "strumento", "titolo": "«Per te»: la scheda del tuo Comune e della tua famiglia",
-     "testo": "Dici dove abiti e, se vuoi, chi vive in casa: la scheda mette insieme quello che vale per te da tutti gli strumenti. Insieme è arrivato «Chi raccoglie i rifiuti?», con il gestore di 7.916 Comuni.",
-     "collegamenti": [["Per te", "per-te/"], ["Chi raccoglie i rifiuti?", "raccolta/"]]},
-    {"data": "2026-11-02", "tipo": "lettura", "titolo": "Il Polpo legge per te: quattro dossier",
-     "testo": "Migliaia di documenti pubblici letti per intero e riassunti, con ogni affermazione collegata alla fonte: le interrogazioni senza risposta, le pratiche scorrette sanzionate, le richieste di accesso agli atti.",
-     "collegamenti": [["Il Polpo legge per te", "legge/"], ["Le storie del Polpo", "storie/"]]},
-    {"data": "2026-10-24", "tipo": "regola", "titolo": "Votare fuori sede diventa una regola fissa",
-     "testo": "Chi studia o lavora in un'altra regione può votare dove vive per politiche, europee e referendum. La domanda si fa entro il 31 dicembre per i voti dell'anno dopo: per il 2027 c'è tempo fino al 31 dicembre 2026.",
-     "strumento": "voto", "norma": "Legge 180/2026, art. 8", "prova": "in vigore dal 24/10/2026",
-     "collegamenti": [["Come si vota", "voto/"]]},
-    {"data": "2026-10-25", "tipo": "regola", "vale_dal": "2027-10-23", "titolo": "Voli: le regole nuove sui rimborsi si applicano dal 23 ottobre 2027",
-     "testo": "Un regolamento europeo ha modificato le regole su ritardi e cancellazioni. Fino a quel giorno valgono le regole di oggi, che sono quelle dello strumento.",
-     "strumento": "mi-rimborsano", "norma": "Regolamento (UE) 2026/2202", "prova": "si applica dal 23/10/2027",
-     "collegamenti": [["Mi rimborsano?", "mi-rimborsano/"]]},
-    {"data": "2026-07-31", "tipo": "regola", "titolo": "Garanzia: 12 mesi in più se scegli la riparazione",
-     "testo": "Per i contratti conclusi dal 31 luglio 2026, se fai riparare il prodotto invece di sostituirlo la garanzia del venditore si allunga una volta di 12 mesi.",
-     "strumento": "garanzia", "norma": "Codice del consumo: l'articolo è nello strumento", "prova": "Per i contratti dal 31 luglio 2026, se scegli la riparazione",
-     "collegamenti": [["Si è rotto o ci ho ripensato", "garanzia/"]]},
-    {"data": "2026-07-01", "tipo": "regola", "titolo": "TFR: chi è assunto dal 1° luglio 2026 ha 60 giorni per scegliere",
-     "testo": "Hai 60 giorni dalla prima assunzione per dire dove va il TFR. Se non dici niente va al fondo pensione, e l'adesione vale dal giorno dell'assunzione. Per chi è stato assunto entro il 30 giugno 2026 i mesi restano sei.",
-     "strumento": "fondo-pensione", "norma": "D.lgs. 252/2005, art. 8", "prova": "Hai 60 giorni dalla data di prima assunzione per dire di no",
-     "collegamenti": [["TFR: in azienda o nel fondo pensione", "fondo-pensione/"]]}
-  ]
+ "nota": "Le novità del sito, scritte a mano a ogni aggiornamento: la più recente in cima. tipo: «regola» (una regola che cambia per le persone), «strumento», «lettura», «gioco». Le voci «regola» hanno una «prova»: un pezzo del testo dello strumento da cui vengono; se non si trova più, scripts/novita.py si ferma. «vale_dal» è il giorno da cui la regola si applica, quando è diverso dalla data della voce.",
+ "voci": [
+  {
+   "data": "2026-12-26",
+   "tipo": "gioco",
+   "titolo": "Otto pratiche nuove nel labirinto, e partite più corte",
+   "testo": "«Il filo del labirinto» passa da dodici a venti pratiche: telefonate pubblicitarie, le prime carte di un neonato, i propri dati, la banca, la NASpI, un incidente, una cartella, un'eredità. «Sindaco per un mandato» ha una partita breve di due anni, che è anche la sfida del giorno. In «Cento euro di tasse» si può scegliere fra quattro partite: classica, Giro d'Europa, Macchina del tempo, Dentro le voci.",
+   "collegamenti": [
+    [
+     "Il filo del labirinto",
+     "giochi/labirinto/"
+    ],
+    [
+     "Sindaco per un mandato",
+     "giochi/sindaco/"
+    ],
+    [
+     "Cento euro di tasse",
+     "giochi/cento-euro/"
+    ]
+   ]
+  },
+  {
+   "data": "2026-12-25",
+   "tipo": "gioco",
+   "titolo": "Tre prove al giorno, e una raccolta da completare",
+   "testo": "Ogni giorno il Palio sceglie tre giochi, uguali per tutti: chi li fa tutti i giorni allunga la serie. Ogni gioco ora ricorda quello che hai imparato in tutte le partite, e il risultato si condivide in quadratini senza svelare le risposte. «Truffa o no?» ha quindici messaggi nuovi, «Il carrello del Black Friday» sei negozi in più.",
+   "collegamenti": [
+    [
+     "Le prove di oggi",
+     "giochi/"
+    ],
+    [
+     "Il Palio del Polpo",
+     "giochi/palio/"
+    ]
+   ]
+  },
+  {
+   "data": "2026-12-19",
+   "tipo": "lettura",
+   "titolo": "La manovra 2027, letta misura per misura",
+   "testo": "59 misure della legge di bilancio in discussione: per chi sono, quanto valgono, cosa può ancora cambiare in Parlamento e chi è favorevole o contrario. Il testo definitivo è atteso entro il 31 dicembre: la pagina sarà aggiornata.",
+   "collegamenti": [
+    [
+     "La manovra letta dal Polpo",
+     "legge/manovra/"
+    ]
+   ]
+  },
+  {
+   "data": "2026-12-19",
+   "tipo": "gioco",
+   "titolo": "Il Palio del Polpo: un punteggio solo per sedici giochi",
+   "testo": "Otto discipline, una per braccio del Polpo. Ogni gioco è una prova, e alla fine di una partita si passa alla successiva.",
+   "collegamenti": [
+    [
+     "Il Palio del Polpo",
+     "giochi/palio/"
+    ]
+   ]
+  },
+  {
+   "data": "2026-12-19",
+   "tipo": "strumento",
+   "titolo": "Dieci strumenti nuovi: busta paga, TFR, malattia, acqua, crediti",
+   "testo": "Leggere la busta paga voce per voce, scegliere dove va il TFR, sapere cosa fare in malattia, un genitore non autosufficiente, le iscrizioni a scuola, SPID e CIE, la bolletta dell'acqua, i soldi che ti devono, i lavori fatti male, la sicurezza delle strade del tuo Comune.",
+   "collegamenti": [
+    [
+     "Leggo la mia busta paga",
+     "busta-paga/"
+    ],
+    [
+     "TFR: in azienda o nel fondo pensione",
+     "fondo-pensione/"
+    ],
+    [
+     "Malattia",
+     "malattia/"
+    ],
+    [
+     "Casa o RSA",
+     "rsa/"
+    ],
+    [
+     "Iscrizioni a scuola",
+     "iscrizioni/"
+    ],
+    [
+     "SPID, CIE e PEC",
+     "identita-digitale/"
+    ],
+    [
+     "La bolletta dell'acqua",
+     "acqua/"
+    ],
+    [
+     "Mi devono dei soldi",
+     "crediti/"
+    ],
+    [
+     "Lavori fatti male",
+     "lavori-fatti-male/"
+    ],
+    [
+     "Le strade del mio Comune",
+     "strade/"
+    ]
+   ]
+  },
+  {
+   "data": "2026-12-19",
+   "tipo": "gioco",
+   "titolo": "Dieci giochi nuovi",
+   "testo": "Sindaco per un mandato, Sportello aperto, Scritto in piccolo, Entro quando?, Cento euro di tasse, Il grafico bugiardo, Allerta, Controcorrente, Notte di spoglio, Non far saltare il contatore.",
+   "collegamenti": [
+    [
+     "Gioca con il Polpo",
+     "giochi/"
+    ]
+   ]
+  },
+  {
+   "data": "2026-12-13",
+   "tipo": "regola",
+   "vale_dal": "2027-01-01",
+   "titolo": "Bollo auto 2027: esenzione per un'auto fino a 80 kW",
+   "testo": "Per i pagamenti con scadenza nel 2027 è esente una sola auto a benzina o gasolio fino a 80 kW, assicurata, di una persona fisica. Nelle Regioni a statuto speciale e nelle Province autonome serve un accordo con lo Stato: lo strumento ti dice cosa vale per te.",
+   "strumento": "auto",
+   "norma": "D.l. 162/2026, art. 2, convertito dalla legge 209/2026",
+   "prova": "esenzione per il 2027, per i pagamenti con termine ordinario dal 1° gennaio al 31 dicembre 2027",
+   "collegamenti": [
+    [
+     "Bollo, RC e revisione dell'auto",
+     "auto/"
+    ]
+   ]
+  },
+  {
+   "data": "2026-12-13",
+   "tipo": "regola",
+   "vale_dal": "2027-01-31",
+   "titolo": "La carta d'identità di carta vale in Italia fino al 31 gennaio 2027",
+   "testo": "Dal 3 agosto 2026 non vale più per l'espatrio. In Italia, se non è scaduta, si può usare fino al 31 gennaio 2027 e solo per alcuni usi: sanità, previdenza, uffici pubblici, posta, banca.",
+   "strumento": "documenti",
+   "norma": "D.l. 108/2026, convertito dalla legge 142/2026, art. 11, comma 2",
+   "prova": "si può ancora usare in Italia fino al 31 gennaio 2027",
+   "collegamenti": [
+    [
+     "Carta d'identità, passaporto e patente",
+     "documenti/"
+    ]
+   ]
+  },
+  {
+   "data": "2026-12-13",
+   "tipo": "regola",
+   "vale_dal": "2027-01-01",
+   "titolo": "Colf e badanti: dal 1° gennaio 2027 aumentano i minimi del contratto",
+   "testo": "Il rinnovo del contratto collettivo aggiunge 30 euro al mese al livello B super convivente, e in proporzione agli altri livelli. Lo strumento fa il conto per il tuo caso.",
+   "strumento": "colf-badanti",
+   "norma": "Contratto collettivo del lavoro domestico: la fonte è nello strumento",
+   "prova": "Dal 1° gennaio 2027 il rinnovo aggiunge 30 € al mese al livello B super convivente",
+   "collegamenti": [
+    [
+     "Colf, badanti e baby sitter",
+     "colf-badanti/"
+    ]
+   ]
+  },
+  {
+   "data": "2026-12-13",
+   "tipo": "regola",
+   "vale_dal": "2027-01-01",
+   "titolo": "Dal 1° gennaio 2027 un nuovo testo unico sostituisce il TUIR",
+   "testo": "Le regole su redditi, detrazioni e forfettario passano nel nuovo Testo unico delle imposte sui redditi (d.lgs. 117/2026). Negli strumenti trovi già i nuovi articoli accanto a quelli validi fino al 2026.",
+   "strumento": "tasse",
+   "norma": "D.lgs. 117/2026",
+   "prova": "che sostituisce il TUIR dal 1° gennaio 2027",
+   "collegamenti": [
+    [
+     "Dove finiscono le mie tasse",
+     "tasse/"
+    ],
+    [
+     "Il 730 senza perdere soldi",
+     "dichiarazione/"
+    ],
+    [
+     "Aprire la partita IVA",
+     "partita-iva/"
+    ]
+   ]
+  },
+  {
+   "data": "2026-12-13",
+   "tipo": "strumento",
+   "titolo": "Trenta strumenti nuovi in un giorno",
+   "testo": "730, ISEE, NASpI, comprare casa, auto, università, reversibilità, nascita di un figlio, mutuo, partita IVA, TARI, dati personali, testamento, avvocato pagato dallo Stato, documenti, residenza, permesso di soggiorno, separazione e altri: li trovi tutti divisi per le otto braccia.",
+   "collegamenti": [
+    [
+     "Il mio ISEE",
+     "isee/"
+    ],
+    [
+     "Il 730 senza perdere soldi",
+     "dichiarazione/"
+    ],
+    [
+     "NASpI",
+     "naspi/"
+    ],
+    [
+     "Tutti gli strumenti",
+     "#cosa-puoi-fare"
+    ]
+   ]
+  },
+  {
+   "data": "2026-12-06",
+   "tipo": "strumento",
+   "titolo": "«Raccontalo al Polpo»: scrivi il problema con parole tue",
+   "testo": "Nella pagina d'ingresso scrivi cosa ti è successo. Il Polpo fa due o tre domande, ti dice la cosa che conta e apre lo strumento giusto già compilato. Tutto resta sul tuo dispositivo.",
+   "collegamenti": [
+    [
+     "Vai al banco del Polpo",
+     ""
+    ]
+   ]
+  },
+  {
+   "data": "2026-12-05",
+   "tipo": "strumento",
+   "titolo": "Dieci strumenti nuovi: lavori in casa, disabilità, cartelle, sanità, eredità",
+   "testo": "Quanto detrai per i lavori in casa, permessi e agevolazioni per la disabilità, cosa fare con una cartella o un avviso da pagare, i tuoi diritti in sanità, un'eredità passo per passo, e altri cinque.",
+   "collegamenti": [
+    [
+     "Lavori in casa",
+     "lavori-casa/"
+    ],
+    [
+     "Disabilità",
+     "disabilita/"
+    ],
+    [
+     "Una cartella o un avviso",
+     "cartelle/"
+    ],
+    [
+     "Sanità",
+     "sanita/"
+    ],
+    [
+     "Un'eredità",
+     "eredita/"
+    ]
+   ]
+  },
+  {
+   "data": "2026-11-15",
+   "tipo": "strumento",
+   "titolo": "Nove strumenti nuovi: pensione, IMU, bollette, affitto, condominio",
+   "testo": "Quando vai in pensione, quanto paghi di IMU con le aliquote del tuo Comune, quanto risparmi cambiando offerta di luce e gas, come disdire un abbonamento, i tuoi diritti in affitto e in condominio, i fondi europei dove abiti.",
+   "collegamenti": [
+    [
+     "Quando vado in pensione?",
+     "pensione/"
+    ],
+    [
+     "Quanto pago di IMU?",
+     "imu/"
+    ],
+    [
+     "Quanto risparmi in bolletta?",
+     "bollette/"
+    ],
+    [
+     "Affitto",
+     "affitto/"
+    ],
+    [
+     "Condominio",
+     "condominio/"
+    ]
+   ]
+  },
+  {
+   "data": "2026-11-05",
+   "tipo": "strumento",
+   "titolo": "«Per te»: la scheda del tuo Comune e della tua famiglia",
+   "testo": "Dici dove abiti e, se vuoi, chi vive in casa: la scheda mette insieme quello che vale per te da tutti gli strumenti. Insieme è arrivato «Chi raccoglie i rifiuti?», con il gestore di 7.916 Comuni.",
+   "collegamenti": [
+    [
+     "Per te",
+     "per-te/"
+    ],
+    [
+     "Chi raccoglie i rifiuti?",
+     "raccolta/"
+    ]
+   ]
+  },
+  {
+   "data": "2026-11-02",
+   "tipo": "lettura",
+   "titolo": "Il Polpo legge per te: quattro dossier",
+   "testo": "Migliaia di documenti pubblici letti per intero e riassunti, con ogni affermazione collegata alla fonte: le interrogazioni senza risposta, le pratiche scorrette sanzionate, le richieste di accesso agli atti.",
+   "collegamenti": [
+    [
+     "Il Polpo legge per te",
+     "legge/"
+    ],
+    [
+     "Le storie del Polpo",
+     "storie/"
+    ]
+   ]
+  },
+  {
+   "data": "2026-10-24",
+   "tipo": "regola",
+   "titolo": "Votare fuori sede diventa una regola fissa",
+   "testo": "Chi studia o lavora in un'altra regione può votare dove vive per politiche, europee e referendum. La domanda si fa entro il 31 dicembre per i voti dell'anno dopo: per il 2027 c'è tempo fino al 31 dicembre 2026.",
+   "strumento": "voto",
+   "norma": "Legge 180/2026, art. 8",
+   "prova": "in vigore dal 24/10/2026",
+   "collegamenti": [
+    [
+     "Come si vota",
+     "voto/"
+    ]
+   ]
+  },
+  {
+   "data": "2026-10-25",
+   "tipo": "regola",
+   "vale_dal": "2027-10-23",
+   "titolo": "Voli: le regole nuove sui rimborsi si applicano dal 23 ottobre 2027",
+   "testo": "Un regolamento europeo ha modificato le regole su ritardi e cancellazioni. Fino a quel giorno valgono le regole di oggi, che sono quelle dello strumento.",
+   "strumento": "mi-rimborsano",
+   "norma": "Regolamento (UE) 2026/2202",
+   "prova": "si applica dal 23/10/2027",
+   "collegamenti": [
+    [
+     "Mi rimborsano?",
+     "mi-rimborsano/"
+    ]
+   ]
+  },
+  {
+   "data": "2026-07-31",
+   "tipo": "regola",
+   "titolo": "Garanzia: 12 mesi in più se scegli la riparazione",
+   "testo": "Per i contratti conclusi dal 31 luglio 2026, se fai riparare il prodotto invece di sostituirlo la garanzia del venditore si allunga una volta di 12 mesi.",
+   "strumento": "garanzia",
+   "norma": "Codice del consumo: l'articolo è nello strumento",
+   "prova": "Per i contratti dal 31 luglio 2026, se scegli la riparazione",
+   "collegamenti": [
+    [
+     "Si è rotto o ci ho ripensato",
+     "garanzia/"
+    ]
+   ]
+  },
+  {
+   "data": "2026-07-01",
+   "tipo": "regola",
+   "titolo": "TFR: chi è assunto dal 1° luglio 2026 ha 60 giorni per scegliere",
+   "testo": "Hai 60 giorni dalla prima assunzione per dire dove va il TFR. Se non dici niente va al fondo pensione, e l'adesione vale dal giorno dell'assunzione. Per chi è stato assunto entro il 30 giugno 2026 i mesi restano sei.",
+   "strumento": "fondo-pensione",
+   "norma": "D.lgs. 252/2005, art. 8",
+   "prova": "Hai 60 giorni dalla data di prima assunzione per dire di no",
+   "collegamenti": [
+    [
+     "TFR: in azienda o nel fondo pensione",
+     "fondo-pensione/"
+    ]
+   ]
+  }
+ ]
 }

@@ -25,6 +25,16 @@ Tutto nel browser, senza server: stanno in `giochi/comune/ottiadi.js` (regole) e
 - **Chi torna trova i pulsanti.** Dalla terza partita le regole in apertura si chiudono dietro «Come si gioca».
 - **Il promemoria.** `giochi/promemoria.ics`: un appuntamento che si ripete ogni sera, da aggiungere al proprio calendario.
 
+## Il formato sta nel seme (dal 26/12/2026)
+
+Tre giochi hanno più di un tipo di partita, e il tipo è scritto nel seme: così la sfida a un amico e la classifica rifanno la stessa partita senza altri dati.
+
+- **Sindaco per un mandato.** Partita breve di quattro semestri (`turniDi`): la sfida del giorno (il seme è la data) e i semi che cominciano con `b-`. Parte da indicatori più bassi (`PARTENZA_BREVE`) e ogni semestre vale due volte e mezzo (`PESO_BREVE`), così i punti restano sulla scala del mandato intero e le soglie dei titoli sono le stesse. I due numeri vengono da partite simulate (un giocatore attento, uno a caso, uno che rinvia tutto): chi rinvia resta in fondo, chi gioca bene arriva un po' sotto il mandato intero, il titolo più alto resta al mandato. Le medaglie del mandato non si prendono nella partita breve, che ha la sua.
+- **Cento euro di tasse.** Quattro partite (`VIAGGI`, `viaggioDi`): classica (nessun prefisso), Giro d'Europa (`e-`), Macchina del tempo (`t-`), Dentro le voci (`d-`). La sfida del giorno le fa girare, una al giorno. Nella Macchina del tempo le righe dell'Italia di oggi ci sono solo nella prima mano: una prova controlla che né dividere in parti uguali né copiare le righe arrivi al terzo titolo.
+- **Il filo del labirinto.** Il seme comincia con l'id del percorso (c'era già). I percorsi nuovi si scrivono in `giochi/labirinto/dati/percorsi/<id>.json` e si aggiungono a `ORDINE` in `scripts/giochi-labirinto-dati.py` e ai nomi degli strumenti (`STRUMENTI` in `src/regole.js` e in `scripts/giochi-labirinto.py`). Ogni bivio deve stare già scritto nello strumento da cui viene: si rilegge la riga citata in `rif` prima di pubblicare.
+
+**Le strategie pigre.** Prima di cambiare i punti di un gioco conviene provarlo con tre giocatori finti sugli stessi semi: uno che non fa niente, uno a caso, uno attento. Chi non fa niente non deve arrivare a un titolo, e chi gioca a caso deve restare ben sotto chi gioca bene.
+
 **Un gioco nuovo** va aggiunto in fondo a `GIOCHI` in `giochi/comune/ottiadi.js`, con il suo braccio e le soglie dei titoli (l'ordine è quello dei link della compagnia): il massimo, la pagina e il servizio si adeguano. L'ultimo titolo dev'essere alla portata di chi gioca bene, altrimenti i 100 punti non li prende nessuno. Un test controlla soglie, nomi e braccia.
 
 **Il nome.** Dal 19/12/2026 si chiama «Il Palio del Polpo»: una gara fra le otto braccia, con una parola che in Italia tutti conoscono. Per qualche ora si è chiamato «Le Ottiadi del cittadino»: nel codice restano i nomi vecchi (`ottiadi.js`, le chiavi `polpo-ottiadi-…` nel browser), così i punti già fatti non si perdono, e i cartellini con `#ottiadi=` si leggono ancora. Il vecchio indirizzo `giochi/ottiadi/` rimanda a `giochi/palio/`. Prima di stampare il nome fuori dal sito va fatta la stessa verifica dei marchi prevista per «il Polpo civico». Non usare «Olimpiadi», anelli, fiamme o motto: l'art. 5-bis del DL 16/2020 riserva le espressioni dei Giochi olimpici al CIO, al CONI e a chi è autorizzato per iscritto.

@@ -1,0 +1,233 @@
+{
+ "id": "cartella",
+ "titolo": "La cartella di pagamento",
+ "pratica": "Ti arriva per raccomandata una cartella di pagamento per l'IRPEF, un'imposta statale, di parecchi anni fa. Devi capire se pagare, contestare o chiedere le rate.",
+ "strumento": "cartelle",
+ "livello": 3,
+ "bivi": [
+  {
+   "tipo": "termine",
+   "domanda": "La cartella ti è stata notificata oggi. Quanto tempo hai per pagare senza interessi di mora?",
+   "scelte": [
+    {
+     "testo": "30 giorni dalla notifica",
+     "giusta": false,
+     "giorni": 5,
+     "perche": "30 giorni sono il termine dell'ingiunzione fiscale, l'ordine di pagare che manda l'ente. La cartella dà 60 giorni dalla notifica."
+    },
+    {
+     "testo": "60 giorni dalla notifica",
+     "giusta": true
+    },
+    {
+     "testo": "Fino al primo sollecito: prima non succede niente",
+     "giusta": false,
+     "giorni": 60,
+     "perche": "Passati 60 giorni si aggiungono gli interessi di mora, contati dalla notifica, e l'agente della riscossione può avviare il pignoramento."
+    }
+   ],
+   "spiega": "La cartella intima di pagare entro 60 giorni dalla notifica. Se il sessantesimo giorno è sabato, domenica o festivo, si va al primo giorno lavorativo. Se non paghi, si procede alla riscossione forzata.",
+   "fonte": {
+    "norma": "D.P.R. 602/1973, art. 25, commi 2 e 3 (dal 1° gennaio 2027 la regola passa nel testo unico versamenti e riscossione, d.lgs. 33/2025)",
+    "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:presidente.repubblica:decreto:1973-09-29;602~art25!vig=2026-12-05"
+   },
+   "rif": "cartelle/dati/fonti.json:7"
+  },
+  {
+   "tipo": "termine",
+   "domanda": "L'ultimo atto che ti avevano notificato per questo debito è di molti anni fa. Dopo quanti anni senza atti l'IRPEF è prescritta?",
+   "scelte": [
+    {
+     "testo": "5 anni, come per ogni cartella",
+     "giusta": false,
+     "giorni": 15,
+     "perche": "5 anni valgono per contributi, multe, tributi del Comune come IMU e TARI e per le sanzioni tributarie. Le imposte statali come l'IRPEF si prescrivono in 10."
+    },
+    {
+     "testo": "3 anni",
+     "giusta": false,
+     "giorni": 15,
+     "perche": "3 anni valgono per il bollo auto. Per le imposte statali come l'IRPEF il termine di prescrizione è di 10 anni."
+    },
+    {
+     "testo": "10 anni: è un'imposta statale",
+     "giusta": true
+    }
+   ],
+   "spiega": "Le imposte statali come l'IRPEF si prescrivono in 10 anni, le sanzioni tributarie in 5. Ogni atto notificato che ti chiede di pagare interrompe la prescrizione: il termine riparte da capo.",
+   "fonte": {
+    "norma": "Codice civile, art. 2946",
+    "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:regio.decreto:1942-03-16;262:2~art2946!vig=2026-12-05"
+   },
+   "rif": "cartelle/dati/fonti.json:237"
+  },
+  {
+   "tipo": "ufficio",
+   "domanda": "Decidi di contestare la cartella. Quale giudice decide sulle liti per un'imposta?",
+   "scelte": [
+    {
+     "testo": "Il giudice di pace",
+     "giusta": false,
+     "giorni": 30,
+     "perche": "Dal giudice di pace si va per le multe stradali. Le liti sui tributi, con sanzioni e interessi, le decide la Corte di giustizia tributaria."
+    },
+    {
+     "testo": "La Corte di giustizia tributaria di primo grado",
+     "giusta": true
+    },
+    {
+     "testo": "Il giudice del lavoro",
+     "giusta": false,
+     "giorni": 30,
+     "perche": "Al giudice del lavoro si fa opposizione per i contributi previdenziali dell'INPS. Le liti sui tributi le decide la Corte di giustizia tributaria."
+    }
+   ],
+   "spiega": "Le liti su tributi di ogni tipo, anche regionali e comunali, le decide la Corte di giustizia tributaria. Restano fuori gli atti dell'esecuzione forzata che vengono dopo la cartella e l'avviso di intimazione.",
+   "fonte": {
+    "norma": "D.lgs. 546/1992, art. 2, comma 1 (dal 1° gennaio 2027 nel testo unico della giustizia tributaria, d.lgs. 175/2024, con un altro numero di articolo)",
+    "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:1992-12-31;546~art2!vig=2026-12-05"
+   },
+   "rif": "cartelle/dati/fonti.json:101"
+  },
+  {
+   "tipo": "termine",
+   "domanda": "Entro quando va notificato il ricorso contro la cartella per un tributo?",
+   "scelte": [
+    {
+     "testo": "Entro 60 giorni dalla notifica; agosto non si conta",
+     "giusta": true
+    },
+    {
+     "testo": "Entro 40 giorni dalla notifica, agosto compreso",
+     "giusta": false,
+     "giorni": 30,
+     "perche": "40 giorni, con agosto che si conta, valgono per i contributi davanti al giudice del lavoro. Per i tributi i giorni sono 60 e agosto non si conta."
+    },
+    {
+     "testo": "Entro 30 giorni dalla notifica",
+     "giusta": false,
+     "giorni": 30,
+     "perche": "30 giorni è il termine per le multe stradali davanti al giudice di pace. Per i tributi il ricorso va notificato entro 60 giorni."
+    }
+   ],
+   "spiega": "Il ricorso va notificato entro 60 giorni dalla notifica della cartella, altrimenti è inammissibile. Agosto non si conta; se l'ultimo giorno è sabato o festivo, si va al primo giorno lavorativo.",
+   "fonte": {
+    "norma": "D.lgs. 546/1992, art. 21, comma 1 (dal 1° gennaio 2027: d.lgs. 175/2024, allegato, art. 67, comma 1)",
+    "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:1992-12-31;546~art21!vig=2026-12-05"
+   },
+   "rif": "cartelle/dati/fonti.json:106"
+  },
+  {
+   "tipo": "diritto",
+   "domanda": "L'imposta contestata è di 2.000 euro, senza contare interessi e sanzioni. Ti serve per forza un difensore?",
+   "scelte": [
+    {
+     "testo": "Sì: davanti a un giudice serve sempre un avvocato",
+     "giusta": false,
+     "giorni": 10,
+     "perche": "Per le liti tributarie fino a 3.000 euro puoi stare in giudizio senza difensore. Qui l'imposta contestata è di 2.000 euro."
+    },
+    {
+     "testo": "No: nelle liti col fisco il difensore non serve mai",
+     "giusta": false,
+     "giorni": 15,
+     "perche": "Sopra i 3.000 euro serve un difensore abilitato: avvocato, commercialista o altri professionisti iscritti."
+    },
+    {
+     "testo": "No: fino a 3.000 euro puoi stare in giudizio da solo",
+     "giusta": true
+    }
+   ],
+   "spiega": "Fino a 3.000 euro puoi stare in giudizio senza difensore. Il valore è l'imposta contestata, senza interessi e sanzioni. Il reclamo obbligatorio prima del ricorso non esiste più dal 4 gennaio 2024.",
+   "fonte": {
+    "norma": "D.lgs. 546/1992, art. 12, commi 1 e 2 (dal 1° gennaio 2027 nel testo unico della giustizia tributaria, d.lgs. 175/2024, con un altro numero di articolo)",
+    "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:1992-12-31;546~art12!vig=2026-12-05"
+   },
+   "rif": "cartelle/dati/fonti.json:118"
+  },
+  {
+   "tipo": "lettera",
+   "domanda": "Trovi un errore di calcolo e scrivi all'ente per far annullare l'atto (autotutela). Il termine per il ricorso si ferma?",
+   "scelte": [
+    {
+     "testo": "Sì: finché l'ente non risponde, il termine è sospeso",
+     "giusta": false,
+     "giorni": 60,
+     "perche": "La domanda di autotutela non sospende i termini per il ricorso. Se aspetti la risposta dell'ente, i 60 giorni passano lo stesso."
+    },
+    {
+     "testo": "No: i 60 giorni per il ricorso continuano a correre",
+     "giusta": true
+    },
+    {
+     "testo": "Sì, per 90 giorni",
+     "giusta": false,
+     "giorni": 60,
+     "perche": "I 90 giorni di sospensione riguardano la domanda di accertamento con adesione, per l'avviso di accertamento. L'autotutela non sospende i termini."
+    }
+   ],
+   "spiega": "Per un errore di calcolo l'amministrazione finanziaria deve annullare l'atto. Ma la domanda di autotutela non sospende i termini per il ricorso: se vuoi contestare, non aspettare la risposta.",
+   "fonte": {
+    "norma": "Legge 212/2000 (Statuto del contribuente), artt. 10-quater e 10-quinquies",
+    "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:2000-07-27;212~art10quinquies!vig=2026-12-05"
+   },
+   "rif": "cartelle/dati/fonti.json:177"
+  },
+  {
+   "tipo": "documento",
+   "domanda": "Altro caso: avevi già pagato tutto all'ente prima che il debito passasse alla riscossione. Come fermi la cartella?",
+   "scelte": [
+    {
+     "testo": "Non fai niente: il pagamento risulterà da solo",
+     "giusta": false,
+     "giorni": 60,
+     "perche": "Devi muoverti tu: passati 60 giorni dalla notifica senza pagamento, rate o sospensione, l'agente della riscossione può avviare il pignoramento."
+    },
+    {
+     "testo": "Con una segnalazione al Garante nazionale del contribuente",
+     "giusta": false,
+     "giorni": 30,
+     "perche": "Il Garante riceve segnalazioni su disfunzioni e irregolarità, ma non decide sul tuo debito e non sospende i termini."
+    },
+    {
+     "testo": "Dichiarazione con le ricevute all'agente della riscossione, entro 60 giorni",
+     "giusta": true
+    }
+   ],
+   "spiega": "Entro 60 giorni dalla notifica del primo atto dell'agente della riscossione gli presenti una dichiarazione con le prove: deve sospendere subito la riscossione di quelle somme.",
+   "fonte": {
+    "norma": "Legge 228/2012, art. 1, commi 537 e 538",
+    "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:2012-12-24;228~art1-com538!vig=2026-12-05"
+   },
+   "rif": "cartelle/dati/fonti.json:187"
+  },
+  {
+   "tipo": "diritto",
+   "domanda": "Devi pagare e ottieni le rate dall'agente della riscossione. Quante rate non pagate ti fanno perdere la rateizzazione?",
+   "scelte": [
+    {
+     "testo": "Una sola rata saltata",
+     "giusta": false,
+     "giorni": 5,
+     "perche": "Una rata saltata non basta: perdi la rateizzazione se non paghi 8 rate, anche non consecutive."
+    },
+    {
+     "testo": "8 rate, anche non consecutive",
+     "giusta": true
+    },
+    {
+     "testo": "2 rate in sei mesi",
+     "giusta": false,
+     "giorni": 10,
+     "perche": "Due rate in sei mesi, dopo un sollecito scritto, valgono per le rate con il Comune o la Regione. Con l'agente della riscossione le rate sono 8."
+    }
+   ],
+   "spiega": "Se non paghi 8 rate, anche non consecutive, perdi la rateizzazione: tutto il resto diventa subito riscuotibile in un'unica soluzione e quel debito non si può più rateizzare.",
+   "fonte": {
+    "norma": "D.P.R. 602/1973, art. 19, commi 3 e 3-ter (dal 1° gennaio 2027 la regola passa nel testo unico versamenti e riscossione, d.lgs. 33/2025)",
+    "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:presidente.repubblica:decreto:1973-09-29;602~art19!vig=2026-12-05"
+   },
+   "rif": "cartelle/dati/fonti.json:219"
+  }
+ ]
+}

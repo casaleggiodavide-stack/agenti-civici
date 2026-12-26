@@ -1,0 +1,233 @@
+{
+ "id": "incidente",
+ "titolo": "Il tamponamento al semaforo",
+ "pratica": "Sei fermo al semaforo e un'auto ti tampona. Nessun ferito, solo danni alla tua auto. L'altra auto ha targa italiana ed è assicurata. Ora vuoi farti risarcire.",
+ "strumento": "incidente",
+ "livello": 3,
+ "bivi": [
+  {
+   "tipo": "termine",
+   "domanda": "L'incidente è di oggi. Entro quando devi avvisare la tua assicurazione?",
+   "scelte": [
+    {
+     "testo": "Entro 30 giorni",
+     "giusta": false,
+     "giorni": 10,
+     "perche": "L'avviso va dato entro tre giorni. Se manca per dimenticanza, l'assicurazione può ridurre quello che ti deve, in proporzione al danno che il ritardo le causa."
+    },
+    {
+     "testo": "Entro 3 giorni",
+     "giusta": true
+    },
+    {
+     "testo": "Non serve: la colpa è dell'altro, ci pensa lui",
+     "giusta": false,
+     "giorni": 15,
+     "perche": "Dopo un incidente tra veicoli i conducenti devono denunciarlo ciascuno alla propria assicurazione, con il modulo che fornisce l'assicurazione stessa."
+    }
+   ],
+   "spiega": "L'avviso del sinistro va dato all'assicurazione, o all'agente, entro tre giorni da quando è successo o da quando lo hai saputo. Dopo un incidente tra veicoli lo fanno tutti i conducenti.",
+   "fonte": {
+    "norma": "Codice civile, art. 1913, primo comma",
+    "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:regio.decreto:1942-03-16;262:2~art1913"
+   },
+   "rif": "incidente/dati/fonti.json:39"
+  },
+  {
+   "tipo": "ufficio",
+   "domanda": "I veicoli sono due, tutti e due identificati e assicurati. A chi mandi la richiesta di risarcimento?",
+   "scelte": [
+    {
+     "testo": "All'assicurazione dell'altro: ha torto lui, paga la sua",
+     "giusta": false,
+     "giorni": 30,
+     "perche": "Tra due veicoli a motore identificati e assicurati vale il risarcimento diretto: chiedi alla tua assicurazione, che paga per conto di quella dell'altro."
+    },
+    {
+     "testo": "Al Fondo di garanzia per le vittime della strada",
+     "giusta": false,
+     "giorni": 30,
+     "perche": "Il Fondo risarcisce i danni causati da veicoli non identificati, non assicurati o con la compagnia in liquidazione. Qui l'altra auto è assicurata."
+    },
+    {
+     "testo": "Alla tua assicurazione, con copia a quella dell'altro",
+     "giusta": true
+    }
+   ],
+   "spiega": "Con il risarcimento diretto la richiesta va alla tua assicurazione, con raccomandata con ricevuta di ritorno, e per conoscenza a quella dell'altro. Non vale con veicoli immatricolati all'estero né per i passeggeri.",
+   "fonte": {
+    "norma": "Codice delle assicurazioni private (d.lgs. 209/2005), art. 149, commi 1-3",
+    "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2005-09-07;209~art149"
+   },
+   "rif": "incidente/dati/fonti.json:104"
+  },
+  {
+   "tipo": "documento",
+   "domanda": "Un passante ha visto tutto. Quando indichi il testimone all'assicurazione?",
+   "scelte": [
+    {
+     "testo": "Nella denuncia o nella prima richiesta di risarcimento",
+     "giusta": true
+    },
+    {
+     "testo": "Più avanti, solo se l'assicurazione contesta i fatti",
+     "giusta": false,
+     "giorni": 60,
+     "perche": "Rischi di perderlo. Se l'assicurazione te lo chiede con raccomandata hai 60 giorni per rispondere: i testimoni indicati più tardi non sono ammessi."
+    },
+    {
+     "testo": "Mai: basta il modulo firmato da tutti e due",
+     "giusta": false,
+     "giorni": 15,
+     "perche": "Il modulo firmato da entrambi fa presumere che sia andata come c'è scritto, ma l'assicurazione può provare il contrario. Il testimone va indicato subito."
+    }
+   ],
+   "spiega": "Con soli danni a cose i testimoni si indicano nella denuncia o nella prima richiesta. Quelli indicati troppo tardi non sono ammessi, salvo quelli che risultano dal verbale della polizia.",
+   "fonte": {
+    "norma": "Codice delle assicurazioni private, art. 135, commi 3-bis e 3-ter",
+    "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2005-09-07;209~art135"
+   },
+   "rif": "incidente/dati/fonti.json:50"
+  },
+  {
+   "tipo": "termine",
+   "domanda": "Solo danni all'auto e modulo di constatazione amichevole (CAI) firmato da tutti e due. Entro quando deve arrivare l'offerta?",
+   "scelte": [
+    {
+     "testo": "Entro 60 giorni dalla richiesta",
+     "giusta": false,
+     "giorni": 30,
+     "perche": "60 giorni valgono per i danni a cose quando il modulo non ha le due firme. Con le firme di tutti e due i conducenti i giorni scendono a 30."
+    },
+    {
+     "testo": "Entro 90 giorni dalla richiesta",
+     "giusta": false,
+     "giorni": 60,
+     "perche": "90 giorni valgono quando ci sono ferite o un decesso. Per i soli danni a cose sono 60, e 30 con il modulo firmato da entrambi."
+    },
+    {
+     "testo": "Entro 30 giorni dalla richiesta",
+     "giusta": true
+    }
+   ],
+   "spiega": "Entro il termine l'assicurazione deve fare un'offerta motivata o spiegare perché non la fa: 30 giorni con il modulo firmato da entrambi, 60 senza le due firme, 90 se ci sono ferite.",
+   "fonte": {
+    "norma": "Codice delle assicurazioni private, art. 148, commi 1 e 2",
+    "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2005-09-07;209~art148"
+   },
+   "rif": "incidente/dati/fonti.json:57"
+  },
+  {
+   "tipo": "diritto",
+   "domanda": "Il perito non è ancora passato e l'auto ti serve. Puoi farla riparare subito?",
+   "scelte": [
+    {
+     "testo": "Sì: tanto poi mando la fattura del carrozziere",
+     "giusta": false,
+     "giorni": 15,
+     "perche": "Se ripari prima della perizia, l'assicurazione valuterà il danno solo sulla fattura."
+    },
+    {
+     "testo": "No: aspetto la perizia, o la fine dei giorni per l'offerta",
+     "giusta": true
+    },
+    {
+     "testo": "No, e poi devo usare il carrozziere dell'assicurazione",
+     "giusta": false,
+     "giorni": 10,
+     "perche": "Aspettare la perizia sì, ma il carrozziere lo scegli tu: puoi andare da uno di tua fiducia."
+    }
+   ],
+   "spiega": "Puoi far riparare l'auto dopo la perizia, o quando sono finiti i giorni per l'offerta. Il risarcimento ti spetta anche se decidi di non ripararla, e il carrozziere lo scegli tu.",
+   "fonte": {
+    "norma": "Codice delle assicurazioni private, art. 148, commi 1 e 11-bis",
+    "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2005-09-07;209~art148"
+   },
+   "rif": "incidente/dati/fonti.json:64"
+  },
+  {
+   "tipo": "termine",
+   "domanda": "Dopo 20 giorni l'assicurazione ti scrive che mancano dei documenti. Da quando si contano ora i giorni per l'offerta?",
+   "scelte": [
+    {
+     "testo": "Dalla prima richiesta: il conto non si ferma",
+     "giusta": false,
+     "giorni": 15,
+     "perche": "Se la richiesta è incompleta e l'assicurazione chiede le integrazioni entro 30 giorni, i termini ripartono da quando riceve i documenti mancanti."
+    },
+    {
+     "testo": "Dal giorno in cui l'assicurazione ti ha scritto",
+     "giusta": false,
+     "giorni": 10,
+     "perche": "Non conta la data della sua lettera: i termini ripartono da quando l'assicurazione riceve i documenti che mancavano."
+    },
+    {
+     "testo": "Da quando l'assicurazione riceve i documenti mancanti",
+     "giusta": true
+    }
+   ],
+   "spiega": "Se la richiesta è incompleta, l'assicurazione deve chiederti le integrazioni entro 30 giorni. In quel caso i giorni per l'offerta ripartono da quando riceve i documenti mancanti.",
+   "fonte": {
+    "norma": "Codice delle assicurazioni private, art. 148, comma 5",
+    "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2005-09-07;209~art148"
+   },
+   "rif": "incidente/dati/fonti.json:86"
+  },
+  {
+   "tipo": "diritto",
+   "domanda": "Arriva un'offerta più bassa del preventivo. Se non la accetti, che cosa succede ai soldi offerti?",
+   "scelte": [
+    {
+     "testo": "Li perdi: se rifiuti, non ti pagano niente",
+     "giusta": false,
+     "giorni": 15,
+     "perche": "Se non accetti l'offerta, l'assicurazione ti paga comunque la somma offerta entro 15 giorni, come acconto."
+    },
+    {
+     "testo": "Te li pagano lo stesso entro 15 giorni, come acconto",
+     "giusta": true
+    },
+    {
+     "testo": "Se li incassi, hai accettato e non puoi chiedere altro",
+     "giusta": false,
+     "giorni": 30,
+     "perche": "La somma offerta e non accettata arriva come acconto: puoi incassarla e chiedere per iscritto la differenza."
+    }
+   ],
+   "spiega": "Se accetti, l'assicurazione paga entro 15 giorni dal tuo sì. Se non accetti, ti paga comunque la somma offerta entro 15 giorni come acconto. Se non rispondi per 30 giorni, ti paga la somma offerta.",
+   "fonte": {
+    "norma": "Codice delle assicurazioni private, art. 148, commi 6, 7 e 8",
+    "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2005-09-07;209~art148"
+   },
+   "rif": "incidente/dati/fonti.json:92"
+  },
+  {
+   "tipo": "lettera",
+   "domanda": "L'acconto non ti basta e vuoi contestare l'offerta. A chi scrivi per primo?",
+   "scelte": [
+    {
+     "testo": "All'Arbitro Assicurativo, con un ricorso online",
+     "giusta": false,
+     "giorni": 30,
+     "perche": "All'Arbitro puoi ricorrere solo dopo un reclamo scritto all'assicurazione, se non risponde in 45 giorni o la risposta non ti soddisfa."
+    },
+    {
+     "testo": "All'ufficio reclami dell'assicurazione, con un reclamo scritto",
+     "giusta": true
+    },
+    {
+     "testo": "All'IVASS, l'autorità che vigila sulle assicurazioni",
+     "giusta": false,
+     "giorni": 30,
+     "perche": "Prima serve il reclamo all'assicurazione. E l'IVASS può sanzionarla, ma non decide chi ha torto né quanto ti spetta."
+    }
+   ],
+   "spiega": "Prima di rivolgerti all'IVASS o all'Arbitro Assicurativo devi mandare un reclamo scritto all'ufficio reclami dell'assicurazione, che deve risponderti entro 45 giorni.",
+   "fonte": {
+    "norma": "IVASS, pagina «Reclami» (aggiornata il 23/11/2026)",
+    "url": "https://www.ivass.it/consumatori/reclami/index.html"
+   },
+   "rif": "incidente/dati/fonti.json:219"
+  }
+ ]
+}

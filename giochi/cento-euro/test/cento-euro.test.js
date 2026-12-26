@@ -92,6 +92,57 @@ test('versare e togliere: mai oltre cento, mai sotto zero, il vaso del Polpo non
   assert.equal(R.muovi(m, v, 0, -1)[0], v[0] - 1);
 });
 
+test('i viaggi: il prefisso del seme decide la partita, la sfida del giorno li fa girare', () => {
+  assert.equal(R.viaggioDi('x7k2p'), 'classica');
+  assert.equal(R.viaggioDi('seme-3'), 'classica', 'un prefisso lungo non è un viaggio');
+  for (const [k, v] of Object.entries(R.VIAGGI)) assert.equal(R.viaggioDi(R.semeViaggio(k, 'x7k2p')), k, v.nome);
+  const tipi = { europa: 'paese', tempo: 'anno', voci: 'dettaglio' };
+  for (const [k, tipo] of Object.entries(tipi)) {
+    const titoli = new Set();
+    for (let i = 0; i < 60; i++) {
+      const p = R.preparaPartita(R.semeViaggio(k, `s${i}`));
+      assert.equal(p.viaggio, k);
+      assert.deepEqual(p.mani.map((m) => m.tipo), [tipo, tipo, tipo]);
+      assert.equal(new Set(p.mani.map((m) => m.titolo)).size, 3, 'tre mani diverse');
+      assert.ok(p.mani.every((m) => m.regalo === -1), 'il vaso regalato è solo nella classica');
+      if (k === 'tempo') assert.ok(p.mani[0].anno < p.mani[1].anno && p.mani[1].anno < p.mani[2].anno, 'dal più lontano al più vicino');
+      p.mani.forEach((m) => titoli.add(m.titolo));
+    }
+    assert.ok(titoli.size >= (k === 'voci' ? 5 : 20), `${k}: solo ${titoli.size} mani diverse`);
+  }
+  // quattro giorni di fila, quattro viaggi diversi
+  const giorni = ['2026-12-26', '2026-12-27', '2026-12-28', '2026-12-29'].map(R.viaggioDi);
+  assert.equal(new Set(giorni).size, 4);
+  assert.equal(R.preparaPartita('2026-12-26').viaggio, giorni[0]);
+  // la tolleranza larga è solo dell'Italia oggi; la raccolta ha un id per ogni bilancio
+  assert.equal(R.tolleranzaDi(R.manoOggi(1), 0), 0);
+  assert.equal(R.tolleranzaDi(R.manoPaese('FR'), 0), 1);
+  assert.equal(R.BILANCI.length, 1 + R.ANNI.length + R.PAESI.length + R.DETTAGLI.length);
+  assert.equal(new Set(R.BILANCI).size, R.BILANCI.length);
+  for (const k of Object.keys(R.VIAGGI)) for (const m of R.preparaPartita(R.semeViaggio(k, 'q')).mani) assert.ok(R.BILANCI.includes(R.idMano(m)), R.idMano(m));
+  assert.match(R.nomeMano(R.manoPaese('FR'), 1), /^Mano 2: Francia$/);
+  // i punti si rifanno dalle mosse anche nei viaggi
+  for (const k of Object.keys(R.VIAGGI)) {
+    const seme = R.semeViaggio(k, 'verifica'), p = R.preparaPartita(seme);
+    const mani = p.mani.map((m) => ({ v: [...m.vere], s: -1 }));
+    assert.ok(R.punteggio({ mani }, seme) > 0);
+  }
+});
+
+test('le strategie pigre non pagano: né dividere in parti uguali né copiare le righe di aiuto arriva al terzo titolo', () => {
+  const liberi = (m) => m.vere.map((_, i) => i).filter((i) => i !== m.regalo);
+  const uguale = (m) => { const l = liberi(m), resto = 100 - (m.regalo >= 0 ? m.vere[m.regalo] : 0), v = m.vere.map((x, i) => (i === m.regalo ? x : Math.floor(resto / l.length))); let r = resto - l.reduce((t, i) => t + v[i], 0); for (const i of l) if (r-- > 0) v[i] += 1; return { v, s: -1 }; };
+  const copia = (m) => (m.tacche ? { v: [...m.tacche], s: -1 } : uguale(m));
+  const perfetto = (m) => ({ v: [...m.vere], s: -1 });
+  const mediana = (a) => [...a].sort((x, y) => x - y)[Math.floor(a.length / 2)];
+  for (const k of Object.keys(R.VIAGGI)) {
+    const punti = (robot) => mediana(Array.from({ length: 80 }, (_, i) => { const seme = R.semeViaggio(k, `p${i}`); return R.punteggio({ mani: R.preparaPartita(seme).mani.map(robot) }, seme); }));
+    assert.ok(punti(uguale) < R.TITOLI[2][0], `${k}: parti uguali ${punti(uguale)}`);
+    assert.ok(punti(copia) < R.TITOLI[2][0], `${k}: copiare le righe ${punti(copia)}`);
+    assert.ok(punti(perfetto) > R.TITOLI[R.TITOLI.length - 1][0], `${k}: il massimo ${punti(perfetto)}`);
+  }
+});
+
 test('gli esiti: preciso, centrato, vicino, lontano; le tolleranze si stringono', () => {
   assert.equal(R.esitoVaso(42, 42, 0), 'spaccato');
   assert.equal(R.esitoVaso(42, 38, 0), 'centrato');

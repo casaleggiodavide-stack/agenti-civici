@@ -1,0 +1,233 @@
+{
+ "id": "eredita",
+ "titolo": "L'eredità da sistemare",
+ "pratica": "È morta tua madre, vedova e senza testamento. Lascia te e tuo fratello, la sua casa, un conto in banca e un'auto. Tu non vivevi con lei, tuo fratello sì.",
+ "strumento": "eredita",
+ "livello": 3,
+ "bivi": [
+  {
+   "tipo": "termine",
+   "domanda": "Tu non hai in mano nessun bene dell'eredità. Fino a quando puoi decidere se accettare?",
+   "scelte": [
+    {
+     "testo": "Entro tre mesi dalla morte",
+     "giusta": false,
+     "giorni": 5,
+     "perche": "Tre mesi valgono per chi ha in mano beni dell'eredità, per esempio vive nella casa. Chi non ne ha può decidere fino a dieci anni."
+    },
+    {
+     "testo": "Fino a dieci anni dalla morte",
+     "giusta": true
+    },
+    {
+     "testo": "Entro dodici mesi dalla morte",
+     "giusta": false,
+     "giorni": 5,
+     "perche": "Dodici mesi è il termine per la dichiarazione di successione. Il diritto di accettare l'eredità si prescrive in dieci anni."
+    }
+   ],
+   "spiega": "Il diritto di accettare l'eredità si prescrive in dieci anni dalla morte. Ma chi ha interesse, per esempio un creditore o un altro erede, può chiedere al giudice di fissarti un termine per decidere.",
+   "fonte": {
+    "norma": "Codice civile, art. 480",
+    "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:regio.decreto:1942-03-16;262~art480"
+   },
+   "rif": "eredita/dati/fonti.json:58"
+  },
+  {
+   "tipo": "termine",
+   "domanda": "Tuo fratello vive nella casa di vostra madre e teme che ci siano debiti. Entro quando deve fare l'inventario?",
+   "scelte": [
+    {
+     "testo": "Entro dieci anni, come te",
+     "giusta": false,
+     "giorni": 60,
+     "perche": "Chi ha in mano beni dell'eredità ha tre mesi per l'inventario. Se non lo fa, la legge lo considera erede puro e semplice."
+    },
+    {
+     "testo": "Entro 40 giorni dalla morte",
+     "giusta": false,
+     "giorni": 10,
+     "perche": "I 40 giorni vengono dopo: finito l'inventario, servono per decidere se accettare o rinunciare. Per l'inventario i mesi sono tre."
+    },
+    {
+     "testo": "Entro tre mesi dalla morte, o da quando ha saputo dell'eredità",
+     "giusta": true
+    }
+   ],
+   "spiega": "Chi ha in mano beni dell'eredità deve fare l'inventario entro tre mesi, altrimenti è erede puro e semplice e risponde dei debiti anche con i suoi beni. Finito l'inventario, ha 40 giorni per decidere.",
+   "fonte": {
+    "norma": "Codice civile, art. 485",
+    "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:regio.decreto:1942-03-16;262~art485"
+   },
+   "rif": "eredita/dati/fonti.json:74"
+  },
+  {
+   "tipo": "diritto",
+   "domanda": "Non hai ancora deciso se accettare. Intanto vuoi vendere l'auto di tua madre. Puoi?",
+   "scelte": [
+    {
+     "testo": "Sì: vendere l'auto non c'entra con l'accettazione",
+     "giusta": false,
+     "giorni": 30,
+     "perche": "Vendere un bene dell'eredità è una cosa che puoi fare solo da erede: vale come accettazione tacita."
+    },
+    {
+     "testo": "No: vendere un bene dell'eredità vale come accettazione",
+     "giusta": true
+    },
+    {
+     "testo": "Sì, se poi dividi i soldi con tuo fratello",
+     "giusta": false,
+     "giorni": 30,
+     "perche": "Dividere i soldi non cambia nulla: chi vende un bene dell'eredità la accetta in modo tacito, e non si può accettare a metà."
+    }
+   ],
+   "spiega": "Prima di decidere puoi solo proteggere i beni, per esempio chiudere la casa o pagare una riparazione urgente: non vale come accettazione. Vendere o donare un bene dell'eredità invece sì.",
+   "fonte": {
+    "norma": "Codice civile, artt. 476, 477 e 478",
+    "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:regio.decreto:1942-03-16;262~art476"
+   },
+   "rif": "eredita/dati/fonti.json:53"
+  },
+  {
+   "tipo": "lettera",
+   "domanda": "Tuo fratello decide di rinunciare all'eredità. Come deve farlo?",
+   "scelte": [
+    {
+     "testo": "Con una dichiarazione davanti a un notaio o al cancelliere del tribunale",
+     "giusta": true
+    },
+    {
+     "testo": "Con una lettera firmata, mandata a te e alla banca",
+     "giusta": false,
+     "giorni": 30,
+     "perche": "Una lettera o una frase detta a voce non bastano: serve una dichiarazione davanti a un notaio o al cancelliere del tribunale."
+    },
+    {
+     "testo": "Non facendo niente: chi non si muove ha rinunciato",
+     "giusta": false,
+     "giorni": 60,
+     "perche": "Stare fermi non è rinunciare: serve la dichiarazione. E chi ha in mano beni, passati tre mesi senza inventario, è erede puro e semplice."
+    }
+   ],
+   "spiega": "La rinuncia si dichiara davanti a un notaio o al cancelliere del tribunale dell'ultimo domicilio di chi è morto, ed è inserita nel registro delle successioni. Chi rinuncia è come se non fosse mai stato chiamato.",
+   "fonte": {
+    "norma": "Codice civile, art. 519",
+    "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:regio.decreto:1942-03-16;262~art519"
+   },
+   "rif": "eredita/dati/fonti.json:100"
+  },
+  {
+   "tipo": "diritto",
+   "domanda": "Tuo fratello ha rinunciato e ha due figli. A chi va la sua parte di eredità?",
+   "scelte": [
+    {
+     "testo": "A te, che sei l'altro erede",
+     "giusta": false,
+     "giorni": 30,
+     "perche": "La parte di chi rinuncia va agli altri eredi solo se non subentrano i suoi figli. Qui i figli ci sono e prendono il suo posto."
+    },
+    {
+     "testo": "Allo Stato",
+     "giusta": false,
+     "giorni": 30,
+     "perche": "Allo Stato l'eredità va solo se non ci sono parenti fino al sesto grado. Qui al posto di tuo fratello subentrano i suoi figli."
+    },
+    {
+     "testo": "Ai suoi due figli, che prendono il suo posto",
+     "giusta": true
+    }
+   ],
+   "spiega": "Se un figlio di chi è morto rinuncia, al suo posto subentrano i suoi figli e discendenti. Anche loro dovranno decidere; se sono minori serve l'autorizzazione del giudice tutelare.",
+   "fonte": {
+    "norma": "Codice civile, artt. 467 e 468",
+    "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:regio.decreto:1942-03-16;262~art468"
+   },
+   "rif": "eredita/dati/fonti.json:22"
+  },
+  {
+   "tipo": "termine",
+   "domanda": "Tu accetti. Nell'eredità c'è una casa. Entro quando va presentata la dichiarazione di successione?",
+   "scelte": [
+    {
+     "testo": "Non serve: tra madre e figli, sotto 100.000 euro, niente obbligo",
+     "giusta": false,
+     "giorni": 60,
+     "perche": "L'esonero vale solo se l'eredità non comprende immobili. Con una casa la dichiarazione va sempre presentata."
+    },
+    {
+     "testo": "Entro dodici mesi dalla morte",
+     "giusta": true
+    },
+    {
+     "testo": "Entro tre mesi dalla morte",
+     "giusta": false,
+     "giorni": 5,
+     "perche": "Tre mesi è il termine dell'inventario per chi ha in mano beni. Per la dichiarazione di successione i mesi sono dodici."
+    }
+   ],
+   "spiega": "La dichiarazione si presenta online entro dodici mesi dalla morte; basta che la presenti uno solo. Per chi subentra dopo una rinuncia, come i tuoi nipoti, i dodici mesi partono dalla data della rinuncia.",
+   "fonte": {
+    "norma": "D.lgs. 346/1990, art. 31 e art. 28, comma 1 (dal 1° gennaio 2027: d.lgs. 123/2025, art. 116)",
+    "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:1990-10-31;346~art31!vig=2026-12-05"
+   },
+   "rif": "eredita/dati/fonti.json:262"
+  },
+  {
+   "tipo": "documento",
+   "domanda": "Vai in banca per i soldi sul conto di tua madre. Che cosa serve alla banca prima di pagare gli eredi?",
+   "scelte": [
+    {
+     "testo": "Solo il certificato di morte",
+     "giusta": false,
+     "giorni": 15,
+     "perche": "Il certificato non basta: la banca non può pagare finché non riceve la prova che la dichiarazione di successione è stata presentata."
+    },
+    {
+     "testo": "La prova che la dichiarazione di successione è stata presentata",
+     "giusta": true
+    },
+    {
+     "testo": "Niente: i soldi sul conto non fanno parte dell'eredità",
+     "giusta": false,
+     "giorni": 15,
+     "perche": "Non fa parte dell'eredità la polizza vita, che va al beneficiario. Per il conto alla banca serve la prova della dichiarazione di successione."
+    }
+   ],
+   "spiega": "Banche e Poste non possono pagare agli eredi finché non ricevono la prova che la dichiarazione di successione è stata presentata, oppure una dichiarazione scritta che non c'era obbligo di presentarla.",
+   "fonte": {
+    "norma": "D.lgs. 346/1990, art. 48, commi 3, 4, 4-bis e 6 (dal 1° gennaio 2027: d.lgs. 123/2025, art. 130)",
+    "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:1990-10-31;346~art48!vig=2026-12-05"
+   },
+   "rif": "eredita/dati/fonti.json:320"
+  },
+  {
+   "tipo": "termine",
+   "domanda": "L'auto va intestata agli eredi. Hai firmato l'accettazione con firma autenticata. Entro quando chiedi il nuovo documento?",
+   "scelte": [
+    {
+     "testo": "Entro dodici mesi, con la dichiarazione di successione",
+     "giusta": false,
+     "giorni": 30,
+     "perche": "L'auto non entra nell'imposta di successione e ha un termine suo: 60 giorni dall'autentica dell'accettazione."
+    },
+    {
+     "testo": "Quando vuoi: basta pagare bollo e assicurazione",
+     "giusta": false,
+     "giorni": 60,
+     "perche": "C'è un termine: 60 giorni dall'autentica. Se non lo rispetti, la sanzione va da 727 a 3.629 euro."
+    },
+    {
+     "testo": "Entro 60 giorni dall'autentica della firma",
+     "giusta": true
+    }
+   ],
+   "spiega": "Per intestare agli eredi un'auto serve l'accettazione dell'eredità con firma autenticata. Entro 60 giorni dall'autentica si chiede il nuovo documento unico allo Sportello telematico dell'automobilista.",
+   "fonte": {
+    "norma": "Codice della strada (d.lgs. 285/1992), art. 94, commi 1 e 3",
+    "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:1992-04-30;285~art94"
+   },
+   "rif": "eredita/dati/fonti.json:340"
+  }
+ ]
+}

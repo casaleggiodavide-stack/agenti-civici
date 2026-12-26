@@ -23,10 +23,10 @@ const attento = (p, { mutui = true } = {}) => (partita, s) => {
     if (!mutui && s.carte.some((c, i) => m[i] === 'm' && !c.obbligo)) continue;
     const t = chiudi(partita, s, m).stato;
     if (t.dissesto) continue;
-    const v = { ...t.ind }, resta = Math.min(5, TURNI - t.turno);
+    const v = { ...t.ind }, resta = Math.min(5, t.turni - t.turno);
     for (const a of t.arrivi) for (const k of ['s', 'm', 'f']) v[k] += a[k] * Math.min(1.2, (100 - v[k]) / 50);
     v.m -= t.usura * resta * 0.7; v.s -= R.BISOGNI * resta * 0.7;
-    const c = indicatori(t).c + 0.5 * Math.min(t.borse.c, Math.max(0, 70 - t.borse.a)) - (TURNI - t.turno) * 0.7;
+    const c = indicatori(t).c + 0.5 * Math.min(t.borse.c, Math.max(0, 70 - t.borse.a)) - (t.turni - t.turno) * 0.7;
     const val = p.m * sotto(v.m) + p.s * sotto(v.s) + p.f * sotto(v.f) + p.c * sotto(c);
     if (val > meglio) { meglio = val; scelta = m; }
   }
@@ -143,9 +143,9 @@ test('quello che resta della spesa corrente a fine anno diventa avanzo; i soldi 
 });
 
 test('punteggio(partita, seme) rifà gli stessi punti e sta in poco spazio', () => {
-  for (const seme of ['2026-12-19', 'abc', 'x1']) {
+  for (const seme of ['2026-12-19', 'b-k3', 'abc', 'x1']) {
     const { s, m } = gioca(seme, attento({ m: 1, s: 1, f: 0.6, c: 2.4 }));
-    assert.equal(m.length, TURNI);
+    assert.equal(m.length, R.turniDi(seme));
     assert.equal(punteggio({ mosse: m }, seme), s.punti);
     assert.ok(JSON.stringify({ mosse: m }).length < 200);
   }
@@ -246,10 +246,33 @@ test('una partita è breve: venti richieste, testi corti', () => {
 
 test('titoli crescenti e medaglie tutte raggiungibili in linea di principio', () => {
   assert.ok(R.TITOLI.every(([n], i) => !i || n > R.TITOLI[i - 1][0]));
-  assert.ok(Object.keys(R.MEDAGLIE).length >= 6 && Object.keys(R.MEDAGLIE).length <= 8);
+  assert.ok(Object.keys(R.MEDAGLIE).length >= 6 && Object.keys(R.MEDAGLIE).length <= 9);
   const s = { ...nuovoStato(preparaPartita('x')), finito: true, ind: { s: 70, m: 72, f: 60 }, borse: { c: 0, i: 0, a: 60 }, migliore: 9, bandi: 3 };
-  assert.deepEqual(new Set(R.medaglieGuadagnate(s, { vietate: 0 })), new Set(Object.keys(R.MEDAGLIE)));
+  assert.deepEqual(new Set([...R.medaglieGuadagnate(s, { vietate: 0 }), ...R.medaglieGuadagnate({ ...s, turni: R.TURNI_BREVE }, { vietate: 0 })]), new Set(Object.keys(R.MEDAGLIE)));
   assert.ok(!R.medaglieGuadagnate(s, { vietate: 2 }).includes('ragioniere'));
+});
+
+test('la partita breve: due anni, la sfida del giorno lo è sempre, i punti restano sulla scala del mandato', () => {
+  assert.equal(R.turniDi('2026-12-26'), R.TURNI_BREVE);
+  assert.equal(R.turniDi(R.semeBreve('k3x9')), R.TURNI_BREVE);
+  assert.equal(R.turniDi('k3x9'), TURNI);
+  assert.equal(R.turniDi('bk3x9'), TURNI, 'solo il prefisso «b-» accorcia');
+  const g = attento({ m: 1, s: 1, f: 0.6, c: 2.4 });
+  const corte = [], lunghe = [];
+  for (let i = 0; i < 12; i++) {
+    const b = gioca(`b-t${i}`, g), l = gioca(`t${i}`, g);
+    assert.equal(b.m.length, R.TURNI_BREVE); assert.equal(b.s.turno, R.TURNI_BREVE); assert.ok(b.s.finito && !b.s.dissesto);
+    assert.deepEqual(b.p.mazzo, preparaPartita(`b-t${i}`).mazzo);
+    corte.push(b.s.punti); lunghe.push(l.s.punti);
+    assert.ok(R.medaglieGuadagnate(b.s, { vietate: 0 }).every((m) => m === 'breve'), 'le altre medaglie sono del mandato intero');
+  }
+  // chi gioca bene prende punti simili nei due formati, e la partita breve non arriva al titolo più alto
+  assert.ok(mediana(corte) > 0.7 * mediana(lunghe) && mediana(corte) < 1.1 * mediana(lunghe), `${mediana(corte)} contro ${mediana(lunghe)}`);
+  assert.ok(Math.max(...corte) < R.TITOLI[R.TITOLI.length - 1][0]);
+  // chi rinvia tutto non va lontano nemmeno in due anni
+  assert.ok(gioca('b-pigro', rinvia).s.punti < R.TITOLI[2][0]);
+  assert.throws(() => punteggio({ mosse: gioca('t1', rinvia).m }, 'b-t1'), /numero di mosse/);
+  assert.match(R.testoCondivisione(gioca('b-t1', rinvia).s, preparaPartita('b-t1')), /^Due anni/);
 });
 
 test('le mediane sono quelle del «Bilancio del mio Comune»', () => {

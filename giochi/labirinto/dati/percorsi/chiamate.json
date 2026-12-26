@@ -1,0 +1,149 @@
+{
+  "id": "chiamate",
+  "titolo": "Basta telefonate pubblicitarie",
+  "pratica": "Sul tuo cellulare chiamano operatori di aziende di cui non sei cliente, per venderti di tutto. Vuoi farle smettere: da dove cominci, cosa scrivi e a chi, entro quando.",
+  "strumento": "telemarketing",
+  "livello": 1,
+  "bivi": [
+    {
+      "tipo": "ufficio",
+      "domanda": "Le telefonate arrivano sul cellulare, da aziende di cui non sei cliente. Qual è il primo passo?",
+      "scelte": [
+        {
+          "testo": "Fare subito reclamo al Garante privacy",
+          "giusta": false,
+          "giorni": 30,
+          "perche": "Il reclamo al Garante viene dopo, se l'azienda a cui hai scritto non risponde o risponde male. Il primo passo è iscrivere il numero al Registro delle opposizioni."
+        },
+        {
+          "testo": "Iscrivere il numero al Registro pubblico delle opposizioni",
+          "giusta": true
+        },
+        {
+          "testo": "Niente: il Registro vale solo per i numeri fissi in elenco",
+          "giusta": false,
+          "giorni": 30,
+          "perche": "Il Registro vale per tutti i numeri italiani, fissi e cellulari, anche quelli che non sono negli elenchi telefonici."
+        }
+      ],
+      "spiega": "Il Registro pubblico delle opposizioni vale per fissi e cellulari. Se iscrivi il numero, le aziende non possono usarlo per telefonarti pubblicità. È gratis: dal sito o chiamando dal numero da iscrivere.",
+      "fonte": {
+        "norma": "D.P.R. 26/2022, artt. 2, 3 e 7, comma 6",
+        "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.del.presidente.della.repubblica:2022-01-27;26~art7"
+      },
+      "rif": "telemarketing/dati/fonti.json:17"
+    },
+    {
+      "tipo": "termine",
+      "domanda": "Hai iscritto il numero ieri e oggi ti hanno chiamato ancora. Da quando le telefonate devono fermarsi?",
+      "scelte": [
+        {
+          "testo": "Entro 15 giorni dall'iscrizione",
+          "giusta": true
+        },
+        {
+          "testo": "Da subito: la chiamata di oggi è già una violazione",
+          "giusta": false,
+          "giorni": 5,
+          "perche": "Le aziende controllano il Registro ogni mese e prima di ogni campagna, e ogni controllo vale 15 giorni. Per questo l'iscrizione può metterci fino a 15 giorni."
+        },
+        {
+          "testo": "Entro 30 giorni dall'iscrizione",
+          "giusta": false,
+          "giorni": 15,
+          "perche": "I 30 giorni valgono per la pubblicità che arriva per posta. Per le telefonate l'iscrizione ci mette al massimo 15 giorni."
+        }
+      ],
+      "spiega": "Le aziende devono controllare il Registro ogni mese e prima di ogni campagna; ogni controllo vale 15 giorni per le telefonate. Quindi l'iscrizione può metterci fino a 15 giorni a fermarle.",
+      "fonte": {
+        "norma": "D.P.R. 26/2022, art. 8, comma 2",
+        "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.del.presidente.della.repubblica:2022-01-27;26~art8"
+      },
+      "rif": "telemarketing/dati/fonti.json:40"
+    },
+    {
+      "tipo": "lettera",
+      "domanda": "I 15 giorni sono passati e un'azienda continua a chiamarti. Sai come si chiama. Cosa fai?",
+      "scelte": [
+        {
+          "testo": "Glielo dici a voce alla prossima telefonata, e basta",
+          "giusta": false,
+          "giorni": 15,
+          "perche": "A voce non ti resta niente in mano. Manda la lettera per PEC o email e conserva la ricevuta: ti serve se poi devi fare reclamo."
+        },
+        {
+          "testo": "Chiedi un risarcimento al Garante privacy",
+          "giusta": false,
+          "giorni": 30,
+          "perche": "Il Garante non decide risarcimenti: quelli si chiedono al giudice. Prima scrivi all'azienda: chiedi da dove ha il tuo numero e ti opponi alla pubblicità."
+        },
+        {
+          "testo": "Le scrivi: chiedi da dove ha il numero e ti opponi",
+          "giusta": true
+        }
+      ],
+      "spiega": "Con una lettera chiedi da dove viene il tuo numero (art. 15), ti opponi alla pubblicità (art. 21) e chiedi la cancellazione (art. 17). Mandala per PEC (posta certificata) o email e conserva la ricevuta.",
+      "fonte": {
+        "norma": "Regolamento (UE) 2016/679 (GDPR), artt. 15, 17 e 21",
+        "url": "https://eur-lex.europa.eu/legal-content/IT/TXT/?uri=CELEX:32016R0679"
+      },
+      "rif": "telemarketing/src/regole.js:331"
+    },
+    {
+      "tipo": "termine",
+      "domanda": "L'azienda ha ricevuto la tua lettera. Entro quando deve risponderti?",
+      "scelte": [
+        {
+          "testo": "Entro un mese da quando l'ha ricevuta",
+          "giusta": true
+        },
+        {
+          "testo": "Entro tre mesi, in ogni caso",
+          "giusta": false,
+          "giorni": 60,
+          "perche": "Tre mesi solo se l'azienda ti comunica una proroga entro il primo mese, spiegando perché. Senza proroga deve rispondere entro un mese."
+        },
+        {
+          "testo": "Non c'è un termine: risponde quando può",
+          "giusta": false,
+          "giorni": 60,
+          "perche": "Un termine c'è: l'azienda deve risponderti senza ritardo e al più tardi entro un mese da quando riceve la richiesta."
+        }
+      ],
+      "spiega": "L'azienda deve risponderti senza ritardo e al più tardi entro un mese da quando riceve la richiesta. Può prendersi altri due mesi solo se te lo dice entro il primo mese, spiegando perché. La risposta è gratuita.",
+      "fonte": {
+        "norma": "Regolamento (UE) 2016/679 (GDPR), art. 12, paragrafi 3 e 5",
+        "url": "https://www.garanteprivacy.it/home/diritti/come-agire-per-tutelare-i-tuoi-dati-personali"
+      },
+      "rif": "telemarketing/dati/fonti.json:147"
+    },
+    {
+      "tipo": "ufficio",
+      "domanda": "Il mese è passato e l'azienda non ti ha risposto. A chi ti rivolgi?",
+      "scelte": [
+        {
+          "testo": "Di nuovo all'azienda, con una seconda lettera, e aspetti",
+          "giusta": false,
+          "giorni": 30,
+          "perche": "Non serve un'altra lettera: scaduto il mese senza risposta puoi già fare reclamo al Garante privacy."
+        },
+        {
+          "testo": "Al Garante privacy, con un reclamo: è gratuito",
+          "giusta": true
+        },
+        {
+          "testo": "Al Registro delle opposizioni, perché punisca l'azienda",
+          "giusta": false,
+          "giorni": 30,
+          "perche": "Le sanzioni le decide il Garante privacy. È al Garante che fai reclamo se l'azienda non risponde nei termini."
+        }
+      ],
+      "spiega": "Se l'azienda non risponde nei termini o la risposta non ti soddisfa, puoi fare reclamo al Garante privacy. È gratuito: lo firmi e lo mandi per PEC, per raccomandata con ricevuta di ritorno o a mano.",
+      "fonte": {
+        "norma": "Regolamento (UE) 2016/679, art. 77; Codice privacy, art. 142",
+        "url": "https://www.garanteprivacy.it/diritti/come-agire-per-tutelare-i-tuoi-dati-personali/reclamo"
+      },
+      "rif": "telemarketing/dati/fonti.json:155"
+    }
+  ]
+}

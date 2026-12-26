@@ -26,6 +26,7 @@ STRUMENTI = {
     'segnalazioni': 'Segnalazioni urbane', 'garanzia': 'Si è rotto o ci ho ripensato', 'navigatore': 'Navigatore dei servizi', 'mi-spetta': 'Mi spetta',
     'faccio-ricorso': 'Faccio ricorso?', 'mi-rimborsano': 'Mi rimborsano?', 'disdette': 'Disdici un abbonamento', 'chiedo-gli-atti': 'Chiedo gli atti',
     'liste-attesa': 'La visita nei tempi', 'reclami-pa': 'Reclami alla PA', 'affitto': 'Affitto: i tuoi diritti', 'condominio': 'Condominio: i tuoi diritti',
+    'telemarketing': "Basta telefonate e pubblicità", 'nascita': "Aspetto un bambino: congedi e aiuti", 'privacy': "I miei dati personali", 'banca': "Problemi con la banca", 'naspi': "NASpI: quanto e per quanto", 'incidente': "Incidente stradale e assicurazione", 'cartelle': "Una cartella o un avviso da pagare", 'eredita': "Un'eredità: cosa fare e entro quando",
 }
 TIPI = {'ufficio': 'A chi rivolgersi', 'termine': 'Il termine', 'lettera': 'Come scrivere', 'documento': 'Cosa portare', 'diritto': 'Cosa ti spetta'}
 

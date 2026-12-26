@@ -4,10 +4,10 @@
 //   - poi metti il sigillo sul vaso di cui sei più sicuro e il Polpo svela la spesa vera, vaso per vaso
 // I conti li fa src/regole.js sul numero di monete; la caduta delle monete è solo disegno, a passi fissi.
 // Tutto resta nel browser; alla classifica (se scegli di entrare) vanno solo le monete per vaso e il sigillo.
-import { MONETE, MANI, SECONDI, LIVELLI, MEDAGLIE, TITOLI, META, preparaPartita, vasiIniziali, restanti, muovi, ordineSvelamento, chiudiMano, nuovoStato, finita,
+import { MONETE, MANI, SECONDI, MEDAGLIE, TITOLI, META, VIAGGI, BILANCI, viaggioDi, semeViaggio, nomeMano, idMano, preparaPartita, vasiIniziali, restanti, muovi, ordineSvelamento, chiudiMano, nuovoStato, finita,
   monete, migliaia, miliardi, virgola, aTesta, fraseSorpresa, riepilogo, medaglieGuadagnate, testoCondivisione } from '../src/regole.js';
 import { classificaFine, inTesta } from '../../comune/classifica.js';
-import { semeDelGiorno, semeNuovo, preparaApertura, chiudiPartita, condividi, annuncioGrande, coriandoli, suona, pulsanteSuono } from '../../comune/premi.js';
+import { archivio, semeDelGiorno, semeNuovo, preparaApertura, chiudiPartita, condividi, annuncioGrande, coriandoli, suona, pulsanteSuono } from '../../comune/premi.js';
 
 const $ = (s) => document.querySelector(s);
 const meno = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -19,22 +19,43 @@ const SEGNI = { spaccato: '★', centrato: '✓', vicino: '≈', lontano: '✗' 
 const TONI = { spaccato: 'si', centrato: 'si', vicino: 'forse', lontano: 'no' };
 
 const palco = $('.palco-cento'), campo = $('#ce-campo'), tela = $('#ce-tela'), ctx = tela.getContext('2d'), griglia = $('#ce-vasi');
-let modo = 'libera', seme = '', partita = null, stato = nuovoStato(), mosse = [], lontani = [];
+let modo = 'libera', viaggio = 'classica', seme = '', partita = null, stato = nuovoStato(), mosse = [], lontani = [];
 // la mano: fase = 'ferma' | 'versa' | 'sigillo' | 'svela' | 'fatto'
 let mano = null, fase = 'ferma', vasi = [], mostra = [], sigillo = -1, resta = 0, partito = false, pausa = false, attivo = -1;
 let versa = null;                            // { i, verso, da: secondi dalla pressione, prossima, quante }
 let svela = null;                            // { passi, k, attesa, dopo }
 let celle = [], geo = [], cadute = [], colori = {}, L = 0, H = 0, raggio = 5, capienza = 52, girando = false, ultimo = 0, resto = 0, orologio = 0, contento = 0;
 
-const sfida = preparaApertura({ gioco: GIOCO, catalogo: MEDAGLIE, el: $('#premi'), bottone: $('#gioca') });
+// la raccolta: i bilanci aperti in tutte le partite (l'Italia di oggi, gli altri anni, i Paesi, le voci nel dettaglio)
+const RACCOLTA = { totale: BILANCI.length, cosa: 'bilanci aperti, fra anni, Paesi e voci', valide: BILANCI };
+const sfida = preparaApertura({ gioco: GIOCO, catalogo: MEDAGLIE, el: $('#premi'), bottone: $('#gioca'), raccolta: RACCOLTA });
+
+/** I viaggi si scelgono dalla seconda partita: la prima è la classica, che insegna il gioco. */
+function scegliViaggio() {
+  const el = $('#ce-viaggi');
+  if (!el || sfida || !(archivio(GIOCO).leggi().partite > 0)) return;
+  const oggi = VIAGGI[viaggioDi(semeDelGiorno())].nome;
+  el.innerHTML = `<p id="ce-viaggi-t"><b>Che partita vuoi?</b></p><div class="viaggi-chip" role="radiogroup" aria-labelledby="ce-viaggi-t">${Object.entries(VIAGGI).map(([k, v]) => `<button type="button" class="chip-viaggio" role="radio" aria-checked="${k === viaggio}" data-v="${k}">${esc(v.nome)}</button>`).join('')}</div>
+    <small><span id="ce-viaggio-cosa">${esc(VIAGGI[viaggio].cosa)}</span>. La sfida del giorno oggi è: ${esc(oggi)}.</small>`;
+  el.hidden = false;
+  el.addEventListener('click', (e) => {
+    const b = e.target.closest('.chip-viaggio');
+    if (!b) return;
+    viaggio = b.dataset.v;
+    for (const x of el.querySelectorAll('.chip-viaggio')) x.setAttribute('aria-checked', String(x === b));
+    $('#ce-viaggio-cosa').textContent = VIAGGI[viaggio].cosa;
+  });
+}
+scegliViaggio();
 inTesta(GIOCO, $('#in-testa'));
 
 // ---------------------------------------------------------------- partita
 
-function nuovaPartita(m = modo) {
+function nuovaPartita(m = modo, v = viaggio) {
   modo = m;
-  seme = modo === 'sfida' && sfida?.seme ? sfida.seme : modo === 'giorno' ? semeDelGiorno() : semeNuovo();
+  seme = modo === 'sfida' && sfida?.seme ? sfida.seme : modo === 'giorno' ? semeDelGiorno() : semeViaggio(v, semeNuovo());
   partita = preparaPartita(seme);
+  if (modo === 'libera') viaggio = partita.viaggio; // la sfida e la sfida del giorno hanno il loro viaggio, scritto nel seme
   stato = nuovoStato(); mosse = []; lontani = [];
   $('#apertura').hidden = true; $('#fine').hidden = true; $('.tavolo-cento').hidden = false;
   nuovaMano();
@@ -52,14 +73,14 @@ function nuovaMano() {
     ? `<span class="lungo">Ora i 100 € sono tutti per questa voce. </span>Italia ${META.anno}: <b>${esc(miliardi(mano.totale))}</b> di euro, ${esc(testa)}.<span class="lungo"> Come si dividono?</span>`
     : `<b>${esc(miliardi(mano.totale))}</b> di euro<span class="lungo"> di spesa pubblica</span>, ${esc(testa)}.<span class="lungo"> Come si dividono ogni 100 €?</span>`;
   $('#ce-legenda').innerHTML = mano.regalo >= 0 ? `Il vaso «${esc(mano.voci[mano.regalo].nome)}» l'ha già riempito il Polpo<span class="lungo">: ti serve da misura</span>.`
-    : mano.tacche ? `La riga tratteggiata è l'Italia del ${META.anno}.<span class="lungo"> Cosa cambia ${esc(mano.dove)}?</span>` : 'Cento euro solo per questa voce, senza righe di aiuto.';
+    : mano.tacche ? `La riga tratteggiata è l'Italia del ${META.anno}.<span class="lungo"> Cosa cambia ${esc(mano.dove)}?</span>` : mano.tipo === 'anno' ? 'Senza righe di aiuto: ricorda l\'anno che hai appena visto.' : 'Cento euro solo per questa voce, senza righe di aiuto.';
   $('#ce-spiega').hidden = true; $('#ce-comandi').hidden = false;
   creaVasi();
   misura();
   comandi();
   aggiorna();
   di(`${mano.titolo}. Tieni premuto un vaso per versare. Il tempo parte dalla prima moneta.`);
-  annuncioGrande(palco, LIVELLI[k + 1]);
+  annuncioGrande(palco, k === 0 && partita.viaggio !== 'classica' ? `${VIAGGI[partita.viaggio].nome}. ${nomeMano(mano, k)}` : nomeMano(mano, k));
   if (k) suona('serie');
   inCima();
   celle[primoLibero()].vaso.focus({ preventScroll: true });
@@ -286,9 +307,11 @@ function fine() {
   $('#fine-punti').textContent = stato.punti;
   $('#fine-dettaglio').textContent = `${stato.giuste} monete su ${MANI * MONETE} al posto giusto · ${stato.centrati} vasi centrati su ${stato.vasi}${stato.spaccati ? ` · ${stato.spaccati} spaccati` : ''} · serie migliore ${stato.migliore}`;
   chiudiPartita({ gioco: GIOCO, punti: stato.punti, delGiorno: modo === 'giorno', sfida: modo === 'sfida' ? sfida : null, catalogo: MEDAGLIE,
-    guadagnate: medaglieGuadagnate(stato), soglie: TITOLI, el: $('#fine-premi'), palco });
+    guadagnate: medaglieGuadagnate(stato), soglie: TITOLI, el: $('#fine-premi'), palco, raccolta: { ...RACCOLTA, ids: partita.mani.map(idMano) } });
   classificaFine({ gioco: GIOCO, el: $('#fine-classifica'), seme, delGiorno: modo === 'giorno', partita: { mani: mosse } });
   $('#rigioca').textContent = modo === 'sfida' ? 'Riprova la sfida' : modo === 'giorno' ? 'Riprova la sfida del giorno' : 'Gioca ancora';
+  const ordine = Object.keys(VIAGGI), altro = ordine[(ordine.indexOf(partita.viaggio) + 1) % ordine.length];
+  $('#altro-viaggio').textContent = `Cambia partita: ${VIAGGI[altro].nome}`; $('#altro-viaggio').dataset.v = altro; $('#altro-viaggio').hidden = modo === 'sfida';
   const peggio = lontani.filter((p) => p.esito === 'vicino' || p.esito === 'lontano').sort((a, b) => Math.abs(b.vera - b.messa) - Math.abs(a.vera - a.messa)).slice(0, 5);
   $('#fine-errori').innerHTML = peggio.length
     ? peggio.map((p) => `<li>${esc(p.mano.voci[p.i].icona)} <b>${esc(p.mano.voci[p.i].nome)}</b> (${esc(p.mano.titolo)}): tu ${p.messa}, vere <b>${p.vera}</b>, cioè ${migliaia(aTesta(p.mano.mln[p.i], p.mano.pop))} € a testa.</li>`).join('')
@@ -548,7 +571,8 @@ $('#ce-riprendi').addEventListener('click', () => pausaSiNo(false));
 $('#gioca').addEventListener('click', () => nuovaPartita(sfida ? 'sfida' : 'libera'));
 $('#gioca-giorno').addEventListener('click', () => nuovaPartita('giorno'));
 $('#rigioca').addEventListener('click', () => nuovaPartita());
-$('#condividi').addEventListener('click', () => condividi({ titolo: 'Cento euro di tasse', testo: testoCondivisione(stato), punti: stato.punti, seme, bottone: $('#condividi') }));
+$('#altro-viaggio').addEventListener('click', (e) => nuovaPartita('libera', e.currentTarget.dataset.v));
+$('#condividi').addEventListener('click', () => condividi({ titolo: 'Cento euro di tasse', testo: testoCondivisione(stato, partita.viaggio), punti: stato.punti, seme, bottone: $('#condividi') }));
 pulsanteSuono($('#suono'));
 new ResizeObserver(misura).observe(campo);
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change', misura);

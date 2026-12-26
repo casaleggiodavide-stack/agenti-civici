@@ -1,0 +1,81 @@
+{
+  "id": "dati",
+  "titolo": "Cosa sa di me la palestra",
+  "pratica": "Hai chiuso l'abbonamento in palestra un anno fa. Vuoi sapere quali dati tiene ancora su di te, averne copia e poi farli cancellare.",
+  "strumento": "privacy",
+  "livello": 2,
+  "bivi": [
+    {
+      "tipo": "ufficio",
+      "domanda": "La palestra è una piccola azienda. A chi mandi la richiesta di vedere i tuoi dati?",
+      "scelte": [
+        { "testo": "Al Garante privacy, che poi li chiede alla palestra", "giusta": false, "giorni": 15, "perche": "La richiesta va a chi ha i tuoi dati. Al Garante fai reclamo dopo, se non ti rispondono in tempo o la risposta non ti soddisfa." },
+        { "testo": "All'indirizzo privacy scritto nell'informativa della palestra", "giusta": true },
+        { "testo": "Al responsabile dei dati: ogni azienda deve averne uno", "giusta": false, "giorni": 10, "perche": "Le aziende devono averlo solo in certi casi: un piccolo negozio di solito no. Se l'informativa lo indica scrivi a lui, altrimenti a chi ha i dati." }
+      ],
+      "spiega": "Scrivi a chi ha i tuoi dati, all'indirizzo privacy dell'informativa. Se l'informativa indica un responsabile della protezione dei dati (RPD o DPO), scrivi a lui.",
+      "fonte": { "norma": "Regolamento (UE) 2016/679, art. 37, par. 1, lett. b) e c), e considerando 91", "url": "https://eur-lex.europa.eu/legal-content/IT/TXT/HTML/?uri=CELEX:32016R0679" },
+      "rif": "privacy/src/regole.js:153"
+    },
+    {
+      "tipo": "diritto",
+      "domanda": "Cosa puoi chiedere alla palestra con la richiesta di accesso?",
+      "scelte": [
+        { "testo": "Solo di sapere se ha tuoi dati, non di averne copia", "giusta": false, "giorni": 10, "perche": "Hai diritto anche alla copia, e a sapere lo scopo, a chi li ha dati, per quanto li terrà e da dove li ha presi." },
+        { "testo": "La copia dei dati, ma pagando le spese", "giusta": false, "giorni": 10, "perche": "La prima copia è gratuita. Un contributo è ammesso solo per richieste manifestamente infondate o eccessive, e tocca a loro dimostrarlo." },
+        { "testo": "La copia dei dati, lo scopo, a chi li ha dati e per quanto li tiene", "giusta": true }
+      ],
+      "spiega": "Hai diritto di sapere se trattano dati su di te e di averne copia, con lo scopo, a chi li hanno dati, per quanto li terranno e da dove li hanno presi. La prima copia è gratuita.",
+      "fonte": { "norma": "Regolamento (UE) 2016/679, art. 15, parr. 1 e 3", "url": "https://eur-lex.europa.eu/legal-content/IT/TXT/HTML/?uri=CELEX:32016R0679" },
+      "rif": "privacy/dati/fonti.json:16"
+    },
+    {
+      "tipo": "lettera",
+      "domanda": "Come mandi la richiesta?",
+      "scelte": [
+        { "testo": "Per PEC, email o raccomandata, e conservi la ricevuta", "giusta": true },
+        { "testo": "Solo con un modulo ufficiale, altrimenti non vale", "giusta": false, "giorni": 5, "perche": "La richiesta non ha formalità: basta una lettera all'indirizzo indicato nell'informativa privacy." },
+        { "testo": "A voce, al banco della palestra", "giusta": false, "giorni": 10, "perche": "Così non hai una ricevuta. Conservala: il mese per risponderti parte da quando ricevono la richiesta." }
+      ],
+      "spiega": "La richiesta non ha formalità: la mandi per raccomandata, PEC (posta elettronica certificata) o email. Conserva la ricevuta: da quando la ricevono parte il mese per la risposta.",
+      "fonte": { "norma": "Garante privacy, «Come agire per tutelare i tuoi dati personali»", "url": "https://www.garanteprivacy.it/home/diritti/come-agire-per-tutelare-i-tuoi-dati-personali" },
+      "rif": "privacy/dati/fonti.json:99"
+    },
+    {
+      "tipo": "termine",
+      "domanda": "La palestra ha ricevuto la tua richiesta. Entro quando deve risponderti?",
+      "scelte": [
+        { "testo": "Entro tre mesi, in ogni caso", "giusta": false, "giorni": 30, "perche": "Il termine è un mese. I due mesi in più valgono solo se te lo comunica, con i motivi, entro il primo mese." },
+        { "testo": "Quando può: la legge non fissa un termine", "giusta": false, "giorni": 30, "perche": "Deve risponderti senza ritardo e al più tardi entro un mese da quando riceve la richiesta." },
+        { "testo": "Entro un mese da quando l'ha ricevuta", "giusta": true }
+      ],
+      "spiega": "Deve rispondere senza ritardo, al più tardi entro un mese dal ricevimento. Può prendere altri due mesi solo se la richiesta è complessa o ne ha ricevute molte, e deve dirtelo con i motivi entro il primo mese.",
+      "fonte": { "norma": "Regolamento (UE) 2016/679, art. 12, parr. 3 e 4", "url": "https://eur-lex.europa.eu/legal-content/IT/TXT/HTML/?uri=CELEX:32016R0679" },
+      "rif": "privacy/dati/fonti.json:80"
+    },
+    {
+      "tipo": "diritto",
+      "domanda": "La copia arriva. Ora chiedi di cancellare tutto: non sei più cliente. La palestra può dire di no?",
+      "scelte": [
+        { "testo": "No: deve cancellare tutto, sempre e subito", "giusta": false, "giorni": 10, "perche": "La cancellazione non vale, per esempio, per i documenti che un'azienda deve conservare per legge. Ma il rifiuto va spiegato." },
+        { "testo": "Sì, per i dati che deve conservare per legge, spiegando perché", "giusta": true },
+        { "testo": "Sì, e non è tenuta a darti spiegazioni", "giusta": false, "giorni": 15, "perche": "Se non intende accontentarti deve dirti perché, entro un mese, e ricordarti che puoi fare reclamo o ricorso." }
+      ],
+      "spiega": "Puoi far cancellare i dati che non servono più allo scopo per cui sono stati raccolti. Un'azienda che deve conservare documenti per legge può rifiutare, ma deve spiegarti perché.",
+      "fonte": { "norma": "Regolamento (UE) 2016/679, art. 17, par. 3", "url": "https://eur-lex.europa.eu/legal-content/IT/TXT/HTML/?uri=CELEX:32016R0679" },
+      "rif": "privacy/dati/fonti.json:40"
+    },
+    {
+      "tipo": "ufficio",
+      "domanda": "Sulla cancellazione passa un mese e la palestra tace. A chi ti rivolgi?",
+      "scelte": [
+        { "testo": "Al Garante privacy con un reclamo, oppure al giudice: uno dei due", "giusta": true },
+        { "testo": "Al Garante e insieme al giudice, per fare prima", "giusta": false, "giorni": 30, "perche": "Per lo stesso fatto e contro la stessa azienda scegli una strada sola: il reclamo al Garante oppure il ricorso al giudice, non tutti e due." },
+        { "testo": "A nessuno: se tace, la richiesta è respinta e basta", "giusta": false, "giorni": 30, "perche": "Se non ti rispondono in tempo puoi fare reclamo al Garante. È gratuito: lo mandi per PEC, per raccomandata o a mano." }
+      ],
+      "spiega": "Se non rispondono in tempo puoi fare reclamo al Garante per la protezione dei dati personali, gratis, oppure ricorso al giudice. Per lo stesso fatto non puoi fare tutti e due.",
+      "fonte": { "norma": "Codice privacy (d.lgs. 196/2003), art. 140-bis", "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2003-06-30;196~art140bis" },
+      "rif": "privacy/dati/fonti.json:132"
+    }
+  ]
+}

@@ -20,7 +20,8 @@ DATI = os.path.join(REPO, 'giochi', 'labirinto', 'dati', 'percorsi')
 USCITA = os.path.join(REPO, 'giochi', 'labirinto', 'src', 'percorsi.js')
 
 # dal più facile al più difficile: livello 1 (5 bivi, scelte nette), 2 (6 bivi), 3 (8 bivi, termini che cambiano)
-ORDINE = ['buca', 'garanzia', 'residenza', 'bonus', 'multa', 'volo', 'disdetta', 'atti', 'visita', 'ferma', 'deposito', 'delibera']
+ORDINE = ['buca', 'garanzia', 'residenza', 'bonus', 'chiamate', 'nascita', 'multa', 'volo', 'disdetta', 'atti', 'dati', 'banca', 'naspi',
+          'visita', 'ferma', 'deposito', 'delibera', 'incidente', 'eredita', 'cartella']
 BIVI = {1: (5, 5), 2: (6, 6), 3: (7, 8)}
 TIPI = {'ufficio', 'termine', 'lettera', 'documento', 'diritto'}
 GIORNI = {5, 10, 15, 30, 60}

@@ -1,5 +1,5 @@
 // Sindaco per un mandato: le regole del gioco, senza disegno, così si possono provare e la classifica può rifare i conti.
-// Cinque anni, dieci semestri. Ogni semestre due richieste (una può essere un imprevisto): per ognuna scegli la borsa con cui pagarla, o rinvii.
+// Cinque anni, dieci semestri (o la partita breve: i primi due anni, quattro semestri). Ogni semestre due richieste (una può essere un imprevisto): per ognuna scegli la borsa con cui pagarla, o rinvii.
 //   c  spesa corrente: il margine dell'anno dopo le spese fisse e il fondo crediti dubbi; a fine anno quel che resta va in avanzo
 //   i  investimenti: entrate che pagano solo opere; quel che resta si porta avanti
 //   m  mutuo: solo opere; la rata pesa sulla spesa corrente dall'anno dopo
@@ -13,6 +13,15 @@ import { caso } from '../../comune/premi.js';
 export { RICHIESTE, IMPREVISTI, ENTRATE, REGOLE, MISSIONI, PER_ID, TEMI, NOMI, TIPI, VERIFICATO };
 
 export const TURNI = 10;
+export const TURNI_BREVE = 4;         // la partita breve: i primi due anni. È quella della sfida del giorno
+// Nella partita breve ogni semestre vale due volte e mezzo e si parte da un Comune un po' trascurato: tarato con partite simulate, così i punti
+// restano sulla scala del mandato intero (chi gioca bene arriva un po' sotto, chi rinvia tutto resta in fondo) e il titolo più alto resta al mandato.
+export const PESO_BREVE = 2.5;
+/** Quanti semestri dura la partita: lo dice il seme. Breve la sfida del giorno (il seme è la data) e i semi che cominciano con «b-». */
+export const turniDi = (seme) => (/^(\d{4}-\d{2}-\d{2}|b-.*)$/.test(String(seme)) ? TURNI_BREVE : TURNI);
+export const semeBreve = (coda) => `b-${String(coda).replace(/[^a-z0-9]/g, '').slice(0, 10)}`;
+const durata = (s) => s.turni || TURNI;
+export const breve = (s) => durata(s) < TURNI;
 export const PER_TURNO = 2;            // gli imprevisti e i lavori che tornano prendono il posto di una richiesta nuova
 export const BORSE = { c: 'Spesa corrente', i: 'Investimenti', m: 'Mutuo', a: 'Avanzo' };
 
@@ -34,6 +43,7 @@ export const SOGLIA_DISSESTO = 12;
 export const USURA = 4.8;               // manutenzione persa ogni semestre
 export const BISOGNI = 3.7;               // servizi persi ogni semestre: i bisogni crescono
 export const PARTENZA = { s: 52, m: 50, f: 50 };
+export const PARTENZA_BREVE = { s: 47, m: 46, f: 47 };
 export const EQUILIBRIO = 45;         // semestre in equilibrio: tutti e quattro gli indicatori almeno qui
 export const ROSSO = 30;
 export const CRITICO = 40;            // sotto questa soglia un indicatore trascina giù gli altri
@@ -71,7 +81,7 @@ export function preparaPartita(seme) {
   mescola(ENTRATE.map((x) => x.id)).forEach((id, k) => { entrate[[1, 3, 5, 7][k]] = id; });
   const costi = {};
   for (const x of [...RICHIESTE, ...IMPREVISTI]) costi[x.id] = Math.max(x.costo < 10 ? 1 : 2, Math.round(x.costo * (0.9 + r() * 0.2) * 2) / 2);
-  return { seme: String(seme), nome, abitanti, mazzo, imprevisti, entrate, costi };
+  return { seme: String(seme), turni: turniDi(seme), nome, abitanti, mazzo, imprevisti, entrate, costi };
 }
 
 /** Il margine di spesa corrente di un anno (1-5, e 6 per chi viene dopo), prima della quota di disavanzo. */
@@ -83,7 +93,7 @@ export function margine(s, anno) {
 /** La quota di disavanzo da recuperare in un anno: al massimo tre anni, mai oltre la fine del mandato. */
 export function quota(s, anno) {
   if (!s.disavanzo) return 0;
-  const anni = anno > 5 ? 1 : Math.min(3, 5 - anno + 1);
+  const ultimo = durata(s) / 2, anni = anno > ultimo ? 1 : Math.min(3, ultimo - anno + 1);
   return r1(s.disavanzo / anni);
 }
 
@@ -117,9 +127,9 @@ function pesca(p, s) {
 
 export function nuovoStato(p) {
   return pesca(p, {
-    turno: 0, punti: 0, serie: 0, migliore: 0, equilibrati: 0, borse: { c: r1(LORDO - FCDE), i: OPERE_ANNO, a: AVANZO },
+    turno: 0, turni: p.turni || TURNI, punti: 0, serie: 0, migliore: 0, equilibrati: 0, borse: { c: r1(LORDO - FCDE), i: OPERE_ANNO, a: AVANZO },
     fcde: FCDE, ricorrenti: [], rate: 0, debito: 0, disavanzo: 0, maiDisavanzo: true, riequilibrio: false, dissesto: false, finito: false,
-    ind: { ...PARTENZA }, usura: USURA, arrivi: [], ritorni: [], mazzo: 0, vincoli: {}, registro: [], spesa: {}, bandi: 0, errori: 0, storia: [], carte: [],
+    ind: { ...((p.turni || TURNI) < TURNI ? PARTENZA_BREVE : PARTENZA) }, usura: USURA, arrivi: [], ritorni: [], mazzo: 0, vincoli: {}, registro: [], spesa: {}, bandi: 0, errori: 0, storia: [], carte: [],
   });
 }
 
@@ -211,6 +221,7 @@ const tocca = (ind, d) => ({ s: passo(ind.s, d.s), m: passo(ind.m, d.m), f: pass
 export function chiudi(p, s, mossa) {
   if (s.finito) throw new Error('mandato già finito');
   const [, scelte, sbagli] = /^([a-z]*)([1-9]?)$/.exec(typeof mossa === 'string' ? mossa : '-') || [];
+  const TURNI = durata(s); // qui dentro conta la durata di questa partita
   const errori = +(sbagli || 0);
   if (!scelte || scelte.length !== s.carte.length) throw new Error('serve una scelta per ogni richiesta');
   const pr = prova(s, scelte);
@@ -310,11 +321,12 @@ export function chiudi(p, s, mossa) {
   t.migliore = Math.max(t.migliore, t.serie);
   t.equilibrati += inEquilibrio ? 1 : 0;
   const premio = inEquilibrio ? BONUS_EQUILIBRIO + (t.serie >= 3 ? BONUS_SERIE : 0) : 0;
-  const guadagno = t.dissesto ? 0 : Math.max(-s.punti, valori.reduce((n, x) => n + fasciaDi(x)[3], 0) + premio - COSTO_ERRORE * errori);
+  const peso = breve(s) ? PESO_BREVE : 1;
+  const guadagno = t.dissesto ? 0 : Math.max(-s.punti, Math.round(peso * (valori.reduce((n, x) => n + fasciaDi(x)[3], 0) + premio)) - COSTO_ERRORE * errori);
   t.punti += guadagno;
   t.storia = [...s.storia, v];
   if (t.dissesto) { t.finito = true; t.carte = []; di('dissesto', 'no', '🏛️', 'Il Comune dichiara il dissesto: il mandato si ferma qui.', 'dissesto'); } else if (t.turno >= TURNI) { t.finito = true; t.carte = []; t.punti += finale(t); } else t = pesca(p, t);
-  return { stato: t, notizie, guadagno, premio };
+  return { stato: t, notizie, guadagno, premio: Math.round(peso * premio) };
 }
 
 /** Il premio di fine mandato: conta l'indicatore più basso (niente parti dimenticate) e se lasci i conti in pari. */
@@ -323,13 +335,13 @@ export function finale(s) {
   const v = indicatori(s);
   return 2 * Math.min(v.c, v.s, v.m, v.f) + (contiInOrdine(s) ? 50 : 0);
 }
-export const contiInOrdine = (s) => !s.dissesto && s.disavanzo === 0 && previsione({ ...s, turno: TURNI - 1 }) >= 0;
+export const contiInOrdine = (s) => !s.dissesto && s.disavanzo === 0 && previsione({ ...s, turno: durata(s) - 1 }) >= 0;
 
 /** I punti veri, dalle sole mosse: partita = { mosse: ['ia', 'cmn', …] }, una parola per semestre. */
 export function punteggio(partita, seme) {
   if (!partita || typeof partita !== 'object' || !Array.isArray(partita.mosse)) throw new Error('mosse mancanti');
   if (typeof seme !== 'string' || !seme || seme.length > 40) throw new Error('seme non valido');
-  if (!partita.mosse.length || partita.mosse.length > TURNI) throw new Error('numero di mosse non valido');
+  if (!partita.mosse.length || partita.mosse.length > turniDi(seme)) throw new Error('numero di mosse non valido');
   const p = preparaPartita(seme);
   let s = nuovoStato(p);
   for (const m of partita.mosse) s = chiudi(p, s, m).stato;
@@ -397,7 +409,8 @@ export function spesaPerMissione(s) {
 // ---------------------------------------------------------------- premi
 
 export const MEDAGLIE = {
-  prima: { icona: '🎗️', nome: 'Fascia in spalla', come: 'Arriva alla fine del mandato' },
+  breve: { icona: '⏱️', nome: 'Due anni in ordine', come: 'Finisci la partita breve con tutti e quattro gli indicatori almeno a 45' },
+  prima: { icona: '🎗️', nome: 'Fascia in spalla', come: 'Arriva alla fine del mandato intero' },
   equilibrio: { icona: '⚖️', nome: 'Equilibrista', come: 'Otto semestri di fila con tutti e quattro gli indicatori almeno a 45' },
   manutentore: { icona: '🔧', nome: 'Niente sorprese', come: 'Manutenzione a 64 o più a fine mandato' },
   servizi: { icona: '🧸', nome: 'Porte aperte', come: 'Servizi a 58 o più a fine mandato' },
@@ -410,6 +423,7 @@ export const MEDAGLIE = {
 /** vietate: quante volte il giocatore ha toccato una borsa che la legge non permette, anche la prima volta (lo sa solo l'interfaccia). */
 export function medaglieGuadagnate(s, { vietate = 1 } = {}) {
   if (!s.finito || s.dissesto) return [];
+  if (breve(s)) return Math.min(...Object.values(indicatori(s))) >= EQUILIBRIO ? ['breve'] : []; // le altre sono del mandato intero
   const v = indicatori(s), m = ['prima'];
   if (s.migliore >= 8) m.push('equilibrio');
   if (v.m >= 64) m.push('manutentore');
@@ -426,5 +440,5 @@ export const TITOLI = [[0, 'Fascia un po\' storta'], [350, 'Sindaco di passaggio
 export function testoCondivisione(s, p) {
   const v = indicatori(s);
   if (s.dissesto) return `Ho portato ${p.nome} al dissesto al ${s.turno}° semestre in «Sindaco per un mandato» del Polpo civico. Tu ci arrivi in fondo?`;
-  return `Cinque anni da sindaco di ${p.nome}: conti ${v.c}, servizi ${v.s}, manutenzione ${v.m}, fiducia ${v.f}. ${s.punti} punti con il Polpo civico. Tu come te la cavi?`;
+  return `${breve(s) ? 'Due anni' : 'Cinque anni'} da sindaco di ${p.nome}: conti ${v.c}, servizi ${v.s}, manutenzione ${v.m}, fiducia ${v.f}. ${s.punti} punti con il Polpo civico. Tu come te la cavi?`;
 }

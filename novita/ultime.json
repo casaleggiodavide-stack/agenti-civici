@@ -1,52 +1,52 @@
 {
  "voci": [
   {
-   "id": "2026-12-25-00",
+   "id": "2026-12-26-00",
+   "data": "2026-12-26",
+   "tipo": "gioco",
+   "etichetta": "Da giocare",
+   "titolo": "Otto pratiche nuove nel labirinto, e partite più corte",
+   "href": "novita/#n-2026-12-26-00"
+  },
+  {
+   "id": "2026-12-25-01",
    "data": "2026-12-25",
    "tipo": "gioco",
    "etichetta": "Da giocare",
    "titolo": "Tre prove al giorno, e una raccolta da completare",
-   "href": "novita/#n-2026-12-25-00"
-  },
-  {
-   "id": "2026-12-19-01",
-   "data": "2026-12-19",
-   "tipo": "lettura",
-   "etichetta": "Da leggere",
-   "titolo": "La manovra 2027, letta misura per misura",
-   "href": "novita/#n-2026-12-19-01"
+   "href": "novita/#n-2026-12-25-01"
   },
   {
    "id": "2026-12-19-02",
    "data": "2026-12-19",
-   "tipo": "gioco",
-   "etichetta": "Da giocare",
-   "titolo": "Il Palio del Polpo: un punteggio solo per sedici giochi",
+   "tipo": "lettura",
+   "etichetta": "Da leggere",
+   "titolo": "La manovra 2027, letta misura per misura",
    "href": "novita/#n-2026-12-19-02"
   },
   {
    "id": "2026-12-19-03",
    "data": "2026-12-19",
-   "tipo": "strumento",
-   "etichetta": "Uno strumento nuovo",
-   "titolo": "Dieci strumenti nuovi: busta paga, TFR, malattia, acqua, crediti",
+   "tipo": "gioco",
+   "etichetta": "Da giocare",
+   "titolo": "Il Palio del Polpo: un punteggio solo per sedici giochi",
    "href": "novita/#n-2026-12-19-03"
   },
   {
    "id": "2026-12-19-04",
    "data": "2026-12-19",
-   "tipo": "gioco",
-   "etichetta": "Da giocare",
-   "titolo": "Dieci giochi nuovi",
+   "tipo": "strumento",
+   "etichetta": "Uno strumento nuovo",
+   "titolo": "Dieci strumenti nuovi: busta paga, TFR, malattia, acqua, crediti",
    "href": "novita/#n-2026-12-19-04"
   },
   {
-   "id": "2026-12-13-05",
-   "data": "2026-12-13",
-   "tipo": "regola",
-   "etichetta": "Una regola che cambia",
-   "titolo": "Bollo auto 2027: esenzione per un'auto fino a 80 kW",
-   "href": "novita/#n-2026-12-13-05"
+   "id": "2026-12-19-05",
+   "data": "2026-12-19",
+   "tipo": "gioco",
+   "etichetta": "Da giocare",
+   "titolo": "Dieci giochi nuovi",
+   "href": "novita/#n-2026-12-19-05"
   }
  ]
 }

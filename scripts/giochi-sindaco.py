@@ -248,7 +248,7 @@ def pagina():
           <li>Tieni <b>qualcosa da parte</b>: gli imprevisti non chiedono permesso, i lavori rinviati tornano più cari e con troppi debiti arriva il dissesto.</li>
         </ol>
         <p><small>Con la tastiera: 1, 2 o le frecce scelgono la richiesta; C corrente, I opere, M mutuo, A avanzo, N non ora; Invio chiude il semestre. Non c'è un tempo: pensa quanto vuoi.</small></p>
-        <div class="scelta-partita"><button type="button" class="btn btn-primario" id="gioca">Gioca</button><button type="button" class="btn" id="gioca-giorno">Sfida del giorno</button><small>La sfida del giorno è la stessa partita per tutti, oggi: confrontati con chi vuoi.</small></div>
+        <div class="scelta-partita"><button type="button" class="btn btn-primario" id="gioca">Gioca il mandato</button><button type="button" class="btn" id="gioca-breve">Partita breve</button><button type="button" class="btn" id="gioca-giorno">Sfida del giorno</button><small>Il mandato intero sono dieci semestri. La partita breve ne dura quattro: erediti un Comune un po' trascurato e hai due anni per rimetterlo in equilibrio. La sfida del giorno è una partita breve, la stessa per tutti, oggi.</small></div>
         <div id="premi"></div>
         <p class="vicino" id="in-testa" hidden></p>
       </div></div>
@@ -258,7 +258,7 @@ def pagina():
         <div id="fine-premi"></div>
         <ul class="fine-ind" id="si-fine-ind"></ul>
         <div id="fine-classifica" class="classifica" hidden></div>
-        <button type="button" class="btn btn-primario" id="rigioca">Gioca ancora</button><button type="button" class="btn" id="condividi">Sfida un amico</button>
+        <button type="button" class="btn btn-primario" id="rigioca">Gioca ancora</button><button type="button" class="btn" id="mandato-intero" hidden>Prova il mandato intero</button><button type="button" class="btn" id="condividi">Sfida un amico</button>
         <h3>Le scelte che hanno pesato</h3>
         <ul id="fine-errori" class="pesate"></ul>
         <h3>Un Comune vero della stessa taglia spende così</h3>
@@ -278,6 +278,7 @@ def pagina():
       <li>Il Comune, i costi e gli effetti sono <b>inventati</b>. Ogni anno parti con {num(margine)} € per abitante di spesa corrente libera ({num(d["lordo"])} meno {num(d["fcde"])} di fondo crediti dubbi), che poi cala perché i costi fissi crescono. Arrivano anche {num(d["opere"])} € per opere, e l'avanzo iniziale è di {num(d["avanzo"])} €.</li>
       <li>I mutui del gioco durano {d["anni"]} anni al {num(d["tasso"] * 100)}%: ogni 100 € presi in prestito costano {it(d["rata"] * 100, 1)} € l'anno. Nella realtà tasso e durata cambiano. Nel gioco i debiti nuovi abbassano anche l'indicatore Conti.</li>
       <li>Il dissesto nel gioco scatta quando il disavanzo supera una soglia, o quando il bilancio non torna nemmeno tagliando. Nella realtà non c'è una cifra: lo dichiara il Consiglio comunale se ci sono le condizioni di legge.</li>
+      <li>La partita breve si ferma dopo due anni, parte con gli indicatori più bassi e ogni semestre vale due volte e mezzo: così i punti si confrontano con quelli del mandato intero. Rate dei mutui e lavori rinviati pesano soprattutto dopo: per vederli serve il mandato intero.</li>
       <li>Non si toccano le tasse. Un sindaco vero può proporre di cambiare aliquote e tariffe, nei limiti della legge.</li>
       <li>La fiducia è un numero del gioco, non un sondaggio. I punti premiano l'equilibrio fra i quattro indicatori, non il tipo di spesa: si arriva in alto sia puntando sui servizi sia puntando sui lavori, con o senza mutui.</li>
     </ol>

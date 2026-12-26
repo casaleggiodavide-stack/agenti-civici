@@ -251,6 +251,13 @@
     </div>
   </header>
   <style>
+  .viaggi { margin: 14px 0 0; }
+  .viaggi p { margin: 0 0 8px; }
+  .viaggi small { display: block; margin-top: 8px; color: var(--inchiostro-3); }
+  .viaggi-chip { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip-viaggio { font: inherit; font-weight: 600; min-height: 44px; padding: 8px 14px; border-radius: 999px; border: 1.5px solid var(--riga); background: var(--carta); color: var(--inchiostro); cursor: pointer; }
+  .chip-viaggio[aria-checked="true"] { border-color: var(--accento); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accento) 22%, transparent); }
+  .chip-viaggio:focus-visible { outline: 3px solid var(--accento); outline-offset: 2px; }
   .palco-cento { overflow: clip; touch-action: pan-y; padding: 12px; -webkit-touch-callout: none; }
   .palco-cento > .velo { position: relative; inset: auto; background: none; padding: 8px 6px; display: block; }
   .palco-cento > .velo[hidden], .tavolo-cento[hidden] { display: none; }
@@ -365,9 +372,10 @@
           <li><b>Tieni premuto un vaso</b>: le monete scendono, sempre più in fretta. Il numero con il meno sotto il vaso le toglie.</li>
           <li>Finite le monete, <b>metti il sigillo</b> sul vaso di cui sei più sicuro. Se è centrato, vale tanti punti quante sono le sue monete vere. Se no, ne perdi 10.</li>
           <li><b>Il Polpo svela la spesa vera</b>, vaso per vaso. Il vaso a sorpresa, quello che si stacca di più dal confronto, vale 25 punti in più.</li>
-          <li><b>Tre mani</b>: l'Italia di oggi, l'Italia di un altro anno, poi un altro Paese europeo o una voce aperta nel dettaglio. Il tempo cala e parte dalla prima moneta.</li>
+          <li><b>Tre mani</b>: l'Italia di oggi, l'Italia di un altro anno, poi un altro Paese europeo o una voce aperta nel dettaglio. Il tempo cala e parte dalla prima moneta. Dalla seconda partita puoi scegliere anche il Giro d'Europa (tre Paesi), la Macchina del tempo (tre anni) o Dentro le voci (tre voci nel dettaglio).</li>
         </ol>
         <p><small>Con la tastiera: tieni premuto un numero da 1 a 8 per versare, con Maiusc per togliere. Oppure frecce per spostarti, spazio per versare, Canc per togliere. P mette in pausa.</small></p>
+        <div class="viaggi" id="ce-viaggi" hidden></div>
         <div class="scelta-partita"><button type="button" class="btn btn-primario" id="gioca">Gioca</button><button type="button" class="btn" id="gioca-giorno">Sfida del giorno</button><small>La sfida del giorno è la stessa partita per tutti, oggi: confrontati con chi vuoi.</small></div>
         <div id="premi"></div>
         <p class="vicino" id="in-testa" hidden></p>
@@ -379,7 +387,7 @@
         <div id="fine-classifica" class="classifica" hidden></div>
         <p><b>I vasi più lontani</b></p>
         <ul id="fine-errori"></ul>
-        <button type="button" class="btn btn-primario" id="rigioca">Gioca ancora</button><button type="button" class="btn" id="condividi">Sfida un amico</button>
+        <button type="button" class="btn btn-primario" id="rigioca">Gioca ancora</button><button type="button" class="btn" id="altro-viaggio" hidden>Cambia partita</button><button type="button" class="btn" id="condividi">Sfida un amico</button>
         <p>E i tuoi 100 €? <a href="../../tasse/">Dove finiscono le mie tasse</a> fa il conto sul tuo reddito e sul tuo Comune. Per le spese del Comune, voce per voce: <a href="../../bilancio-comune/">Il bilancio del mio Comune</a>.</p>
       </div></div>
     </div>
