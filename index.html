@@ -364,7 +364,7 @@
       </div>
       <div>
         <h2>Cosa è cambiato</h2>
-        <ul class="oggi-novita"><li><a href="novita/#n-2026-12-19-02"><span class="oggi-tipo">Da leggere</span><span class="oggi-testo">La manovra 2027, letta misura per misura</span></a></li><li><a href="novita/#n-2026-12-19-04"><span class="oggi-tipo">Uno strumento nuovo</span><span class="oggi-testo">Dieci strumenti nuovi: busta paga, TFR, malattia, acqua, crediti</span></a></li></ul>
+        <ul class="oggi-novita"><li><a href="novita/#n-2026-12-19-03"><span class="oggi-tipo">Da leggere</span><span class="oggi-testo">La manovra 2027, letta misura per misura</span></a></li><li><a href="novita/#n-2026-12-19-05"><span class="oggi-tipo">Uno strumento nuovo</span><span class="oggi-testo">Dieci strumenti nuovi: busta paga, TFR, malattia, acqua, crediti</span></a></li></ul>
         <p class="oggi-coda"><a href="novita/">Tutte le novità</a></p>
       </div>
     </div>
@@ -380,6 +380,13 @@
       try {
         const p = JSON.parse(localStorage.getItem('polpo-profilo-v1') || '{}');
         if (p && p.nome) aggiungi('La tua scheda di ' + p.nome, 'per-te/');
+      } catch { /* niente */ }
+      try { // Polpopoli: il paese ti aspetta se oggi c'è un semestre da giocare (due il primo giorno, poi uno al giorno)
+        const x = JSON.parse(localStorage.getItem('polpo-polpopoli-stato') || 'null');
+        if (x && x.giocati < x.turni) {
+          const giorni = Math.max(0, Math.round((Date.parse(oggi) - Date.parse(x.inizio)) / 864e5) || 0), n = Math.min(x.turni, x.subito + giorni) - x.giocati;
+          if (n > 0) aggiungi(x.nome + ' ti aspetta: ' + (n === 1 ? 'un semestre' : n + ' semestri'), 'giochi/polpopoli/');
+        }
       } catch { /* niente */ }
       import('./giochi/comune/ottiadi.js').then((o) => {
         const t = o.totale(o.daBrowser(localStorage).record);

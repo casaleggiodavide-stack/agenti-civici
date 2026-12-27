@@ -260,6 +260,13 @@ def oggi():
         const p = JSON.parse(localStorage.getItem('polpo-profilo-v1') || '{{}}');
         if (p && p.nome) aggiungi('La tua scheda di ' + p.nome, 'per-te/');
       }} catch {{ /* niente */ }}
+      try {{ // Polpopoli: il paese ti aspetta se oggi c'è un semestre da giocare (due il primo giorno, poi uno al giorno)
+        const x = JSON.parse(localStorage.getItem('polpo-polpopoli-stato') || 'null');
+        if (x && x.giocati < x.turni) {{
+          const giorni = Math.max(0, Math.round((Date.parse(oggi) - Date.parse(x.inizio)) / 864e5) || 0), n = Math.min(x.turni, x.subito + giorni) - x.giocati;
+          if (n > 0) aggiungi(x.nome + ' ti aspetta: ' + (n === 1 ? 'un semestre' : n + ' semestri'), 'giochi/polpopoli/');
+        }}
+      }} catch {{ /* niente */ }}
       import('./giochi/comune/ottiadi.js').then((o) => {{
         const t = o.totale(o.daBrowser(localStorage).record);
         if (!t.giocati) return;

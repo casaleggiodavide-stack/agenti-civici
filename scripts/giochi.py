@@ -39,7 +39,7 @@ GIOCHI = [  # cartella, titolo, sommario, braccio
     ('contatore', 'Non far saltare il contatore', 'Una casa, un contatore da 3 kW e una giornata che corre: accendi, sposta e spegni prima che salti la luce. Alla fine, la bolletta.', 0),
 ]
 # Le pagine dei giochi nuovi le scrivono i loro generatori (scripts/giochi-<cartella>.py), che importano questo file.
-GENERATORI = ['giochi-indovina-comune.py', 'giochi-piu-o-meno.py', 'giochi-labirinto.py', 'giochi-sindaco.py', 'giochi-sportello-aperto.py', 'giochi-clausola.py', 'giochi-scadenze.py', 'giochi-cento-euro.py', 'giochi-grafico-bugiardo.py', 'giochi-allerta.py', 'giochi-controcorrente.py', 'giochi-spoglio.py', 'giochi-contatore.py', 'giochi-ottiadi.py']
+GENERATORI = ['giochi-indovina-comune.py', 'giochi-piu-o-meno.py', 'giochi-labirinto.py', 'giochi-sindaco.py', 'giochi-sportello-aperto.py', 'giochi-clausola.py', 'giochi-scadenze.py', 'giochi-cento-euro.py', 'giochi-grafico-bugiardo.py', 'giochi-allerta.py', 'giochi-controcorrente.py', 'giochi-spoglio.py', 'giochi-contatore.py', 'giochi-polpopoli.py', 'giochi-ottiadi.py']
 
 CSS = '''
   .storie-testa { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 20px; align-items: center; margin: 28px 0 8px; }
@@ -506,10 +506,27 @@ def ingresso():
     .invito-ottiadi .totale-ottiadi {{ font-family: var(--titoli); font-weight: 800; font-size: clamp(34px, 5vw, 56px); line-height: 1; color: #FF6A55; white-space: nowrap; }}
     .invito-ottiadi .totale-ottiadi small {{ display: block; font-family: var(--testo); font-weight: 400; font-size: 15px; color: #C9CED8; margin-top: 4px; }}
     .invito-ottiadi:hover b {{ text-decoration: underline; text-decoration-color: #FF6A55; text-decoration-thickness: 3px; text-underline-offset: 6px; }}
-    @media (max-width: 620px) {{ .invito-ottiadi {{ grid-template-columns: minmax(0, 1fr); }} }}
+    .invito-paese {{ display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px 28px; align-items: center; margin: 14px 0 0; padding: clamp(14px, 2.4vw, 22px); border-radius: 6px; border: 1.5px solid var(--riga); background: var(--carta); color: var(--inchiostro); text-decoration: none; }}
+    .invito-paese b {{ display: block; font-family: var(--titoli); font-size: clamp(22px, 3.2vw, 32px); line-height: 1; letter-spacing: -0.02em; }}
+    .invito-paese .detto {{ display: block; margin-top: 8px; max-width: 56ch; color: var(--inchiostro-2); }}
+    .invito-paese .stato-paese {{ font-family: var(--cifre); font-size: 14px; font-weight: 700; color: var(--accento); }}
+    .invito-paese:hover b {{ text-decoration: underline; text-decoration-color: var(--accento); text-decoration-thickness: 3px; text-underline-offset: 5px; }}
+    @media (max-width: 620px) {{ .invito-ottiadi, .invito-paese {{ grid-template-columns: minmax(0, 1fr); }} }}
   </style>
   <a class="invito-ottiadi" href="palio/"><span><b>Il Palio del Polpo</b><span class="detto">Tu di braccia ne hai due, il Polpo otto: le altre sei si allenano. Otto discipline, una per braccio, e un punteggio solo per tutti i {len(GIOCHI)} giochi.</span></span><span class="totale-ottiadi"><span id="ottiadi-punti">0</span><small id="ottiadi-stato">punti su {f'{len(GIOCHI) * 100:,}'.replace(',', '.')}: comincia da qui</small></span></a>
   <div id="giro-oggi" aria-live="polite"></div>
+  <a class="invito-paese" href="polpopoli/"><span><b>Polpopoli</b><span class="detto">Il gioco lungo: un paese disegnato da governare un semestre al giorno. Due minuti oggi, e domani lo trovi cambiato.</span></span><span class="stato-paese" id="paese-stato">Fonda il tuo paese →</span></a>
+  <script>
+    // il paese di Polpopoli, se c'è: quanti semestri aspettano oggi (due il primo giorno, poi uno al giorno)
+    try {{
+      const x = JSON.parse(localStorage.getItem('polpo-polpopoli-stato') || 'null'), el = document.getElementById('paese-stato');
+      if (x && el) {{
+        const oggi = new Date().toLocaleDateString('sv-SE', {{ timeZone: 'Europe/Rome' }}), giorni = Math.max(0, Math.round((Date.parse(oggi) - Date.parse(x.inizio)) / 864e5) || 0);
+        const n = Math.max(0, Math.min(x.turni, x.subito + giorni) - x.giocati);
+        el.textContent = x.giocati >= x.turni ? x.nome + ': mandato finito →' : n ? x.nome + ' ti aspetta: ' + (n === 1 ? 'un semestre' : n + ' semestri') + ' →' : x.nome + ': torna domani';
+      }}
+    }} catch (e) {{ /* niente */ }}
+  </script>
   <ul class="schede-giochi">{schede}</ul>
   <p class="nota" style="margin-top:22px">Giochi brevi per imparare cose che servono. Ogni giorno c'è una sfida nuova, uguale per tutti, e puoi sfidare un amico sulla stessa partita. Nessuna registrazione: record e medaglie restano nel tuo browser. La classifica condivisa è facoltativa e usa un nome inventato, senza dati personali (<a href="https://github.com/casaleggiodavide-stack/agenti-civici/blob/main/docs/classifica.md">come funziona</a>). Ogni regola ha la sua fonte.</p></main>'''
     return cornice('../', 'Gioca con il Polpo', 'I giochi del Polpo civico: imparare giocando la raccolta differenziata e i propri diritti.',

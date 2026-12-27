@@ -2,6 +2,22 @@
  "nota": "Le novità del sito, scritte a mano a ogni aggiornamento: la più recente in cima. tipo: «regola» (una regola che cambia per le persone), «strumento», «lettura», «gioco». Le voci «regola» hanno una «prova»: un pezzo del testo dello strumento da cui vengono; se non si trova più, scripts/novita.py si ferma. «vale_dal» è il giorno da cui la regola si applica, quando è diverso dalla data della voce.",
  "voci": [
   {
+   "data": "2026-12-27",
+   "tipo": "gioco",
+   "titolo": "Polpopoli: un paese da governare un semestre al giorno",
+   "testo": "Un gioco lungo, disegnato: un paese con quattro quartieri e gli abitanti per strada. Ogni giorno due richieste e due minuti: scegli con quali soldi pagare e in quale quartiere, con le regole vere dei bilanci dei Comuni. Il giorno dopo trovi i cantieri avanzati e il paese cambiato. Il paese resta nel tuo browser.",
+   "collegamenti": [
+    [
+     "Polpopoli",
+     "giochi/polpopoli/"
+    ],
+    [
+     "Sindaco per un mandato",
+     "giochi/sindaco/"
+    ]
+   ]
+  },
+  {
    "data": "2026-12-26",
    "tipo": "gioco",
    "titolo": "Otto pratiche nuove nel labirinto, e partite più corte",
