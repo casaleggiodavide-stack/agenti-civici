@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readdirSync, existsSync, readFileSync } from 'node:fs';
-import { GIOCHI, DISCIPLINE, SOLO_PRIMO_INVIO, MASSIMO, voto, puntiPer, medaglia, totale, prossima, lunedi, edizione, settimana, daBrowser, cartellino, linkCompagnia, leggiCartellino,
+import { GIOCHI, DISCIPLINE, SOLO_PRIMO_INVIO, FUORI_GARA, MASSIMO, voto, puntiPer, medaglia, totale, prossima, lunedi, edizione, settimana, daBrowser, cartellino, linkCompagnia, leggiCartellino,
   totaleDaVoti, classifica, titoloGenerale, TITOLI as GENERALI, testoCondivisione } from '../ottiadi.js';
 import { archivio, rigaOttiadi, passaggio } from '../premi.js';
 
@@ -9,9 +9,9 @@ const radice = new URL('../../', import.meta.url);
 const finto = () => { const m = new Map(); return { getItem: (k) => (m.has(k) ? m.get(k) : null), setItem: (k, v) => m.set(k, String(v)), removeItem: (k) => m.delete(k) }; };
 const tutti = (f) => Object.fromEntries(GIOCHI.map((g, i) => [g.id, f(g, i)]));
 
-test('tutti i giochi del sito sono in gara, con le soglie dei loro titoli, e ogni braccio ha almeno un gioco', async () => {
-  const cartelle = readdirSync(radice).filter((d) => existsSync(new URL(`${d}/src/regole.js`, radice)));
-  assert.deepEqual(GIOCHI.map((g) => g.id).sort(), cartelle.sort());
+test('ogni gioco del sito è in gara o fra quelli fuori gara, con le soglie dei loro titoli, e ogni braccio ha almeno un gioco', async () => {
+  const cartelle = readdirSync(radice).filter((d) => d !== 'comune' && existsSync(new URL(`${d}/src/`, radice)));
+  assert.deepEqual([...GIOCHI.map((g) => g.id), ...FUORI_GARA].sort(), cartelle.sort());
   for (const g of GIOCHI) {
     const { TITOLI } = await import(`../../${g.id}/src/regole.js`);
     assert.deepEqual(g.soglie, TITOLI.map(([p]) => p), g.id);

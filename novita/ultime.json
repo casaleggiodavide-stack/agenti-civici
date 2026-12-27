@@ -9,43 +9,43 @@
    "href": "novita/#n-2026-12-27-00"
   },
   {
-   "id": "2026-12-26-01",
+   "id": "2026-12-27-01",
+   "data": "2026-12-27",
+   "tipo": "gioco",
+   "etichetta": "Da giocare",
+   "titolo": "Allerta: la piena, con l'acqua che sale davvero",
+   "href": "novita/#n-2026-12-27-01"
+  },
+  {
+   "id": "2026-12-26-02",
    "data": "2026-12-26",
    "tipo": "gioco",
    "etichetta": "Da giocare",
    "titolo": "Otto pratiche nuove nel labirinto, e partite più corte",
-   "href": "novita/#n-2026-12-26-01"
+   "href": "novita/#n-2026-12-26-02"
   },
   {
-   "id": "2026-12-25-02",
+   "id": "2026-12-25-03",
    "data": "2026-12-25",
    "tipo": "gioco",
    "etichetta": "Da giocare",
    "titolo": "Tre prove al giorno, e una raccolta da completare",
-   "href": "novita/#n-2026-12-25-02"
-  },
-  {
-   "id": "2026-12-19-03",
-   "data": "2026-12-19",
-   "tipo": "lettura",
-   "etichetta": "Da leggere",
-   "titolo": "La manovra 2027, letta misura per misura",
-   "href": "novita/#n-2026-12-19-03"
+   "href": "novita/#n-2026-12-25-03"
   },
   {
    "id": "2026-12-19-04",
    "data": "2026-12-19",
-   "tipo": "gioco",
-   "etichetta": "Da giocare",
-   "titolo": "Il Palio del Polpo: un punteggio solo per sedici giochi",
+   "tipo": "lettura",
+   "etichetta": "Da leggere",
+   "titolo": "La manovra 2027, letta misura per misura",
    "href": "novita/#n-2026-12-19-04"
   },
   {
    "id": "2026-12-19-05",
    "data": "2026-12-19",
-   "tipo": "strumento",
-   "etichetta": "Uno strumento nuovo",
-   "titolo": "Dieci strumenti nuovi: busta paga, TFR, malattia, acqua, crediti",
+   "tipo": "gioco",
+   "etichetta": "Da giocare",
+   "titolo": "Il Palio del Polpo: un punteggio solo per sedici giochi",
    "href": "novita/#n-2026-12-19-05"
   }
  ]

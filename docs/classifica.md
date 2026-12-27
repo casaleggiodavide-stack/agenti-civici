@@ -45,6 +45,17 @@ Tre giochi hanno più di un tipo di partita, e il tipo è scritto nel seme: cos�
 - **Non è nel Palio** né fra le prove del giorno: i suoi conti sono quelli di Sindaco, e conterebbero due volte.
 - **Taratura.** Con i giocatori finti (attento, a caso, uno che rinvia tutto; quartiere scelto in modo equo, sempre il centro, a caso): chi rinvia tutto resta sotto i 110 punti, chi cura solo il centro prende una sessantina di punti in meno di chi cura tutti e lascia due quartieri sotto 40.
 
+## Allerta: la piena (dal 27/12/2026)
+
+`giochi/piena/`: la versione viva di «Allerta: cosa fai adesso?», con lo stesso motore di Polpopoli (`giochi/polpopoli/vendor/`, un file solo per tutti e due).
+
+- **Le regole di comportamento** sono quelle di `giochi/allerta/src/scenari.js`, già lette sulle pagine della Protezione Civile: qui non se ne aggiungono. Una prova controlla che ogni idea sia dal verso giusto della sua regola. Un'idea nuova si aggiunge a `IDEE` solo se la sua regola c'è già.
+- **L'acqua non è un modello idraulico**, e la pagina lo dice: sale con una curva fissa e copre una casella quando ne raggiunge la quota (`QUOTE`, `quotaDi`). La cantina sta un gradino sotto, il piano di sopra resta all'asciutto.
+- **Il tempo** va a passi fissi di un decimo di secondo: la partita dipende solo dal seme e dai comandi, e si rifà (`rigioca`, `punteggio`). Si ferma da sola se la scheda va in secondo piano. «Più tempo per decidere» allunga tutto di metà, ed è già acceso per chi ha chiesto meno movimento.
+- **«Stacco la luce»** è giusta con la casa asciutta e sbagliata con l'acqua dentro: è l'unica idea che cambia verso.
+- **Fuori dal Palio**, come Polpopoli: le regole sono le stesse di Allerta, e conterebbero due volte.
+- **Taratura.** Chi non fa niente e chi ferma tutti restano a zero; chi fa salire tutti senza ascoltare nessuno resta sotto il secondo titolo; chi decide bene salva sempre tutte e otto le persone.
+
 **Le strategie pigre.** Prima di cambiare i punti di un gioco conviene provarlo con tre giocatori finti sugli stessi semi: uno che non fa niente, uno a caso, uno attento. Chi non fa niente non deve arrivare a un titolo, e chi gioca a caso deve restare ben sotto chi gioca bene.
 
 **Un gioco nuovo** va aggiunto in fondo a `GIOCHI` in `giochi/comune/ottiadi.js`, con il suo braccio e le soglie dei titoli (l'ordine è quello dei link della compagnia): il massimo, la pagina e il servizio si adeguano. L'ultimo titolo dev'essere alla portata di chi gioca bene, altrimenti i 100 punti non li prende nessuno. Un test controlla soglie, nomi e braccia.

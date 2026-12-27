@@ -18,6 +18,26 @@
    ]
   },
   {
+   "data": "2026-12-27",
+   "tipo": "gioco",
+   "titolo": "Allerta: la piena, con l'acqua che sale davvero",
+   "testo": "La versione viva di «Allerta: cosa fai adesso?»: un quartiere sulle due rive di un fiume, venti secondi per prepararsi e poi la piena. Otto vicini hanno un'idea a testa: ferma quelle sbagliate, lascia fare quelle giuste, porta tutti all'asciutto. Le regole sono quelle della Protezione Civile; l'acqua del gioco non è una previsione.",
+   "collegamenti": [
+    [
+     "Allerta: la piena",
+     "giochi/piena/"
+    ],
+    [
+     "Allerta: cosa fai adesso?",
+     "giochi/allerta/"
+    ],
+    [
+     "I rischi del tuo Comune",
+     "rischi/"
+    ]
+   ]
+  },
+  {
    "data": "2026-12-26",
    "tipo": "gioco",
    "titolo": "Otto pratiche nuove nel labirinto, e partite più corte",

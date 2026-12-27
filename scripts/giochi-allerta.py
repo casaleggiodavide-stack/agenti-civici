@@ -143,7 +143,7 @@ def pagina():
         </ol>
         <p class="vero"><b>È un gioco.</b> In un'emergenza vera valgono le indicazioni delle autorità: Comune, Regione, Protezione Civile. Per chiedere soccorso chiama il 112.</p>
         <label class="ritmo"><input type="checkbox" id="piano"> Più tempo: il pericolo avanza più piano</label>
-        <div class="scelta-partita"><button type="button" class="btn btn-primario" id="gioca">Gioca</button><button type="button" class="btn" id="gioca-giorno">Sfida del giorno</button><small>La sfida del giorno è la stessa partita per tutti, oggi: confrontati con chi vuoi.</small></div>
+        <div class="scelta-partita"><button type="button" class="btn btn-primario" id="gioca">Gioca</button><button type="button" class="btn" id="gioca-giorno">Sfida del giorno</button><small>La sfida del giorno è la stessa partita per tutti, oggi: confrontati con chi vuoi. Vuoi vedere l'acqua salire? C'è <a href="../piena/">Allerta: la piena</a>.</small></div>
         <div id="premi"></div>
         <p class="vicino" id="in-testa" hidden></p>
       </div></div>

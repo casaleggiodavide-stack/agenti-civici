@@ -40,6 +40,9 @@ export const GIOCHI = [
 const PER_ID = Object.fromEntries(GIOCHI.map((g) => [g.id, g]));
 
 /** Giochi in cui chi rigioca la sfida del giorno conosce già le risposte: del giorno conta solo la prima partita. */
+// Giochi del sito che non sono in gara: usano le stesse regole di un gioco che lo è (Polpopoli i conti di Sindaco, la piena le regole
+// di Allerta) e conterebbero due volte. Un gioco nuovo sta in GIOCHI oppure qui: una prova lo controlla.
+export const FUORI_GARA = ['polpopoli', 'piena'];
 export const SOLO_PRIMO_INVIO = new Set(['indovina-comune', 'labirinto', 'piu-o-meno', 'sindaco', 'sportello-aperto', 'clausola', 'scadenze', 'cento-euro', 'grafico-bugiardo', 'allerta', 'spoglio', 'contatore']);
 
 export const PER_GIOCO = 100;

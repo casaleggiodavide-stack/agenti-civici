@@ -39,7 +39,7 @@ GIOCHI = [  # cartella, titolo, sommario, braccio
     ('contatore', 'Non far saltare il contatore', 'Una casa, un contatore da 3 kW e una giornata che corre: accendi, sposta e spegni prima che salti la luce. Alla fine, la bolletta.', 0),
 ]
 # Le pagine dei giochi nuovi le scrivono i loro generatori (scripts/giochi-<cartella>.py), che importano questo file.
-GENERATORI = ['giochi-indovina-comune.py', 'giochi-piu-o-meno.py', 'giochi-labirinto.py', 'giochi-sindaco.py', 'giochi-sportello-aperto.py', 'giochi-clausola.py', 'giochi-scadenze.py', 'giochi-cento-euro.py', 'giochi-grafico-bugiardo.py', 'giochi-allerta.py', 'giochi-controcorrente.py', 'giochi-spoglio.py', 'giochi-contatore.py', 'giochi-polpopoli.py', 'giochi-ottiadi.py']
+GENERATORI = ['giochi-indovina-comune.py', 'giochi-piu-o-meno.py', 'giochi-labirinto.py', 'giochi-sindaco.py', 'giochi-sportello-aperto.py', 'giochi-clausola.py', 'giochi-scadenze.py', 'giochi-cento-euro.py', 'giochi-grafico-bugiardo.py', 'giochi-allerta.py', 'giochi-controcorrente.py', 'giochi-spoglio.py', 'giochi-contatore.py', 'giochi-polpopoli.py', 'giochi-piena.py', 'giochi-ottiadi.py']
 
 CSS = '''
   .storie-testa { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 20px; align-items: center; margin: 28px 0 8px; }
@@ -516,6 +516,7 @@ def ingresso():
   <a class="invito-ottiadi" href="palio/"><span><b>Il Palio del Polpo</b><span class="detto">Tu di braccia ne hai due, il Polpo otto: le altre sei si allenano. Otto discipline, una per braccio, e un punteggio solo per tutti i {len(GIOCHI)} giochi.</span></span><span class="totale-ottiadi"><span id="ottiadi-punti">0</span><small id="ottiadi-stato">punti su {f'{len(GIOCHI) * 100:,}'.replace(',', '.')}: comincia da qui</small></span></a>
   <div id="giro-oggi" aria-live="polite"></div>
   <a class="invito-paese" href="polpopoli/"><span><b>Polpopoli</b><span class="detto">Il gioco lungo: un paese disegnato da governare un semestre al giorno. Due minuti oggi, e domani lo trovi cambiato.</span></span><span class="stato-paese" id="paese-stato">Fonda il tuo paese →</span></a>
+  <a class="invito-paese" href="piena/"><span><b>Allerta: la piena</b><span class="detto">Il fiume sale e otto vicini hanno un'idea a testa. Ferma quelle sbagliate, porta tutti all'asciutto: due minuti, con le regole della Protezione Civile.</span></span><span class="stato-paese">Gioca →</span></a>
   <script>
     // il paese di Polpopoli, se c'è: quanti semestri aspettano oggi (due il primo giorno, poi uno al giorno)
     try {{
