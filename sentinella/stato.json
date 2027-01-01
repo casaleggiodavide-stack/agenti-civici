@@ -116188,7 +116188,7 @@
  },
  "feed": {
   "inps-messaggi": {
-   "letto": "2026-12-31",
+   "letto": "2027-01-01",
    "visti": [
     "https://www.inps.it/it/it/inps-comunica/atti/circolari-messaggi-e-normativa/dettaglio.circolari-e-messaggi.2026.10.messaggio-numero-3422-del-23-10-2026_16400.html",
     "https://www.inps.it/it/it/inps-comunica/atti/circolari-messaggi-e-normativa/dettaglio.circolari-e-messaggi.2026.10.messaggio-numero-3389-del-22-10-2026_16398.html",
@@ -116282,7 +116282,7 @@
    ]
   },
   "gu-serie-generale": {
-   "letto": "2026-12-31",
+   "letto": "2027-01-01",
    "visti": [
     "http://www.gazzettaufficiale.it/eli/id/2026/10/24/26G00210/SG",
     "http://www.gazzettaufficiale.it/eli/id/2026/10/24/26A05602/SG",
@@ -116510,7 +116510,28 @@
     "http://www.gazzettaufficiale.it/eli/id/2026/12/30/26A06732/SG",
     "http://www.gazzettaufficiale.it/eli/id/2026/12/30/26A06772/SG",
     "http://www.gazzettaufficiale.it/eli/id/2026/12/30/26A06870/SG",
-    "http://www.gazzettaufficiale.it/eli/id/2026/12/30/26G00262/SG"
+    "http://www.gazzettaufficiale.it/eli/id/2026/12/30/26G00262/SG",
+    "http://www.gazzettaufficiale.it/eli/id/2026/12/31/26G00265/SG",
+    "http://www.gazzettaufficiale.it/eli/id/2026/12/31/26G00264/SG",
+    "http://www.gazzettaufficiale.it/eli/id/2026/12/31/26A06876/SG",
+    "http://www.gazzettaufficiale.it/eli/id/2026/12/31/26A06744/SG",
+    "http://www.gazzettaufficiale.it/eli/id/2026/12/31/26A06806/SG",
+    "http://www.gazzettaufficiale.it/eli/id/2026/12/31/26A06748/SG",
+    "http://www.gazzettaufficiale.it/eli/id/2026/12/31/26A06749/SG",
+    "http://www.gazzettaufficiale.it/eli/id/2026/12/31/26A06750/SG",
+    "http://www.gazzettaufficiale.it/eli/id/2026/12/31/26A06781/SG",
+    "http://www.gazzettaufficiale.it/eli/id/2026/12/31/26A06782/SG",
+    "http://www.gazzettaufficiale.it/eli/id/2026/12/31/26A06785/SG",
+    "http://www.gazzettaufficiale.it/eli/id/2026/12/31/26A06869/SG",
+    "http://www.gazzettaufficiale.it/eli/id/2026/12/31/26A06874/SG",
+    "http://www.gazzettaufficiale.it/eli/id/2026/12/31/26A06751/SG",
+    "http://www.gazzettaufficiale.it/eli/id/2026/12/31/26A06838/SG",
+    "http://www.gazzettaufficiale.it/eli/id/2026/12/31/26A06839/SG",
+    "http://www.gazzettaufficiale.it/eli/id/2026/12/31/26A06752/SG",
+    "http://www.gazzettaufficiale.it/eli/id/2026/12/31/26A06745/SG",
+    "http://www.gazzettaufficiale.it/eli/id/2026/12/31/26A06746/SG",
+    "http://www.gazzettaufficiale.it/eli/id/2026/12/31/26A06747/SG",
+    "http://www.gazzettaufficiale.it/eli/id/2026/12/31/26A06875/SG"
    ]
   }
  }
